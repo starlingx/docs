@@ -109,4 +109,4 @@ will handle the lifecycle management of the certificate.
 Limitations for using IPv6 addresses related to management and OAM networks
 ---------------------------------------------------------------------------
 
-.. include:: /shared/_includes/cert-mgmt-ipv6-address-limitation-1a4504370674.rest
+.. include:: /_includes/cert-mgmt-ipv6-address-limitation-1a4504370674.rest

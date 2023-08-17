@@ -111,7 +111,7 @@ show-certs.sh`, see :ref:`utility-script-to-display-certificates`.
 expired certificates and certificates that will expire soon, see
 :ref:`alarm-expiring-soon-and-expired-certificates-baf5b8f73009`. 
 
-The following sections provide details on managing these certificates:
+The following sections provide details on managing these certificates.
 
 -   :ref:`StarlingX REST API Applications and the Web Administration Server Certificate <starlingx-rest-api-applications-and-the-web-administration-server>`
 
@@ -123,6 +123,7 @@ The following sections provide details on managing these certificates:
 
 For further information about certificates expiration date or other certificates
 information, see :ref:`Display Certificates Installed on a System <utility-script-to-display-certificates>`.
+
 In addition, |prod| monitors the installed certificates on the system by raising
 alarms for expire-soon certificates and for expired certificates on the system,
 see :ref:`Expiring-Soon and Expired Certificate Alarms
