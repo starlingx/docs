@@ -19,7 +19,7 @@ This section describes how to prepare the physical host and virtual
 environment for an automated StarlingX |this-ver| virtual deployment in 
 VirtualBox.
 
-.. include:: automated_setup.txt
+.. include:: /shared/_includes/automated_setup.txt
 
 ---------------------------
 Installation Configurations

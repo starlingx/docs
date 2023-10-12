@@ -1,8 +1,5 @@
 .. incl-install-software-controller-0-aio-start
 
-Installing software on controller-0 is the second step in the |prod|
-installation procedure.
-
 .. note::
 
    The disks and disk partitions need to be wiped before the install. Installing
@@ -32,6 +29,8 @@ installation procedure.
 
 #. Attach to a console, ensure the host boots from the USB, and wait for the
    |prod| Installer Menus.
+
+   .. begin-install-software-controller-0-aio-virtual
 
 #. Wait for the Install menus, and when prompted, make the following menu
    selections in the installer:
@@ -72,6 +71,8 @@ installation procedure.
 
       When using the low latency kernel, you must use the serial console
       instead of the graphics console, as it causes RT performance issues.
+
+.. end-install-software-controller-0-aio-virtual
 
 .. include:: /_includes/install-patch-ctl-0.rest
 

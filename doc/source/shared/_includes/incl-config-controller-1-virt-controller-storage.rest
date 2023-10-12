@@ -1,0 +1,28 @@
+.. incl-config-controller-1-virt-controller-storage-start:
+
+Configure the |OAM| and MGMT interfaces of virtual controller-0 and
+specify the attached networks. Note that the MGMT interface is partially
+set up by the network install procedure.
+
+::
+
+  OAM_IF=enp7s1
+  system host-if-modify controller-1 $OAM_IF -c platform
+  system interface-network-assign controller-1 $OAM_IF oam
+  system interface-network-assign controller-1 mgmt0 cluster-host
+
+.. rubric:: OpenStack-specific host configuration
+
+.. important::
+
+   This step is required only if the StarlingX OpenStack application
+   (|prefix|-openstack) will be installed.
+
+**For OpenStack only:** Assign OpenStack host labels to controller-1 in
+support of installing the |prefix|-openstack manifest/helm-charts later:
+
+::
+
+  system host-label-assign controller-1 openstack-control-plane=enabled
+
+.. incl-config-controller-1-virt-controller-storage-end:

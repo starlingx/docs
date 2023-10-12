@@ -1,9 +1,8 @@
 The following sections describe system requirements and host setup for a
 workstation hosting virtual machine(s) where StarlingX will be deployed.
 
-*********************
-Hardware requirements
-*********************
+
+.. rubric:: Hardware requirements
 
 The host system should have at least:
 
@@ -18,9 +17,8 @@ The host system should have at least:
 
 * **Network:** One network adapter with active Internet connection
 
-*********************
-Software requirements
-*********************
+
+.. rubric:: Software requirements
 
 The host system should have at least:
 
@@ -28,9 +26,8 @@ The host system should have at least:
 
 All other required packages will be installed by scripts in the StarlingX tools repository.
 
-**********
-Host setup
-**********
+
+.. rubric:: Host setup
 
 Set up the host with the following steps:
 
@@ -68,5 +65,7 @@ Set up the host with the following steps:
 
 
 #. Get the latest StarlingX ISO from the
-   `StarlingX mirror <https://mirror.starlingx.windriver.com/mirror/starlingx/release/latest_release/debian/monolithic/outputs/iso/>`_.
-   Alternately, you can get an older release ISO from `here <https://mirror.starlingx.windriver.com/mirror/starlingx/release/>`_.
+   `StarlingX mirror
+   <https://mirror.starlingx.windriver.com/mirror/starlingx/release/latest_release/debian/monolithic/outputs/iso/>`_.
+   Alternately, you can get an older release ISO from `here
+   <https://mirror.starlingx.windriver.com/mirror/starlingx/release/>`_.

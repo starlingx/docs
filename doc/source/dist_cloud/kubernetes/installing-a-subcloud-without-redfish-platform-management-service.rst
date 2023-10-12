@@ -1,4 +1,5 @@
 
+
 .. Greg updates required for -High Security Vulnerability Document Updates
 
 .. pja1558616715987
@@ -295,9 +296,9 @@ subcloud, the subcloud installation process has two phases:
 
         ~(keystone_admin)]$ system certificate-install -m docker_registry path_to_cert
 
-    .. pre-include:: /_includes/installing-a-subcloud-without-redfish-platform-management-service.rest
-       :start-after: begin-prepare-files-to-copy-deployment-config
-       :end-before: end-prepare-files-to-copy-deployment-config
+
+
+
 
 #.  At the Central Cloud / system controller, monitor the progress of the
     subcloud bootstraping and deployment by using the deploy status field of

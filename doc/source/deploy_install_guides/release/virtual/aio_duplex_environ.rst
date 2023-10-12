@@ -1,3 +1,5 @@
+.. _aio_duplex_environ:
+
 ============================
 Prepare Host and Environment
 ============================
@@ -13,7 +15,7 @@ for a StarlingX |this-ver| virtual All-in-one Duplex deployment configuration.
 Physical host requirements and setup
 ------------------------------------
 
-.. include:: physical_host_req.txt
+.. include:: /shared/_includes/physical_host_req.txt
 
 ---------------------------------------
 Prepare virtual environment and servers

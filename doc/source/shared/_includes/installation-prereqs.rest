@@ -12,8 +12,6 @@ installation.
 
 Before attempting to install |prod|, ensure that you have the following:
 
-.. _installation-pre-requisites-ul-uzl-rny-q3b:
-
 
 -   The |prod-long| host installer ISO image file.
 
