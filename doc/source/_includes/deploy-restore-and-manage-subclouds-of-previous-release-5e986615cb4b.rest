@@ -1,0 +1,11 @@
+.. short-desc-begin
+.. short-desc-end
+
+.. images-id-begin
+.. images-id-end
+
+.. note-begin
+.. note-end
+
+.. warning-begin
+.. warning-end

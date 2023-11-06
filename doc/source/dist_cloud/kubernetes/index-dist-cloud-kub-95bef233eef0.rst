@@ -86,6 +86,16 @@ Manage Subcloud Groups
     delete-subcloud-groups-22a7c65e66d7
     ochestration-strategy-using-subcloud-groups
 
+
+--------------------------------------------------------
+Deploy, Restore and Manage Subclouds of Previous Release
+--------------------------------------------------------
+
+.. toctree::
+    :maxdepth: 1
+
+    deploy-restore-and-manage-subclouds-of-previous-release-5e986615cb4b
+
 -------------------------
 Update (Patch) management
 -------------------------
