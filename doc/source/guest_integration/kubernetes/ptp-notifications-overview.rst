@@ -89,7 +89,11 @@ probe, if required. You can edit the Sidecar values in the deployment
 manifest to include these parameters.
 
 .. note::
+    
     Port and timeout values can be configured to meet user preferences.
+    The ``periodSeconds`` and ``timeoutSeconds`` values can be adjusted based
+    on system performance. A shorter value places more resource demand on the
+    Sidecar pod, so longer values can improve pod stability.
 
 .. code-block:: none
 
@@ -102,13 +106,36 @@ manifest to include these parameters.
             livenessProbe:
               exec:
                 command:
-                - timeout
-                - "2"
                 - curl
                 - http://127.0.0.1:8080/health
               failureThreshold: 3
-              periodSeconds: 3
+              initialDelaySeconds: 30
+              periodSeconds: 5
               successThreshold: 1
-              timeoutSeconds: 3
+              timeoutSeconds: 5
     EOF
 
+**Container images and API compatibility**
+
+The ``ptp-notification`` provides a v1 API for backwards compatibility with
+client applications deployed on |prod| |prod-ver|, as well as a v2 API for
+O-RAN Spec Compliant Timing notifications. By default, ``ptp-notification``
+deploys two ``notificationservice-base`` containers to support these APIs.
+Users must decide which API they will use by deploying the appropriate
+``notificationclient-base`` image as a sidecar with their consumer application.
+
+-   The v1 API uses ``starlingx/notificationservice-base:stx.9.0-v2.1.1``
+
+    -   Compatible with the image:
+        ``starlingx/notificationclient-base:stx.5.0-v1.0.4``
+
+-   The v2 API uses ``starlingx/notificationservice-base-v2:stx.9.0-v2.1.1``
+
+    -   Compatible with the image:
+        ``starlingx/notificationclient-base:stx.9.0-v2.1.1``
+
+Upgrades of |prod| |prod-ver| to the next patch will automatically upgrade the
+``ptp-notification`` application and deploy both the v1 and v2 API containers.
+Consumer applications determine which API they interact with based on the
+version of ``notificationclient-base`` that is deployed along side their
+application.
