@@ -6,10 +6,16 @@
 Set up OIDC Auth Applications
 =============================
 
-The **oidc-auth-apps** application is a system application that needs to be
-configured to use a remote Windows Active Directory server to authenticate
-users of the Kubernetes API. The ``oidc-auth-apps`` is packaged in the ISO
-and uploaded by default.
+The **oidc-auth-apps** application is a system application that enables the use
+of a remote Windows Active Directory server or a |LDAP| server to authenticate
+users of the Kubernetes API.
+
+In this document, the |LDAP| server presented is the one present in the |prod|
+deploy and will be called Local |LDAP| server. This |LDAP| server runs in the
+controllers except for DC environments, where it runs only in the
+SystemController's controllers.
+
+The ``oidc-auth-apps`` is packaged in the ISO and uploaded by default.
 
 
 Configure OIDC Auth Applications
@@ -132,43 +138,32 @@ Configure OIDC Auth Applications
 
 
       #. Create a secret with the certificate of the |CA| that signed the
-         certificate of the remote Windows Active Directory server that you
-         will be using.
+         certificate of the Identity Providers (IdPs) that you will be using.
 
-         Create the secret ``wad-ca-cert`` with the |CA|'s certificate that
-         signed the Active Directory's certificate using the following
-         command:
-
-         .. code-block:: none
-
-             ~(keystone_admin)]$ kubectl create secret generic wad-ca-cert --from-file=ssl/wad-ca-cert.crt -n kube-system
-
-         Add the following sections to your dex helm overrides to configure the
-         |OIDC| Client and Identity Server Certificate and the Windows Active
-         Directory server |CA| Certificate for the |OIDC| Identity Server:
+         If you will use a |WAD| server, create the secret ``wad-ca-cert`` with
+         the |CA|'s certificate that signed the Active Directory's certificate
+         using the command below.
 
          .. code-block:: none
 
-             volumeMounts:
-             - mountPath: /etc/ssl/certs/adcert
-               name: certdir
-             - mountPath: /etc/dex/tls
-               name: https-tls
-             volumes:
-             - name: certdir
-               secret:
-                 secretName: wad-ca-cert
-             - name: https-tls
-               secret:
-                 defaultMode: 420
-                 secretName: oidc-auth-apps-certificate
+             ~(keystone_admin)]$ kubectl create secret generic wad-ca-cert --from-file=wad-ca-cert.crt -n kube-system
 
-
-      #. Apply the overrides configuration.
+         If you will use the Local |LDAP| server, create the secret
+         ``local-ldap-ca-cert`` with the |CA|'s certificate that signed the
+         Local |LDAP|'s certificate using the command below. This |CA|'s
+         certificate, presented below as file ``local-ldap-ca-cert.crt``, can
+         be extracted from the controller where the Local |LDAP| server is
+         running (the SystemController in DC environments) using the command
+         `kubectl get secret system-local-ca -n cert-manager
+         -o=jsonpath='{.data.ca\.crt}' | base64 --decode >
+         local-ldap-ca-cert.crt`.
 
          .. code-block:: none
 
-             ~(keystone_admin)]$ system helm-override-update oidc-auth-apps dex kube-system --values dex-overrides.yaml
+             ~(keystone_admin)]$ kubectl create secret generic local-ldap-ca-cert --from-file=local-ldap-ca-cert.crt -n kube-system
+
+         The secrets ``wad-ca-cert`` and/or ``local-ldap-ca-cert`` will be used
+         later in the application overrides.
 
       #. Configure the secret observer to track changes.
 
@@ -221,9 +216,9 @@ Configure OIDC Auth Applications
       |CA| which signed it, respectively. These secrets are created in this
       example.
 
-      In addition, one can indicate the |WAD| certificate for an |LDAP| server
-      that has https enabled by using the secret ``wad-ca-cert`` as in this
-      example.
+      In addition, one can indicate the certificates for a |WAD| server and/or a
+      Local |LDAP| server that have https enabled by using the secrets
+      ``wad-ca-cert`` and/or ``local-ldap-ca-cert`` as in this example.
 
       .. rubric:: |prereq|
 
@@ -264,7 +259,7 @@ Configure OIDC Auth Applications
           controller nodes when using :command:`system certificate-install`
           command.
 
-      #.  Create the secret, ``local-dex.tls``, with the certificate and key,
+      -   Create the secret, ``local-dex.tls``, with the certificate and key,
           to be used by the **oidc-auth-apps**, as well as the secret,
           ``dex-client-secret``, with the |CA|'s certificate that signed the
           ``local-dex.tls`` certificate.
@@ -286,44 +281,60 @@ Configure OIDC Auth Applications
 
               ~(keystone_admin)]$ kubectl create secret generic dex-client-secret --from-file=/home/sysadmin/ssl/dex-ca.pem -n kube-system
 
-          Create the secret ``wad-ca-cert`` with the |CA|'s certificate that signed
-          the Active Directory's certificate using the following command:
+          If you will use a |WAD| server, create the secret ``wad-ca-cert`` with
+          the |CA|'s certificate that signed the Active Directory's certificate
+          using the command below.
 
           .. code-block:: none
 
-              ~(keystone_admin)]$ kubectl create secret generic wad-ca-cert --from-file=ssl/wad-ca-cert.crt -n kube-system
+              ~(keystone_admin)]$ kubectl create secret generic wad-ca-cert --from-file=wad-ca-cert.crt -n kube-system
+
+          If you will use the Local |LDAP| server, create the secret
+          ``local-ldap-ca-cert`` with the |CA|'s certificate that signed the
+          Local |LDAP|'s certificate using the command below. This |CA|'s
+          certificate, presented below as file ``local-ldap-ca-cert.crt``, can
+          be extracted from the controller where the Local |LDAP| server is
+          running (the SystemController in DC environments) using the command
+          `kubectl get secret system-local-ca -n cert-manager
+          -o=jsonpath='{.data.ca\.crt}' | base64 --decode >
+          local-ldap-ca-cert.crt`.
+
+          .. code-block:: none
+
+              ~(keystone_admin)]$ kubectl create secret generic local-ldap-ca-cert --from-file=local-ldap-ca-cert.crt -n kube-system
 
 #.  Specify user overrides for **oidc-auth-apps** application, by using the
     following command:
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ system helm-override-update oidc-auth-apps dex kube-system --values /home/sysadmin/dex-overrides.yaml --reuse-values
+        ~(keystone_admin)]$ system helm-override-update oidc-auth-apps dex kube-system --values /home/sysadmin/dex-overrides.yaml
 
     The dex-overrides.yaml file contains the desired dex helm chart overrides
     (that is, the |LDAP| connector configuration for the Active Directory
     service, optional token expiry, and so on), and volume mounts for
-    providing access to the ``wad-ca-cert`` secret, described in this section.
+    providing access to the ``wad-ca-cert`` secret and/or to the
+    ``local-ldap-ca-cert``, described in this section.
 
     For the complete list of dex helm chart values supported, see `Dex Helm
     Chart Values
-    <https://github.com/dexidp/helm-charts/blob/dex-0.14.1/charts/dex/values.yaml>`__.
+    <https://github.com/dexidp/helm-charts/blob/dex-0.15.3/charts/dex/values.yaml>`__.
     For the complete list of parameters of the dex |LDAP| connector
     configuration, see `Authentication Through LDAP
     <https://dexidp.io/docs/connectors/ldap/>`__.
 
     The overall Dex documentation is available on `dexidp.io
     <https://dexidp.io/docs/>`__.  The configuration of dex server version
-    v2.36.0 is described on github
-    (https://github.com/dexidp/dex/blob/v2.36.0/config.yaml.dist) with example
+    v2.37.0 is described on github
+    (https://github.com/dexidp/dex/blob/v2.37.0/config.yaml.dist) with example
     ``config.dev.yaml``
-    (https://github.com/dexidp/dex/blob/v2.36.0/config.dev.yaml).
+    (https://github.com/dexidp/dex/blob/v2.37.0/config.dev.yaml).
 
-    The example below configures a token expiry of ten hours, a single |LDAP|
-    connector to an Active Directory service using HTTPS (LDAPS) using the
-    ``wad-ca-cert`` secret configured in this section, the required Active
-    Directory service login information (that is, bindDN, and bindPW), and
-    example :command:`userSearch`, and :command:`groupSearch` clauses.
+    The examples below configure a token expiry of ten hours, the |LDAP|
+    connectors to the remote servers using HTTPS (LDAPS) using the servers |CA|
+    secrets, the required remote servers login information (that is, bindDN,
+    and bindPW), and example :command:`userSearch`, and :command:`groupSearch`
+    clauses.
 
     (Optional) There is a default secret in the dex configuration for
     ``staticClients``. You can change this using helm overrides. For example,
@@ -349,12 +360,15 @@ Configure OIDC Auth Applications
         Do not forget to include the id, name, and redirectURIs parameters.
 
     .. note::
-        There is an internal ``client_secret`` that is used between the
+        There is an internal password (called ``secret`` in dex overrides and
+        ``client_secret`` in oidc-client overrides) that is used between the
         oidc-client container and the dex container. It is recommended that you
-        configure a unique, more secure ``client_secret`` by specifying the
-        value in the dex overrides file, as shown in the example below.
+        configure a unique, more secure password by specifying the value in the
+        dex overrides file, as shown in the example below.
 
-    .. begin-connector-config
+    For only a |WAD| server, the configuration is shown below.
+
+    .. begin-wad-connector-config
 
     .. code-block:: none
 
@@ -362,15 +376,14 @@ Configure OIDC Auth Applications
           staticClients:
           - id: stx-oidc-client-app
             name: STX OIDC Client app
-            redirectURIs: ['<OAM floating IP address>/callback']
+            redirectURIs: ['https://<OAM floating IP address>:30555/callback']
             secret: BetterSecret
-          client_secret: BetterSecret
           expiry:
             idTokens: "10h"
           connectors:
           - type: ldap
-            name: OpenLDAP
-            id: ldap
+            name: WAD
+            id: wad-1
             config:
               host: pv-windows-acti.windows-activedir.example.com:636
               rootCA: /etc/ssl/certs/adcert/wad-ca-cert.crt
@@ -389,8 +402,9 @@ Configure OIDC Auth Applications
               groupSearch:
                 baseDN: ou=Groups,ou=Titanium,dc=windows-activedir,dc=example,dc=com
                 filter: "(objectClass=group)"
-                userAttr: DN
-                groupAttr: member
+                userMatchers:
+                - userAttr: DN
+                  groupAttr: member
                 nameAttr: cn
         volumeMounts:
         - mountPath: /etc/ssl/certs/adcert
@@ -406,7 +420,91 @@ Configure OIDC Auth Applications
             defaultMode: 420
             secretName: oidc-auth-apps-certificate
 
-    .. end-connector-config
+    .. end-wad-connector-config
+
+    For only the Local |LDAP| server, the configuration is shown below. The
+    value of ``bindPW`` can be retrieved through command `keyring get ldap
+    ldapadmin` executed in the controller where the Local |LDAP| server is
+    running. In DC environments, the MGMT floating IP address to be used is the
+    one from the SystemController.
+
+    .. begin-local-ldap-connector-config
+
+    .. code-block:: none
+
+        config:
+          staticClients:
+          - id: stx-oidc-client-app
+            name: STX OIDC Client app
+            redirectURIs: ['https://<OAM floating IP address>:30555/callback']
+            secret: BetterSecret
+          expiry:
+            idTokens: "10h"
+          connectors:
+          - type: ldap
+            name: LocalLDAP
+            id: localldap-1
+            config:
+              host: <MGMT floating IP address>:636
+              rootCA: /etc/ssl/certs/adcert/local-ldap-ca-cert.crt
+              insecureNoSSL: false
+              insecureSkipVerify: false
+              bindDN: CN=ldapadmin,DC=cgcs,DC=local
+              bindPW: [<password>]
+              usernamePrompt: Username
+              userSearch:
+                baseDN: ou=People,dc=cgcs,dc=local
+                filter: "(objectClass=posixAccount)"
+                username: uid
+                idAttr: DN
+                emailAttr: uid
+                nameAttr: gecos
+              groupSearch:
+                baseDN: ou=Group,dc=cgcs,dc=local
+                filter: "(objectClass=posixGroup)"
+                userMatchers:
+                - userAttr: uid
+                  groupAttr: memberUid
+                nameAttr: cn
+        volumeMounts:
+        - mountPath: /etc/ssl/certs/adcert
+          name: certdir
+        - mountPath: /etc/dex/tls
+          name: https-tls
+        volumes:
+        - name: certdir
+          secret:
+            secretName: local-ldap-ca-cert
+        - name: https-tls
+          secret:
+            defaultMode: 420
+            secretName: oidc-auth-apps-certificate
+
+    .. end-local-ldap-connector-config
+
+    If both |WAD| and Local |LDAP| servers are used at same time, use the
+    examples above with the connectors from |WAD| and Local |LDAP| in the same
+    ``connectors`` list while the ``volumes`` to be used is the one written
+    below.
+
+    .. begin-both-wad-and-local-ldap-volume-config
+
+    .. code-block:: none
+
+        volumes:
+        - name: certdir
+          projected:
+            sources:
+            - secret:
+                name: wad-ca-cert
+            - secret:
+                name: local-ldap-ca-cert
+        - name: https-tls
+          secret:
+            defaultMode: 420
+            secretName: oidc-auth-apps-certificate
+
+    .. end-both-wad-and-local-ldap-volume-config
 
     If more than one Windows Active Directory service is required for
     authenticating the different users of the |prod|, multiple ``ldap``
@@ -440,10 +538,10 @@ Configure OIDC Auth Applications
 
     .. note::
 
-        If you need to manually override the secrets, the client_secret in the
-        oidc-client overrides must match the staticClients secret and
-        client_secret in the dex overrides, otherwise the oidc-auth |CLI|
-        client will not function.
+        If you need to manually override the secrets, the ``client_secret`` in
+        the oidc-client overrides must match the ``staticClients`` ``secret`` in
+        the dex overrides, otherwise the oidc-auth |CLI| client will not
+        function.
 
 #.  Use the :command:`system application-apply` command to apply the
     configuration:
@@ -470,7 +568,7 @@ are:
     image:
       repository: ghcr.io/dexidp/dex
       pullPolicy: IfNotPresent
-      tag: v2.36.0
+      tag: v2.37.0
     imagePullSecrets:
       - name: default-registry-key
     env:
@@ -542,6 +640,7 @@ The default helm overrides for oidc-client are:
       client_secret: St8rlingX
       issuer: https://<OAM_IP>:30556/dex
       issuer_root_ca: /home/dex-ca.pem
+      issuer_root_ca_secret: dex-client-secret
       listen: https://0.0.0.0:5555
       redirect_uri: https://<OAM_IP>:30555/callback
       tlsCert: /etc/dex/tls/https/server/tls.crt
