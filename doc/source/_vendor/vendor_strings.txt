@@ -23,6 +23,8 @@
 .. |os-prod-hor| replace:: OpenStack |prod-hor|
 .. |prod-img| replace:: https://mirror.starlingx.windriver.com/mirror/starlingx/
 .. |prod-abbr| replace:: StX
+.. |prod-dc-geo-red| replace:: Distributed Cloud Geo Redundancy
+.. |prod-dc-geo-red-long| replace:: Distributed Cloud System controller Geographic Redundancy
 
 .. Guide names; will be formatted in italics by default.
 .. |node-doc| replace:: :title:`StarlingX Node Configuration and Management`
