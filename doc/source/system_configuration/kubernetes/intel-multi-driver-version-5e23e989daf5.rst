@@ -19,8 +19,8 @@ Currently there are 3 CVL versions available:
     bundles listed below.
 
 -   ``cvl-4.0.1`` (default)
-      - ice: 1.9.11 / Required NVM/firmware: 4.0
-      - i40e: 2.20.12 / Required NVM/firmware: 8.70
+      - ice: 1.9.11 / Required NVM/firmware: 4.20 or 4.22 (Intel E810)
+      - i40e: 2.20.12 / Required NVM/firmware: 8.70 or 9.20
       - iavf: 4.5.3.2
 
 .. Reverted ice driver to 1.5.8
