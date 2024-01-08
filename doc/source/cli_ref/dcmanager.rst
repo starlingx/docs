@@ -3,7 +3,7 @@ dcmanager
 =========
 
 .. include:: /shared/_includes/cli-ref-intro-dcmanager.rest
-  
+
 .. contents::
    :local:
    :depth: 2
@@ -73,10 +73,10 @@ list, show, and update operations on a subcloud.
 ``subcloud delete``
   Delete subcloud details from the database.
 
-``subcloud-deploy show``
+``subcloud deploy show``
     Show the uploaded deployment files.
 
-``subcloud-deploy upload``
+``subcloud deploy upload``
     Upload the subcloud deployment files.
 
 ``subcloud-group add``
@@ -104,12 +104,12 @@ list, show, and update operations on a subcloud.
   Manage a subcloud. Enables the active synchronization of data between the
   central cloud and the subcloud.
 
-``subcloud reconfig``
+``subcloud deploy config``
   Re-run the deployment playbook on a subcloud using an updated configuration
   file.
 
-``subcloud reinstall``
-    Reinstall a subcloud.
+``subcloud redeploy``
+    Redeploy a subcloud.
 
 ``subcloud restore``
     Restore a subcloud.

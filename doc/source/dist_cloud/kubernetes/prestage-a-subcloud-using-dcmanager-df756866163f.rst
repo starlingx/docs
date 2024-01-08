@@ -149,7 +149,7 @@ image list should also contain:
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ dcmanager subcloud-deploy upload --prestage-images nn.nn_images.lst
+        ~(keystone_admin)]$ dcmanager subcloud deploy upload --prestage-images nn.nn_images.lst
 
         +------------------+-----------------+
         | Field            | Value           |
@@ -168,7 +168,7 @@ image list should also contain:
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ dcmanager subcloud-deploy show
+        ~(keystone_admin)]$ dcmanager subcloud deploy show
 
         +------------------+-------------------------+
         | Field            | Value                   |
@@ -258,7 +258,7 @@ Verifying Usage of Prestaged Data
 ---------------------------------
 
 To verify that the prestaged data is used over subcloud upgrade, subcloud
-reinstall, or subcloud remote restore:
+redeploy, or subcloud remote restore:
 
 -   Search for the the subcloud name in the log file, for example,
     subcloud1 from ``/www/var/log/lighttpd-access.log``. There should not be

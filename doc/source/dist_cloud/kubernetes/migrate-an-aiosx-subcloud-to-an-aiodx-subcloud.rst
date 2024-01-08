@@ -128,11 +128,11 @@ using the ansible playbook.
 
     From the System Controller, reconfigure the subcloud, using dcmanager.
     Specify the sysadmin password and the deployment configuration file, using
-    the :command:`dcmanager subcloud reconfig` command.
+    the :command:`dcmanager subcloud deploy config` command.
 
     .. code-block:: none
 
-        ~(keystone_admin)$ dcmanager subcloud reconfig --sysadmin-password <sysadmin_password> --deploy-config deployment-config-subcloud1-duplex.yaml <subcloud1>
+        ~(keystone_admin)$ dcmanager subcloud deploy config --sysadmin-password <sysadmin_password> --deploy-config deployment-config-subcloud1-duplex.yaml <subcloud1>
 
     where *<sysadmin_password>* is assumed to be the login password and
     *<subcloud1>* is the name of the subcloud
