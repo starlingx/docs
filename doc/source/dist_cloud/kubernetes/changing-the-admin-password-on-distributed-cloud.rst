@@ -24,8 +24,11 @@ Ensure that all subclouds are managed and online.
         System Controller.
 
 
-        -   In the System Controller context, select **Identity** \> **Users**.
-            Select **Change Password** from the **Edit** menu for the Admin user.
+        -   From the Horizon Web Interface, select the **RegionOne** mode,
+            navigate to the **Identity** dashboard and click on the **Users**
+            panel. Select **Change Password** from the **Edit** menu for the
+            Admin user. For more information, see :ref:`RegionOne and
+            SystemController Modes <regionone-and-systemcontroller-modes>`.
 
         -   From the |CLI|:
 
