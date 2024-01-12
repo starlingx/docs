@@ -51,7 +51,7 @@ Follow these steps to perform the configuration.
                   runAsUser: 42424                                                   # cinder UID
 
     For other options for configuring |NFS| backend on cinder-backup, see:
-    `NFS Backup Driver <https://docs.openstack.org/cinder/ussuri/configuration/block-storage/backup/nfs-backup-driver.html>`__.
+    `NFS Backup Driver <https://docs.openstack.org/cinder/2023.1/configuration/block-storage/backup/nfs-backup-driver.html>`__.
 
 #.  The following commands are used for updating the Cinder Helm Chart overrides for |prod-os|:
 
