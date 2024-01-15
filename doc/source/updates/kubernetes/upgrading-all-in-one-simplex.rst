@@ -59,6 +59,8 @@ software.
 -   Transfer the new release software signature to controller-0 \(or onto a USB
     stick\).
 
+.. include:: /_includes/manual-image-cleanup-note-b43d78f2ba4a.rest
+
 .. note::
     The upgrade procedure includes steps to resolve system health issues.
 
