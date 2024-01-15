@@ -2,9 +2,9 @@
 .. epz1565872908287
 .. _configuring-cpu-core-assignments:
 
-==============================
-Configure CPU Core Assignments
-==============================
+============================================
+Configure CPU Core Assignments Using Horizon
+============================================
 
 You can improve the performance and capacity of specific functions by assigning
 them more CPU cores from the Horizon Web interface.
