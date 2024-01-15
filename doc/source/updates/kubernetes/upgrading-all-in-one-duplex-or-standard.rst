@@ -44,6 +44,8 @@ of |prod| software.
     -   All nodes must be unlocked. The upgrade cannot be started when there
         are locked nodes \(the health check prevents it\).
 
+.. include:: /_includes/manual-image-cleanup-note-b43d78f2ba4a.rest
+
 .. note::
 
     The upgrade procedure includes steps to resolve system health issues.

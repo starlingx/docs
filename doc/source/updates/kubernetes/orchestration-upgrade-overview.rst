@@ -75,6 +75,8 @@ conditions:
     = \(Number of hosts to upgrade in parallel divided by the total number of
     hosts\) times 100.
 
+.. include:: /_includes/manual-image-cleanup-note-b43d78f2ba4a.rest
+
 .. _orchestration-upgrade-overview-section-N10081-N10026-N10001:
 
 ---------------------------------
