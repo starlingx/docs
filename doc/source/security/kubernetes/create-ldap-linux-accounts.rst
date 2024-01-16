@@ -57,19 +57,46 @@ For convenience, identify the user's Keystone account user name in |prod-long|.
 
         .. code-block:: none
 
-            Enter username to add to LDAP:
+            Enter username to add to LDAP: teamadmin
 
         .. code-block:: none
 
-            Successfully added user user1 to LDAP
-            Successfully set password for user user1
+            Successfully added user teamadmin to LDAP
+            Successfully set password for user teamadmin
+            Warning : password is reset, user will be asked to change password at login
 
+    #. Specify whether the user should have sudo capabilities or not.
+       Enabling ``sudo`` privileges allows the LDAP users to execute the
+       following operations:
 
-    #.  Specify  a secondary user group for this |LDAP| user.
+       - ``sw_patch`` to unauthenticated endpoint
+       - ``docker`` and/or ``crictl`` commands to communicate with the respective daemons
+       - Utilities ``show-certs.sh`` and ``license-install`` (recovery only)
+       - IP configuration for local network setup
+       - Password change of local openldap users
+       - Access to restricted files, example: restricted logs
+       - Manual reboots
+
+       .. code-block:: none
+
+           Add teamadmin to sudoer list? (yes/NO): yes
+           Successfully added sudo access for user teamadmin to LDAP
+
+    #.  Specify a secondary user group for this |LDAP| user. For example, ``sys_protected group``.
+
+        The purpose of having OpenLDAP/WAD users as a part of the ``sys_protected`` group on the |prod|
+        platform is to allow them to execute the |prod| system operations via
+        ``source/etc/platform/openrc``. The LDAP user in the ``sys_protected`` group will be
+        equivalent to the special ``sysadmin`` bootstrap user, and will have the following:
+
+        - Keystone admin/admin identity and credentials
+        - Kubernetes ``/etc/kubernetes/admin.conf`` credentials
 
         .. code-block:: none
 
-            Add user1 to secondary user group (yes/No):
+            Add teamadmin to secondary user group? (yes/NO): yes
+            Secondary group to add user to? [sys_protected]:
+            Successfully added user teamadmin to group cn=sys_protected,ou=Group,dc=cgcs,dc=local
 
     #.  Change the password duration.
 
@@ -90,6 +117,7 @@ For convenience, identify the user's Keystone account user name in |prod-long|.
 
         .. code-block:: none
 
+            Successfully modified user entry uid=teamadmin,ou=People,dc=cgcs,dc=local in LDAP
             Updating password expiry to 2 days
 
 
