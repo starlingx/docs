@@ -30,34 +30,247 @@ Overview
 Minimum hardware requirements
 -----------------------------
 
-.. include:: /shared/_includes/prepare-servers-for-installation-91baad307173.rest
-   :start-after: begin-min-hw-reqs-dx
-   :end-before: end-min-hw-reqs-dx
+.. only:: starlingx
+
+   .. tabs::
+
+      .. group-tab:: Bare Metal
+
+         .. include:: /shared/_includes/prepare-servers-for-installation-91baad307173.rest
+            :start-after: begin-min-hw-reqs-dx
+            :end-before: end-min-hw-reqs-dx
+
+      .. group-tab:: Virtual
+
+         The following sections describe system requirements and host setup for
+         a workstation hosting virtual machine(s) where StarlingX will be
+         deployed; i.e., a |VM| for each StarlingX node (controller,
+         AIO-controller, worker or storage node).
+
+         .. rubric:: **Hardware requirements**
+
+         The host system should have at least:
+
+         * **Processor:** x86_64 only supported architecture with BIOS enabled
+           hardware virtualization extensions
+
+         * **Cores:** 8
+
+         * **Memory:** 32GB RAM
+
+         * **Hard Disk:** 500GB HDD
+
+         * **Network:** One network adapter with active Internet connection
+
+         .. rubric:: **Software requirements**
+
+         The host system should have at least:
+
+         * A workstation computer with Ubuntu 16.04 LTS 64-bit
+
+         All other required packages will be installed by scripts in the
+         StarlingX tools repository.
+
+         .. rubric:: **Host setup**
+
+         Set up the host with the following steps:
+
+         #. Update OS:
+
+            ::
+
+             apt-get update
+
+         #. Clone the StarlingX tools repository:
+
+            ::
+
+             apt-get install -y git
+             cd $HOME
+             git clone https://opendev.org/starlingx/virtual-deployment.git
+
+         #. Install required packages:
+
+            ::
+
+             cd $HOME/virtual-deployment/libvirt
+             bash install_packages.sh
+             apt install -y apparmor-profiles
+             apt-get install -y ufw
+             ufw disable
+             ufw status
+
+
+            .. note::
+
+               On Ubuntu 16.04, if apparmor-profile modules were installed as
+               shown in the example above, you must reboot the server to fully
+               install the apparmor-profile modules.
+
+.. only:: partner
+
+   .. include:: /shared/_includes/prepare-servers-for-installation-91baad307173.rest
+      :start-after: begin-min-hw-reqs-dx
+      :end-before: end-min-hw-reqs-dx
 
 --------------------------
 Installation Prerequisites
 --------------------------
 
-.. include:: /shared/_includes/installation-prereqs.rest
-   :start-after: begin-install-prereqs
-   :end-before: end-install-prereqs
+.. only:: starlingx
+
+   .. tabs::
+
+      .. group-tab:: Bare Metal
+
+         .. include:: /shared/_includes/installation-prereqs.rest
+            :start-after: begin-install-prereqs
+            :end-before: end-install-prereqs
+
+      .. group-tab:: Virtual
+
+         Several pre-requisites must be completed prior to starting the |prod|
+         installation.
+
+         Before attempting to install |prod|, ensure that you have the the
+         |prod| host installer ISO image file.
+
+         Get the latest |prod| ISO from the `StarlingX mirror
+         <https://mirror.starlingx.cengn.ca/mirror/starlingx/release/latest_release/debian/monolithic/outputs/iso/>`__.
+         Alternately, you can get an older release ISO from `here <https://mirror.starlingx.cengn.ca/mirror/starlingx/release/>`__.
+
+
+.. only:: partner
+
+   .. include:: /shared/_includes/installation-prereqs.rest
+      :start-after: begin-install-prereqs
+      :end-before: end-install-prereqs
 
 --------------------------------
 Prepare Servers for Installation
 --------------------------------
 
-.. include:: /shared/_includes/prepare-servers-for-installation-91baad307173.rest
-   :start-after: start-prepare-servers-common
-   :end-before: end-prepare-servers-common
+.. only:: starlingx
+
+   .. tabs::
+
+      .. group-tab:: Bare Metal
+
+         .. include:: /shared/_includes/prepare-servers-for-installation-91baad307173.rest
+            :start-after: start-prepare-servers-common
+            :end-before: end-prepare-servers-common
+
+      .. group-tab:: Virtual
+
+         .. note::
+
+             The following commands for host, virtual environment setup, and
+             host power-on use KVM/virsh for virtual machine and |VM|
+             management technology. For an alternative virtualization
+             environment, see: :ref:`install_virtualbox`.
+
+         #. Prepare virtual environment.
+
+            Set up the virtual platform networks for virtual deployment:
+
+            .. code-block:: none
+
+               bash setup_network.sh
+
+         #. Prepare virtual servers.
+
+            .. note::
+
+                The following commands for host, virtual environment setup, and
+                host power-on use KVM / virsh for virtual machine and |VM|
+                management technology. For an alternative virtualization
+                environment, see: :ref:`install_virtualbox`.
+
+            #. Prepare virtual environment.
+
+               Set up the virtual platform networks for virtual deployment:
+
+               ::
+
+                 bash setup_network.sh
+
+            #. Prepare virtual servers.
+
+               Create the XML definitions for the virtual servers required by
+               this configuration option. This will create the XML virtual
+               server definition for:
+
+               * duplex-controller-0
+               * duplex-controller-1
+
+               The following command will start/virtually power on:
+
+               * The 'duplex-controller-0' virtual server
+               * The X-based graphical virt-manager application
+
+               ::
+
+                 bash setup_configuration.sh -c duplex -i ./bootimage.iso
+
+               If there is no X-server present errors will occur and the
+               X-based GUI for the virt-manager application will not start. The
+               virt-manager GUI is not absolutely required and you can safely
+               ignore errors and continue.
+
+.. only:: partner
+
+   .. include:: /shared/_includes/prepare-servers-for-installation-91baad307173.rest
+      :start-after: start-prepare-servers-common
+      :end-before: end-prepare-servers-common
 
 --------------------------------
 Install Software on Controller-0
 --------------------------------
 
-.. include:: /shared/_includes/inc-install-software-on-controller.rest
-   :start-after: incl-install-software-controller-0-aio-start
-   :end-before: incl-install-software-controller-0-aio-end
+.. only:: starlingx
 
+   .. tabs::
+
+      .. group-tab:: Bare Metal
+
+        .. include:: /shared/_includes/inc-install-software-on-controller.rest
+           :start-after: incl-install-software-controller-0-aio-start
+           :end-before: incl-install-software-controller-0-aio-end
+
+      .. group-tab:: Virtual
+
+         In the last step of :ref:`aio_duplex_environ`, the controller-0
+         virtual server 'duplex-controller-0' was started by the
+         :command:`setup_configuration.sh` command.
+
+         On the host, attach to the console of virtual controller-0 and select the
+         appropriate installer menu options to start the non-interactive install of
+         StarlingX software on controller-0.
+
+         .. note::
+
+            When entering the console, it is very easy to miss the first
+            installer menu selection. Use ESC to navigate to previous menus, to
+            ensure you are at the first installer menu.
+
+         ::
+
+           virsh console duplex-controller-0
+
+         Make the following menu selections in the installer:
+
+         #. First menu: Select 'All-in-one Controller Configuration'
+         #. Second menu: Select 'Serial Console'
+
+         Wait for the non-interactive install of software to complete and for
+         the server to reboot. This can take 5-10 minutes, depending on the
+         performance of the host machine.
+
+.. only:: partner
+
+   .. include:: /shared/_includes/inc-install-software-on-controller.rest
+      :start-after: incl-install-software-controller-0-aio-start
+      :end-before: incl-install-software-controller-0-aio-end
 
 --------------------------------
 Bootstrap system on controller-0
@@ -78,26 +291,39 @@ Bootstrap system on controller-0
 
 #. Verify and/or configure IP connectivity.
 
-   External connectivity is required to run the Ansible bootstrap playbook. The
-   StarlingX boot image will |DHCP| out all interfaces so the server may have
-   obtained an IP address and have external IP connectivity if a |DHCP| server
-   is present in your environment. Verify this using the :command:`ip addr` and
-   :command:`ping 8.8.8.8` commands.
+   .. only:: starlingx
 
-   Otherwise, manually configure an IP address and default IP route. Use the
-   PORT, IP-ADDRESS/SUBNET-LENGTH and GATEWAY-IP-ADDRESS applicable to your
-   deployment environment.
+      .. tabs::
 
-   ::
+         .. group-tab:: Bare Metal
 
-      sudo ip address add <IP-ADDRESS>/<SUBNET-LENGTH> dev <PORT>
-      sudo ip link set up dev <PORT>
-      sudo ip route add default via <GATEWAY-IP-ADDRESS> dev <PORT>
-      ping 8.8.8.8
+            .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+               :start-after: begin-aio-dx-install-verify-ip-connectivity
+               :end-before: end-aio-dx-install-verify-ip-connectivity
+
+         .. group-tab:: Virtual
+
+            External connectivity is required to run the Ansible bootstrap
+            playbook.
+
+            .. code-block:: bash
+
+               export CONTROLLER0_OAM_CIDR=10.10.10.3/24
+               export DEFAULT_OAM_GATEWAY=10.10.10.1
+               sudo ip address add $CONTROLLER0_OAM_CIDR dev enp7s1
+               sudo ip link set up dev enp7s1
+               sudo ip route add default via $DEFAULT_OAM_GATEWAY dev enp7s1
+
+   .. only:: partner
+
+      .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+         :start-after: begin-aio-dx-install-verify-ip-connectivity
+         :end-before: end-aio-dx-install-verify-ip-connectivity
+
 
 #. Specify user configuration overrides for the Ansible bootstrap playbook.
 
-   Ansible is used to bootstrap StarlingX on controller-0. Key files for
+   Ansible is used to bootstrap |prod| on controller-0. Key files for
    Ansible configuration are:
 
    ``/etc/ansible/hosts``
@@ -247,49 +473,117 @@ Configure controller-0
 #. Configure the |OAM| interface of controller-0 and specify the
    attached network as "oam".
 
-   The following example configures the |OAM| interface on a physical untagged
-   ethernet port. Use  the |OAM| port name that is applicable to your
-   deployment environment, for example eth0:
+   .. only:: starlingx
 
-   .. code-block:: bash
+      .. tabs::
 
-     OAM_IF=<OAM-PORT>
-     system host-if-modify controller-0 $OAM_IF -c platform
-     system interface-network-assign controller-0 $OAM_IF oam
+         .. group-tab:: Bare Metal
 
-   To configure a vlan or aggregated ethernet interface, see :ref:`Node
+            .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+               :start-after: begin-config-controller-0-oam-interface-dx
+               :end-before: end-config-controller-0-oam-interface-dx
+
+         .. group-tab:: Virtual
+
+            .. code-block:: none
+
+               ~(keystone_admin)$ OAM_IF=enp7s1
+               ~(keystone_admin)$ system host-if-modify controller-0 $OAM_IF -c platform
+               ~(keystone_admin)$ system interface-network-assign controller-0 $OAM_IF oam
+
+   .. only:: partner
+
+      .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+         :start-after: begin-config-controller-0-oam-interface-dx
+         :end-before: end-config-controller-0-oam-interface-dx
+
+   To configure a |VLAN| or aggregated ethernet interface, see :ref:`Node
    Interfaces <node-interfaces-index>`.
 
 #. Configure the MGMT interface of controller-0 and specify the attached
    networks of both "mgmt" and "cluster-host".
 
-   The following example configures the MGMT interface on a physical untagged
-   ethernet port. Use the MGMT port name that is applicable to your deployment
-   environment, for example eth1:
+   .. only:: starlingx
 
-   .. code-block:: bash
+      .. tabs::
 
-     MGMT_IF=<MGMT-PORT>
-     system host-if-modify controller-0 lo -c none
-     IFNET_UUIDS=$(system interface-network-list controller-0 | awk '{if ($6=="lo") print $4;}')
-     for UUID in $IFNET_UUIDS; do
-         system interface-network-remove ${UUID}
-     done
-     system host-if-modify controller-0 $MGMT_IF -c platform
-     system interface-network-assign controller-0 $MGMT_IF mgmt
-     system interface-network-assign controller-0 $MGMT_IF cluster-host
+         .. group-tab:: Bare Metal
+
+            .. begin-config-controller-0-mgmt-interface-dx
+
+            The following example configures the MGMT interface on a physical
+            untagged ethernet port. Use the MGMT port name that is applicable
+            to your deployment environment, for example ``eth1``:
+
+            .. code-block:: none
+
+               ~(keystone_admin)$ MGMT_IF=<MGMT-PORT>
+               ~(keystone_admin)$ system host-if-modify controller-0 lo -c none
+               ~(keystone_admin)$ IFNET_UUIDS=$(system interface-network-list controller-0 | awk '{if ($6=="lo") print $4;}')
+               ~(keystone_admin)$ for UUID in $IFNET_UUIDS; do \
+                   system interface-network-remove ${UUID} \
+               done
+               ~(keystone_admin)$ system host-if-modify controller-0 $MGMT_IF -c platform
+               ~(keystone_admin)$ system interface-network-assign controller-0 $MGMT_IF mgmt
+               ~(keystone_admin)$ system interface-network-assign controller-0 $MGMT_IF cluster-host
+
+
+            .. end-config-controller-0-mgmt-interface-dx
+
+         .. group-tab:: Virtual
+
+            .. code-block:: none
+
+               ~(keystone_admin)$ MGMT_IF=enp7s2
+               ~(keystone_admin)$ system host-if-modify controller-0 lo -c none
+               ~(keystone_admin)$ IFNET_UUIDS=$(system interface-network-list controller-0 | awk '{if ($6=="lo") print $4;}')
+               ~(keystone_admin)$ for UUID in $IFNET_UUIDS; do \
+                   system interface-network-remove ${UUID} \
+               done
+               ~(keystone_admin)$ system host-if-modify controller-0 $MGMT_IF -c platform
+               ~(keystone_admin)$ system interface-network-assign controller-0 $MGMT_IF mgmt
+               ~(keystone_admin)$ system interface-network-assign controller-0 $MGMT_IF cluster-host
+
+
+   .. only:: partner
+
+      .. include:: aio_duplex_install_kubernetes.rst
+         :start-after: begin-config-controller-0-mgmt-interface
+         :end-before: end-config-controller-0-mgmt-interface
 
    To configure a vlan or aggregated ethernet interface, see :ref:`Node
    Interfaces <node-interfaces-index>`.
 
 #. Configure |NTP| servers for network time synchronization:
 
-   ::
+   .. only:: starlingx
 
-     system ntp-modify ntpservers=0.pool.ntp.org,1.pool.ntp.org
+      .. tabs::
 
-   To configure |PTP| instead of |NTP|, see :ref:`PTP Server Configuration
-   <ptp-server-config-index>`.
+         .. group-tab:: Bare Metal
+
+            .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+               :start-after: begin-config-controller-0-ntp-interface-dx
+               :end-before: end-config-controller-0-ntp-interface-dx
+
+         .. group-tab:: Virtual
+
+            .. note::
+
+               In a virtual environment, this can sometimes cause Ceph clock
+               skew alarms. Also, the virtual instances clock is synchronized
+               with the host clock, so it is not absolutely required to
+               configure |NTP| in this step.
+
+            .. code-block:: none
+
+                ~(keystone_admin)$ system ntp-modify ntpservers=0.pool.ntp.org,1.pool.ntp.org
+
+   .. only:: partner
+
+      .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+         :start-after: begin-config-controller-0-ntp-interface-dx
+         :end-before: end-config-controller-0-ntp-interface-dx
 
 .. only:: openstack
 
@@ -329,15 +623,32 @@ Configure controller-0
             :end-before: ref1-end
 
    #. **For OpenStack only:** Due to the additional OpenStack services running
-      on the |AIO| controller platform cores, a minimum of 4 platform cores are
-      required, 6 platform cores are recommended.
+      on the |AIO| controller platform cores, additional platform cores may be
+      required.
 
-      Increase the number of platform cores with the following commands:
+      .. only:: starlingx
 
-      .. code-block::
+         .. tabs::
 
-         # assign 6 cores on processor/numa-node 0 on controller-0 to platform
-         system host-cpu-modify -f platform -p0 6 controller-0
+            .. group-tab:: Bare Metal
+
+               .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+                  :start-after: begin-config-controller-0-OS-add-cores-dx
+                  :end-before: end-config-controller-0-OS-add-cores-dx
+
+
+            .. group-tab:: Virtual
+
+               The |VMs| being used for hosts only have 4 cores; 2 for platform
+               and 2 for |VMs|. There are no additional cores available for
+               platform in this scenario.
+
+
+      .. only:: partner
+
+         .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+            :start-after: begin-config-controller-0-OS-add-cores-dx
+            :end-before: end-config-controller-0-OS-add-cores-dx
 
    #. Due to the additional OpenStack services' containers running on the
       controller host, the size of the Docker filesystem needs to be
@@ -374,128 +685,87 @@ Configure controller-0
 
       .. only:: starlingx
 
-         StarlingX has |OVS| (kernel-based) vSwitch configured as default:
+         .. tabs::
 
-         * Runs in a container; defined within the helm charts of |prefix|-openstack
-           manifest.
-         * Shares the core(s) assigned to the platform.
-
-         If you require better performance, |OVS-DPDK| (|OVS| with the Data
-         Plane Development Kit, which is supported only on bare metal hardware)
-         should be used:
-
-         * Runs directly on the host (it is not containerized).
-           Requires that at least 1 core be assigned/dedicated to the vSwitch
-           function.
-
-         To deploy the default containerized |OVS|:
-
-         ::
-
-              system modify --vswitch_type none
-
-         This does not run any vSwitch directly on the host, instead, it uses
-         the containerized |OVS| defined in the helm charts of
-         |prefix|-openstack manifest.
-
-      To deploy |OVS-DPDK|, run the following command:
-
-      .. parsed-literal::
-
-         system modify --vswitch_type |ovs-dpdk|
-
-      Default recommendation for an |AIO|-controller is to use a single
-      core for |OVS-DPDK| vSwitch.
-
-      .. code-block:: bash
-
-        # assign 1 core on processor/numa-node 0 on controller-0 to vswitch
-        system host-cpu-modify -f vswitch -p0 1 controller-0
-
-      Once vswitch_type is set to |OVS-DPDK|, any subsequent nodes created will
-      default to automatically assigning 1 vSwitch core for |AIO| controllers
-      and 2 vSwitch cores (both on numa-node 0; physical NICs are typically on
-      first numa-node) for compute-labeled worker nodes.
-
-      When using |OVS-DPDK|, configure 1G huge page for vSwitch memory on each
-      |NUMA| node on the host. It is recommended to configure 1x 1G huge page
-      (-1G 1) for vSwitch memory on each |NUMA| node on the host.
-
-      However, due to a limitation with Kubernetes, only a single huge page
-      size is supported on any one host. If your application |VMs| require 2M
-      huge pages, then configure 500x 2M huge pages (-2M 500) for vSwitch
-      memory on each |NUMA| node on the host.
+            .. group-tab:: Bare Metal
 
 
-      .. code-block::
+               |prod| has |OVS| (kernel-based) vSwitch configured as default,
+               which:
 
-         # assign 1x 1G huge page on processor/numa-node 0 on controller-0 to vswitch
-         system host-memory-modify -f vswitch -1G 1 controller-0 0
+               * runs in a container; defined within the helm charts of
+                 |prefix|-openstack manifest.
 
-         # Assign 1x 1G huge page on processor/numa-node 1 on controller-0 to vswitch
-         system host-memory-modify -f vswitch -1G 1 controller-0 1
+               * shares the core(s) assigned to the platform.
+
+               If you require better performance, |OVS-DPDK| (|OVS| with the Data
+               Plane Development Kit, which is supported only on bare metal hardware)
+               should be used:
+
+               * Runs directly on the host (it is not containerized).
+                 Requires that at least 1 core be assigned/dedicated to the vSwitch
+                 function.
+
+               To deploy the default containerized |OVS|:
+
+               .. code-block:: none
+
+                    ~(keystone_admin)$ system modify --vswitch_type none
+
+               This does not run any vSwitch directly on the host, instead, it uses
+               the containerized |OVS| defined in the helm charts of
+               |prefix|-openstack manifest.
+
+               .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+                  :start-after: begin-config-controller-0-OS-vswitch-dx
+                  :end-before: end-config-controller-0-OS-vswitch-dx
+
+            .. group-tab:: Virtual
+
+               The default vSwitch is the containerized |OVS| that is packaged
+               with the ``stx-openstack`` manifest/helm-charts. |prod| provides
+               the option to use OVS-DPDK on the host, however, in the virtual
+               environment OVS-DPDK is not supported, only |OVS| is supported.
+               Therefore, simply use the default |OVS| vSwitch here.
+
+      .. only:: partner
+
+         .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+            :start-after: begin-config-controller-0-OS-vswitch-dx
+            :end-before: end-config-controller-0-OS-vswitch-dx
 
 
 
-      .. important::
-
-         |VMs| created in an |OVS-DPDK| environment must be configured to use
-         huge pages to enable networking and must use a flavor with property:
-         ``hw:mem_page_size=large``
-
-         Configure the huge pages for |VMs| in an |OVS-DPDK| environment on
-         this host, the following commands are an example that assumes that 1G
-         huge page size is being used on this host:
-
-         .. code-block:: bash
-
-
-            # assign 10x 1G huge page on processor/numa-node 0 on controller-0 to applications
-            system host-memory-modify -f application -1G 10 controller-0 0
-
-            # assign 10x 1G huge page on processor/numa-node 1 on controller-0 to applications
-            system host-memory-modify -f application -1G 10 controller-0 1
-
-
-      .. note::
-
-         After controller-0 is unlocked, changing vswitch_type requires
-         locking and unlocking controller-0 to apply the change.
-
-
-   #. **For OpenStack only:** Add an instances filesystem OR Set up a disk
+   #. **For OpenStack only:** Add an instances filesystem OR set up a disk
       based nova-local volume group, which is needed for |prefix|-openstack
       nova ephemeral disks.
 
-      .. note::
+      .. only:: starlingx
 
-         Both cannot exist at the same time.
+         .. tabs::
 
-      Add an 'instances' filesystem
+            .. group-tab:: Bare Metal
 
-      .. code-block:: bash
+               .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+                  :start-after: begin-config-controller-0-OS-add-fs-dx
+                  :end-before: end-config-controller-0-OS-add-fs-dx
 
-         export NODE=controller-0
+            .. group-tab:: Virtual
 
-         # Create ‘instances’ filesystem
-         system host-fs-add ${NODE} instances=<size>
+               Set up an "instances" filesystem, which is needed for
+               stx-openstack nova ephemeral disks.
 
-      OR add a 'nova-local' volume group
+               .. code-block:: bash
 
-      .. code-block:: bash
+                  ~(keystone_admin)$ export NODE=controller-0
+                  ~(keystone_admin)$ system host-fs-add ${NODE} instances=34
 
-         export NODE=controller-0
 
-         # Create ‘nova-local’ local volume group
-         system host-lvg-add ${NODE} nova-local
+      .. only:: partner
 
-         # Get UUID of an unused DISK to to be added to the ‘nova-local’ volume
-         # group. CEPH OSD Disks can NOT be used
-
-         # List host’s disks and take note of UUID of disk to be used
-         system host-disk-list ${NODE}
-         # Add the unused disk to the ‘nova-local’ volume group
-         system host-pv-add ${NODE} nova-local <DISK_UUID>
+         .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+            :start-after: begin-config-controller-0-OS-add-fs-dx
+            :end-before: end-config-controller-0-OS-add-fs-dx
 
    #. **For OpenStack only:** Configure data interfaces for controller-0.
       Data class interfaces are vswitch interfaces used by vswitch to provide
@@ -509,31 +779,58 @@ Configure controller-0
 
       * Configure the data interfaces for controller-0.
 
-        .. code-block:: bash
+        .. only:: starlingx
 
-           export NODE=controller-0
+           .. tabs::
 
-           # List inventoried host’s ports and identify ports to be used as ‘data’ interfaces,
-           # based on displayed linux port name, pci address and device type.
-           system host-port-list ${NODE}
+              .. group-tab:: Bare Metal
 
-           # List host’s auto-configured ‘ethernet’ interfaces,
-           # find the interfaces corresponding to the ports identified in previous step, and
-           # take note of their UUID
-           system host-if-list -a ${NODE}
+                 .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+                    :start-after: begin-config-controller-0-OS-data-interface-dx
+                    :end-before: end-config-controller-0-OS-data-interface-dx
 
-           # Modify configuration for these interfaces
-           # Configuring them as ‘data’ class interfaces, MTU of 1500 and named data#
-           system host-if-modify -m 1500 -n data0 -c data ${NODE} <data0-if-uuid>
-           system host-if-modify -m 1500 -n data1 -c data ${NODE} <data1-if-uuid>
+              .. group-tab:: Virtual
 
-           # Create Data Networks that vswitch 'data' interfaces will be connected to
-           DATANET0='datanet0'
-           DATANET1='datanet1'
+                 .. code-block:: bash
 
-           # Assign Data Networks to Data Interfaces
-           system interface-datanetwork-assign ${NODE} <data0-if-uuid> ${DATANET0}
-           system interface-datanetwork-assign ${NODE} <data1-if-uuid> ${DATANET1}
+                    ~(keystone_admin)$ DATA0IF=eth1000
+                    ~(keystone_admin)$ DATA1IF=eth1001
+                    ~(keystone_admin)$ export NODE=controller-0
+                    ~(keystone_admin)$ PHYSNET0='physnet0'
+                    ~(keystone_admin)$ PHYSNET1='physnet1'
+                    ~(keystone_admin)$ SPL=/tmp/tmp-system-port-list
+                    ~(keystone_admin)$ SPIL=/tmp/tmp-system-host-if-list
+
+                    ~(keystone_admin)$ system host-port-list ${NODE} --nowrap > ${SPL}
+                    ~(keystone_admin)$ system host-if-list -a ${NODE} --nowrap > ${SPIL}
+
+                    ~(keystone_admin)$ DATA0PCIADDR=$(cat $SPL | grep $DATA0IF |awk '{print $8}')
+                    ~(keystone_admin)$ DATA1PCIADDR=$(cat $SPL | grep $DATA1IF |awk '{print $8}')
+
+                    ~(keystone_admin)$ DATA0PORTUUID=$(cat $SPL | grep ${DATA0PCIADDR} | awk '{print $2}')
+                    ~(keystone_admin)$ DATA1PORTUUID=$(cat $SPL | grep ${DATA1PCIADDR} | awk '{print $2}')
+
+                    ~(keystone_admin)$ DATA0PORTNAME=$(cat $SPL | grep ${DATA0PCIADDR} | awk '{print $4}')
+                    ~(keystone_admin)$ DATA1PORTNAME=$(cat  $SPL | grep ${DATA1PCIADDR} | awk '{print $4}')
+
+                    ~(keystone_admin)$ DATA0IFUUID=$(cat $SPIL | awk -v DATA0PORTNAME=$DATA0PORTNAME '($12 ~ DATA0PORTNAME) {print $2}')
+                    ~(keystone_admin)$ DATA1IFUUID=$(cat $SPIL | awk -v DATA1PORTNAME=$DATA1PORTNAME '($12 ~ DATA1PORTNAME) {print $2}')
+
+                    ~(keystone_admin)$ system datanetwork-add ${PHYSNET0} vlan
+                    ~(keystone_admin)$ system datanetwork-add ${PHYSNET1} vlan
+
+                    ~(keystone_admin)$ system host-if-modify -m 1500 -n data0 -c data ${NODE} ${DATA0IFUUID}
+                    ~(keystone_admin)$ system host-if-modify -m 1500 -n data1 -c data ${NODE} ${DATA1IFUUID}
+
+                    ~(keystone_admin)$ system interface-datanetwork-assign ${NODE} ${DATA0IFUUID} ${PHYSNET0}
+                    ~(keystone_admin)$ system interface-datanetwork-assign ${NODE} ${DATA1IFUUID} ${PHYSNET1}
+
+
+      .. only:: partner
+
+         .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+            :start-after: begin-config-controller-0-OS-data-interface-dx
+            :end-before: end-config-controller-0-OS-data-interface-dx
 
 *****************************************
 Optionally Configure PCI-SRIOV Interfaces
@@ -555,54 +852,61 @@ Optionally Configure PCI-SRIOV Interfaces
 
      .. code-block:: bash
 
-        export NODE=controller-0
+        ~(keystone_admin)$ export NODE=controller-0
 
         # List inventoried host’s ports and identify ports to be used as ‘pci-sriov’ interfaces,
         # based on displayed linux port name, pci address and device type.
-        system host-port-list ${NODE}
+        ~(keystone_admin)$ system host-port-list ${NODE}
 
         # List host’s auto-configured ‘ethernet’ interfaces,
         # find the interfaces corresponding to the ports identified in previous step, and
         # take note of their UUID
-        system host-if-list -a ${NODE}
+        ~(keystone_admin)$ system host-if-list -a ${NODE}
 
         # Modify configuration for these interfaces
         # Configuring them as ‘pci-sriov’ class interfaces, MTU of 1500 and named sriov#
-        system host-if-modify -m 1500 -n sriov0 -c pci-sriov ${NODE} <sriov0-if-uuid> -N <num_vfs>
-        system host-if-modify -m 1500 -n sriov1 -c pci-sriov ${NODE} <sriov1-if-uuid> -N <num_vfs>
+        ~(keystone_admin)$ system host-if-modify -m 1500 -n sriov0 -c pci-sriov ${NODE} <sriov0-if-uuid> -N <num_vfs>
+        ~(keystone_admin)$ system host-if-modify -m 1500 -n sriov1 -c pci-sriov ${NODE} <sriov1-if-uuid> -N <num_vfs>
 
         # If not already created, create Data Networks that the 'pci-sriov'
         # interfaces will be connected to
-        DATANET0='datanet0'
-        DATANET1='datanet1'
-        system datanetwork-add ${DATANET0} vlan
-        system datanetwork-add ${DATANET1} vlan
+        ~(keystone_admin)$ DATANET0='datanet0'
+        ~(keystone_admin)$ DATANET1='datanet1'
+        ~(keystone_admin)$ system datanetwork-add ${DATANET0} vlan
+        ~(keystone_admin)$ system datanetwork-add ${DATANET1} vlan
 
         # Assign Data Networks to PCI-SRIOV Interfaces
-        system interface-datanetwork-assign ${NODE} <sriov0-if-uuid> ${DATANET0}
-        system interface-datanetwork-assign ${NODE} <sriov1-if-uuid> ${DATANET1}
+        ~(keystone_admin)$ system interface-datanetwork-assign ${NODE} <sriov0-if-uuid> ${DATANET0}
+        ~(keystone_admin)$ system interface-datanetwork-assign ${NODE} <sriov1-if-uuid> ${DATANET1}
 
 
    * **For Kubernetes Only:** To enable using |SRIOV| network attachments for
      the above interfaces in Kubernetes hosted application containers:
 
-     * Configure the Kubernetes |SRIOV| device plugin.
+     .. only:: starlingx
 
-       ::
+        .. tabs::
 
-          system host-label-assign controller-0 sriovdp=enabled
+           .. group-tab:: Bare Metal
 
-     * If planning on running |DPDK| in Kubernetes hosted application
-       containers on this host, configure the number of 1G Huge pages required
-       on both |NUMA| nodes.
+              .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+                  :start-after: begin-config-controller-0-OS-k8s-sriov-dx
+                  :end-before: end-config-controller-0-OS-k8s-sriov-dx
 
-       .. code-block:: bash
+           .. group-tab:: Virtual
 
-          # assign 10x 1G huge page on processor/numa-node 0 on controller-0 to applications
-          system host-memory-modify -f application controller-0 0 -1G 10
+              Configure the Kubernetes |SRIOV| device plugin.
 
-          # assign 10x 1G huge page on processor/numa-node 1 on controller-0 to applications
-          system host-memory-modify -f application controller-0 1 -1G 10
+              .. code-block:: none
+
+                 ~(keystone_admin)$ system host-label-assign controller-0 sriovdp=enabled
+
+     .. only:: partner
+
+        .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+            :start-after: begin-config-controller-0-OS-k8s-sriov-dx
+            :end-before: end-config-controller-0-OS-k8s-sriov-dx
+
 
 ***************************************************************
 If required, initialize a Ceph-based Persistent Storage Backend
@@ -627,7 +931,7 @@ For host-based Ceph:
 
    ::
 
-      system storage-backend-add ceph --confirmed
+      ~(keystone_admin)$ system storage-backend-add ceph --confirmed
 
 #. Add an |OSD| on controller-0 for host-based Ceph:
 
@@ -635,13 +939,13 @@ For host-based Ceph:
 
       # List host’s disks and identify disks you want to use for CEPH OSDs, taking note of their UUID
       # By default, /dev/sda is being used as system disk and can not be used for OSD.
-      system host-disk-list controller-0
+      ~(keystone_admin)$ system host-disk-list controller-0
 
       # Add disk as an OSD storage
-      system host-stor-add controller-0 osd <disk-uuid>
+      ~(keystone_admin)$ system host-stor-add controller-0 osd <disk-uuid>
 
       # List OSD storage devices
-      system host-stor-list controller-0
+      ~(keystone_admin)$ system host-stor-list controller-0
 
 .. only:: starlingx
 
@@ -651,15 +955,15 @@ For host-based Ceph:
 
       ::
 
-         system storage-backend-add ceph-rook --confirmed
+         ~(keystone_admin)$ system storage-backend-add ceph-rook --confirmed
 
    #. Assign Rook host labels to controller-0 in support of installing the
       rook-ceph-apps manifest/helm-charts later:
 
       ::
 
-         system host-label-assign controller-0 ceph-mon-placement=enabled
-         system host-label-assign controller-0 ceph-mgr-placement=enabled
+         ~(keystone_admin)$ system host-label-assign controller-0 ceph-mon-placement=enabled
+         ~(keystone_admin)$ system host-label-assign controller-0 ceph-mgr-placement=enabled
 
 
 -------------------
@@ -676,48 +980,80 @@ Unlock controller-0
       containers running on the controller host, the size of the Docker
       filesystem needs to be increased from the default size of 30G to 60G.
 
+
       .. code-block:: bash
 
           # check existing size of docker fs
-          system host-fs-list controller-0
+          ~(keystone_admin)$ system host-fs-list controller-0
           # check available space (Avail Size (GiB)) in cgts-vg LVG where docker fs is located
-          system host-lvg-list controller-0
+          ~(keystone_admin)$ system host-lvg-list controller-0
           # if existing docker fs size + cgts-vg available space is less than
           # 80G, you will need to add a new disk to cgts-vg.
 
              # Get device path of BOOT DISK
-             system host-show controller-0 | fgrep rootfs
+             ~(keystone_admin)$ system host-show controller-0 | fgrep rootfs
 
              # Get UUID of ROOT DISK by listing disks
-             system host-disk-list controller-0
+             ~(keystone_admin)$ system host-disk-list controller-0
 
              # Add new disk to 'cgts-vg' local volume group
-             system host-pv-add controller-0 cgts-vg <DISK_UUID>
-             sleep 10    # wait for disk to be added
+             ~(keystone_admin)$ system host-pv-add controller-0 cgts-vg <DISK_UUID>
+             ~(keystone_admin)$ sleep 10    # wait for disk to be added
 
              # Confirm the available space and increased number of physical
              # volumes added to the cgts-vg colume group
-             system host-lvg-list controller-0
+             ~(keystone_admin)$ system host-lvg-list controller-0
 
              # Increase docker filesystem to 60G
-             system host-fs-modify controller-0 docker=60
+             ~(keystone_admin)$ system host-fs-modify controller-0 docker=60
 
 -------------------------------------
 Install software on controller-1 node
 -------------------------------------
 
-#. Power on the controller-1 server and force it to network boot with the
-   appropriate BIOS boot options for your particular server.
+#. Power on the controller-1 server.
 
-#. As controller-1 boots, a message appears on its console instructing you to
+   .. only:: starlingx
+
+      .. tabs::
+
+         .. group-tab:: Bare Metal
+
+            .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+               :start-after: begin-power-on-controller-1-server-dx
+               :end-before: end-power-on-controller-1-server-dx
+
+         .. group-tab:: Virtual
+
+            #. On the host, power on the controller-1 virtual server,
+               ``duplex-controller-1``. It will automatically attempt to
+               network boot over the management network:
+
+            .. code-block:: none
+
+               $ virsh start duplex-controller-1
+
+            #. Attach to the console of virtual controller-1:
+
+            .. code-block:: none
+
+               $ virsh console duplex-controller-1
+
+   .. only:: partner
+
+      .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+         :start-after: begin-power-on-controller-1-server-dx
+         :end-before: end-power-on-controller-1-server-dx
+
+   As controller-1 boots, a message appears on its console instructing you to
    configure the personality of the node.
 
-#. On the console of controller-0, list hosts to see newly discovered controller-1
-   host (hostname=None):
+#. On the console of controller-0, list hosts to see newly discovered
+   controller-1 host (hostname=None):
 
    ::
 
-      system host-list
+      ~(keystone_admin)$ system host-list
       +----+--------------+-------------+----------------+-------------+--------------+
       | id | hostname     | personality | administrative | operational | availability |
       +----+--------------+-------------+----------------+-------------+--------------+
@@ -729,7 +1065,7 @@ Install software on controller-1 node
 
    ::
 
-      system host-update 2 personality=controller
+      ~(keystone_admin)$ system host-update 2 personality=controller
 
 #. Wait for the software installation on controller-1 to complete, for
    controller-1 to reboot, and for controller-1 to show as
@@ -739,7 +1075,7 @@ Install software on controller-1 node
 
    ::
 
-      system host-list
+      ~(keystone_admin)$ system host-list
       +----+--------------+-------------+----------------+-------------+--------------+
       | id | hostname     | personality | administrative | operational | availability |
       +----+--------------+-------------+----------------+-------------+--------------+
@@ -751,21 +1087,36 @@ Install software on controller-1 node
 Configure controller-1
 ----------------------
 
-#. Configure the |OAM| interface of controller-1 and specify the
-   attached network of "oam".
+#. Configure the |OAM| interface of controller-1 and specify the attached
+   network of "oam".
 
-   The following example configures the |OAM| interface on a physical untagged
-   ethernet port, use  the |OAM| port name that is applicable to your
-   deployment environment, for example eth0:
+   .. only:: starlingx
 
-   ::
+      .. tabs::
 
-      OAM_IF=<OAM-PORT>
-      system host-if-modify controller-1 $OAM_IF -c platform
-      system interface-network-assign controller-1 $OAM_IF oam
+         .. group-tab:: Bare Metal
 
-   To configure a vlan or aggregated ethernet interface, see :ref:`Node
+            .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+               :start-after: begin-config-controller-1-server-oam-dx
+               :end-before: end-config-controller-1-server-oam-dx
+
+         .. group-tab:: Virtual
+
+            .. code-block:: none
+
+               ~(keystone_admin)$ OAM_IF=enp7s1
+               ~(keystone_admin)$ system host-if-modify controller-1 $OAM_IF -c platform
+               ~(keystone_admin)$ system interface-network-assign controller-1 $OAM_IF oam
+
+
+   To configure a |VLAN| or aggregated ethernet interface, see :ref:`Node
    Interfaces <node-interfaces-index>`.
+
+   .. only:: partner
+
+      .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+         :start-after: begin-config-controller-1-server-oam-dx
+         :end-before: end-config-controller-1-server-oam-dx
 
 #. The MGMT interface is partially set up by the network install procedure;
    configuring the port used for network install as the MGMT port and
@@ -776,7 +1127,7 @@ Configure controller-1
 
    ::
 
-      system interface-network-assign controller-1 mgmt0 cluster-host
+      ~(keystone_admin)$ system interface-network-assign controller-1 mgmt0 cluster-host
 
 .. only:: openstack
 
@@ -796,9 +1147,9 @@ Configure controller-1
 
          .. parsed-literal::
 
-            system host-label-assign controller-1 openstack-control-plane=enabled
-            system host-label-assign controller-1 openstack-compute-node=enabled
-            system host-label-assign controller-1 |vswitch-label|
+            ~(keystone_admin)$ system host-label-assign controller-1 openstack-control-plane=enabled
+            ~(keystone_admin)$ system host-label-assign controller-1 openstack-compute-node=enabled
+            ~(keystone_admin)$ system host-label-assign controller-1 |vswitch-label|
 
          .. note::
 
@@ -807,7 +1158,7 @@ Configure controller-1
 
             .. code-block:: none
 
-               system host-label-assign controller-0 sriov=enabled
+               ~(keystone_admin)$ system host-label-assign controller-0 sriov=enabled
 
       .. only:: partner
 
@@ -816,15 +1167,29 @@ Configure controller-1
             :end-before: ref2-end
 
    #. **For OpenStack only:** Due to the additional openstack services running
-      on the |AIO| controller platform cores, a minimum of 4 platform cores are
-      required, 6 platform cores are recommended.
+      on the |AIO| controller platform cores, additional cores may be required.
 
-      Increase the number of platform cores with the following commands:
+      .. only:: starlingx
 
-      .. code-block::
+         .. tabs::
 
-         # assign 6 cores on processor/numa-node 0 on controller-1 to platform
-         system host-cpu-modify -f platform -p0 6 controller-1
+            .. group-tab:: Bare Metal
+
+               .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+                  :start-after: begin-increase-cores-controller-1-dx
+                  :end-before: end-increase-cores-controller-1-dx
+
+            .. group-tab:: Virtual
+
+               The |VMs| being used for hosts only have 4 cores; 2 for platform
+               and 2 for |VMs|; there are not additional cores available
+               for platform in this scenario.
+
+      .. only:: partner
+
+         .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+            :start-after: begin-increase-cores-controller-1-dx
+            :end-before: end-increase-cores-controller-1-dx
 
    #. Due to the additional openstack services' containers running on the
       controller host, the size of the docker filesystem needs to be
@@ -833,153 +1198,141 @@ Configure controller-1
       .. code-block:: bash
 
           # check existing size of docker fs
-          system host-fs-list controller-1
+          ~(keystone_admin)$ system host-fs-list controller-1
           # check available space (Avail Size (GiB)) in cgts-vg LVG where docker fs is located
-          system host-lvg-list controller-1
+          ~(keystone_admin)$ system host-lvg-list controller-1
           # if existing docker fs size + cgts-vg available space is less than
           # 80G, you will need to add a new disk to cgts-vg.
 
              # Get device path of BOOT DISK
-             system host-show controller-1 | fgrep rootfs
+             ~(keystone_admin)$ system host-show controller-1 | fgrep rootfs
 
              # Get UUID of ROOT DISK by listing disks
-             system host-disk-list controller-1
+             ~(keystone_admin)$ system host-disk-list controller-1
 
              # Add new disk to 'cgts-vg' local volume group
-             system host-pv-add controller-1 cgts-vg <DISK_UUID>
-             sleep 10    # wait for disk to be added
+             ~(keystone_admin)$ system host-pv-add controller-1 cgts-vg <DISK_UUID>
+             ~(keystone_admin)$ sleep 10    # wait for disk to be added
 
              # Confirm the available space and increased number of physical
              # volumes added to the cgts-vg colume group
-             system host-lvg-list controller-1
+             ~(keystone_admin)$ system host-lvg-list controller-1
 
              # Increase docker filesystem to 60G
-             system host-fs-modify controller-1 docker=60
+             ~(keystone_admin)$ system host-fs-modify controller-1 docker=60
 
    #. **For OpenStack only:** Configure the host settings for the vSwitch.
 
-      If using |OVS-DPDK| vswitch, run the following commands:
+      .. only:: starlingx
 
-      Default recommendation for an |AIO|-controller is to use a single core
-      for |OVS-DPDK| vSwitch. This should have been automatically configured,
-      if not run the following command.
+         .. tabs::
 
-      .. code-block:: bash
+            .. group-tab:: Bare Metal
 
-        # assign 1 core on processor/numa-node 0 on controller-1 to vswitch
-        system host-cpu-modify -f vswitch -p0 1 controller-1
+               .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+                  :start-after: begin-config-vswitch-controller-1-dx
+                  :end-before: end-config-vswitch-controller-1-dx
 
+            .. group-tab:: Virtual
 
-      When using |OVS-DPDK|, configure 1G of huge pages for vSwitch memory on
-      each |NUMA| node on the host. It is recommended
-      to configure 1x 1G huge page (-1G 1) for vSwitch memory on each |NUMA|
-      node on the host.
+               No additional configuration is required for the OVS vswitch in
+               virtual environment.
 
-      However, due to a limitation with Kubernetes, only a single huge page
-      size is supported on any one host. If your application VMs require 2M
-      huge pages, then configure 500x 2M huge pages (-2M 500) for vSwitch
-      memory on each |NUMA| node on the host.
+      .. only:: partner
 
-
-      .. code-block:: bash
-
-         # assign 1x 1G huge page on processor/numa-node 0 on controller-1 to vswitch
-         system host-memory-modify -f vswitch -1G 1 controller-1 0
-
-         # Assign 1x 1G huge page on processor/numa-node 1 on controller-0 to vswitch
-         system host-memory-modify -f vswitch -1G 1 controller-1 1
-
-
-      .. important::
-
-         |VMs| created in an |OVS-DPDK| environment must be configured to use
-         huge pages to enable networking and must use a flavor with property:
-         hw:mem_page_size=large
-
-         Configure the huge pages for |VMs| in an |OVS-DPDK| environment on
-         this host, assuming 1G huge page size is being used on this host, with
-         the following commands:
-
-         .. code-block:: bash
-
-            # assign 10x 1G huge page on processor/numa-node 0 on controller-1 to applications
-            system host-memory-modify -f application -1G 10 controller-1 0
-
-            # assign 10x 1G huge page on processor/numa-node 1 on controller-1 to applications
-            system host-memory-modify -f application -1G 10 controller-1 1
+         .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+            :start-after: begin-config-vswitch-controller-1-dx
+            :end-before: end-config-vswitch-controller-1-dx
 
 
    #. **For OpenStack only:** Add an instances filesystem OR Set up a disk
       based nova-local volume group, which is needed for |prefix|-openstack
       nova ephemeral disks.
 
-      .. note::
+      .. only:: starlingx
 
-         Both cannot exist at the same time.
+         .. tabs::
 
-      Add an 'instances' filesystem
+            .. group-tab:: Bare Metal
 
-      .. code-block:: bash
+               .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+                  :start-after: begin-config-fs-controller-1-dx
+                  :end-before: end-config-fs-controller-1-dx
 
-         export NODE=controller-1
+            .. group-tab:: Virtual
 
-         # Create ‘instances’ filesystem
-         system host-fs-add ${NODE} instances=<size>
+               Set up a ‘instances’ filesystem, which is needed for
+               stx-openstack nova ephemeral disks.
 
-      OR add a 'nova-local' volume group
+               .. code-block::
 
-      .. code-block:: bash
+                  ~(keystone_admin)$ export NODE=controller-1
+                  ~(keystone_admin)$ system host-fs-add ${NODE} instances=34
 
-         export NODE=controller-1
+      .. only:: partner
 
-         # Create ‘nova-local’ local volume group
-         system host-lvg-add ${NODE} nova-local
-
-         # Get UUID of an unused DISK to to be added to the ‘nova-local’ volume
-         # group. CEPH OSD Disks can NOT be used
-
-         # List host’s disks and take note of UUID of disk to be used
-         system host-disk-list ${NODE}
-
-         # Add the unused disk to the ‘nova-local’ volume group
-         system host-pv-add ${NODE} nova-local <DISK_UUID>
+         .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+            :start-after: begin-config-fs-controller-1-dx
+            :end-before: end-config-fs-controller-1-dx
 
    #. **For OpenStack only:** Configure data interfaces for controller-1.
       Data class interfaces are vswitch interfaces used by vswitch to provide
-      VM virtio vNIC connectivity to OpenStack Neutron Tenant Networks on the
+      |VM| virtio vNIC connectivity to OpenStack Neutron Tenant Networks on the
       underlying assigned Data Network.
 
       .. important::
 
-         A compute-labeled All-in-one controller host **MUST** have at least one Data class interface.
+         A compute-labeled All-in-one controller host **MUST** have at least
+         one Data class interface.
 
       * Configure the data interfaces for controller-1.
 
-        .. code-block:: bash
+        .. only:: starlingx
 
-           export NODE=controller-1
+           .. tabs::
 
-           # List inventoried host's ports and identify ports to be used as 'data' interfaces,
-           # based on displayed linux port name, pci address and device type.
-           system host-port-list ${NODE}
+              .. group-tab:: Bare Metal
 
-           # List host’s auto-configured ‘ethernet’ interfaces,
-           # find the interfaces corresponding to the ports identified in previous step, and
-           # take note of their UUID
-           system host-if-list -a ${NODE}
+                 .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+                    :start-after: begin-config-data-interfaces-controller-1-dx
+                    :end-before: end-config-data-interfaces-controller-1-dx
 
-           # Modify configuration for these interfaces
-           # Configuring them as 'data' class interfaces, MTU of 1500 and named data#
-           system host-if-modify -m 1500 -n data0 -c data ${NODE} <data0-if-uuid>
-           system host-if-modify -m 1500 -n data1 -c data ${NODE} <data1-if-uuid>
+              .. group-tab:: Virtual
 
-           # Create Data Networks that vswitch 'data' interfaces will be connected to
-           DATANET0='datanet0'
-           DATANET1='datanet1'
+                 .. code-block:: bash
 
-           # Assign Data Networks to Data Interfaces
-           system interface-datanetwork-assign ${NODE} <data0-if-uuid> ${DATANET0}
-           system interface-datanetwork-assign ${NODE} <data1-if-uuid> ${DATANET1}
+                    ~(keystone_admin)$ DATA0IF=eth1000
+                    ~(keystone_admin)$ DATA1IF=eth1001
+                    ~(keystone_admin)$ export NODE=controller-1
+                    ~(keystone_admin)$ PHYSNET0='physnet0'
+                    ~(keystone_admin)$ PHYSNET1='physnet1'
+                    ~(keystone_admin)$ SPL=/tmp/tmp-system-port-list
+                    ~(keystone_admin)$ SPIL=/tmp/tmp-system-host-if-list
+                    ~(keystone_admin)$ system host-port-list ${NODE} --nowrap > ${SPL}
+                    ~(keystone_admin)$ system host-if-list -a ${NODE} --nowrap > ${SPIL}
+                    ~(keystone_admin)$ DATA0PCIADDR=$(cat $SPL | grep $DATA0IF |awk '{print $8}')
+                    ~(keystone_admin)$ DATA1PCIADDR=$(cat $SPL | grep $DATA1IF |awk '{print $8}')
+                    ~(keystone_admin)$ DATA0PORTUUID=$(cat $SPL | grep ${DATA0PCIADDR} | awk '{print $2}')
+                    ~(keystone_admin)$ DATA1PORTUUID=$(cat $SPL | grep ${DATA1PCIADDR} | awk '{print $2}')
+                    ~(keystone_admin)$ DATA0PORTNAME=$(cat $SPL | grep ${DATA0PCIADDR} | awk '{print $4}')
+                    ~(keystone_admin)$ DATA1PORTNAME=$(cat  $SPL | grep ${DATA1PCIADDR} | awk '{print $4}')
+                    ~(keystone_admin)$ DATA0IFUUID=$(cat $SPIL | awk -v DATA0PORTNAME=$DATA0PORTNAME '($12 ~ DATA0PORTNAME) {print $2}')
+                    ~(keystone_admin)$ DATA1IFUUID=$(cat $SPIL | awk -v DATA1PORTNAME=$DATA1PORTNAME '($12 ~ DATA1PORTNAME) {print $2}')
+
+                    ~(keystone_admin)$ system datanetwork-add ${PHYSNET0} vlan
+                    ~(keystone_admin)$ system datanetwork-add ${PHYSNET1} vlan
+
+                    ~(keystone_admin)$ system host-if-modify -m 1500 -n data0 -c data ${NODE} ${DATA0IFUUID}
+                    ~(keystone_admin)$ system host-if-modify -m 1500 -n data1 -c data ${NODE} ${DATA1IFUUID}
+                    ~(keystone_admin)$ system interface-datanetwork-assign ${NODE} ${DATA0IFUUID} ${PHYSNET0}
+                    ~(keystone_admin)$ system interface-datanetwork-assign ${NODE} ${DATA1IFUUID} ${PHYSNET1}
+
+      .. only:: partner
+
+         .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+            :start-after: begin-config-data-interfaces-controller-1-dx
+            :end-before: end-config-data-interfaces-controller-1-dx
+
 
 *****************************************
 Optionally Configure PCI-SRIOV Interfaces
@@ -1001,53 +1354,59 @@ Optionally Configure PCI-SRIOV Interfaces
 
      .. code-block:: bash
 
-        export NODE=controller-1
+        ~(keystone_admin)$ export NODE=controller-1
 
         # List inventoried host’s ports and identify ports to be used as ‘pci-sriov’ interfaces,
         # based on displayed linux port name, pci address and device type.
-        system host-port-list ${NODE}
+        ~(keystone_admin)$ system host-port-list ${NODE}
 
         # List host’s auto-configured 'ethernet' interfaces,
         # find the interfaces corresponding to the ports identified in previous step, and
         # take note of their UUID
-        system host-if-list -a ${NODE}
+        ~(keystone_admin)$ system host-if-list -a ${NODE}
 
         # Modify configuration for these interfaces
         # Configuring them as 'pci-sriov' class interfaces, MTU of 1500 and named sriov#
-        system host-if-modify -m 1500 -n sriov0 -c pci-sriov ${NODE} <sriov0-if-uuid> -N <num_vfs>
-        system host-if-modify -m 1500 -n sriov1 -c pci-sriov ${NODE} <sriov1-if-uuid> -N <num_vfs>
+        ~(keystone_admin)$ system host-if-modify -m 1500 -n sriov0 -c pci-sriov ${NODE} <sriov0-if-uuid> -N <num_vfs>
+        ~(keystone_admin)$ system host-if-modify -m 1500 -n sriov1 -c pci-sriov ${NODE} <sriov1-if-uuid> -N <num_vfs>
 
         # If not already created, create Data Networks that the 'pci-sriov' interfaces
         # will be connected to
-        DATANET0='datanet0'
-        DATANET1='datanet1'
+        ~(keystone_admin)$ DATANET0='datanet0'
+        ~(keystone_admin)$ DATANET1='datanet1'
 
         # Assign Data Networks to PCI-SRIOV Interfaces
-        system interface-datanetwork-assign ${NODE} <sriov0-if-uuid> ${DATANET0}
-        system interface-datanetwork-assign ${NODE} <sriov1-if-uuid> ${DATANET1}
+        ~(keystone_admin)$ system interface-datanetwork-assign ${NODE} <sriov0-if-uuid> ${DATANET0}
+        ~(keystone_admin)$ system interface-datanetwork-assign ${NODE} <sriov1-if-uuid> ${DATANET1}
 
 
    * **For Kubernetes only:** To enable using |SRIOV| network attachments for
      the above interfaces in Kubernetes hosted application containers:
 
-     * Configure the Kubernetes |SRIOV| device plugin.
+     .. only:: starlingx
 
-       .. code-block:: bash
+        .. tabs::
 
-          system host-label-assign controller-1 sriovdp=enabled
+           .. group-tab:: Bare Metal
 
-     * If planning on running |DPDK| in Kubernetes hosted application
-       containers on this host, configure the number of 1G Huge pages required
-       on both |NUMA| nodes.
+              .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+                 :start-after: begin-config-k8s-sriov-controller-1-dx
+                 :end-before: end-config-k8s-sriov-controller-1-dx
 
-       .. code-block:: bash
+           .. group-tab:: Virtual
 
-          # assign 10x 1G huge page on processor/numa-node 0 on controller-1 to applications
-          system host-memory-modify -f application controller-1 0 -1G 10
+              Configure the Kubernetes SR-IOV device plugin.
 
-          # assign 10x 1G huge page on processor/numa-node 1 on controller-1 to applications
-          system host-memory-modify -f application controller-1 1 -1G 10
+              .. code-block:: none
 
+                 ~(keystone_admin)$ system host-label-assign controller-1 sriovdp=enabled
+
+
+   .. only:: partner
+
+      .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
+         :start-after: begin-config-k8s-sriov-controller-1-dx
+         :end-before: end-config-k8s-sriov-controller-1-dx
 
 ***************************************************************************************
 If configuring a Ceph-based Persistent Storage Backend, configure host-specific details
@@ -1061,13 +1420,13 @@ For host-based Ceph:
 
       # List host’s disks and identify disks you want to use for CEPH OSDs, taking note of their UUID
       # By default, /dev/sda is being used as system disk and can not be used for OSD.
-      system host-disk-list controller-1
+      ~(keystone_admin)$ system host-disk-list controller-1
 
       # Add disk as an OSD storage
-      system host-stor-add controller-1 osd <disk-uuid>
+      ~(keystone_admin)$ system host-stor-add controller-1 osd <disk-uuid>
 
       # List OSD storage devices
-      system host-stor-list controller-1
+      ~(keystone_admin)$ system host-stor-list controller-1
 
    .. only:: starlingx
 
@@ -1078,8 +1437,8 @@ For host-based Ceph:
 
       .. code-block:: bash
 
-         system host-label-assign controller-1 ceph-mon-placement=enabled
-         system host-label-assign controller-1 ceph-mgr-placement=enabled
+         ~(keystone_admin)$ system host-label-assign controller-1 ceph-mon-placement=enabled
+         ~(keystone_admin)$ ~(keystone_admin)$ system host-label-assign controller-1 ceph-mgr-placement=enabled
 
 
 -------------------
@@ -1110,8 +1469,8 @@ machine.
 
       ::
 
-        $ source /etc/platform/openrc
-        $ system application-list
+        ~(keystone_admin)$  source /etc/platform/openrc
+        ~(keystone_admin)$  system application-list
         +---------------------+---------+-------------------------------+---------------+----------+-----------+
         | application         | version | manifest name                 | manifest file | status   | progress  |
         +---------------------+---------+-------------------------------+---------------+----------+-----------+
@@ -1125,10 +1484,10 @@ machine.
 
       .. code-block:: bash
 
-       $ system host-disk-wipe -s --confirm controller-0 /dev/sdb
-       $ system host-disk-wipe -s --confirm controller-1 /dev/sdb
+         ~(keystone_admin)$ system host-disk-wipe -s --confirm controller-0 /dev/sdb
+         ~(keystone_admin)$ system host-disk-wipe -s --confirm controller-1 /dev/sdb
 
-      values.yaml for rook-ceph-apps.
+      ``values.yaml`` for rook-ceph-apps.
 
       .. code-block:: yaml
 
@@ -1144,19 +1503,19 @@ machine.
 
       ::
 
-       system helm-override-update rook-ceph-apps rook-ceph kube-system --values values.yaml
+       ~(keystone_admin)$ system helm-override-update rook-ceph-apps rook-ceph kube-system --values values.yaml
 
    #. Apply the rook-ceph-apps application.
 
       ::
 
-       system application-apply rook-ceph-apps
+       ~(keystone_admin)$ system application-apply rook-ceph-apps
 
    #. Wait for |OSDs| pod to be ready.
 
       ::
 
-        kubectl get pods -n kube-system
+        ~(keystone_admin)$ kubectl get pods -n kube-system
         rook-ceph-crashcollector-controller-0-f984688ff-jsr8t    1/1     Running     0          4m9s
         rook-ceph-crashcollector-controller-1-7f9b6f55b6-699bb   1/1     Running     0          2m5s
         rook-ceph-mgr-a-7f9d588c5b-49cbg                         1/1     Running     0          3m5s

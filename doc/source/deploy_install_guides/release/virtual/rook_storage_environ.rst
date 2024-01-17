@@ -14,7 +14,7 @@ configuration.
 Physical host requirements and setup
 ------------------------------------
 
-.. include:: physical_host_req.txt
+.. include:: /shared/_includes/physical_host_req.txt
 
 ---------------------------------------
 Prepare virtual environment and servers

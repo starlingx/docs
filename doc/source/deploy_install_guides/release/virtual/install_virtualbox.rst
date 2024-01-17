@@ -1,3 +1,5 @@
+.. _install_virtualbox:
+
 ===============================
 Install StarlingX in VirtualBox
 ===============================
@@ -278,15 +280,18 @@ Console usage:
 For details on how to specify installation parameters such as rootfs device
 and console port, see :ref:`config_install_parms_r7`.
 
-Follow the :ref:`StarlingX Installation and Deployment Guides <index-install-e083ca818006>`
+.. Link to root of install guides here *must* be external
+
+Follow the `StarlingX Installation and Deployment Guides
+<https://docs.starlingx.io/deploy_install_guides/index-install-e083ca818006.html>`_
 to continue.
 
-* Ensure that boot priority on all VMs is changed using the commands in the "Set
-  the boot priority" step above.
+* Ensure that boot priority on all |VMs| is changed using the commands in the
+  "Set the boot priority" step above.
 * In an AIO-DX and standard configuration, additional
   hosts must be booted using controller-0 (rather than ``bootimage.iso`` file).
-* On Virtual Box, click F12 immediately when the VM starts to select a different
-  boot option. Select the ``lan`` option to force a network boot.
+* On Virtual Box, click F12 immediately when the |VM| starts to select a
+  different boot option. Select the ``lan`` option to force a network boot.
 
 .. _config_install_parms_r7:
 
