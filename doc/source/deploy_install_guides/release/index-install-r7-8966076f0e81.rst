@@ -16,29 +16,34 @@ StarlingX provides a pre-defined set of standard :doc:`deployment
 configurations </introduction/deploy_options>`. Most deployment options may be
 installed in a virtual environment or on bare metal.
 
------------------------------------------------------
-Install StarlingX Kubernetes in a virtual environment
------------------------------------------------------
-
-.. toctree::
-   :maxdepth: 1
-
-   virtual/automated_install
-   virtual/aio_simplex
-   virtual/aio_duplex
-   virtual/controller_storage
-   virtual/dedicated_storage
-   virtual/rook_storage
+.. -----------------------------------------------------
+.. Install StarlingX Kubernetes in a virtual environment
+.. -----------------------------------------------------
+.. 
+.. .. toctree::
+..    :maxdepth: 1
+.. 
+..    virtual/automated_install
+..    virtual/aio_simplex
+..    virtual/aio_duplex
+..    virtual/controller_storage
+..    virtual/dedicated_storage
+..    virtual/rook_storage
 
 .. toctree::
    :hidden:
 
    virtual/config_virtualbox_netwk
    virtual/install_virtualbox
+   virtual/aio_duplex_environ
+   virtual/aio_simplex_environ
+   virtual/controller_storage_install_kubernetes
+   virtual/controller_storage_environ
 
-------------------------------------------
-Install StarlingX Kubernetes on bare metal
-------------------------------------------
+
+----------------------------
+Install StarlingX Kubernetes
+----------------------------
 
 .. toctree::
    :maxdepth: 1
@@ -49,6 +54,8 @@ Install StarlingX Kubernetes on bare metal
    bare_metal/rook_storage_install_kubernetes
    bare_metal/dedicated_storage_install_kubernetes
    bare_metal/ironic_install
+   virtual/automated_install
+   virtual/rook_storage
 
 -----------------
 Access Kubernetes
