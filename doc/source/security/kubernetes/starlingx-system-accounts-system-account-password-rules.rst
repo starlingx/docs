@@ -29,6 +29,7 @@ other Linux Accounts, and Keystone accounts):
 
     -   at least one special character
 
+.. include:: /_includes/quotation-marks-in-keystone-password.rest
 
 The following additional rules apply to Local Linux accounts only (Local
 LDAP, sysadmin, and other Linux accounts):
