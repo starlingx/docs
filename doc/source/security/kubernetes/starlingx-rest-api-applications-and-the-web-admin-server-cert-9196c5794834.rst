@@ -24,7 +24,7 @@ SystemController.
 .. note::
 
   In order to change or renew the ``system-local-ca`` Secret for signing, the
-  ``migrate_platform_certificates_to_certmanager.yml`` playbook MUST BE USED,
+  ``update_platform_certificates.yml`` playbook MUST BE USED,
   see :ref:`migrate-platform-certificates-to-use-cert-manager-c0b1727e4e5d`.
   This playbook will update the ``system-local-ca`` Secret and Issuer, re-sign
   all of the Platform Certificates using this issuer, and in a Distributed
