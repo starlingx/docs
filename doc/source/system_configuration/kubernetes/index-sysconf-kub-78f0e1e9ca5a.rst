@@ -27,6 +27,14 @@ DNS Server Configuration
    specifying-dns-servers-using-horizon
    specifying-dns-servers-using-the-cli
 
+-------------------------------
+User Host Entries Configuration
+-------------------------------
+
+.. toctree::
+   :maxdepth: 2
+
+   user-host-entries-configuration-9ad4c060eb15
 
 ------------------------
 NTP Server Configuration
@@ -58,7 +66,6 @@ PTP Server Configuration
    configure-silicom-sts-ptp-application-1bc4a8d07aad
    ptp-instance-examples-517dce312f56
    ptp-instance-troubleshooting-7a7c576ee57a
-
 
 ----------------------
 GNSS and SyncE Support
