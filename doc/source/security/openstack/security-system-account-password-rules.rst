@@ -31,7 +31,7 @@ By default, the following rules apply:
 The Keystone service can be configured to use customized password rules. For
 more information, see the keystone documentation: `Configuring password
 strength requirements
-<https://docs.openstack.org/keystone/ussuri/admin/configuration.html#configuring-password-strength-requirements>`__.
+<https://docs.openstack.org/keystone/2023.1/admin/configuration.html#configuring-password-strength-requirements>`__.
 
 The steps below can be used as a reference to update the Keystone service via
 ``helm-override`` to customize the password rules and their description.

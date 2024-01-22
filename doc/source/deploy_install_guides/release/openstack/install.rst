@@ -45,7 +45,8 @@ Install application manifest and helm-charts
    *  Public download from the
       `StarlingX mirror <https://mirror.starlingx.windriver.com/mirror/starlingx/>`_.
 
-      After you select a release, helm charts are located in ``centos/outputs/helm-charts``.
+      After you select a release, helm charts are located in
+      ``release/latest_release/debian/monolithic/outputs/helm-charts``.
 
 #. Load the |prefix|-openstack application's package into StarlingX. The tarball
    package contains |prefix|-openstack's manifest and
@@ -53,7 +54,7 @@ Install application manifest and helm-charts
 
    .. parsed-literal::
 
-        system application-upload |prefix|-openstack-<version>-centos-stable-versioned.tgz
+        system application-upload |prefix|-openstack-<version>-debian-stable-versioned.tgz
 
    This will:
 

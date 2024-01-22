@@ -23,7 +23,7 @@ the volume to be backed up is attached to a running VM and the application in th
 VM is not crash consistent, the recommended approach is to stop the VM for the
 backup procedure. Check the OpenStack documentation
 `Back up and restore volumes and snapshots
-<https://docs.openstack.org/cinder/ussuri/admin/blockstorage-volume-backups.html>`__
+<https://docs.openstack.org/cinder/2023.1/admin/blockstorage-volume-backups.html>`__
 for more details.
 
 .. rubric:: |proc|
