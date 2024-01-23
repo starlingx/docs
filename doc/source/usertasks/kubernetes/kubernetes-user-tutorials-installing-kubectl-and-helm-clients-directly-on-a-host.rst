@@ -35,8 +35,7 @@ You will need the following information from your |prod| administrator:
     local Kubernetes ServiceAccount.
 
 .. xreflink For a Windows Active Directory user, see,
-    |sec-doc|: :ref:`Overview of Windows Active Directory
-    <overview-of-windows-active-directory>`.
+    |sec-doc|: :ref:`Overview of LDAP Servers <overview-of-ldap-servers>`.
 
 -   your kubernetes namespace
 

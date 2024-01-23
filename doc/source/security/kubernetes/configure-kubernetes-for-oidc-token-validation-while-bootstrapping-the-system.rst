@@ -45,7 +45,7 @@ Validation after Bootstrapping the System
 
     The values of the **username_claim**, and **groups_claim** parameters
     could vary for different user and groups configurations in your Windows
-    Active Directory server.
+    Active Directory or |LDAP| server.
 
     .. note::
         For IPv6 deployments, ensure that the IPv6 OAM floating address in
@@ -56,6 +56,6 @@ Validation after Bootstrapping the System
 .. rubric:: |result|
 
 For more information on |OIDC| Authentication for subclouds, see
-:ref:`Centralized OIDC Authentication Setup for Distributed Cloud
-<centralized-oidc-authentication-setup-for-distributed-cloud>`.
+:ref:`Centralized vs Distributed OIDC Authentication Setup
+<centralized-vs-distributed-oidc-auth-setup>`.
 

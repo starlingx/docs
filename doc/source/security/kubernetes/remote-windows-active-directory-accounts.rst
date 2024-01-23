@@ -10,6 +10,5 @@ Remote Windows Active Directory Accounts
 Accounts and native Kubernetes |RBAC| policies for authentication and
 authorization of users of the Kubernetes API, |CLI|, and Dashboard.
 
-See :ref:`Overview of Windows Active Directory
-<overview-of-windows-active-directory>` for more details.
+See :ref:`Overview of LDAP Servers <overview-of-ldap-servers>` for more details.
 

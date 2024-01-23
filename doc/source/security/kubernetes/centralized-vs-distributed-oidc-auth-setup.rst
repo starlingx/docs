@@ -1,27 +1,31 @@
 
 .. afi1590692698424
-.. _centralized-oidc-authentication-setup-for-distributed-cloud:
+.. _centralized-vs-distributed-oidc-auth-setup:
 
-===========================================================
-Centralized OIDC Authentication Setup for Distributed Cloud
-===========================================================
+====================================================
+Centralized vs Distributed OIDC Authentication Setup
+====================================================
 
-In a |prod-dc| configuration, you can configure |OIDC| authentication
-in a distributed or centralized setup.
+In a |prod-dc| configuration, you can configure |OIDC| authentication in a
+distributed or centralized setup. For other configurations, like |AIO-SX|,
+|AIO-DX| or Standard Cloud, follow the instructions in the distributed setup
+documented below.
 
 
-.. _centralized-oidc-authentication-setup-for-distributed-cloud-section-ugc-xr5-wlb:
+.. _centralized-vs-distributed-oidc-auth-setup-section-ugc-xr5-wlb:
 
 -----------------
 Distributed Setup
 -----------------
 
-For a distributed setup, configure the **kube-apiserver**, and
+For a distributed setup, configure the **kube-apiserver** and the
 **oidc-auth-apps** independently for each cloud, System Controller, and all
-subclouds. For more information, see:
+subclouds. The **oidc-auth-apps** runs on each active controller of the setup
+and the **kube-apiserver** is configured to point to the local instance of
+**oidc-auth-apps**. For more information, see:
 
 
-.. _centralized-oidc-authentication-setup-for-distributed-cloud-ul-gjs-ds5-wlb:
+.. _centralized-vs-distributed-oidc-auth-setup-ul-gjs-ds5-wlb:
 
 -   Configure Kubernetes for |OIDC| Token Validation
 
@@ -41,12 +45,12 @@ subclouds. For more information, see:
 
 
 All clouds **oidc-auth-apps** can be configured to communicate to the same
-or different remote Windows Active Directory servers, however, each cloud
-manages |OIDC| tokens individually. A user must login, authenticate, and get
-an |OIDC| token for each cloud independently.
+or different authentication servers (Windows Active Directory and/or |LDAP|).
+However, each cloud manages |OIDC| tokens individually. A user must login,
+authenticate, and get an |OIDC| token for each cloud independently.
 
 
-.. _centralized-oidc-authentication-setup-for-distributed-cloud-section-yqz-yr5-wlb:
+.. _centralized-vs-distributed-oidc-auth-setup-section-yqz-yr5-wlb:
 
 -----------------
 Centralized Setup
@@ -65,7 +69,7 @@ For a centralized |OIDC| authentication setup, use the following procedure:
 .. rubric:: |proc|
 
 #.  Configure the **kube-apiserver** parameters on the System Controller and
-    each subcloud during bootstrapping, or by using the **system
+    each subcloud either during bootstrapping or by using the **system
     service-parameter-add kubernetes kube_apiserver** command after
     bootstrapping the system, using the System Controller's floating OAM IP
     address as the oidc-issuer-url for all clouds.
@@ -87,8 +91,9 @@ For a centralized |OIDC| authentication setup, use the following procedure:
         <configure-kubernetes-for-oidc-token-validation-after-bootstrapping-the-system>`
 
 
-#.  On the System Controller only configure the **oidc-auth-apps**. For more
-    information, see :ref:`Configure OIDC Auth Applications <configure-oidc-auth-applications>`.
+#.  Configure the **oidc-auth-apps** only on the System Controller. For more
+    information, see :ref:`Configure OIDC Auth Applications
+    <configure-oidc-auth-applications>`
 
     .. note::
         For IPv6 deployments, ensure that the IPv6 OAM floating address is,
@@ -102,7 +107,7 @@ For more information on configuring Users, Groups, Authorization, and
 **kubectl** for the user and retrieving the token on subclouds, see:
 
 
-.. _centralized-oidc-authentication-setup-for-distributed-cloud-ul-vf3-jnl-vlb:
+.. _centralized-vs-distributed-oidc-auth-setup-ul-vf3-jnl-vlb:
 
 -   :ref:`Configure Users, Groups, and Authorization <configure-users-groups-and-authorization>`
 
@@ -112,7 +117,7 @@ For more information on configuring Users, Groups, Authorization, and
 For more information on Obtaining the Authentication Token, see:
 
 
-.. _centralized-oidc-authentication-setup-for-distributed-cloud-ul-wf3-jnl-vlb:
+.. _centralized-vs-distributed-oidc-auth-setup-ul-wf3-jnl-vlb:
 
 -   :ref:`Obtain the Authentication Token Using the oidc-auth Shell Script
     <obtain-the-authentication-token-using-the-oidc-auth-shell-script>`
