@@ -155,7 +155,7 @@ Configure OIDC Auth Applications
          be extracted from the controller where the Local |LDAP| server is
          running (the SystemController in DC environments) using the command
          `kubectl get secret system-local-ca -n cert-manager
-         -o=jsonpath='{.data.ca\.crt}' | base64 --decode >
+         -o=jsonpath=\'{.data.ca\\.crt}\' | base64 \-\-decode >
          local-ldap-ca-cert.crt`.
 
          .. code-block:: none
@@ -296,7 +296,7 @@ Configure OIDC Auth Applications
           be extracted from the controller where the Local |LDAP| server is
           running (the SystemController in DC environments) using the command
           `kubectl get secret system-local-ca -n cert-manager
-          -o=jsonpath='{.data.ca\.crt}' | base64 --decode >
+          -o=jsonpath=\'{.data.ca\\.crt}\' | base64 \-\-decode >
           local-ldap-ca-cert.crt`.
 
           .. code-block:: none
