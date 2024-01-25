@@ -348,7 +348,7 @@ Use the ``--output`` directive to specify the path/filename of the created
                             --output <output bootimage.iso>
                           [ --images <images.tar.gz> ]
                           [ --patch <patch-name.patch> ]
-                          [ --kickstart-patch <kickstart-enabler.patch> ]
+                          [ -kickstart-patch <kickstart.cfg> ]
                           [ --addon <ks-addon.cfg> ]
                           [ --param <param>=<value> ]
                           [ --default-boot <default menu option> ]
@@ -371,7 +371,7 @@ Use the ``--output`` directive to specify the path/filename of the created
                           Can be specified more than once,
                           or provide a comma separated list.
 
-            --kickstart-patch <kickstart-enabler.patch>:
+            --kickstart-patch <kickstart.cfg>:
                           A modified kickstart.cfg to replace the prestaged
                           installer kickstart. This will only be used during
                           installation using the prestaged ISO.
