@@ -30,6 +30,8 @@
 .. |CNI| replace:: :abbr:`CNI (Container Networking Interface)`
 .. |CNIs| replace:: :abbr:`CNIs (Container Networking Interfaces)`
 .. |CoW| replace:: :abbr:`CoW (Copy on Write)`
+.. |CR| replace:: :abbr:`CR (Custom Resource)`
+.. |CRs| replace:: :abbr:`CRs (Custom Resources)`
 .. |CRD| replace:: :abbr:`CRD (Custom Resource Definition)`
 .. |CRDs| replace:: :abbr:`CRDs (Custom Resource Definitions)`
 .. |CSI| replace:: :abbr:`CSI (Container Storage Interface)`
@@ -40,6 +42,8 @@
 .. |CVSS| replace:: :abbr:`CVSS (Common Vulnerability Scoring System)`
 .. |DAD| replace:: :abbr:`DAD (Duplicate Address Detection)`
 .. |DC| replace:: :abbr:`DC (Distributed Cloud)`
+.. |DCF| replace:: :abbr:`DCF (Device Control Function)`
+.. |DDP| replace:: :abbr:`DDP (Dynamic Device Personalization)`
 .. |DOR| replace:: :abbr:`DOR (Dead Office Recovery)`
 .. |DHCP| replace:: :abbr:`DHCP (Dynamic Host Configuration Protocol)`
 .. |DMA| replace:: :abbr:`DMA (Direct Memory Access)`
@@ -184,6 +188,7 @@
 .. |TPMs| replace:: :abbr:`TPMs (Trusted Platform Modules)`
 .. |UDP| replace:: :abbr:`UDP (User Datagram Protocol)`
 .. |UEFI| replace:: :abbr:`UEFI (Unified Extensible Firmware Interface)`
+.. |UFT| replace:: :abbr:`UFT (Unified Flow Tool)`
 .. |UUID| replace:: :abbr:`UUID (Universally Unique Identifier)`
 .. |UUIDs| replace:: :abbr:`UUIDs (Universally Unique Identifiers)`
 .. |VF| replace:: :abbr:`VF (Virtual Function)`

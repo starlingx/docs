@@ -383,6 +383,15 @@ Configurable Power Manager
    configurable-power-manager-04c24b536696
 
 
+------------------------------------------
+Intel Ethernet Operator |prod| Application
+------------------------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   configure-intel-e810-nics-using-intel-ethernet-operator
+
 -------------
 Provision BMC
 -------------
