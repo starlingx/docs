@@ -69,14 +69,12 @@ For a centralized |OIDC| authentication setup, use the following procedure:
     service-parameter-add kubernetes kube_apiserver** command after
     bootstrapping the system, using the System Controller's floating OAM IP
     address as the oidc-issuer-url for all clouds.
-    address as the oidc-issuer-url for all clouds.
 
     For example,
     oidc-issuer-url=https://<central-cloud-floating-ip>:<oidc-auth-apps-dex
     -service-NodePort>/dex on the subcloud.
 
     For more information, see:
-
 
     -   :ref:`Configure Kubernetes for OIDC Token Validation while
         Bootstrapping the System
@@ -89,9 +87,8 @@ For a centralized |OIDC| authentication setup, use the following procedure:
         <configure-kubernetes-for-oidc-token-validation-after-bootstrapping-the-system>`
 
 
-#.  On the System Controller only configure the **oidc-auth-apps**. For more information, see:
-
-    :ref:`Configure OIDC Auth Applications <configure-oidc-auth-applications>`
+#.  On the System Controller only configure the **oidc-auth-apps**. For more
+    information, see :ref:`Configure OIDC Auth Applications <configure-oidc-auth-applications>`.
 
     .. note::
         For IPv6 deployments, ensure that the IPv6 OAM floating address is,
