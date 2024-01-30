@@ -36,7 +36,7 @@ you can do so at any time using service parameters.
     -   oidc-client-id=<client>
 
         The value of this parameter may vary for different group
-        configurations in your Windows Active Directory server.
+        configurations in your Windows Active Directory or |LDAP| server.
 
     -   oidc-groups-claim=<groups>
 
@@ -50,7 +50,7 @@ you can do so at any time using service parameters.
     -   oidc-username-claim=<email>
 
         The values of this parameter may vary for different user
-        configurations in your Windows Active Directory server.
+        configurations in your Windows Active Directory or |LDAP| server.
 
 
     The valid combinations of these service parameters are:
@@ -75,7 +75,7 @@ you can do so at any time using service parameters.
         ~(keystone_admin)]$ system service-parameter-apply kubernetes
 
     For more information on |OIDC| Authentication for subclouds, see
-    :ref:`Centralized OIDC Authentication Setup for Distributed Cloud
-    <centralized-oidc-authentication-setup-for-distributed-cloud>`.
+    :ref:`Centralized vs Distributed OIDC Authentication Setup
+    <centralized-vs-distributed-oidc-auth-setup>`.
 
 

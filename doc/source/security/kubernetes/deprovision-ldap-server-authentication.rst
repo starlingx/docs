@@ -1,12 +1,13 @@
 
 .. luo1591184217439
-.. _deprovision-windows-active-directory-authentication:
+.. _deprovision-ldap-server-authentication:
 
-===================================================
-Deprovision Windows Active Directory Authentication
-===================================================
+======================================
+Deprovision LDAP Server Authentication
+======================================
 
-You can remove Windows Active Directory authentication from |prod-long|.
+You can remove Windows Active Directory or |LDAP| authentication from
+|prod-long|.
 
 .. rubric:: |proc|
 
@@ -52,13 +53,20 @@ You can remove Windows Active Directory authentication from |prod-long|.
         ~(keystone_admin)]$ system helm-override-update oidc-auth-apps oidc-client kube-system --reset-values
         ~(keystone_admin)]$ system helm-override-show oidc-auth-apps oidc-client kube-system
 
-#.  Remove secrets that contain certificate data.
+        ~(keystone_admin)]$ system helm-override-update oidc-auth-apps secret-observer kube-system --reset
+        ~(keystone_admin)]$ system helm-override-show oidc-auth-apps secret-observer kube-system
+
+#.  Remove secrets that contain certificate data. Depending on your
+    configuration, some secrets listed below may not exist.
 
     .. code-block:: none
 
+        ~(keystone_admin)]$ kubectl delete secret dex-ca-cert -n kube-system
+        ~(keystone_admin)]$ kubectl delete secret oidc-auth-apps-certificate -n kube-system
+        ~(keystone_admin)]$ kubectl delete secret wad-ca-cert -n kube-system
+        ~(keystone_admin)]$ kubectl delete secret local-ldap-ca-cert -n kube-system
         ~(keystone_admin)]$ kubectl delete secret local-dex.tls -n kube-system
         ~(keystone_admin)]$ kubectl delete secret dex-client-secret -n kube-system
-        ~(keystone_admin)]$ kubectl delete secret wadcert -n kube-system
 
 #.  Remove any |RBAC| RoleBindings added for |OIDC| users and/or groups.
 

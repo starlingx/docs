@@ -21,8 +21,8 @@ refresh-token using the **oidc-auth-apps** |OIDC| client web interface.
     ``https://<oam-floating-ip-address>:30555``
 
 #.  If the |prod| **oidc-auth-apps** has been configured for multiple
-    '**ldap**' connectors, select the Windows Active Directory server for
-    authentication.
+    '**ldap**' connectors, select the Windows Active Directory or the |LDAP|
+    server for authentication.
 
 #.  Enter your Username and Password.
 

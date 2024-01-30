@@ -64,18 +64,18 @@ SSH User Authentication Using Windows Active Directory
    sssd-support-5fb6c4b0320b
 
 
-**********************************************************
-K8S API User Authentication Using Windows Active Directory
-**********************************************************
+*********************************************
+K8S API User Authentication Using LDAP Server
+*********************************************
 
 .. toctree::
    :maxdepth: 1
 
-   overview-of-windows-active-directory
+   overview-of-ldap-servers
+   centralized-vs-distributed-oidc-auth-setup
    configure-kubernetes-for-oidc-token-validation-while-bootstrapping-the-system
    configure-kubernetes-for-oidc-token-validation-after-bootstrapping-the-system
    configure-oidc-auth-applications
-   centralized-oidc-authentication-setup-for-distributed-cloud
    configure-users-groups-and-authorization
    configure-kubectl-with-a-context-for-the-user
 
@@ -88,13 +88,13 @@ Obtain the Authentication Token
    obtain-the-authentication-token-using-the-oidc-auth-shell-script
    obtain-the-authentication-token-using-the-browser
 
-Deprovision Windows Active Directory
-************************************
+Deprovision LDAP Server
+***********************
 
 .. toctree::
    :maxdepth: 1
 
-   deprovision-windows-active-directory-authentication
+   deprovision-ldap-server-authentication
 
 ****************
 Firewall Options

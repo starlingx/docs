@@ -7,13 +7,13 @@ Set up OIDC Auth Applications
 =============================
 
 The **oidc-auth-apps** application is a system application that enables the use
-of a remote Windows Active Directory server or a |LDAP| server to authenticate
+of a remote Windows Active Directory server or an |LDAP| server to authenticate
 users of the Kubernetes API.
 
 In this document, the |LDAP| server presented is the one present in the |prod|
-deploy and will be called Local |LDAP| server. This |LDAP| server runs in the
-controllers except for DC environments, where it runs only in the
-SystemController's controllers.
+deploy, called Local |LDAP| server. This |LDAP| server runs in the controllers
+except for DC environments, where it runs only in the SystemController's
+controllers.
 
 The ``oidc-auth-apps`` is packaged in the ISO and uploaded by default.
 

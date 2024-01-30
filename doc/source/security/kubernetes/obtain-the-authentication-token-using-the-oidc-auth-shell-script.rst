@@ -15,8 +15,8 @@ as well as on a remote workstation where you are running **kubectl** and
 **helm** commands.
 
 The **oidc-auth** script retrieves the ID token from Windows Active
-Directory using the |OIDC| client, and **dex**, and updates the Kubernetes
-credential for the user in the **kubectl** config file.
+Directory or |LDAP| server using the |OIDC| client, and **dex**, and updates the
+Kubernetes credential for the user in the **kubectl** config file.
 
 
 .. _obtain-the-authentication-token-using-the-oidc-auth-shell-script-ul-kxm-qnf-ykb:
@@ -83,5 +83,13 @@ credential for the user in the **kubectl** config file.
         If you are running **oidc-auth** within the |prod| containerized remote
         CLI, you must use the ``-p <password>`` option to run the command
         non-interactively.
+
+        When the parameter ``-c <ip>`` is ommitted, the hostname
+        **oamcontroller** is used. This parameter can be ommitted when
+        **oidc-auth** is executed inside a |prod| active controller and the
+        **oidc-auth-apps** is running in this controller.
+
+        When the parameter ``-u <username>`` is ommitted, the Linux username of
+        the current logged in user is used.
 
 

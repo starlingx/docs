@@ -11,8 +11,8 @@ methods.
 
 .. xreflink .. note::
     To use the remote Windows Active Directory server for authentication of
-    local :command:`kubectl` commands, see, |sec-doc|: :ref:`Overview of
-    Windows Active Directory <overview-of-windows-active-directory>`.
+    local :command:`kubectl` commands, see, |sec-doc|: :ref:`Overview of LDAP
+    Servers <overview-of-ldap-servers>`.
 
 .. _remote-cli-access-ul-jt2-lcy-ljb:
 

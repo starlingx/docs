@@ -7,7 +7,7 @@ Configure Users, Groups, and Authorization
 ==========================================
 
 You can create a **user**, and optionally one or more **groups** that the
-**user** is a member of, in your Windows Active Directory server.
+**user** is a member of, in your Windows Active Directory or |LDAP| server.
 
 .. rubric:: |context|
 
