@@ -22,19 +22,30 @@ variables and aliases for the remote |CLI| commands.
     .. code-block:: none
 
         root@myclient:/home/user/remote_cli_wd# source remote_client_platform.sh
+        Please enter your OpenStack Password for project admin as user admin-user:
 
     If you specified repositories that require authentication when configuring
     the container-backed remote |CLIs|, you must perform a :command:`docker
     login` to that repository before using remote |CLIs| for the first time
 
-You must have completed the configuration steps described in :ref:`Configuring
-Container-backed Remote CLIs and Clients
-<kubernetes-user-tutorials-configuring-container-backed-remote-clis-and-clients>`
-before proceeding.
+-   You must complete the configuration steps described in
+    :ref:`Configure Container-backed Remote CLIs
+    <kubernetes-user-tutorials-configuring-container-backed-remote-clis-and-\
+    clients>` before proceeding.
+
+-   You must have the **oidc-auth-apps** |OIDC| Identity Provider
+    (dex) configured on the target |prod| environment to get Kubernetes
+    authentication tokens.
 
 .. rubric:: |proc|
 
--   For Kubernetes :command:`kubectl` |CLI| commands:
+-   To be able to execute :command:`kubectl` |CLI| commands, first it is needed
+    to get a Kubernetes authentication token. Execute the command below to get
+    it. In this example, the user is called "user1", you should change this to
+    your username. The token is stored in the "user-kubeconfig" file. The
+    validity of the token is up to 24 hours. A new token should be generated
+    regularly. The |OAM| IP mentioned below is the IP of the target |prod|
+    environment.
 
     .. note::
         The first usage of a remote |CLI| command will be slow as it requires
@@ -43,7 +54,11 @@ before proceeding.
 
     .. code-block:: none
 
-        Please enter your OpenStack Password for project tenant1 as user user1:
+        root@myclient:/home/user/remote_cli_wd# oidc-auth -c <OAM_IP> -u user1 -p <USER_PASSWORD>
+
+-   For Kubernetes :command:`kubectl` |CLI| commands:
+
+    .. code-block:: none
 
         root@myclient:/home/user/remote_cli_wd# kubectl -n kube-system get pods
         NAME                                       READY   STATUS      RESTARTS   AGE

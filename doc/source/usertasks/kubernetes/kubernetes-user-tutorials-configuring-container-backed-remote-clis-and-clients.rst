@@ -48,9 +48,13 @@ by the remote CLI/client configuration scripts.
     tarball, extract it to any location and change the Windows <PATH> variable
     to include its bin folder from the extracted winpty folder.
 
--   You will need a kubectl config file containing your user account and login
-    credentials from your |prod| administrator.
-
+-   You need from your |prod| administrator: your |WAD| or Local |LDAP| username
+    and password to get a Kubernetes authentication token, your Keystone
+    username and password to log into Horizon, the |OAM| IP and, optionally, the
+    Kubernetes |CA| certificate of the target |prod| environment. If HTTPS has
+    been enabled for the |prod| RESTAPI Endpoints on the target |prod| system,
+    you need the |CA| certificate that signed the |prod| REST APIs Endpoint
+    Certificate.
 
 The following procedure helps you configure the Container-backed remote |CLIs|
 and clients for a non-admin user.
@@ -84,7 +88,8 @@ and clients for a non-admin user.
 
     #.  Select :guilabel:`Openstack RC file`.
 
-        The file ``my-openrc.sh`` downloads.
+        The file ``admin-openrc.sh`` downloads. Copy this file to the location of
+        the extracted tarball.
 
     .. note::
 
@@ -92,17 +97,23 @@ and clients for a non-admin user.
         --> Central Cloud Regions --> RegionOne` and download the **Openstack
         RC file**.
 
-#.  Copy the user-kubeconfig file received from your administrator containing
-    your user account and credentials to the remote workstation.
+#.  If HTTPS has been enabled for the |prod| RESTAPI Endpoints on the target
+    |prod| system, add the following line to the bottom of ``admin-openrc.sh``:
 
-    You can copy the file to any location on the remote workstation. For
-    convenience, this example assumes that it is copied to the location of the
-    extracted tarball.
+    .. code-block:: none
 
-    .. note::
-        Confirm that the user-kubeconfig file has 666 permissions after copying
-        the file to the remote workstation. If necessary, use the following
-        command to change permissions, :command:`chmod 666 user-kubeconfig`.
+        export OS_CACERT=<path_to_ca>
+
+    where ``<path_to_ca>`` is the absolute path of the |CA| certificate that
+    signed the |prod| REST APIs Endpoint Certificate provided by your |prod|
+    administrator.
+
+#.  Create an empty user-kubeconfig file on the remote workstation. The
+    contents will be set later.
+
+    .. code-block:: none
+
+        $ touch user-kubeconfig
 
 #.  On the remote workstation, configure the client access.
 
@@ -116,9 +127,7 @@ and clients for a non-admin user.
         implementing the remote |CLIs|.
 
         See the description of the :command:`configure_client.sh` ``-w``
-        option :ref:`below
-        <kubernetes-user-tutorials-configuring-container-backed-remote-clis-and-clients-w-option>`
-        for more details.
+        option below for more details.
 
         .. code-block:: none
 
@@ -130,7 +139,7 @@ and clients for a non-admin user.
 
             .. code-block:: none
 
-                $ ./configure_client.sh -t platform -r my_openrc.sh -k user-kubeconfig -w $HOME/remote_cli_wd
+                $ ./configure_client.sh -t platform -r admin-openrc.sh -k user-kubeconfig -w $HOME/remote_cli_wd
 
         .. only:: partner
 
@@ -192,7 +201,7 @@ and clients for a non-admin user.
 
             .. parsed-literal::
 
-                $ ./configure_client.sh -t platform -r my-openrc.sh -k user-kubeconfig -w $HOME/remote_cli_wd -p |registry-url|/starlingx/stx-platformclients:|v_starlingx-stx-platformclients|
+                $ ./configure_client.sh -t platform -r admin-openrc.sh -k user-kubeconfig -w $HOME/remote_cli_wd -p |registry-url|/starlingx/stx-platformclients:|v_starlingx-stx-platformclients|
 
             If you specify repositories that require authentication, you must
             perform a :command:`docker login` to that repository before using
@@ -208,6 +217,35 @@ and clients for a non-admin user.
         remote_client_platform.sh RC file. This RC file needs to be sourced
         in the shell to set up required environment variables and aliases
         before any remote |CLI| commands can be run.
+
+#.  Copy the file ``remote_client_platform.sh`` to ``$HOME/remote_cli_wd``
+
+#.  Update the contents in the admin-kubeconfig file using the
+    :command:`kubectl` command from the container. Use the |OAM| IP address
+    and the Kubernetes |CA| certificate (named ``k8s-ca.crt`` in the commands
+    below) got from the |prod| administrator. In the example below, the user is
+    called "user1", you should change this to your username. If the |OAM| IP is
+    IPv6, use the IP enclosed in brackets (example: "[fd00::a14:803]").
+
+    .. code-block:: none
+
+        $ cd $HOME/remote_cli_wd
+        $ source remote_client_platform.sh
+        $ kubectl config set-cluster wrcpcluster --server=https://<OAM_IP>:6443
+        $ kubectl config set clusters.wrcpcluster.certificate-authority-data $(base64 -w0 k8s-ca.crt)
+        $ kubectl config set-context user1@wrcpcluster --cluster=wrcpcluster --user user1
+        $ kubectl config use-context user1@wrcpcluster
+
+    If you don't have the Kubernetes |CA| certificate, execute the following
+    commands instead.
+
+    .. code-block:: none
+
+        $ cd $HOME/remote_cli_wd
+        $ source remote_client_platform.sh
+        $ kubectl config set-cluster wrcpcluster --server=https://<OAM_IP>:6443 --insecure-skip-tls-verify
+        $ kubectl config set-context user1@wrcpcluster --cluster=wrcpcluster --user user1
+        $ kubectl config use-context user1@wrcpcluster
 
 .. rubric:: |postreq|
 

@@ -24,6 +24,13 @@ If using a non-admin user such as one with only role privileges within a
 private namespace, the procedure is the same, however, additional
 configuration is required in order to use :command:`helm`.
 
+.. rubric:: |prereq|
+
+You must configure the **oidc-auth-apps** |OIDC| Identity Provider (dex)
+on the target |prod| environment to get Kubernetes authentication tokens. See
+:ref:`Set up OIDC Auth Applications <configure-oidc-auth-applications>` for more
+information.
+
 .. rubric:: |proc|
 
 .. _security-install-kubectl-and-helm-clients-directly-on-a-host-steps-f54-qqd-tkb:
@@ -39,7 +46,3 @@ configuration is required in order to use :command:`helm`.
 
     :ref:`Using Container-backed Remote CLIs and Clients
     <using-container-backed-remote-clis-and-clients>`
-
-    :ref:`Configure Remote Helm v2 Client
-    <configure-remote-helm-client-for-non-admin-users>`
-

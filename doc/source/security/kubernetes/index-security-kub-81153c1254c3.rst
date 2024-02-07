@@ -17,7 +17,6 @@ System Accounts
 
    types-of-system-accounts
    overview-of-system-accounts
-   kube-service-account
    keystone-accounts
    remote-windows-active-directory-accounts
    starlingx-system-accounts-system-account-password-rules
@@ -77,23 +76,7 @@ K8S API User Authentication Using LDAP Server
    configure-kubernetes-for-oidc-token-validation-after-bootstrapping-the-system
    configure-oidc-auth-applications
    configure-users-groups-and-authorization
-   configure-kubectl-with-a-context-for-the-user
-
-Obtain the Authentication Token
-*******************************
-
-.. toctree::
-   :maxdepth: 1
-
-   obtain-the-authentication-token-using-the-oidc-auth-shell-script
-   obtain-the-authentication-token-using-the-browser
-
-Deprovision LDAP Server
-***********************
-
-.. toctree::
-   :maxdepth: 1
-
+   configure-kubernetes-client-access
    deprovision-ldap-server-authentication
 
 ****************

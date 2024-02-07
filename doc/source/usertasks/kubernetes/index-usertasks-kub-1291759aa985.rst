@@ -27,10 +27,9 @@ Remote CLI access
 
    remote-cli-access
    kubernetes-user-tutorials-configuring-container-backed-remote-clis-and-clients
-   usertask-using-container-backed-remote-clis-and-clients
+   using-container-based-remote-clis-and-clients
    kubernetes-user-tutorials-installing-kubectl-and-helm-clients-directly-on-a-host
    configuring-remote-helm-client
-   using-container-based-remote-clis-and-clients
 
 ----------
 GUI access

@@ -12,8 +12,6 @@ This Chapter describes the system accounts available in a |prod| system.
 
 -   :ref:`Linux User Accounts <overview-of-system-accounts>`
 
--   :ref:`Kubernetes Service Accounts <kube-service-account>`
-
 -   :ref:`Keystone Accounts <keystone-accounts>`
 
 -   :ref:`Remote Windows Active Directory Accounts <remote-windows-active-directory-accounts>`

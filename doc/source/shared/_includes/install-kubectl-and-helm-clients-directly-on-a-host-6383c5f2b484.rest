@@ -1,109 +1,45 @@
 
 .. begin-install-proc
 
-#.  On the controller, if an **admin-user** service account is not already available, create one.
+#.  On the controller, create a rolebinding for the **admin-user** user.
+    Alternatively, to use group rolebinding and user group membership for
+    authorization, see :ref:`Configure Users, Groups, and Authorization
+    <configure-users-groups-and-authorization>` for more information.
 
-    #.  Create the **admin-user** service account in **kube-system**
-        namespace and bind the **cluster-admin** ClusterRoleBinding to this user.
+    .. code-block:: none
 
-        .. code-block:: none
+        % MYUSER="admin-user"
+        % cat <<EOF > admin-user-rolebinding.yaml
+        kind: ClusterRoleBinding
+        apiVersion: rbac.authorization.k8s.io/v1
+        metadata:
+         name: ${MYUSER}-rolebinding
+        roleRef:
+         apiGroup: rbac.authorization.k8s.io
+         kind: ClusterRole
+         name: cluster-admin
+        subjects:
+        - apiGroup: rbac.authorization.k8s.io
+          kind: User
+          name: ${MYUSER}
+        EOF
+        % kubectl apply -f admin-user-rolebinding.yaml
 
-            % cat <<EOF > admin-login.yaml
-            apiVersion: v1
-            kind: ServiceAccount
-            metadata:
-              name: kubernetes-admin
-              namespace: kube-system
-            ---
-            apiVersion: v1
-            kind: Secret
-            type: kubernetes.io/service-account-token
-            metadata:
-              name: kubernetes-admin-sa-token
-              namespace: kube-system
-              annotations:
-                kubernetes.io/service-account.name: kubernetes-admin
-            ---
-            apiVersion: rbac.authorization.k8s.io/v1
-            kind: ClusterRoleBinding
-            metadata:
-              name: kubernetes-admin
-            roleRef:
-              apiGroup: rbac.authorization.k8s.io
-              kind: ClusterRole
-              name: cluster-admin
-            subjects:
-            - kind: ServiceAccount
-              name: kubernetes-admin
-              namespace: kube-system
-            EOF
-            % kubectl apply -f admin-login.yaml
+#.  On the remote workstation, install the :command:`kubectl` client, set up the
+    Kubernetes configuration and get a token. Follow the steps of section
+    `Kubernetes Remote Client Access using the Host Directly` at :ref:`Configure
+    Kubernetes Client Access <configure-kubernetes-client-access>`, then test
+    the :command:`kubectl` access with the command below.
 
-    #.  Retrieve the secret token.
+    .. code-block:: none
 
-        .. code-block:: none
-
-            ~(keystone_admin)]$ TOKEN_DATA=$(kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | grep kubernetes-admin | awk '{print $1}') | grep "token:" | awk '{print $2}')
-
-
-#.  On a remote workstation, install the :command:`kubectl` client. Go to the
-    following link: `https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/
-    <https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/>`__.
-
-    #.  Install the :command:`kubectl` client CLI (for example, an Ubuntu host).
-
-        .. code-block:: none
-
-            % sudo apt-get update
-            % sudo apt-get install -y apt-transport-https
-            % curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | \
-            sudo apt-key add
-            % echo "deb https://apt.kubernetes.io/ kubernetes-xenial main" | \
-            sudo tee -a /etc/apt/sources.list.d/kubernetes.list
-            % sudo apt-get update
-            % sudo apt-get install -y kubectl
-
-    #.  Set up the local configuration and context.
-
-        .. note::
-            In order for your remote host to trust the certificate used by
-            the |prod-long| K8S API, you must ensure that the
-            ``k8s_root_ca_cert`` specified at install time is a trusted
-            |CA| certificate by your host. Follow the instructions for adding
-            a trusted |CA| certificate for the operating system distribution
-            of your particular host.
-
-            If you did not specify a ``k8s_root_ca_cert`` at install
-            time, then specify ``--insecure-skip-tls-verify``, as shown below.
-
-        The following example configures the default ~/.kube/config. See the
-        following reference:
-        `https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/
-        <https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/>`__.
-        You need to obtain a floating |OAM| IP.
-
-        .. code-block:: none
-
-            % kubectl config set-cluster mycluster --server=https://${OAM_IP}:6443 \
-            --insecure-skip-tls-verify
-            % kubectl config set-credentials kubernetes-admin@mycluster --token=$TOKEN_DATA
-            % kubectl config set-context kubernetes-admin@mycluster --cluster=mycluster \
-            --user kubernetes-admin@mycluster --namespace=default
-            % kubectl config use-context kubernetes-admin@mycluster
-
-        ``$TOKEN_DATA`` is the token retrieved in step 1.
-
-    #.  Test remote :command:`kubectl` access.
-
-        .. code-block:: none
-
-            % kubectl get nodes -o wide
-            NAME           STATUS   ROLES    AGE    VERSION   INTERNAL-IP       EXTERNAL-IP   OS-IMAGE ...
-            controller-0   Ready    master   15h    v1.12.3   192.168.204.3     <none>        CentOS L ...
-            controller-1   Ready    master   129m   v1.12.3   192.168.204.4     <none>        CentOS L ...
-            worker-0       Ready    <none>   99m    v1.12.3   192.168.204.201   <none>        CentOS L ...
-            worker-1       Ready    <none>   99m    v1.12.3   192.168.204.202   <none>        CentOS L ...
-            %
+        % kubectl get nodes -o wide
+        NAME           STATUS   ROLES    AGE    VERSION   INTERNAL-IP       EXTERNAL-IP   OS-IMAGE ...
+        controller-0   Ready    master   15h    v1.12.3   192.168.204.3     <none>        CentOS L ...
+        controller-1   Ready    master   129m   v1.12.3   192.168.204.4     <none>        CentOS L ...
+        worker-0       Ready    <none>   99m    v1.12.3   192.168.204.201   <none>        CentOS L ...
+        worker-1       Ready    <none>   99m    v1.12.3   192.168.204.202   <none>        CentOS L ...
+        %
 
 #.  On the workstation, install the :command:`helm` client on an Ubuntu
     host by taking the following actions on the remote Ubuntu system.

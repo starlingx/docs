@@ -14,6 +14,11 @@ variables and aliases for the remote |CLI| commands.
 
 .. _using-container-backed-remote-clis-and-clients-ul-vcd-4rf-14b:
 
+-   You must have configured the **oidc-auth-apps** |OIDC| Identity Provider
+    (dex) on the target |prod| environment to get Kubernetes authentication
+    tokens. See :ref:`Set up OIDC Auth Applications
+    <configure-oidc-auth-applications>` for more information.
+
 -   Consider adding the following command to your .login or shell rc file, such
     that your shells will automatically be initialized with the environment
     variables and aliases for the remote |CLI| commands.
@@ -23,8 +28,9 @@ variables and aliases for the remote |CLI| commands.
     .. code-block:: none
 
         root@myclient:/home/user/remote_cli_wd# source remote_client_platform.sh
+        Please enter your OpenStack Password for project admin as user admin-user:
 
--   You must have completed the configuration steps described in
+-   You must complete the configuration steps described in
     :ref:`Configuring Container-backed Remote CLIs and Clients
     <security-configure-container-backed-remote-clis-and-clients>`
     before proceeding.
@@ -35,13 +41,22 @@ variables and aliases for the remote |CLI| commands.
 
 .. rubric:: |proc|
 
--   For simple StarlingX :command:`system` |CLI| and Kubernetes
-    :command:`kubectl` |CLI| commands:
+-   To be able to execute :command:`kubectl` |CLI| commands, first it is needed
+    to get a Kubernetes authentication token. Execute the command below to get
+    it. The token is stored in the "admin-kubeconfig" file. The validity of the
+    token is up to 24 hours. A new token should be generated regularly. The
+    |OAM| IP mentioned below is the IP of the target |prod| environment.
 
     .. note::
         The first usage of a remote |CLI| command will be slow as it requires
         that the docker image supporting the remote CLIs/clients be pulled from
         the remote registry.
+
+    .. code-block:: none
+
+        root@myclient:/home/user/remote_cli_wd# oidc-auth -c <OAM_IP> -u ${MYUSER} -p <USER_PASSWORD>
+
+-   For :command:`system` |CLI| and Kubernetes :command:`kubectl` |CLI| commands:
 
     .. code-block:: none
 
@@ -167,7 +182,3 @@ variables and aliases for the remote |CLI| commands.
 
     :ref:`Installing Kubectl and Helm Clients Directly on a Host
     <security-install-kubectl-and-helm-clients-directly-on-a-host>`
-
-    :ref:`Configure Remote Helm v2 Client
-    <configure-remote-helm-client-for-non-admin-users>`
-

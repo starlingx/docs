@@ -1429,7 +1429,9 @@ Windows Active Directory
 -   **Limitation**: The refresh token does not work.
 
     **Workaround**: If the token expires, manually replace the ID token. For
-    more information, see, :ref:`Obtain the Authentication Token Using the Browser <obtain-the-authentication-token-using-the-browser>`.
+    more information, see how to retrieve a token using the browser at
+    :ref:`Configure Kubernetes Client Access
+    <configure-kubernetes-client-access>`.
 
 -   **Limitation**: TLS error logs are reported in the **oidc-dex** container
     on subclouds. These logs should not have any system impact.

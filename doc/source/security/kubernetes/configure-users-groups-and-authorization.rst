@@ -23,8 +23,8 @@ permissions.
 Grant Kubernetes permissions through direct role binding
 --------------------------------------------------------
 
-#.  Create the following deployment file and deploy the file with :command:
-    `kubectl apply -f` <filename>.
+#.  Create the following deployment file and deploy the file with
+    :command:`kubectl apply -f` <filename>.
 
     .. code-block:: none
 
@@ -47,8 +47,8 @@ Grant Kubernetes permissions through direct role binding
 Grant Kubernetes permissions through groups
 -------------------------------------------
 
-#.  Create the following deployment file and deploy the file with :command:
-    `kubectl apply -f` <filename>.
+#.  Create the following deployment file and deploy the file with
+    :command:`kubectl apply -f` <filename>.
 
     .. code-block:: none
 

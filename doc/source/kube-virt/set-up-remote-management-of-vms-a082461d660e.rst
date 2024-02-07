@@ -12,6 +12,13 @@ graphical console of a VM can only be accessed remotely from a workstation with
 X Windows (e.g. graphical ubuntu desktop), kubectl, ``virtctl`` and
 ``virt-viewer`` installed.
 
+.. rubric:: |prereq|
+
+To configure kubectl and helm, you must have configured the **oidc-auth-apps**
+|OIDC| Identity Provider (dex) on the target |prod| environment to get
+Kubernetes authentication tokens. See :ref:`Set up OIDC Auth Applications
+<configure-oidc-auth-applications>` for more information.
+
 .. rubric:: |proc|
 
 Configure kubectl and helm

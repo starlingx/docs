@@ -251,9 +251,7 @@ with read/write type access to a single private namespace
             .. xbooklink
 
             The tiller account of the user's namespace **must** be named
-            'tiller'. See |sysconf-doc|: :ref:`Configure Remote Helm Client
-            for Non-Admin Users
-            <configure-remote-helm-client-for-non-admin-users>`.
+            'tiller'.
 
         .. code-block:: none
 

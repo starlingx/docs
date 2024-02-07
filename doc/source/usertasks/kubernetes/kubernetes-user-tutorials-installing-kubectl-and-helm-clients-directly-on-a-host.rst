@@ -24,73 +24,35 @@ order to use :command:`helm`.
 
 .. rubric:: |prereq|
 
-You will need the following information from your |prod| administrator:
+You need from your |prod| administrator: a |WAD| or Local |LDAP| username and
+password to get the Kubernetes authentication token, the |OAM| IP and,
+optionally, the Kubernetes |CA| certificate of the target |prod| environment.
 
-
-.. _kubernetes-user-tutorials-installing-kubectl-and-helm-clients-directly-on-a-host-ul-nlr-1pq-nlb:
-
--   the floating |OAM| IP address of the |prod|
-
--   login credential information; in this example, it is the "TOKEN" for a
-    local Kubernetes ServiceAccount.
+You must have the **oidc-auth-apps** |OIDC| Identity Provider (dex) configured
+on the target |prod| environment to get Kubernetes authentication tokens.
 
 .. xreflink For a Windows Active Directory user, see,
     |sec-doc|: :ref:`Overview of LDAP Servers <overview-of-ldap-servers>`.
-
--   your kubernetes namespace
 
 .. rubric:: |proc|
 
 .. _kubernetes-user-tutorials-installing-kubectl-and-helm-clients-directly-on-a-host-steps-f54-qqd-tkb:
 
-#.  On the workstation, install the :command:`kubectl` client on an Ubuntu
-    host by performing the following actions on the remote Ubuntu system.
+#.  On the workstation, install the :command:`kubectl` client, set up the
+    Kubernetes configuration and get a token. Follow the steps of section
+    `Kubernetes Remote Client Access using the Host Directly` at :ref:`Configure
+    Kubernetes Client Access <configure-kubernetes-client-access>`, then test
+    the :command:`kubectl` access with the command below.
 
-    #.  Install the :command:`kubectl` client CLI.
+    .. code-block:: none
 
-        .. code-block:: none
-
-            % sudo apt-get update
-            % sudo apt-get install -y apt-transport-https
-            % curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add
-            % echo "deb https://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee -a /etc/apt/sources.list.d/kubernetes.list
-            % sudo apt-get update
-            % sudo apt-get install -y kubectl
-
-	.. _security-install-kubectl-and-helm-clients-directly-on-a-host-local-configuration-context:
-
-    #.  Set up the local configuration and context.
-
-        .. note::
-            In order for your remote host to trust the certificate used by the
-            |prod-long| K8s API, you must ensure that the
-            **k8s_root_ca_cert** provided by your |prod| administrator is a
-            trusted CA certificate by your host. Follow the instructions for
-            adding a trusted CA certificate for the operating system
-            distribution of your particular host.
-
-            If your administrator does not provide a **k8s_root_ca_cert**
-            at the time of installation, then specify
-            –insecure-skip-tls-verify, as shown below.
-
-        .. code-block:: none
-
-            % kubectl config set-cluster mycluster --server=https://<$CLUSTEROAMIP>:6443 --insecure-skip-tls-verify
-            % kubectl config set-credentials dave-user@mycluster --token=$MYTOKEN
-            % kubectl config set-context dave-user@mycluster --cluster=mycluster --user admin-user admin-user@mycluster --namespace=$MYNAMESPACE
-            % kubectl config use-context dave-user@mycluster
-
-    #.  Test remote :command:`kubectl` access.
-
-        .. code-block:: none
-
-            % kubectl get pods -o wide
-            NAME            READY STATUS RE-    AGE IP           NODE      NOMINA- READINESS
-                                         STARTS                           TED NODE GATES
-            nodeinfo-648f.. 1/1  Running   0    62d 172.16.38.83  worker-4 <none> <none>
-            nodeinfo-648f.. 1/1  Running   0    62d 172.16.97.207 worker-3 <none> <none>
-            nodeinfo-648f.. 1/1  Running   0    62d 172.16.203.14 worker-5 <none> <none>
-            tiller-deploy.. 1/1  Running   0    27d 172.16.97.219 worker-3 <none> <none>
+        % kubectl get pods -o wide
+        NAME            READY STATUS RE-    AGE IP           NODE      NOMINA- READINESS
+                                        STARTS                           TED NODE GATES
+        nodeinfo-648f.. 1/1  Running   0    62d 172.16.38.83  worker-4 <none> <none>
+        nodeinfo-648f.. 1/1  Running   0    62d 172.16.97.207 worker-3 <none> <none>
+        nodeinfo-648f.. 1/1  Running   0    62d 172.16.203.14 worker-5 <none> <none>
+        tiller-deploy.. 1/1  Running   0    27d 172.16.97.219 worker-3 <none> <none>
 
 #.  On the workstation, install the :command:`helm` client on an Ubuntu host
     by performing the following actions on the remote Ubuntu system.

@@ -139,8 +139,8 @@ You can now use the private Tiller server remotely or locally by specifying the
     :ref:`Configuring Container-backed Remote CLIs
     <kubernetes-user-tutorials-configuring-container-backed-remote-clis-and-clients>`
 
-    :ref:`Using Container-backed Remote CLIs
-    <usertask-using-container-backed-remote-clis-and-clients>`
+    :ref:`Use Container-backed Remote CLIs and Clients
+    <using-container-based-remote-clis-and-clients>`
 
     :ref:`Installing Kubectl and Helm Clients Directly on a Host
     <kubernetes-user-tutorials-installing-kubectl-and-helm-clients-directly-on-a-host>`

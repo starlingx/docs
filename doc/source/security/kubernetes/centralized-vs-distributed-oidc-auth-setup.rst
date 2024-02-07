@@ -111,18 +111,4 @@ For more information on configuring Users, Groups, Authorization, and
 
 -   :ref:`Configure Users, Groups, and Authorization <configure-users-groups-and-authorization>`
 
--   :ref:`Configure Kubectl with a Context for the User <configure-kubectl-with-a-context-for-the-user>`
-
-
-For more information on Obtaining the Authentication Token, see:
-
-
-.. _centralized-vs-distributed-oidc-auth-setup-ul-wf3-jnl-vlb:
-
--   :ref:`Obtain the Authentication Token Using the oidc-auth Shell Script
-    <obtain-the-authentication-token-using-the-oidc-auth-shell-script>`
-
--   :ref:`Obtain the Authentication Token Using the Browser
-    <obtain-the-authentication-token-using-the-browser>`
-
-
+-   :ref:`Configure Kubernetes Client Access <configure-kubernetes-client-access>`
