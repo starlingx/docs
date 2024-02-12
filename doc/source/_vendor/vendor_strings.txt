@@ -99,3 +99,7 @@
    because target lable differs here/partner contexts.
 
 .. |_link-inst-book| replace:: :ref:`Installation guide <index-install-e083ca818006>`
+
+
+.. Placeholders for container versions
+.. include:: /_vendor/container-subs-stx.txt
