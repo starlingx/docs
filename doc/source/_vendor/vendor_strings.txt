@@ -113,3 +113,8 @@
 .. |deb-install-step-change| replace:: \
 .. |deb-dup-std-na| replace:: Duplex, and standard configurations are not available.
 .. |deb-update-iso| replace:: \
+
+
+.. Placeholders for container versions
+
+.. include:: /_vendor/container-subs-stx.txt
