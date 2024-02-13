@@ -209,9 +209,6 @@ and upgrade various systems.
 
 #.  Upgrade Kubernetes networking.
 
-    This step must be completed after the first control plane has been upgraded
-    and before upgrading the second control plane.
-
     .. code-block:: none
 
         ~(keystone_admin)]$ system kube-upgrade-networking
