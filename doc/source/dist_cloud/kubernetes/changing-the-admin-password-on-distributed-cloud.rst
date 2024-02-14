@@ -38,7 +38,7 @@ Ensure that all subclouds are managed and online.
 
             Respond to the prompts to complete the process.
 
-            .. include:: /_includes/quotation-marks-in-keystone-password.rest
+            .. include:: /shared/_includes/quotation-marks-in-keystone-password.rest
 
     #.  Source the script /etc/platform/openrc if you will continue to use the
         environment from the previous |CLI| command.

@@ -126,7 +126,7 @@ Bootstrap system on controller-0
       as shown in the example below. Use the OAM IP SUBNET and IP ADDRESSing
       applicable to your deployment environment.
 
-      .. include:: /_includes/quotation-marks-in-keystone-password.rest
+      .. include:: /shared/_includes/quotation-marks-in-keystone-password.rest
 
       ::
 

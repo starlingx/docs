@@ -32,7 +32,7 @@ This section describes how to change or reset a Keystone user password.
 
     where <user> is the username and <temp_password> is a temporary password.
 
-    .. include:: /_includes/quotation-marks-in-keystone-password.rest
+    .. include:: /shared/_includes/quotation-marks-in-keystone-password.rest
 
 .. only:: partner
 
