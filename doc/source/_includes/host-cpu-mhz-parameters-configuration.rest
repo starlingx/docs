@@ -1,0 +1,3 @@
+.. begin-host-cpu-mhz
+
+.. end-host-cpu-mhz

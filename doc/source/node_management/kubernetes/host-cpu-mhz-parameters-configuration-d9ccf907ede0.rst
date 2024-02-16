@@ -67,3 +67,9 @@ the service parameter ``cpu_max_freq_min_percentage``.
 
 .. figure:: figures/CPUFrequencyDefault.png
    :scale: 100%
+
+.. only:: partner
+
+    .. include:: /_includes/host-cpu-mhz-parameters-configuration.rest
+       :start-after: begin-host-cpu-mhz
+       :end-before: end-host-cpu-mhz
