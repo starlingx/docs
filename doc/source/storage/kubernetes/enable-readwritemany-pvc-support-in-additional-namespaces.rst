@@ -87,6 +87,14 @@ application-specific namespaces to access the **cephfs-provisioner**
         |                    |   userId: ceph-pool-kube-cephfs-data                 |
         |                    |   userSecretName: ceph-pool-kube-cephfs-data         |
         |                    |   volumeNamePrefix: pvc-volumes-                     |
+        |                    | csiConfig:                                           |
+        |                    | - cephFS:                                            |
+        |                    |     subvolumeGroup: csi                              |
+        |                    |   clusterID: 6d273112-f2a6-4aec-8727-76b690274c60    |
+        |                    |   monitors:                                          |
+        |                    |   - 192.168.204.2:6789                               |
+        |                    | provisioner:                                         |
+        |                    |   replicaCount: 1                                    |
         |                    |                                                      |
         | name               | cephfs-provisioner                                   |
         | namespace          | kube-system                                          |
@@ -123,6 +131,12 @@ application-specific namespaces to access the **cephfs-provisioner**
         |                    |   userId: ceph-pool-kube-cephfs-data                 |
         |                    |   userSecretName: ceph-pool-kube-cephfs-data         |
         |                    |   volumeNamePrefix: pvc-volumes-                     |
+        |                    | csiConfig:                                           |
+        |                    | - cephFS: {subvolumeGroup: csi}                      |
+        |                    |   clusterID: !!binary |                              |
+        |                    |     NmQyNzMxMTItZjJhNi00YWVjLTg3MjctNzZiNjkwMjc0YzYw |
+        |                    |   monitors: ['192.168.204.2:6789']                   |
+        |                    | provisioner: {replicaCount: 1}                       |
         |                    |                                                      |
         | user_overrides     | None                                                 |
         +--------------------+------------------------------------------------------+
