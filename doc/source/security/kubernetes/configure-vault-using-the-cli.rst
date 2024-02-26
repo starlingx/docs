@@ -20,7 +20,8 @@ You can configure Vault by logging into a Vault server pod and using Vault CLI.
 
     .. code-block:: none
 
-        $ kubectl exec -n vault sva-vault-manager-0 -- cat /mnt/data/cluster_keys.json | grep -oP --color=never '(?<="root_token":")[^"]*'
+        $ ROOT_TOKEN="$( kubectl get secrets -n vault cluster-key-root \
+          -o jsonpath='{.data.strdata}' | base64 -d )"
 
 #.  Log in to the Vault server container.
 
@@ -34,7 +35,7 @@ You can configure Vault by logging into a Vault server pod and using Vault CLI.
 
         .. code-block:: none
 
-            $ vault login
+            $ vault login -no-print
 
     #.  Enable the Kubernetes Auth method.
 
@@ -46,7 +47,7 @@ You can configure Vault by logging into a Vault server pod and using Vault CLI.
 
         .. code-block:: none
 
-            $ vault write auth/kubernetes/config token_reviewer_jwt="$(cat /var/run/secrets/kubernetes.io/serviceaccount/token)" kubernetes_host="https://$KUBERNETES_PORT_443_TCP_ADDR:443" kubernetes_ca_cert=@/var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+            $ vault write auth/kubernetes/config kubernetes_host="https://$KUBERNETES_PORT_443_TCP_ADDR:443"
 
 
     #.  Verify the Kubernetes Auth method.
@@ -123,7 +124,7 @@ You can configure Vault by logging into a Vault server pod and using Vault CLI.
 
         .. code-block:: none
 
-            $ vault write auth/kubernetes/role/basic-secret-role bound_service_account_names=basic-secret bound_service_account_namespaces=default policies=basic-secret-policy ttl=24h
+            $ vault write auth/kubernetes/role/basic-secret-role bound_service_account_names=basic-secret bound_service_account_namespaces=test policies=basic-secret-policy ttl=24h
 
     #.  Verify the policy.
 
