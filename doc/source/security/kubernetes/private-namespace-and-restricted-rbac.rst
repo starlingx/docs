@@ -183,7 +183,7 @@ with read/write type access to a single private namespace
         .. code-block:: none
 
             % cat <<EOF > rbd-namespaces.yaml
-            classes:
+            storageClasses:
             - additionalNamespaces: [default, kube-public, billing-dept-ns]
               chunk_size: 64
               crush_rule_name: storage_tier_ruleset

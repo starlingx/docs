@@ -153,6 +153,7 @@ RBD Provisioner
    enable-readwriteonce-pvc-support-in-additional-namespaces
    enable-rbd-readwriteonly-additional-storage-classes
    install-additional-rbd-provisioners
+   create-rbd-volume-snapshot-class-0318eed94b92
 
 ****************************
 Ceph File System Provisioner
@@ -165,6 +166,7 @@ Ceph File System Provisioner
    create-readwritemany-persistent-volume-claims
    mount-readwritemany-persistent-volumes-in-containers
    enable-readwritemany-pvc-support-in-additional-namespaces
+   create-cephfs-volume-snapshot-class-92f4ad13d166
 
 ----------------------------
 Storage-Related CLI Commands
