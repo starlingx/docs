@@ -49,7 +49,7 @@ This procedure uses standard Helm mechanisms to install a second
         classdefaults:
           monitors:
         ${MON_LIST}
-        classes:
+        storageClasses:
         - additionalNamespaces:
           - default
           - kube-public

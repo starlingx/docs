@@ -54,7 +54,18 @@ application-specific namespaces to access the |RBD| provisioner's **general stor
         |                    |   monitors:                                          |
         |                    |   - 192.168.204.2:6789                               |
         |                    |   storageClass: general                              |
-        |                    | classes:                                             |
+        |                    | csiConfig:                                           |
+        |                    | - clusterID: 6d273112-f2a6-4aec-8727-76b690274c60    |
+        |                    |   monitors:                                          |
+        |                    |   - 192.168.204.2:6789                               |
+        |                    | provisioner:                                         |
+        |                    |   replicaCount: 1                                    |
+        |                    |   snapshotter:                                       |
+        |                    |     enabled: true                                    |
+        |                    | snapshotClass:                                       |
+        |                    |   clusterID: 6d273112-f2a6-4aec-8727-76b690274c60    |
+        |                    |   provisionerSecret: ceph-pool-kube-rbd              |
+        |                    | storageClasses:                                      |
         |                    | - additionalNamespaces:                              |
         |                    |   - default                                          |
         |                    |   - kube-public                                      |
@@ -69,12 +80,6 @@ application-specific namespaces to access the |RBD| provisioner's **general stor
         |                    |   replication: 1                                     |
         |                    |   userId: ceph-pool-kube-rbd                         |
         |                    |   userSecretName: ceph-pool-kube-rbd                 |
-        |                    | csiConfig:                                           |
-        |                    | - clusterID: 6d273112-f2a6-4aec-8727-76b690274c60    |
-        |                    |   monitors:                                          |
-        |                    |   - 192.168.204.2:6789                               |
-        |                    | provisioner:                                         |
-        |                    |   replicaCount: 1                                    |
         |                    |                                                      |
         | name               | rbd-provisioner                                      |
         | namespace          | kube-system                                          |
@@ -83,7 +88,18 @@ application-specific namespaces to access the |RBD| provisioner's **general stor
         |                    |   adminSecretName: ceph-admin                        |
         |                    |   monitors: ['192.168.204.2:6789']                   |
         |                    |   storageClass: general                              |
-        |                    | classes:                                             |
+        |                    | csiConfig:                                           |
+        |                    | - clusterID: !!binary |                              |
+        |                    |     NmQyNzMxMTItZjJhNi00YWVjLTg3MjctNzZiNjkwMjc0YzYw |
+        |                    |   monitors: ['192.168.204.2:6789']                   |
+        |                    | provisioner:                                         |
+        |                    |   replicaCount: 1                                    |
+        |                    |   snapshotter: {enabled: true}                       |
+        |                    | snapshotClass:                                       |
+        |                    |   clusterID: !!binary |                              |
+        |                    |     NmQyNzMxMTItZjJhNi00YWVjLTg3MjctNzZiNjkwMjc0YzYw |
+        |                    |   provisionerSecret: ceph-pool-kube-rbd              |
+        |                    | storageClasses:                                      |
         |                    | - additionalNamespaces: [default, kube-public]       |
         |                    |   chunk_size: 64                                     |
         |                    |   clusterID: !!binary |                              |
@@ -97,15 +113,9 @@ application-specific namespaces to access the |RBD| provisioner's **general stor
         |                    |   replication: 1                                     |
         |                    |   userId: ceph-pool-kube-rbd                         |
         |                    |   userSecretName: ceph-pool-kube-rbd                 |
-        |                    | csiConfig:                                           |
-        |                    | - clusterID: !!binary |                              |
-        |                    |     NmQyNzMxMTItZjJhNi00YWVjLTg3MjctNzZiNjkwMjc0YzYw |
-        |                    |   monitors: ['192.168.204.2:6789']                   |
-        |                    | provisioner: {replicaCount: 1}                       |
         |                    |                                                      |
         | user_overrides     | None                                                 |
         +--------------------+------------------------------------------------------+
-
 
 #.  Create an overrides yaml file defining the new namespaces. In this example
     we will create the file ``/home/sysadmin/update-namespaces.yaml`` with the
@@ -114,7 +124,7 @@ application-specific namespaces to access the |RBD| provisioner's **general stor
     .. code-block:: none
 
 		~(keystone_admin)]$ cat <<EOF > ~/update-namespaces.yaml
-        classes:
+        storageClasses:
 		- additionalNamespaces: [default, kube-public, new-app, new-app2, new-app3]
 		  chunk_size: 64
 		  crush_rule_name: storage_tier_ruleset
@@ -135,7 +145,7 @@ application-specific namespaces to access the |RBD| provisioner's **general stor
         +----------------+-----------------------------------------+
         | name           | rbd-provisioner                         |
         | namespace      | kube-system                             |
-        | user_overrides | classes:                                |
+        | user_overrides | storageClasses:                         |
         |                | - additionalNamespaces:                 |
         |                |   - default                             |
         |                |   - kube-public                         |
@@ -168,7 +178,7 @@ application-specific namespaces to access the |RBD| provisioner's **general stor
         | system_overrides   | ...                                    |
         |                    |                                        |
         |                    |                                        |
-        | user_overrides     | classes:                               |
+        | user_overrides     | storageClasses:                        |
         |                    | - additionalNamespaces:                |
         |                    |   - default                            |
         |                    |   - kube-public                        |
