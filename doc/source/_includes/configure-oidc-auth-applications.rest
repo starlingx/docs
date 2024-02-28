@@ -1,13 +1,13 @@
 
 
-.. start-after: configure-oidc-begin
-.. end-before: configure-oidc-end
+.. configure-oidc-begin
+.. configure-oidc-end
 
-.. start-after: configure-oidc-tls1-begin
-.. end-before: configure-oidc-tls1-end
+.. configure-oidc-tls1-begin
+.. configure-oidc-tls1-end
 
-.. start-after: configure-oidc-tls2-begin
-.. end-before: configure-oidc-tls2-end
+.. configure-oidc-tls2-begin
+.. configure-oidc-tls2-end
 
-.. start-after: configure-oidc-tls3-begin
-.. end-before: configure-oidc-tls3-end
+.. configure-oidc-tls3-begin
+.. configure-oidc-tls3-end
