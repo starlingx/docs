@@ -187,6 +187,7 @@
 .. |TPM| replace:: :abbr:`TPM (Trusted Platform Module)`
 .. |TPMs| replace:: :abbr:`TPMs (Trusted Platform Modules)`
 .. |UDP| replace:: :abbr:`UDP (User Datagram Protocol)`
+.. |UDS| replace:: :abbr:`UDS (Unix Domain Socket)`
 .. |UEFI| replace:: :abbr:`UEFI (Unified Extensible Firmware Interface)`
 .. |UFT| replace:: :abbr:`UFT (Unified Flow Tool)`
 .. |UUID| replace:: :abbr:`UUID (Universally Unique Identifier)`
