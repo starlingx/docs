@@ -123,8 +123,8 @@ Configure OIDC Auth Applications
          .. only:: partner
 
              .. include:: /_includes/configure-oidc-auth-applications.rest
-                 :start-after: configure-oidc-begin
-                 :end-before: configure-oidc-end
+                :start-after: configure-oidc-begin
+                :end-before: configure-oidc-end
 
          .. only:: starlingx
 
@@ -149,8 +149,8 @@ Configure OIDC Auth Applications
          .. only:: partner
 
              .. include:: /_includes/configure-oidc-auth-applications.rest
-                 :start-after: configure-oidc-tls1-begin
-                 :end-before: configure-oidc-tls1-end
+                :start-after: configure-oidc-tls1-begin
+                :end-before: configure-oidc-tls1-end
 
       #. Create a secret with the certificate of the |CA| that signed the
          certificate of the Identity Providers (IdPs) that you will be using.
@@ -178,8 +178,8 @@ Configure OIDC Auth Applications
          .. only:: partner
 
              .. include:: /_includes/configure-oidc-auth-applications.rest
-                 :start-after: configure-oidc-tls2-begin
-                 :end-before: configure-oidc-tls2-end
+                :start-after: configure-oidc-tls2-begin
+                :end-before: configure-oidc-tls2-end
 
          .. code-block:: none
 
