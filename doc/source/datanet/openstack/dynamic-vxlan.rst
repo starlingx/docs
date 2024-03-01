@@ -1,4 +1,6 @@
 
+.. include:: /_stx-related-links/dynamic-vxlan.rln
+
 .. rcy1511538457696
 .. _dynamic-vxlan:
 

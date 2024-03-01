@@ -1,4 +1,6 @@
 
+.. include:: /_stx-related-links/the-pxe-boot-network.rln
+
 .. xms1466026140926
 .. _the-pxe-boot-network:
 

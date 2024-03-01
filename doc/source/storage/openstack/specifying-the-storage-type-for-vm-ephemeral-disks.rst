@@ -1,4 +1,6 @@
 
+.. include:: /_stx-related-links/specifying-the-storage-type-for-vm-ephemeral-disks.rln
+
 .. zjx1464641246986
 .. _specifying-the-storage-type-for-vm-ephemeral-disks:
 

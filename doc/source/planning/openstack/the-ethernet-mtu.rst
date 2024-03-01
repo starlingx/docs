@@ -1,3 +1,4 @@
+.. include:: /_stx-related-links/the-ethernet-mtu.rln
 
 .. jow1404333732592
 .. _os-planning-the-ethernet-mtu:

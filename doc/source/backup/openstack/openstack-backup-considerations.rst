@@ -1,4 +1,6 @@
 
+.. include:: /_stx-related-links/openstack-backup-considerations.rln
+
 .. tye1591106946243
 .. _openstack-backup-considerations:
 

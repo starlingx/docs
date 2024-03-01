@@ -1,3 +1,4 @@
+.. include:: /_stx-related-links/hardware-requirements.rln
 
 .. fnr1551900935447
 .. _hardware-requirements:

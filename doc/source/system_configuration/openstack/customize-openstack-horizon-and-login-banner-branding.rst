@@ -1,3 +1,4 @@
+.. include:: /_stx-related-links/customize-openstack-horizon-and-login-banner-branding.rln
 
 .. ugk1563906611679
 .. _customize-openstack-horizon-and-login-banner-branding:
