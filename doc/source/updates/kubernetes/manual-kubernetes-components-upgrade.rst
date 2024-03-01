@@ -160,9 +160,9 @@ and upgrade various systems.
         +--------------+--------------------------------------+
         | from_version | v1.21.8                              |
         | to_version   | v1.22.5                              |
-        | state        | upgrade-started                      |                            
+        | state        | upgrade-started                      |
         +--------------+--------------------------------------+
-        
+
 
     The upgrade process checks the *applied*/*available* updates, the upgrade
     path, the health of the system, the installed applications compatibility and
@@ -226,6 +226,25 @@ and upgrade various systems.
     The state *upgraded-networking* will be entered when the networking
     upgrade has completed.
 
+#.  Upgrade the storage.
+
+    .. code-block:: none
+
+        ~(keystone_admin)]$ system kube-upgrade-storage
+        +--------------+--------------------------------------+
+        | Property     | Value                                |
+        +--------------+--------------------------------------+
+        | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
+        | from_version | v1.27.5                              |
+        | to_version   | v1.28.4                              |
+        | state        | upgrading-storage                    |
+        | created_at   | 2024-02-13T18:44:46.854319+00:00     |
+        | updated_at   | 2024-02-13T18:51:29.486448+00:00     |
+        +--------------+--------------------------------------+
+
+    The state ``upgraded-storage`` will be entered when the storage upgrade has
+    completed.
+
 #.  Upgrade the control plane on the first controller.
 
     .. code-block:: none
@@ -242,7 +261,7 @@ and upgrade various systems.
         | status                | upgrading-control-plane |
         | target_version        | v1.22.5                 |
         +-----------------------+-------------------------+
-        
+
     You can upgrade either controller first.
 
     The state *upgraded-first-master* will be entered when the first control
