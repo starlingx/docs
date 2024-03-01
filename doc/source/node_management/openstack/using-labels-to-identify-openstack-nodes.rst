@@ -1,4 +1,6 @@
 
+.. include:: /_stx-related-links/using-labels-to-identify-openstack-nodes.rln
+
 .. rho1557409702625
 .. _using-labels-to-identify-openstack-nodes:
 

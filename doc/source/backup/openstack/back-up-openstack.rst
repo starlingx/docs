@@ -1,4 +1,6 @@
 
+.. include:: /_stx-related-links/back-up-openstack.rln
+
 .. mdt1596804427371
 .. _back-up-openstack:
 

@@ -1,3 +1,4 @@
+.. include:: /_stx-related-links/storage-configuration-storage-on-hosts.rln
 
 .. bfh1466190844731
 .. _storage-configuration-storage-by-host-type:

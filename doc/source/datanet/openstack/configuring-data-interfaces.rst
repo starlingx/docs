@@ -1,4 +1,6 @@
 
+.. include:: /_stx-related-links/configuring-data-interfaces.rln
+
 .. lgk1559832444795
 .. _configuring-data-interfaces:
 

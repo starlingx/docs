@@ -1,3 +1,4 @@
+.. include:: /_stx-related-links/project-networks.rln
 
 .. jow1404333739174
 .. _project-networks:

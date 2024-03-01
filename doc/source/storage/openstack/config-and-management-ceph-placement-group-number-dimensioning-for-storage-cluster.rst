@@ -1,3 +1,4 @@
+.. include:: /_stx-related-links/config-and-management-ceph-placement-group-number-dimensioning-for-storage-cluster.rln
 
 .. cic1603143369680
 .. _config-and-management-ceph-placement-group-number-dimensioning-for-storage-cluster:

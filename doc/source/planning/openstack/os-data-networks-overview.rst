@@ -1,4 +1,6 @@
 
+.. include:: /_stx-related-links/os-data-networks-overview.rln
+
 .. wdq1463583173409
 .. _os-planning-data-networks-overview:
 

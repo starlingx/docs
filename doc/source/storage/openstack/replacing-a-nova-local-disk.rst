@@ -1,3 +1,4 @@
+.. include:: /_stx-related-links/replacing-a-nova-local-disk.rln
 
 .. tjr1539798511628
 .. _replacing-a-nova-local-disk:

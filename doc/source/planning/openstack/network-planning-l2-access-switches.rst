@@ -1,4 +1,6 @@
 
+.. include:: /_stx-related-links/network-planning-l2-access-switches.rln 
+
 .. jow1404333739778
 .. _network-planning-l2-access-switches:
 

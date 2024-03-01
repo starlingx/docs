@@ -1,3 +1,4 @@
+.. include:: /_stx-related-links/the-oam-network.rln
 
 .. znn1463582982634
 .. _the-oam-network:

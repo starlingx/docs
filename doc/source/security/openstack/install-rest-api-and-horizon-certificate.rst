@@ -1,3 +1,4 @@
+.. include:: /_stx-related-links/install-rest-api-and-horizon-certificate.rln
 
 .. pmb1590001656644
 .. _install-rest-api-and-horizon-certificate:

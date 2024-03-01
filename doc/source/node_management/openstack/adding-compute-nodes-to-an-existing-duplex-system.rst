@@ -1,3 +1,4 @@
+.. include:: /_stx-related-links/adding-compute-nodes-to-an-existing-duplex-system.rln
 
 .. sjf1596039104044
 .. _adding-compute-nodes-to-an-existing-duplex-system:

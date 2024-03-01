@@ -1,3 +1,4 @@
+.. include:: /_stx-related-links/installation-and-resource-planning-verified-commercial-hardware.rln
 
 .. ikn1516739312384
 .. _installation-and-resource-planning-verified-commercial-hardware:
