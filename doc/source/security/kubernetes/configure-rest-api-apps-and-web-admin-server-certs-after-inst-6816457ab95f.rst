@@ -1,7 +1,7 @@
 .. _configure-rest-api-applications-and-web-administration-server-certificates-after-installation-6816457ab95f:
 
 =========================================================================
-Configure REST API Applications and Web Administration Server certificate
+Configure REST API Applications and Web Administration Server Certificate
 =========================================================================
 
 .. rubric:: |context|
@@ -57,7 +57,7 @@ Update the following fields:
 
    .. code-block::
 
-      ~(keystone_admin)]$ cat <<EOF > restapi-certificate.yaml
+      ~(keystone_admin)]$ cat <EOF > restapi-certificate.yaml
       ---
       apiVersion: cert-manager.io/v1
       kind: Certificate
