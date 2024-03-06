@@ -22,35 +22,29 @@ The global banner
 
    the-global-alarm-banner
 
-*********************
-Viewing active alarms
-*********************
+*************
+Active alarms
+*************
 
 .. toctree::
    :maxdepth: 1
 
    viewing-active-alarms-using-horizon
+   export-active-alarms-csv-report-using-horizon-dd1477a8d13e
    viewing-active-alarms-using-the-cli
    viewing-alarm-details-using-the-cli
+   deleting-an-alarm-using-the-cli
 
-*********************
-Viewing the event log
-*********************
+*********
+Event log
+*********
 
 .. toctree::
    :maxdepth: 1
 
    viewing-the-event-log-using-horizon
+   export-event-log-csv-report-using-horizon-1c58a29d7fb6
    viewing-the-event-log-using-the-cli
-
-*****************
-Deleting an alarm
-*****************
-
-.. toctree::
-   :maxdepth: 1
-
-   deleting-an-alarm-using-the-cli
 
 *****************
 Event suppression
@@ -61,6 +55,7 @@ Event suppression
 
    events-suppression-overview
    suppressing-and-unsuppressing-events
+   export-event-suppression-csv-report-f314a54f66b9
    viewing-suppressed-alarms-using-the-cli
    suppressing-an-alarm-using-the-cli
    unsuppressing-an-alarm-using-the-cli
