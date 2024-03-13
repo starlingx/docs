@@ -1,4 +1,6 @@
 
+.. include:: /_stx-related-links/data-network-management-data-networks.rln
+
 .. jjl1559817878161
 .. _data-network-management-data-networks:
 

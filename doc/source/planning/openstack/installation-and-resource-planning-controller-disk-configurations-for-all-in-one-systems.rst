@@ -1,4 +1,6 @@
 
+.. include:: /_stx-related-links/installation-and-resource-planning-controller-disk-configurations-for-all-in-one-systems.rln
+
 .. gkz1516633358554
 .. _installation-and-resource-planning-controller-disk-configurations-for-all-in-one-systems:
 

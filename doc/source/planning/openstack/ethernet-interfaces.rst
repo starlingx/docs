@@ -1,4 +1,6 @@
 
+.. include:: /_stx-related-links/ethernet-interfaces.rln
+
 .. jow1404333731990
 .. _ethernet-interfaces:
 

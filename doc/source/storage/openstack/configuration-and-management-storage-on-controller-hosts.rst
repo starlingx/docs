@@ -1,3 +1,4 @@
+.. include:: /_stx-related-links/configuration-and-management-storage-on-controller-hosts.rln
 
 .. mkh1590590274215
 .. _configuration-and-management-storage-on-controller-hosts:

@@ -1,3 +1,5 @@
+.. include:: /_stx-related-links/access.rln
+
 ==========================
 Access StarlingX OpenStack
 ==========================

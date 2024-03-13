@@ -1,4 +1,6 @@
 
+.. include:: /_stx-related-links/static-vxlan.rln
+
 .. drb1511538596277
 .. _static-vxlan:
 

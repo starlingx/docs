@@ -1,4 +1,6 @@
 
+.. include:: /_stx-related-links/network-planning-the-internal-management-network.rln
+
 .. wib1463582694200
 .. _network-planning-the-internal-management-network:
 

@@ -1,4 +1,6 @@
 
+.. include:: /_stx-related-links/storage-configuration-and-management-storage-on-storage-hosts.rln
+
 .. tfu1590592352767
 .. _storage-configuration-and-management-storage-on-storage-hosts:
 

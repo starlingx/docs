@@ -1,4 +1,6 @@
 
+.. include:: /_stx-related-links/network-planning-shared-vlan-or-multi-netted-ethernet-interfaces.rln
+
 .. jow1423173019489
 .. _network-planning-shared-vlan-or-multi-netted-ethernet-interfaces:
 

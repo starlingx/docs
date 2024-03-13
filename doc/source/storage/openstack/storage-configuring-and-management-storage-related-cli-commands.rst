@@ -1,4 +1,6 @@
 
+.. include:: /_stx-related-links/storage-configuring-and-management-storage-related-cli-commands.rln
+
 .. jem1464901298578
 .. _storage-configuring-and-management-storage-related-cli-commands:
 
