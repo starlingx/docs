@@ -166,6 +166,8 @@
 .. |SMT| replace:: :abbr:`SMT (Simultaneous Multithreading)`
 .. |SNAT| replace:: :abbr:`SNAT (Source Network Address Translation)`
 .. |SNMP| replace:: :abbr:`SNMP (Simple Network Management Protocol)`
+.. |SPG| replace:: :abbr:`SPG (Subcloud Peer Group)`
+.. |SPGs| replace:: :abbr:`SPGs (Subcloud Peer Groups)`
 .. |SPO| replace:: :abbr:`SPO (Security Profiles Operator)`
 .. |SRIOV| replace:: :abbr:`SR-IOV (Single Root I/O Virtualization)`
 .. |SRIOVs| replace:: :abbr:`SR-IOVs (Single Root I/O Virtualizations)`
