@@ -6,9 +6,9 @@
 
 .. _r8-0-release-notes-6a6ef57f4d99:
 
-==================
-R8.0 Release Notes
-==================
+================================
+Release Notes (upcoming version)
+================================
 
 .. contents::
    :local:
