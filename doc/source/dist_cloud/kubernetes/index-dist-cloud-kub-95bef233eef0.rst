@@ -175,6 +175,16 @@ Upgrade Orchestration for Distributed Cloud SubClouds
     failure-prior-to-the-installation-of-n-plus-1-load-on-a-subcloud
     failure-during-the-installation-or-data-migration-of-n-plus-1-load-on-a-subcloud
 
+--------------------------------------------------
+Distributed Cloud System Controller GEO Redundancy
+--------------------------------------------------
+
+.. toctree::
+    :maxdepth: 1
+
+    overview-of-distributed-cloud-geo-redundancy
+    configure-distributed-cloud-system-controller-geo-redundancy-e3a31d6bf662
+
 --------
 Appendix
 --------

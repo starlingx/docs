@@ -19,6 +19,12 @@ controller using the rehoming playbook.
 
 .. note::
 
+    Manual rehoming is not possible if a subcloud is included in an |SPG|.
+    Use the :command:`dcmanager subcloud-peer-group migrate` command for automatic
+    rehoming. To get more information, see :ref:`configure-distributed-cloud-system-controller-geo-redundancy-e3a31d6bf662`.
+
+.. note::
+
     The system time should be accurately configured on the system controllers
     and the subcloud's controllers before rehoming the subcloud.
 
@@ -27,7 +33,7 @@ controller using the rehoming playbook.
     Do not rehome a subcloud if the RECONCILED status on the system resource or
     any host resource of the subcloud is FALSE. To check the RECONCILED status,
     run the :command:`kubectl -n deployment get system` and :command:`kubectl -n deployment get hosts` commands.
-    
+
 Use the following procedure to enable subcloud rehoming and to update the new
 subcloud configuration (networking parameters, passwords, etc.) to be
 compatible with the new system controller.
