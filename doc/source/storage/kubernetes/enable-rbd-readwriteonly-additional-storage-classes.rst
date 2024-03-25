@@ -61,7 +61,7 @@ utilized by a specific namespace.
     .. code-block:: none
 
         ~(keystone_admin)]$ cat <<EOF > ~/update-storageclass.yaml
-        classes:
+        storageClasses:
         - additionalNamespaces: [default, kube-public, new-app, new-app2, new-app3]
           chunk_size: 64
           crush_rule_name: storage_tier_ruleset
@@ -90,7 +90,7 @@ utilized by a specific namespace.
         +----------------+-----------------------------------------+
         | name           | rbd-provisioner                         |
         | namespace      | kube-system                             |
-        | user_overrides | classes:                                |
+        | user_overrides | storageClasses:                         |
         |                | - additionalNamespaces:                 |
         |                |   - default                             |
         |                |   - kube-public                         |
@@ -133,7 +133,7 @@ utilized by a specific namespace.
         | namespace          |                                                      |
         | system_overrides   | ...                                                  |
         |                    |                                                      |
-        | user_overrides     | classes:                                             |
+        | user_overrides     | storageClasses:                                      |
         |                    | - additionalNamespaces:                              |
         |                    |   - default                                          |
         |                    |   - kube-public                                      |

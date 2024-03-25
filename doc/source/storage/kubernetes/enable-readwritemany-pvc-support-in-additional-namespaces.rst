@@ -56,7 +56,20 @@ application-specific namespaces to access the **cephfs-provisioner**
         |                    |   adminSecretName: ceph-secret-admin                 |
         |                    |   monitors:                                          |
         |                    |   - 192.168.204.2:6789                               |
-        |                    | classes:                                             |
+        |                    | csiConfig:                                           |
+        |                    | - cephFS:                                            |
+        |                    |     subvolumeGroup: csi                              |
+        |                    |   clusterID: 6d273112-f2a6-4aec-8727-76b690274c60    |
+        |                    |   monitors:                                          |
+        |                    |   - 192.168.204.2:6789                               |
+        |                    | provisioner:                                         |
+        |                    |   replicaCount: 1                                    |
+        |                    |   snapshotter:                                       |
+        |                    |     enabled: true                                    |
+        |                    | snapshotClass:                                       |
+        |                    |   clusterID: 6d273112-f2a6-4aec-8727-76b690274c60    |
+        |                    |   provisionerSecret: ceph-pool-kube-cephfs-data      |
+        |                    | storageClasses:                                      |
         |                    | - additionalNamespaces:                              |
         |                    |   - default                                          |
         |                    |   - kube-public                                      |
@@ -74,14 +87,6 @@ application-specific namespaces to access the **cephfs-provisioner**
         |                    |   userId: ceph-pool-kube-cephfs-data                 |
         |                    |   userSecretName: ceph-pool-kube-cephfs-data         |
         |                    |   volumeNamePrefix: pvc-volumes-                     |
-        |                    | csiConfig:                                           |
-        |                    | - cephFS:                                            |
-        |                    |     subvolumeGroup: csi                              |
-        |                    |   clusterID: 6d273112-f2a6-4aec-8727-76b690274c60    |
-        |                    |   monitors:                                          |
-        |                    |   - 192.168.204.2:6789                               |
-        |                    | provisioner:                                         |
-        |                    |   replicaCount: 1                                    |
         |                    |                                                      |
         | name               | cephfs-provisioner                                   |
         | namespace          | kube-system                                          |
@@ -89,7 +94,19 @@ application-specific namespaces to access the **cephfs-provisioner**
         |                    |   adminId: admin                                     |
         |                    |   adminSecretName: ceph-secret-admin                 |
         |                    |   monitors: ['192.168.204.2:6789']                   |
-        |                    | classes:                                             |
+        |                    | csiConfig:                                           |
+        |                    | - cephFS: {subvolumeGroup: csi}                      |
+        |                    |   clusterID: !!binary |                              |
+        |                    |     NmQyNzMxMTItZjJhNi00YWVjLTg3MjctNzZiNjkwMjc0YzYw |
+        |                    |   monitors: ['192.168.204.2:6789']                   |
+        |                    | provisioner:                                         |
+        |                    |   replicaCount: 1                                    |
+        |                    |   snapshotter: {enabled: true}                       |
+        |                    | snapshotClass:                                       |
+        |                    |   clusterID: !!binary |                              |
+        |                    |     NmQyNzMxMTItZjJhNi00YWVjLTg3MjctNzZiNjkwMjc0YzYw |
+        |                    |   provisionerSecret: ceph-pool-kube-cephfs-data      |
+        |                    | storageClasses:                                      |
         |                    | - additionalNamespaces: [default, kube-public]       |
         |                    |   chunk_size: 64                                     |
         |                    |   clusterID: !!binary |                              |
@@ -106,12 +123,6 @@ application-specific namespaces to access the **cephfs-provisioner**
         |                    |   userId: ceph-pool-kube-cephfs-data                 |
         |                    |   userSecretName: ceph-pool-kube-cephfs-data         |
         |                    |   volumeNamePrefix: pvc-volumes-                     |
-        |                    | csiConfig:                                           |
-        |                    | - cephFS: {subvolumeGroup: csi}                      |
-        |                    |   clusterID: !!binary |                              |
-        |                    |     NmQyNzMxMTItZjJhNi00YWVjLTg3MjctNzZiNjkwMjc0YzYw |
-        |                    |   monitors: ['192.168.204.2:6789']                   |
-        |                    | provisioner: {replicaCount: 1}                       |
         |                    |                                                      |
         | user_overrides     | None                                                 |
         +--------------------+------------------------------------------------------+
@@ -124,7 +135,7 @@ application-specific namespaces to access the **cephfs-provisioner**
     .. code-block:: none
 
         ~(keystone_admin)]$ cat <<EOF > ~/update-namespaces.yaml
-        classes:
+        storageClasses:
         - additionalNamespaces: [default, kube-public, new-app, new-app2, new-app3]
           chunk_size: 64
           claim_root: /pvc-volumes
@@ -148,7 +159,7 @@ application-specific namespaces to access the **cephfs-provisioner**
         +----------------+----------------------------------------------+
         | name           | cephfs-provisioner                           |
         | namespace      | kube-system                                  |
-        | user_overrides | classes:                                     |
+        | user_overrides | storageClasses:                              |
         |                | - additionalNamespaces:                      |
         |                |   - default                                  |
         |                |   - kube-public                              |
@@ -177,7 +188,7 @@ application-specific namespaces to access the **cephfs-provisioner**
         +--------------------+---------------------------------------------+
         | Property           | Value                                       |
         +--------------------+---------------------------------------------+
-        | user_overrides     | classes:                                    |
+        | user_overrides     | storageClasses:                             |
         |                    | - additionalNamespaces:                     |
         |                    |   - default                                 |
         |                    |   - kube-public                             |
