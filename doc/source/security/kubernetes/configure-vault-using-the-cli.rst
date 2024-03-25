@@ -99,7 +99,7 @@ You can configure Vault by logging into a Vault server pod and using Vault CLI.
         .. code-block:: none
 
             $ vault policy write basic-secret-policy - <<EOF
-            path "secret/basic-secret/*" {
+            path "secret/data/basic-secret/*" {
               capabilities = ["read"]
             }
             EOF
@@ -200,4 +200,5 @@ You can configure Vault by logging into a Vault server pod and using Vault CLI.
 
    For more information, see, |usertasks-doc|::ref:`Vault Overview
    <kubernetes-user-tutorials-vault-overview>`.
+
 

@@ -46,7 +46,7 @@ pod can access these secrets as files.
 
     .. code-block:: none
 
-        $ curl --cacert /home/sysadmin/vault_ca.pem --header "X-Vault-Token:$ROOT_TOKEN" -H "Content-Type: application/json" --request PUT -d '{"policy":"path \"secret/basic-secret/*\" {capabilities = [\"read\"]}"}' https://sva-vault.vault.svc.cluster.local:8200/v1/sys/policy/basic-secret-policy
+        $ curl --cacert /home/sysadmin/vault_ca.pem --header "X-Vault-Token:$ROOT_TOKEN" -H "Content-Type: application/json" --request PUT -d '{"policy":"path \"secret/data/basic-secret/*\" {capabilities = [\"read\"]}"}' https://sva-vault.vault.svc.cluster.local:8200/v1/sys/policy/basic-secret-policy
 
 #.  Create the role with policy and namespace.
 
@@ -58,13 +58,13 @@ pod can access these secrets as files.
 
     .. code-block:: none
 
-        $ curl --cacert /home/sysadmin/vault_ca.pem --header "X-Vault-Token:$ROOT_TOKEN" -H "Content-Type: application/json" -X POST -d '{"username":"pvtest","password":"Li69nux*"}' https://sva-vault.vault.svc.cluster.local:8200/v1/secret/basic-secret/helloworld
+        $ curl --cacert /home/sysadmin/vault_ca.pem --header "X-Vault-Token:$ROOT_TOKEN" -H "Content-Type: application/json" -X POST -d '{"username":"pvtest","password":"Li69nux*"}' https://sva-vault.vault.svc.cluster.local:8200/v1/secret/data/basic-secret/helloworld
 
 #.  Verify the secret.
 
     .. code-block:: none
 
-        $ curl --cacert /home/sysadmin/vault_ca.pem --header "X-Vault-Token:$ROOT_TOKEN" https://sva-vault.vault.svc.cluster.local:8200/v1/secret/basic-secret/helloworld
+        $ curl --cacert /home/sysadmin/vault_ca.pem --header "X-Vault-Token:$ROOT_TOKEN" https://sva-vault.vault.svc.cluster.local:8200/v1/secret/data/basic-secret/helloworld
 
 .. rubric:: |proc|
 
@@ -103,12 +103,12 @@ pod can access these secrets as files.
               annotations:
                 vault.hashicorp.com/agent-inject: "true"
                 vault.hashicorp.com/tls-skip-verify: "true"
-                vault.hashicorp.com/agent-inject-secret-helloworld: "secret/basic-secret/helloworld"
+                vault.hashicorp.com/agent-inject-secret-helloworld: "secret/data/basic-secret/helloworld"
                 vault.hashicorp.com/agent-inject-template-helloworld: |
-                  {{- with secret "secret/basic-secret/helloworld" -}}
+                  {{- with secret "secret/data/basic-secret/helloworld" -}}
                   {
-                    "username" : "{{ .Data.username }}",
-                    "password" : "{{ .Data.password }}"
+                    "username" : "{{ .Data.data.username }}",
+                    "password" : "{{ .Data.data.password }}"
                   }
                   {{- end }}
                 vault.hashicorp.com/role: "basic-secret-role"
