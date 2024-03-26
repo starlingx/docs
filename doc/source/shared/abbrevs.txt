@@ -119,6 +119,7 @@
 .. |OSDs| replace:: :abbr:`OSDs (Object Storage Daemons)`
 .. |O-RAN| replace:: :abbr:`O-RAN (Open Radio Access Network)`
 .. |PAC| replace:: :abbr:`PAC (Programmable Acceleration Card)`
+.. |PAM| replace:: :abbr:`PAM (Privileged Access Management)`
 .. |PCI| replace:: :abbr:`PCI (Peripheral Component Interconnect)`
 .. |PCIe| replace:: :abbr:`PCIe (Peripheral Component Interconnect extended)`
 .. |PDU| replace:: :abbr:`PDU (Packet Data Unit)`
