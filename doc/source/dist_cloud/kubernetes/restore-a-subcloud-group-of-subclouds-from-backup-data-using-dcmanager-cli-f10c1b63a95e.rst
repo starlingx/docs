@@ -92,6 +92,7 @@ To restore images from a custom backup file on the subcloud using
 ``--restore-values <yaml-file>`` option, the registry_backup_filename parameter
 must be set in ``restore_values`` yaml file.
 
+.. _restoresubcloud:
 
 Restore a single subcloud
 -------------------------
