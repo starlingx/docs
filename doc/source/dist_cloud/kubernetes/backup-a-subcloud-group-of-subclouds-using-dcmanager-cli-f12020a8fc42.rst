@@ -16,6 +16,12 @@ system data backup file has been generated on the subcloud, it will be
 transferred to the system controller and stored at a dedicated central location
 ``/opt/dc-vault/backups/<subcloud-name>/<release-version>``.
 
+.. note::
+
+    Enabling the GEO Redundancy function will affect some of the subcloud
+    backup functions. For more information on GEO Redundancy and its
+    restrictions, see :ref:`configure-distributed-cloud-system-controller-geo-redundancy-e3a31d6bf662`.
+
 Backup data creation requires the subcloud to be online, managed, and in
 healthy state.
 
