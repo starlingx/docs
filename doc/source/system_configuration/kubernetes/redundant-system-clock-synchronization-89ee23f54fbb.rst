@@ -364,11 +364,12 @@ Management Operations
    operations that require the clock source to stay fixed.
 
    .. note::
-       ``phc2sys`` can also be forced to select an interface by configuring it
-       with ``ha_priority=254`` which is preferred if the lock needs to
-       persist between reboots and restarts of the ``phc2sys`` service.
 
-    ``Phc2sys`` can only be locked to a single interface at a time.
+      ``phc2sys`` can also be forced to select an interface by configuring it
+      with ``ha_priority=254`` which is preferred if the lock needs to
+      persist between reboots and restarts of the ``phc2sys`` service.
+
+      ``Phc2sys`` can only be locked to a single interface at a time.
 
 .. code-block:: none
 
