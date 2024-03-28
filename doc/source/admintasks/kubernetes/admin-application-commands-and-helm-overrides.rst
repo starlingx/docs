@@ -33,15 +33,14 @@ commands to manage containerized applications provided as part of |prod|.
 
         ~(keystone_admin)]$ system application-list --nowrap
 
-        +--------------------------+---------+-------------------------------------------+------------------+----------+-----------+
-        | application              | version | manifest name                             | manifest file    | status   | progress  |
-        +--------------------------+---------+-------------------------------------------+------------------+----------+-----------+
-        | cert-manager             | 1.0-34  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
-        | nginx-ingress-controller | 1.1-35  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
-        | oidc-auth-apps           | 1.0-68  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
-        | platform-integ-apps      | 1.0-52  | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | applied  | completed |
-        | rook-ceph-apps           | 1.0-17  | rook-ceph-manifest                        | manifest.yaml    | uploaded | completed |
-        +--------------------------+---------+-------------------------------------------+------------------+----------+-----------+
+        +--------------------------+----------+-------------------------------------------+------------------+----------+-----------+
+        | application              | version  | manifest name                             | manifest file    | status   | progress  |
+        +--------------------------+----------+-------------------------------------------+------------------+----------+-----------+
+        | cert-manager             | 22.12-8  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
+        | nginx-ingress-controller | 22.12-1  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
+        | oidc-auth-apps           | 22.12-6  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
+        | platform-integ-apps      | 22.12-72 | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | applied  | completed |
+        +--------------------------+----------+-------------------------------------------+------------------+----------+-----------+
 
 
 -   Use the following command to show details for |prod|.
