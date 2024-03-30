@@ -152,6 +152,7 @@
 .. |RCAs| replace:: :abbr:`RCAs (Root Certificate Authorities)`
 .. |RPC| replace:: :abbr:`RPC (Remote Procedure Call)`
 .. |RST| replace:: :abbr:`rST (reStructuredText)`
+.. |RVMC| replace:: :abbr:`RVMC (Redfish Virtual Media Controller)`
 .. |SAN| replace:: :abbr:`SAN (Subject Alternative Name)`
 .. |SANs| replace:: :abbr:`SANs (Subject Alternative Names)`
 .. |SAS| replace:: :abbr:`SAS (Serial Attached SCSI)`
