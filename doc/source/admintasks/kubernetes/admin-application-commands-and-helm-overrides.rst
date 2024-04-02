@@ -2,6 +2,8 @@
 .. hby1568295041837
 .. _admin-application-commands-and-helm-overrides:
 
+.. Please confirm if versions are correct in the output files below
+
 =======================================
 Application Commands and Helm Overrides
 =======================================
@@ -33,15 +35,15 @@ commands to manage containerized applications provided as part of |prod|.
 
         ~(keystone_admin)]$ system application-list --nowrap
 
-        +--------------------------+---------+-------------------------------------------+------------------+----------+-----------+
-        | application              | version | manifest name                             | manifest file    | status   | progress  |
-        +--------------------------+---------+-------------------------------------------+------------------+----------+-----------+
-        | cert-manager             | 1.0-34  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
-        | nginx-ingress-controller | 1.1-35  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
-        | oidc-auth-apps           | 1.0-68  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
-        | platform-integ-apps      | 1.0-52  | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | applied  | completed |
-        | rook-ceph-apps           | 1.0-17  | rook-ceph-manifest                        | manifest.yaml    | uploaded | completed |
-        +--------------------------+---------+-------------------------------------------+------------------+----------+-----------+
+        +--------------------------+----------+-------------------------------------------+------------------+----------+-----------+
+        | application              | version  | manifest name                             | manifest file    | status   | progress  |
+        +--------------------------+----------+-------------------------------------------+------------------+----------+-----------+
+        | cert-manager             | 24.03-73 | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
+        | dell-storage             | 24.03-9  | dell-storage-fluxcd-manifests             | fluxcd-manifests | uploaded | completed |
+        | nginx-ingress-controller | 24.03-55 | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
+        | oidc-auth-apps           | 24.03-49 | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
+        | platform-integ-apps      | 24.03-135| platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | uploaded | completed |
+        +--------------------------+----------+-------------------------------------------+------------------+----------+-----------+
 
 
 -   Use the following command to show details for |prod|.
@@ -65,14 +67,14 @@ commands to manage containerized applications provided as part of |prod|.
         | Property      | Value                            |
         +---------------+----------------------------------+
         | active        | True                             |
-        | app_version   | 1.0-34                           |
+        | app_version   | 1.13-1                           |
         | created_at    | 2022-06-21T02:21:24.218835+00:00 |
         | manifest_file | fluxcd-manifests                 |
         | manifest_name | cert-manager-fluxcd-manifests    |
         | name          | cert-manager                     |
         | progress      | completed                        |
         | status        | applied                          |
-        | updated_at    | 2022-06-21T03:13:01.051293+00:00 |
+        | updated_at    | 2024-01-21T03:13:01.051293+00:00 |
         +---------------+----------------------------------+
 
 -   Use the following command to upload application Helm chart\(s) and
