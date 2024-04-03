@@ -77,8 +77,8 @@ would be:
     administratively and operationally up to be advertised by the |SRIOV|
     device plugin.
 
--   If multiple data networks are assigned to an interface, the |VFs|
-    resources will be shared between pools.
+-   It is not possible to have multiple data networks assigned to the same
+    interface since the |VFs| resources cannot be shared between pools.
 
 
 .. rubric:: |proc|
