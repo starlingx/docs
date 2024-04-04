@@ -571,6 +571,12 @@ following |vRAN| |FEC| accelerators:
 
 #.  Verify that the |FEC| configuration is applied.
 
+    .. note::
+
+      When using |FEC| operator, there is no integration between |FEC| operator
+      and system inventory, so the configuration applied by |FEC| operator may
+      not reflect in system inventory.
+
     -   An example of ACC100 status after applying 1 |VF| configuration.
 
         .. code-block:: none
