@@ -162,6 +162,13 @@ See |datanet-doc|: :ref:`Add Data Networks using the CLI
 
         ~(keystone_admin)$ system interface-datanetwork-assign compute-0 sriov1 datanet-a
 
+    .. note::
+
+        It is not possible to have multiple data networks assigned to the same
+        |SRIOV| interface. If you want to use multiple data network, it is
+        possible to create a new |SRIOV| interface on top of another and have
+        different data networks assigned to each of them.
+
 #.  Unlock the host.
 
     .. note::
