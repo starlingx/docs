@@ -87,15 +87,15 @@ CLIs and Clients for an admin user with cluster-admin clusterrole.
                 kind: ClusterRoleBinding
                 apiVersion: rbac.authorization.k8s.io/v1
                 metadata:
-                name: ${MYUSER}-rolebinding
+                  name: ${MYUSER}-rolebinding
                 roleRef:
-                apiGroup: rbac.authorization.k8s.io
-                kind: ClusterRole
-                name: cluster-admin
+                  apiGroup: rbac.authorization.k8s.io
+                  kind: ClusterRole
+                  name: cluster-admin
                 subjects:
                 - apiGroup: rbac.authorization.k8s.io
-                kind: User
-                name: ${MYUSER}
+                  kind: User
+                  name: ${MYUSER}
                 EOF
 
         #.  Apply the rolebinding.
