@@ -267,4 +267,3 @@ governance.
 .. _`StarlingX Technical Steering Committee`: https://docs.starlingx.io/governance/reference/tsc/
 .. _`StarlingX Governance`: https://docs.starlingx.io/governance/
 
-
