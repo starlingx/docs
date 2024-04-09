@@ -5,7 +5,7 @@ Welcome to the StarlingX Documentation
 StarlingX is a fully integrated edge cloud software stack that provides
 everything needed to deploy an edge cloud on one, two, or up to 100 servers.
 
-**The most recent supported release is StarlingX R8.0.**
+**The most recent supported release is StarlingX R9.0.**
 
 * See the :ref:`release-notes`.
 * Download the pre-built ISO (CentOS and Debian) and Docker images for
@@ -152,7 +152,7 @@ KubeVirt
    :maxdepth: 2
 
    kube-virt/index-kubevirt-f1bfd2a21152
-   
+
 
 -----------
 Admin tasks
