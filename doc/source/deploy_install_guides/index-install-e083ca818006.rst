@@ -5,7 +5,7 @@
 Installation Guides
 ===================
 
-Installation and deployment guides for StarlingX are release-specific.
+Installation and deployment guides for |prod| are release-specific.
 Each guide provides instruction on a specific StarlingX configuration
 (e.g. All-in-one Simplex).
 
@@ -15,20 +15,20 @@ Upcoming release
 
 .. look up on this branch
 
-The next release will be R9.0. Use the installation procedures in
+The next release will be R10.0. Use the installation procedures in
 :ref:`index-install-r7-8966076f0e81`.
 
 ---------------
 Current release
 ---------------
 
-R8.0 is the current release of StarlingX.
+R9.0 is the current release of StarlingX.
 
 .. reference explicitely on release branch
 
-Use the `R8.0 Installation Guides
-<https://docs.starlingx.io/r/stx.8.0/deploy_install_guides/release/index-install-r7-8966076f0e81.html>`__
-to install R8.0.
+Use the `R9.0 Installation Guides
+<https://docs.starlingx.io/r/stx.9.0/deploy_install_guides/release/index-install-r7-8966076f0e81.html>`__
+to install R9.0.
 
 
 ------------------
