@@ -24,6 +24,8 @@ Overview
 
 .. include:: /shared/_includes/desc_controller_storage.txt
 
+.. include:: /deploy_install_guides/release/bare_metal/automated-install-note--09dff208a9c6.rst 
+
 .. _installation-prereqs-std:
 
 -----------------------------

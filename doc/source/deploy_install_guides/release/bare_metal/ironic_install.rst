@@ -1,6 +1,6 @@
-================================
-Install Ironic on StarlingX R7.0
-================================
+==============================
+Install Ironic on StarlingX r9
+==============================
 
 .. include:: /_includes/ironic.rest
 
@@ -9,10 +9,10 @@ Install Ironic on StarlingX R7.0
 This section describes the steps to install Ironic on a standard configuration,
 either:
 
-* **StarlingX R7.0 bare metal Standard with Controller Storage** deployment
+* **StarlingX R9.0 bare metal Standard with Controller Storage** deployment
   configuration
 
-* **StarlingX R7.0 bare metal Standard with Dedicated Storage** deployment
+* **StarlingX R9.0 bare metal Standard with Dedicated Storage** deployment
   configuration
 
 .. contents::
@@ -142,7 +142,7 @@ To enable Ironic, update the following Ironic Helm Chart attributes:
       --set network.pxe.neutron_subnet_gateway=10.10.20.1 \
       --set network.pxe.neutron_provider_network=ironic-data
 
-:command:`network.pxe.neutron_subnet_alloc_start` sets the DHCP start IP to
+:command:`network.pxe.neutron_subnet_alloc_start` sets the |DHCP| start IP to
 Neutron for Ironic node provision, and reserves several IPs for the platform.
 
 If the data network name for Ironic is changed, modify

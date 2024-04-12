@@ -28,9 +28,9 @@ For more information about the StarlingX project, refer to the
 Introduction
 ------------
 
-To get started fast with StarlingX, try the
-:ref:`Virtual All-in-one Simplex Installation <virtual-aio-simplex>`, which
-requires a minimum of hardware and configuration.
+To get started fast with StarlingX, try the :ref:`Virtual All-in-one Simplex
+Installation <aio_simplex_install_kubernetes_r7>`, which requires a minimum of
+hardware and configuration.
 
 Learn more about StarlingX:
 

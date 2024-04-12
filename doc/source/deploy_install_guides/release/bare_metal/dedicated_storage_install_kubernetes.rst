@@ -23,6 +23,8 @@ Overview
 
 .. include:: /shared/_includes/desc_dedicated_storage.txt
 
+.. include:: /deploy_install_guides/release/bare_metal/automated-install-note--09dff208a9c6.rst 
+
 -----------------------------
 Minimum hardware requirements
 -----------------------------
