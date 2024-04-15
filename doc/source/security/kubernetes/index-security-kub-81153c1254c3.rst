@@ -162,6 +162,15 @@ Encrypt Kubernetes Secret Data at Rest
    encrypt-kubernetes-secret-data-at-rest
 
 
+****************************************************************************
+Partial Disk (Transparent) Encryption Support via Software Encryption (LUKS)
+****************************************************************************
+
+.. toctree::
+   :maxdepth: 1
+
+   partial-disk-transparent-encryption-support-via-software-enc-27a570f3142c
+
 *********************
 Linux Auditing System
 *********************

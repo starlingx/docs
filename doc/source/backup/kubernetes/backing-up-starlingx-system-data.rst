@@ -18,6 +18,10 @@ using DCManager CLI
 <backup-a-subcloud-group-of-subclouds-using-dcmanager-cli-f12020a8fc42>` for
 how to remotely backup a subcloud from the System Controller.
 
+.. note::
+
+    Backup archives should be stored in a secured (offsite) location.
+
 .. contents:: |minitoc|
    :local:
    :depth: 1
@@ -206,7 +210,7 @@ Recommended Backup and Retention Policies
   .. warning::
 
       Using the ``-e ignore_health=true`` option should be avoided unless
-      it is required. Restoring an unhealthy backup will result in system issues. 
+      it is required. Restoring an unhealthy backup will result in system issues.
 
 - All backups are done during off-peak hours (i.e. maintenance window).
 
