@@ -18,6 +18,10 @@ using DCManager CLI
 <backup-a-subcloud-group-of-subclouds-using-dcmanager-cli-f12020a8fc42>` for
 how to remotely backup a subcloud from the System Controller.
 
+.. note::
+
+    Backup archives should be stored in a secured (offsite) location.
+
 .. contents:: |minitoc|
    :local:
    :depth: 1
@@ -197,6 +201,16 @@ Recommended Backup and Retention Policies
   and store the backups of subclouds. Standalone systems and System Controllers
   backups can be performed locally or remotely, and the archive must be stored
   off the system.
+
+- Backups are not allowed till the system is healthy (this excludes non-management
+  affecting alarms). However, a new parameter ``-e ignore_health=true`` can be
+  added in the ansible playbook to ignore system health and force the backup
+  to proceed.
+
+  .. warning::
+
+      Using the ``-e ignore_health=true`` option should be avoided unless
+      it is required. Restoring an unhealthy backup will result in system issues.
 
 - All backups are done during off-peak hours (i.e. maintenance window).
 
