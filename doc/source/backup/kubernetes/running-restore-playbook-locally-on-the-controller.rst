@@ -49,10 +49,22 @@ Below you can find other ``-e`` command line options:
 (Optional): You can select one of the following restore modes:
 
 -   To keep the Ceph cluster data intact (false - default option), use the
-    ``wipe_ceph_osds=false`` parameter.
+    following parameter, when passing the extra arguments to the Ansible
+    Restore playbook command:
 
--   To wipe the Ceph cluster entirely (true), where the Ceph cluster will
-    need to be recreated, use the ``wipe_ceph_osds=true`` parameter.
+    .. code-block:: none
+
+       wipe_ceph_osds=false
+
+
+    To wipe the Ceph cluster entirely (true), where the Ceph cluster will need
+    to be recreated, or if the Ceph partition was previously wiped, such as
+    during a fresh install between backup and restore or during reinstall, use
+    the following parameter:
+
+    .. code-block:: none
+
+       wipe_ceph_osds=true
 
 -   To define a convinient place to store the backup files, defined by
     ``initial-backup_dir``, on the system (such as the home folder for
