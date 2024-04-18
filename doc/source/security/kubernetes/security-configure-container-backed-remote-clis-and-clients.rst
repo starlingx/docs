@@ -214,7 +214,7 @@ CLIs and Clients for an admin user with cluster-admin clusterrole.
 
             .. parsed-literal::
 
-                $ ./configure_client.sh -t platform -r admin-openrc.sh -k admin-kubeconfig -w HOME/remote_cli_wd -p |registry-url|/starlingx/stx-platformclients:|v_starlingx-stx-platformclients|
+                $ ./configure_client.sh -t platform -r admin-openrc.sh -k admin-kubeconfig -w HOME/remote_cli_wd -p docker.io/starlingx/stx-platformclients:|v_starlingx-stx-platformclients|
 
             If you specify repositories that require authentication, as shown
             above, you must first perform a :command:`docker login` to that
