@@ -229,6 +229,14 @@ There are six phases for Rehoming a subcloud:
        :start-after: rehoming-begin
        :end-before: rehoming-end
 
+.. note::
+
+    After the subcloud is rehomed and managed, ``kube-rootca_sync_status`` may
+    become ``out-of-sync`` if it is not synchronized with the new system
+    controller. To update the Kubernetes Root |CA| certificate of the subcloud,
+    use the :command:`dcmanager kube-rootca-update-strategy` command and pass the
+    ``kube-root`` |CA| cert from the new system controller.
+
 .. rubric:: Error Recovery
 
 If the subcloud rehoming process begins successfully, (status changes to

@@ -614,6 +614,16 @@ The table below lists the operations that can/cannot be performed on the protect
    |                                          |                                  |                                                                                                 |
    +------------------------------------------+----------------------------------+-------------------------------------------------------------------------------------------------+
 
+.. note::
+
+    After migrating the subcloud, ``kube-rootca_sync_status`` may become
+    ``out-of-sync`` if it is not synchronized with the new system controller.
+    To update the root |CA| certificate of the subcloud, run the
+    :command:`dcmanager kube-rootca-update-strategy` command and pass the
+    ``kube-root`` |CA| cert from the new system controller. However, if you update
+    the certificate and migrate the subcloud back to the primary site, then the
+    certificate needs to be updated again.
+
 
 
 
