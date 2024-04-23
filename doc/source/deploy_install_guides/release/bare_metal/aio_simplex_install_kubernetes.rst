@@ -21,7 +21,7 @@ Overview
 
 .. include:: /shared/_includes/desc_aio_simplex.txt
 
-.. include:: /deploy_install_guides/release/bare_metal/automated-install-note--09dff208a9c6.rst 
+.. include:: /_includes/automated-install-note--09dff208a9c6.rest
 
 .. _installation-prereqs:
 
