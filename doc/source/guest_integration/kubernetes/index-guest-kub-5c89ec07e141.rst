@@ -19,3 +19,11 @@ PTP Notification
     integrate-application-with-notification-client-sidecar
     ptp-notification-status-conditions-6d6105fccf10
 
+------------------------------------------
+Node Interface Metric Exporter Application
+------------------------------------------
+
+.. toctree::
+    :maxdepth: 1
+
+    node-interface-metrics-exporter-application-d98b2707c7e9
