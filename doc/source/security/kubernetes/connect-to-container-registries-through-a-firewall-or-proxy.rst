@@ -18,17 +18,19 @@ otherwise inaccessible behind a firewall or proxy.
 
         .. code-block:: none
 
-            ~(keystone_user)$ system service-parameter-modify platform docker http_proxy http://<my.proxy.com>:1080
-            ~(keystone_user)$ system service-parameter-apply platform
+            ~(keystone_user)$ system service-parameter-add docker proxy http_proxy=http://<my.proxy.com>:1080
+            ~(keystone_user)$ system service-parameter-apply docker
 
     -   To allow access over HTTPS:
 
         .. code-block:: none
 
-            ~(keystone_user)$ system service-parameter-modify platform docker https_proxy https://<my.proxy.com>:1443
-            ~(keystone_user)$ system service-parameter-apply platform
+            ~(keystone_user)$ system service-parameter-add docker proxy https_proxy=https://<my.proxy.com>:1443
+            ~(keystone_user)$ system service-parameter-apply docker
 
 
+    If the service parameters "http_proxy" and/or "https_proxy" already exist,
+    use `service-parameter-modify` instead of `service-parameter-add`.
     Substitute the correct value for <my.proxy.com>.
 
 #.  If you access registries that are not on the other side of the
@@ -42,7 +44,8 @@ otherwise inaccessible behind a firewall or proxy.
 
     .. code-block:: none
 
-        ~(keystone_user)$ system service-parameter-modify platform docker no_proxy: 1.2.3.4, 5.6.7.8
-        ~(keystone_user)$ system service-parameter-apply platform
+        ~(keystone_user)$ system service-parameter-add docker proxy no_proxy="1.2.3.4,5.6.7.8"
+        ~(keystone_user)$ system service-parameter-apply docker
 
-
+    If the service parameter "no_proxy" already exists, use
+    `service-parameter-modify` instead of `service-parameter-add`.
