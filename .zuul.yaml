@@ -1,7 +1,8 @@
 ---
 - project:
     vars:
-      ensure_tox_version: '<4'
+      # ensure_tox_version: '<4'
+      ensure_tox_version: '>=4.14.2'
     templates:
       - stx-api-ref-jobs
     check:
