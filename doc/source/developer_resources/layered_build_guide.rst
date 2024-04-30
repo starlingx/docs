@@ -11,13 +11,13 @@ For more detailed explanation of layered build, please refer :ref:`Layered-Build
    :depth: 1
 
 -------------------
-:ref:`Requirements`
+:ref:`requirements`
 -------------------
 Layered build has the same requirements as StarlingX R3.0 build.
 Click the heading above for details.
 
 ------------------------------------
-:ref:`Development-environment-setup`
+:ref:`starlingx_build_tools`
 ------------------------------------
 Layered build uses the same development environment setup as StarlingX R3.0 build.
 Click the heading above for details.
@@ -30,8 +30,6 @@ Build compiler layer
 Prepare the base Docker image
 *****************************
 
-Follow :ref:`Prepare_the_base_Docker_image` for creating the base StarlingX
-image with changes only in localrc file as below.
 Since, we are building compiler layer, create and modify only localrc
 file. Make sure to set the project and layer as compiler and user name as
 desired. For example:
@@ -59,8 +57,6 @@ this CentOS mirror repository.
 Run building Docker container
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Follow the :ref:`building docker container <Run_building_Docker_container>` for
-more details.
 At the end of this procedure, you will be inside the Starlingx container.
 
 Quick command summary is as below:
@@ -267,8 +263,6 @@ project and layer as distro. For example:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Run building Docker container
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Follow the :ref:`building docker container <Run_building_Docker_container>` for
-more details.
 At the end of this procedure, you will be inside the Starlingx container.
 
 Quick command summary is as below:
@@ -551,8 +545,6 @@ project and layer as flock. For example:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Run building Docker container
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Follow the :ref:`building docker container <Run_building_Docker_container>` for
-more details.
 At the end of this procedure, you will be inside the Starlingx container.
 
 Quick command summary is as below:
@@ -843,7 +835,7 @@ Build the image:
   build-iso
 
 ----------------------
-:ref:`Build-installer`
+Build-installer
 ----------------------
 Layered build has the same procedure for build installer as StarlingX R3.0 build
 except for the changes in path of files as below. Click the heading above for details.
