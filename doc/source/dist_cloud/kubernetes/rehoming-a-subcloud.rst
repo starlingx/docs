@@ -28,6 +28,11 @@ controller using the rehoming playbook.
     The system time should be accurately configured on the system controllers
     and the subcloud's controllers before rehoming the subcloud.
 
+.. note::
+
+    When using parallel rehoming on subclouds, the rehoming duration may result
+    in an extended time period.
+
 .. warning::
 
     Do not rehome a subcloud if the RECONCILED status on the system resource or
