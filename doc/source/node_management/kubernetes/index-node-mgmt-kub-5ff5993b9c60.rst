@@ -351,6 +351,14 @@ N3000 and ACC100 replacement
    hardware_acceleration_devices/fec-replacement-with-different-vendor-or-device-id-b1ab1440e15f
    hardware_acceleration_devices/n3000-and-acc100-replacement-with-the-same-vendor-and-device-id-cccabcdc5d43
 
+**************************************
+Marvell Octeon NIC Accelerator Support
+**************************************
+
+.. toctree::
+   :maxdepth: 1
+
+   hardware_acceleration_devices/marvell-octeon-nic-accelerator-support-0ca20e6fc2c9
 
 ------------------------
 Host hardware management

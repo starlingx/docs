@@ -53,6 +53,7 @@
 .. |DNS| replace:: :abbr:`DNS (Domain Name System)`
 .. |DPDK| replace:: :abbr:`DPDK (Data Plane Development Kit)`
 .. |DN| replace:: :abbr:`DN (Distinguished Name)`
+.. |DORA| replace:: :abbr:`DORA (Dell Open RAN Accelerator)`
 .. |DRBD| replace:: :abbr:`DRBD (Distributed Replicated Block Device)`
 .. |DSCP| replace:: :abbr:`DSCP (Differentiated Services Code Point)`
 .. |DVR| replace:: :abbr:`DVR (Distributed Virtual Router)`
@@ -171,6 +172,7 @@
 .. |SMT| replace:: :abbr:`SMT (Simultaneous Multithreading)`
 .. |SNAT| replace:: :abbr:`SNAT (Source Network Address Translation)`
 .. |SNMP| replace:: :abbr:`SNMP (Simple Network Management Protocol)`
+.. |SoCs| replace:: :abbr:`SoCs (System-on-Chips)`
 .. |SPG| replace:: :abbr:`SPG (Subcloud Peer Group)`
 .. |SPGs| replace:: :abbr:`SPGs (Subcloud Peer Groups)`
 .. |SPO| replace:: :abbr:`SPO (Security Profiles Operator)`
