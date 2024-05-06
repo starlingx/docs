@@ -148,7 +148,7 @@ previous (N-1) release, ensure that the following prerequisites are met:
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ sw-patch –os-region-name SystemController load-import --inactive <bootimage>.iso <bootimage>.sig
+        ~(keystone_admin)]$ system –os-region-name SystemController load-import --inactive <bootimage>.iso <bootimage>.sig
 
 -   The central registry (or source registry configured for the subclouds) must
     contain platform and applications container images of both N and N-1
