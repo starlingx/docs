@@ -131,7 +131,7 @@ system. This feature is not supported in the system which is not |AIO-SX|.
         +--------------+--------------------------------------+
         | from_version | v1.21.8                              |
         | to_version   | v1.24.4                              |
-        | state        | upgrade-started                      |             
+        | state        | upgrade-started                      |
         +--------------+--------------------------------------+
 
     The upgrade process checks the applied/available updates, the upgrade
@@ -160,6 +160,12 @@ system. This feature is not supported in the system which is not |AIO-SX|.
         | created_at   | 2023-08-24T02:33:47.049826+00:00     |
         | updated_at   | None                                 |
         +--------------+--------------------------------------+
+
+#.  Update all applications that have the ``timing: pre`` metadata setting.
+
+    .. code-block:: none
+
+        ~(keystone_admin)]$ system pre-application-update
 
 #.  Confirm that the download has completed.
 
@@ -276,7 +282,7 @@ system. This feature is not supported in the system which is not |AIO-SX|.
 
         ~(keystone_admin)]$ system kube-host-upgrade-list
         +----+---------------+------------+----------------+-----------------------+-----------------+--------------+
-        | id | hostname      | personality| target_version | control_plane_version | kubelet_version | status       |                             
+        | id | hostname      | personality| target_version | control_plane_version | kubelet_version | status       |
         +----+---------------+------------+----------------+-----------------------+-----------------+--------------+
         | 1  | controller-0  | controller | v1.22.5        | v1.22.5               | v1.21.8         | None         |
         +----+---------------+---+--------+----------------+-----------------------+-----------------+--------------+
@@ -304,7 +310,7 @@ system. This feature is not supported in the system which is not |AIO-SX|.
 
         ~(keystone_admin)]$ system kube-host-upgrade-list
         +----+---------------+------------+----------------+-----------------------+-----------------+------------------+
-        | id | hostname      | personality| target_version | control_plane_version | kubelet_version | status           |                              
+        | id | hostname      | personality| target_version | control_plane_version | kubelet_version | status           |
         +----+---------------+------------+----------------+-----------------------+-----------------+------------------+
         | 1  | controller-0  | controller | v1.22.5        | v1.22.5               | v1.22.5         | upgraded-kubelet |
         +----+---------------+---+--------+----------------+-----------------------+-----------------+------------------+
@@ -370,6 +376,13 @@ system. This feature is not supported in the system which is not |AIO-SX|.
         | updated_at   | 2023-08-24T02:55:18.122620+00:00     |
         +--------------+--------------------------------------+
 
+#.  |Optional| Update all applications that have the ``timing: post`` metadata
+    setting.
+
+    .. code-block:: none
+
+        ~(keystone_admin)]$ system post-application-update
+
 #.  Remove the alarm 900.007 (Kubernetes upgrade in progress) if it is still
     running after the upgrade.
 
@@ -418,5 +431,5 @@ To check the status of the abort operation, run the following command:
 
     - The upgrade abort operation reverts all the Kubernetes version upgrades and
       shows the same state the Kubernetes was in before the upgrade started.
-    
+
     - Once the Kubernetes upgrade is completed, it cannot be aborted.

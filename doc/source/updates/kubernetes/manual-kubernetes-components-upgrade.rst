@@ -160,9 +160,9 @@ and upgrade various systems.
         +--------------+--------------------------------------+
         | from_version | v1.21.8                              |
         | to_version   | v1.22.5                              |
-        | state        | upgrade-started                      |                            
+        | state        | upgrade-started                      |
         +--------------+--------------------------------------+
-        
+
 
     The upgrade process checks the *applied*/*available* updates, the upgrade
     path, the health of the system, the installed applications compatibility and
@@ -172,6 +172,12 @@ and upgrade various systems.
         The command :command:`system kube-upgrade-start --force` causes the
         upgrade process to ignore non-management-affecting alarms.
         Kubernetes cannot be upgraded if there are management-affecting alarms.
+
+#.  Update all applications that have the ``timing: pre`` metadata setting.
+
+    .. code-block:: none
+
+        ~(keystone_admin)]$ system pre-application-update
 
 #.  Download the Kubernetes images.
 
@@ -242,7 +248,7 @@ and upgrade various systems.
         | status                | upgrading-control-plane |
         | target_version        | v1.22.5                 |
         +-----------------------+-------------------------+
-        
+
     You can upgrade either controller first.
 
     The state *upgraded-first-master* will be entered when the first control
@@ -409,6 +415,13 @@ and upgrade various systems.
         | created_at   | 2023-06-26T18:44:46.854319+00:00     |
         | updated_at   | 2023-06-26T19:06:47.515747+00:00     |
         +--------------+--------------------------------------+
+
+#.  |Optional| Update all applications that have the ``timing: post`` metadata
+    setting.
+
+    .. code-block:: none
+
+        ~(keystone_admin)]$ system post-application-update
 
 #.  Remove the alarm 900.007 (Kubernetes upgrade in progress) if it is still
     running after the upgrade.
