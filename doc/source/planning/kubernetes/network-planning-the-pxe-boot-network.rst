@@ -23,3 +23,8 @@ IPv4.
 
 .. note::
     |prod| does not support IPv6 |PXE| booting.
+
+.. note::
+
+    When you use the |PXE| boot network, the |PXE| boot network and management
+    network should be isolated with |VLAN|.
