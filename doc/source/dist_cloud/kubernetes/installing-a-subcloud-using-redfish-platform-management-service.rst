@@ -73,6 +73,9 @@ subcloud, the subcloud installation has these phases:
           boot image aligns with the patch level of the load to be installed on
           the subcloud.
 
+        - There is no support using the option ``--active`` together with
+          ``--local``.
+
     .. warning::
 
         If the patch level of load-imported ISO does not match the system controller
