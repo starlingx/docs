@@ -36,33 +36,28 @@ For example:
 
 The **deploy status** field has the following values:
 
+.. container::
+
+   .. include:: /shared/_includes/subcloud-deploy-status.rest
+      :start-after: begin-deploy-status-create
+      :end-before: end-deploy-status-create
+
 .. container:: hideable
 
-   ``Pre-Install``
-       This status indicates that the ISO for the subcloud is being updated by
-       the Central Cloud with the boot menu parameters, and kickstart
-       configuration as specified in the ``install-values.yaml`` file.
-
-   ``Installing``
-       This status indicates that the subcloud's ISO is being installed from
-       the Central Cloud to the subcloud using the Redfish Virtual Media
-       service on the subcloud's |BMC|.
+   .. include:: /shared/_includes/subcloud-deploy-status.rest
+      :start-after: begin-deploy-status-install
+      :end-before: end-deploy-status-install
 
 .. container::
 
-   ``Bootstrapping``
-       This status indicates that the Ansible bootstrap of |prod-long|
-       software on the subcloud's controller-0 is in progress.
-
-   ``Complete``
-       This status indicates that subcloud deployment is complete.
+   .. include:: /shared/_includes/subcloud-deploy-status.rest
+      :start-after: begin-deploy-status-bootstrap
+      :end-before: end-deploy-status-bootstrap
 
    .. include:: /_includes/installing-a-subcloud-using-redfish-platform-management-service.rest
       :start-after: begin-deploying-state
       :end-before: end-deploying-state
 
 The subcloud bootstrapping and deployment can take up to 30 minutes.
-
-
 
 .. end-monitor-progress

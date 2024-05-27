@@ -1,5 +1,8 @@
 
 
+
+
+
 .. Greg updates required for -High Security Vulnerability Document Updates
 
 .. pja1558616715987
@@ -33,15 +36,6 @@ subcloud, the subcloud installation process has two phases:
 -   Executing the :command:`dcmanager subcloud add` command in the Central
     Cloud that uses Ansible to bootstrap |prod-long| on controller-0 in
     the subcloud
-
-
-.. note::
-
-    After a successful remote installation of a subcloud in a Distributed Cloud
-    system, a subsequent remote reinstallation fails because of an existing ssh
-    key entry in the ``/root/.ssh/known_hosts`` on the system controller. In this
-    case, delete the host key entry, if present, from ``/root/.ssh/known_hosts``
-    on the system controller before doing reinstallations.
 
 .. rubric:: |prereq|
 

@@ -123,14 +123,14 @@ fails, delete subclouds, and monitor or change the managed status of subclouds.
         ~(keystone_admin)]$ dcmanager subcloud manage <subcloud-name>
 
 
--   To reconfigure a subcloud, if deployment fails, use the :command:`subcloud reconfig` command.
+-   To reconfigure a subcloud, if deployment fails, use the :command:`subcloud deploy config` command.
 
     .. note::
         You can enter the ``sysadmin`` password to avoid being prompted for the password.
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ dcmanager subcloud reconfig <subcloud-id/name> --deploy-config \
+        ~(keystone_admin)]$ dcmanager subcloud deploy config <subcloud-id/name> --deploy-config \
         <filepath> --sysadmin-password <password>
 
 

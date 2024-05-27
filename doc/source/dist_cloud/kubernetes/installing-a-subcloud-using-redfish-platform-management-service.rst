@@ -27,15 +27,6 @@ subcloud, the subcloud installation has these phases:
     -   Uses Ansible to bootstrap |prod-long| on controller-0 in
         the subcloud
 
-
-.. note::
-
-    After a successful remote installation of a subcloud in a Distributed Cloud
-    system, a subsequent remote reinstallation fails because of an existing ssh
-    key entry in the ``/root/.ssh/known_hosts`` on the System Controller. In this
-    case, delete the host key entry, if present, from ``/root/.ssh/known_hosts``
-    on the System Controller before doing reinstallations.
-
 .. note::
 
     Remove all removable USB storage devices from subcloud servers before
@@ -297,14 +288,14 @@ subcloud ansible log files: ``/var/log/dcmanager/ansible``, and named as
 
         By default, 30GB is allocated for ``/opt/platform-backup``. If additional
         persistent disk space is required, the partition can be increased in the next
-        subcloud reinstall using the following commands:
+        subcloud redeploy using the following commands:
 
         -   To increase ``/opt/platform-backup`` to 40GB, add the
             **persistent_size: 40000** parameter to the
             ``subcloud-install-values.yaml`` file.
 
         -   Use the :command:`dcmanager subcloud update` command to save the
-            configuration change for the next subcloud reinstall.
+            configuration change for the next subcloud redeploy.
 
             .. code-block:: none
 
@@ -486,7 +477,7 @@ subcloud ansible log files: ``/var/log/dcmanager/ansible``, and named as
         Subclouds Using the CLI <managing-subclouds-using-the-cli>`.
 
         If there is a deployment failure, do not delete the subcloud, use the
-        :command:`subcloud reconfig` command, to reconfigure the subcloud. For
+        :command:`dcmanager subcloud deploy config` command, to reconfigure the subcloud. For
         more information, see :ref:`Managing Subclouds Using the CLI
         <managing-subclouds-using-the-cli>`.
 

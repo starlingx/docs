@@ -111,7 +111,7 @@ There are six phases for Rehoming a subcloud:
 -   If the subcloud can be remotely installed via Redfish Virtual Media service,
     transfer the yaml file that contains the install data for this subcloud,
     and use this install data in the new system controller, via the
-    ``--install-values`` option, when running the remote subcloud reinstall,
+    ``--install-values`` option, when running the remote subcloud redeploy,
     upgrade or restore commands.
 
 
