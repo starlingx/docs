@@ -99,6 +99,9 @@ Troubleshooting log collection
 
    troubleshooting-log-collection
 
+
+.. _alarm-messages-overview:
+
 **************
 Alarm messages
 **************

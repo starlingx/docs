@@ -1,6 +1,5 @@
 
 .. rsg1586183719424
-.. _alarm-messages-overview:
 
 Alarm messages are numerically coded by the type of alarm.
 
