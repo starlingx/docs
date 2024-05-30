@@ -552,11 +552,11 @@ Build your package
 ******************
 
 Complete instructions can be found in the
-:ref:`Create StarlingX packages section of the Build Guide <create_stx_pkgs>`.
+:ref:`Create StarlingX packages section of the Build Guide <build_packages_iso_creation>`.
 
 ::
 
-    build-rpms fm-common
+    build-pkgs fm-common
 
 *******************
 Commit your changes

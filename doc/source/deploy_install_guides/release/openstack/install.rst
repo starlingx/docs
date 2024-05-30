@@ -41,7 +41,7 @@ Install application manifest and helm-charts
 #. Get the latest StarlingX OpenStack application (|prefix|-openstack) manifest and
    helm charts. Use one of the following options:
 
-   *  Private StarlingX build. See :ref:`Build-stx-openstack-app` for details.
+
    *  Public download from the
       `StarlingX mirror <https://mirror.starlingx.windriver.com/mirror/starlingx/>`_.
 
