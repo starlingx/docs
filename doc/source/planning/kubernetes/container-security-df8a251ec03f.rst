@@ -63,17 +63,13 @@ and volumes through pod security policies, for example:
 Kata Containers
 ---------------
 
-.. note::
-
-    Kata Containers will not be supported in |prod-long| |prod-ver|.
-
 Kata containers are an optional capability on |prod| that provide a secure
 container runtime with lightweight virtual machines that feel and perform like
 containers, but provide stronger workload isolation. For improved performance
-with relation to isolation, Kata containers leverages hardware-enforced isolation
-with virtualization VT extensions.
+with relation to isolation, Kata containers leverages hardware-enforced
+isolation with virtualization VT extensions.
 
-For more information, see :ref:`starlingx-kubernetes-user-tutorials-overview`.
+For more information, see :ref:`kata_container`.
 
 ---------------------
 Pod Security Policies
