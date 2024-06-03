@@ -177,7 +177,7 @@ and upgrade various systems.
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ system pre-application-update
+        ~(keystone_admin)]$ system kube-pre-application-update
 
 #.  Download the Kubernetes images.
 
@@ -440,7 +440,7 @@ and upgrade various systems.
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ system post-application-update
+        ~(keystone_admin)]$ system kube-post-application-update
 
 #.  Remove the alarm 900.007 (Kubernetes upgrade in progress) if it is still
     running after the upgrade.
