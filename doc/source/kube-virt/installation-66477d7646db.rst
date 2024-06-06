@@ -1,69 +1,161 @@
 .. _installation-66477d7646db:
 
-============
-Installation
-============
+=====================
+KubeVirt Installation
+=====================
+
+.. rubric:: |prereq|
+
+-  |prod| is up and running.
+
+-  System is Alarm free.
+
+   .. code-block:: none
+
+         $ fm alarm-list
 
 .. rubric:: |proc|
 
 Complete the following steps to install KubeVirt.
 
-#. Upload the KubeVirt system application tarball and check the KubeVirt
-   application status:
-
-   .. only:: starlingx
-
-      .. code-block:: none
-
-          ~(keystone_admin)$ system application-upload /usr/local/share/applications/helm/kubevirt-app-<version>.tgz
-
-          ~(keystone_admin)$ system application-list
-
-   .. only:: partner
-
-      .. include:: /_includes/installation-66477d7646db.rest
-         :start-after: kubevirt-app-version
-         :end-before: kubevirt-app-version
-
-#. Apply the KubeVirt system application and check the KubeVirt and |CDI|
-   status:
+#. Upload and apply the KubeVirt package (Helm).
 
    .. code-block:: none
 
-      ~(keystone_admin)$ system application-apply kubevirt-app
+         # system application-upload /usr/local/share/applications/helm/kubevirt-app-1.0-17.tgz
+         # system application-apply kubevirt-app
+         # system application-show kubevirt-app
+         # system application-list
 
-   Wait for kubevirt-app status to complete.
+#. Check all the objects are up and running.
 
-   .. code-block:: bash
+   .. code-block:: none
 
-      $ watch -n 5 system application-list
+         # kubectl get all -n cdi
+         # kubectl get all -n kubevirt
 
-      # Wait for all pods in kubevirt namespace to be Running
-      $ watch -n 5 kubectl get pods -n kubevirt
+   .. note::
 
-      # Wait for all pods in cdi namespace to be Running
-      $ watch -n 5 kubectl get pods -n cdi
+      When installing the containerized KubeVirt application, the virtctl
+      client is installed on the host. You can test the client by running
+      virtctl in an SSH / Local Console shell of the controller.
 
-#. Setup 'virtctl' client executable to be accessible from sysadmin's PATH
+#. Optionally, Install noVNC in order to access a VM's graphical console thru a
+   browser.
 
-   .. code-block:: bash
+   .. note::
 
-      # Create /home/sysadmin/bin directory, if it doesn't exist already
-      $ mkdir -p /home/sysadmin/bin
+      noVNC is used to access a VM's graphical console in a browser, where
+      virtctl provides access to the VM's serial console.
 
-      # Create symbolic link in /home/sysadmin/bin to virtctl client executable installed on host in step 2)
-      $ cd /home/sysadmin/bin
-      $ ln -s /var/opt/kubevirt/virtctl-v0.53.1-linux-amd64 virtctl
+      Create  and apply ``vnc-install.yaml``.
 
-      # Logout and log back in to ensure that /home/sysadmin/bin gets added to your PATH variable.
-      $ exit
+      .. code-block:: yaml
 
-      login: sysadmin
-      password:
+            apiVersion: v1
+            kind: ServiceAccount
+            metadata:
+              name: virtvnc
+              namespace: kubevirt
+            ---
+            kind: ClusterRoleBinding
+            apiVersion: rbac.authorization.k8s.io/v1
+            metadata:
+              name: virtvnc
+            subjects:
+            - kind: ServiceAccount
+              name: virtvnc
+              namespace: kubevirt
+            roleRef:
+              kind: ClusterRole
+              name: virtvnc
+              apiGroup: rbac.authorization.k8s.io
+            ---
+            kind: ClusterRole
+            apiVersion: rbac.authorization.k8s.io/v1
+            metadata:
+              name: virtvnc
+            rules:
+            - apiGroups:
+              - subresources.kubevirt.io
+              resources:
+              - virtualmachineinstances/console
+              - virtualmachineinstances/vnc
+              verbs:
+              - get
+            - apiGroups:
+              - kubevirt.io
+              resources:
+              - virtualmachines
+              - virtualmachineinstances
+              - virtualmachineinstancepresets
+              - virtualmachineinstancereplicasets
+              - virtualmachineinstancemigrations
+              verbs:
+              - get
+              - list
+              - watch
+            ---
+            apiVersion: v1
+            kind: Service
+            metadata:
+              labels:
+               app: virtvnc
+              name: virtvnc
+              namespace: kubevirt
+            spec:
+              ports:
+              - port: 8001
+                protocol: TCP
+                targetPort: 8001
+                nodePort: 31002
+              selector:
+               app: virtvnc
+              type: NodePort
+            ---
+            apiVersion: apps/v1
+            kind: Deployment
+            metadata:
+              name: virtvnc
+              namespace: kubevirt
+            spec:
+              replicas: 1
+              selector:
+               matchLabels:
+                  app: virtvnc
+            template:
+               metadata:
+                  labels:
+                  app: virtvnc
+               spec:
+                  serviceAccountName: virtvnc
+                  nodeSelector:
+                    node-role.kubernetes.io/master: ''
+                  tolerations:
+                  - key: "node-role.kubernetes.io/master"
+                    operator: "Equal"
+                    value: ""
+                    effect: "NoSchedule"
+                  containers:
+                  - name: virtvnc
+                    image: quay.io/samblade/virtvnc:latest
+                    livenessProbe:
+                     httpGet:
+                        port: 8001
+                        path: /
+                        scheme: HTTP
+                     failureThreshold: 30
+                     initialDelaySeconds: 30
+                     periodSeconds: 10
+                     successThreshold: 1
+                     timeoutSeconds: 5
 
-      $ which virtctl
-      /home/sysadmin/bin/virtctl
 
+   .. code-block:: none
+
+         kubectl apply -f vnc-install.yaml
+
+   To access the VNC: http://<OAM FLOATING IP>:31002
 
 .. rubric:: |result|
 

@@ -1078,6 +1078,7 @@ virsh
 virt
 virtio
 Virtio
+virtiofs
 virtualization
 Virtualization
 virtualized

@@ -174,6 +174,7 @@
 .. |RPC| replace:: :abbr:`RPC (Remote Procedure Call)`
 .. |RST| replace:: :abbr:`rST (reStructuredText)`
 .. |RVMC| replace:: :abbr:`RVMC (Redfish Virtual Media Controller)`
+.. |RWX| replace:: :abbr:`RWX (Read Write Many)`
 .. |SAN| replace:: :abbr:`SAN (Subject Alternative Name)`
 .. |SANs| replace:: :abbr:`SANs (Subject Alternative Names)`
 .. |SAS| replace:: :abbr:`SAS (Serial Attached SCSI)`
@@ -221,6 +222,8 @@
 .. |UFT| replace:: :abbr:`UFT (Unified Flow Tool)`
 .. |UUID| replace:: :abbr:`UUID (Universally Unique Identifier)`
 .. |UUIDs| replace:: :abbr:`UUIDs (Universally Unique Identifiers)`
+.. |vCPU| replace:: :abbr:`vCPU (Virtual Central Processing Unit)`
+.. |vCPUs| replace:: :abbr:`vCPUs (Virtual Central Processing Units)`
 .. |VF| replace:: :abbr:`VF (Virtual Function)`
 .. |VFIO| replace:: :abbr:`VFIO (Virtual Function I/O)`
 .. |VFs| replace:: :abbr:`VFs (Virtual Functions)`
@@ -231,6 +234,10 @@
 .. |VLANs| replace:: :abbr:`VLANs (Virtual Local Area Networks)`
 .. |VM| replace:: :abbr:`VM (Virtual Machine)`
 .. |VMs| replace:: :abbr:`VMs (Virtual Machines)`
+.. |VMI| replace:: :abbr:`VMI (Virtual Machine Instance)`
+.. |VMIs| replace:: :abbr:`VMIs (Virtual Machine Instances)`
+.. |VMIM| replace:: :abbr:`VMIM (Virtual Machine Instance Migration)`
+.. |VMIRS| replace:: :abbr:`VMIRS (Virtual Machine Instance Replica Set)`
 .. |VNC| replace:: :abbr:`VNC (Virtual Network Computing)`
 .. |VNF| replace:: :abbr:`VNF (Virtual Network Function)`
 .. |VNFs| replace:: :abbr:`VNFs (Virtual Network Functions)`
