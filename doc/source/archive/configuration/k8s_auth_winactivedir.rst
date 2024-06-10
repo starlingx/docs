@@ -115,7 +115,7 @@ are in ``/home/sysadmin/ssl/``.
             insecureNoSSL: false
             insecureSkipVerify: false
             bindDN: cn=Administrator,cn=Users,dc=cumulus,dc=wrs,dc=com
-            bindPW: Li69nux*
+            bindPW: St8rlingXCloud*
             usernamePrompt: Username
             userSearch:
               baseDN: ou=Users,ou=Titanium,dc=cumulus,dc=wrs,dc=com

@@ -14,9 +14,9 @@ other Linux Accounts, and Keystone accounts):
 
 .. _starlingx-system-accounts-system-account-password-rules-ul-evs-dsn-ynb:
 
--   The password must be at least seven characters long.
+-   The password must be at least 12 characters long.
 
--   You cannot reuse the last 2 passwords in history.
+-   You cannot reuse the last 5 passwords in history.
 
 -   The password must contain:
 
@@ -59,3 +59,6 @@ LDAP, sysadmin, and other Linux accounts):
     .. note::
 
         This rule does not apply to the root user.
+
+For more details on Linux Accounts password rules see:
+:ref:`linux-accounts-password-3dcad436dce4`.

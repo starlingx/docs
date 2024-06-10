@@ -13,9 +13,9 @@ By default, the following rules apply:
 
 .. _security-system-account-password-rules-ul-jwb-g15-zw:
 
--   The password must be at least seven characters long.
+-   The password must be at least 12 characters long.
 
--   You cannot reuse the last 2 passwords in history.
+-   You cannot reuse the last 5 passwords in history.
 
 -   The password must contain:
 

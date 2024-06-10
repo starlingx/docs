@@ -18,6 +18,26 @@ You can configure custom password rules for keystone security compliance.
         system service-parameter-add identity security_compliance unique_last_password_count
         system service-parameter-add identity security_compliance password_regex
         system service-parameter-add identity security_compliance password_regex_description
+        system service-parameter-add identity security_compliance password_expires_days
+
+    .. note::
+
+        ``password_expire_days`` must be a positive integer.
+
+        .. code-block:: none
+
+            [sysadmin@controller-0 ~(keystone_admin)]$ system service-parameter-add identity security_compliance password_expires_days=90
+            +-------------+--------------------------------------+
+            | Property    | Value                                |
+            +-------------+--------------------------------------+
+            | uuid        | 27d24c80-e9de-37ce-9d26-f21236782be8 |
+            | service     | identity                             |
+            | section     | security_compliance                  |
+            | name        | password_expires_days                |
+            | value       | 90                                   |
+            | personality | None                                 |
+            | resource    | None                                 |
+            +-------------+--------------------------------------+
 
 #.  In order for the changes to take effect, apply the new configuration with
     the command:
