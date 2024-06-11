@@ -559,7 +559,7 @@ The table below lists the operations that can/cannot be performed on the protect
    |                                          |                                  |                                                                                                 |
    |                                          |                                  |   #. Remove the subcloud from the |SPG| to make it a local/unprotected subcloud.                |
    |                                          |                                  |                                                                                                 |
-   |                                          |                                  |   #. Unmange the subcloud.                                                                      |
+   |                                          |                                  |   #. Unmanage the subcloud.                                                                     |
    |                                          |                                  |                                                                                                 |
    |                                          |                                  |   #. Rename the subcloud.                                                                       |
    |                                          |                                  |                                                                                                 |
@@ -587,7 +587,7 @@ The table below lists the operations that can/cannot be performed on the protect
    |                                          |                                  |                                                                                                 |
    |                                          |                                  |   #. Remove the subcloud from the |SPG| to make it a local/unprotected subcloud.                |
    |                                          |                                  |                                                                                                 |
-   |                                          |                                  |   #. Unmange the subcloud.                                                                      |
+   |                                          |                                  |   #. Unmanage the subcloud.                                                                     |
    |                                          |                                  |                                                                                                 |
    |                                          |                                  |   #. Restore the subcloud from the backup.                                                      |
    |                                          |                                  |                                                                                                 |

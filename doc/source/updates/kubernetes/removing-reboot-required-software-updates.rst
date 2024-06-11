@@ -52,7 +52,7 @@ discussed in :ref:`Install Reboot-Required Software Updates Using Horizon
         |pn|-|pvr|-PATCH_0001         Applied
 
     In this example the update is listed in the *Applied* state, but it could
-    alo be in the *Partial-Apply* state.
+    also be in the *Partial-Apply* state.
 
 #.  Remove the update.
 

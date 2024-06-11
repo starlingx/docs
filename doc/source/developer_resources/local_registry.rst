@@ -303,7 +303,7 @@ up-to-date.
 
           .. note::
               On it's current version, Docker CLI throws a warning when
-              pulling images that're still using the v1 manifest format.
+              pulling images that are still using the v1 manifest format.
               The official Docker image registry, on it's latest version, does
               not allow images that still uses them.
               A few images used by the StarlingX OS are outdated, so, as of

@@ -13,7 +13,7 @@ community.
    is typically the responsibility of commercial vendors or the users
    themselves.
    
-*  The commuity does not provide software updates/patches (i.e. for bug fixes or
+*  The community does not provide software updates/patches (i.e. for bug fixes or
    new |CVE| vulnerabilities) to |prod| released ISOs.
    
 *  The community does not support or test software upgrades from one |prod|

@@ -82,7 +82,7 @@ In this method you can run Ansible Restore playbook and point to controller-0.
 
         If this parameter is set to true, Ansible Restore playbook will look
         for the backup file provided on the target server. The parameter
-        ``initial_backup_dir`` can be ommited from the command line. In this
+        ``initial_backup_dir`` can be ommitted from the command line. In this
         case, the backup file will be under ``/opt/platform-backup`` directory.
 
         If this parameter is set to false, the Ansible Restore playbook will

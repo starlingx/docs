@@ -109,7 +109,7 @@ Helm has been upgraded to v3.12.2 in StarlingX Release 9.0.
 Support for Silicom TimeSync Server Adaptor
 *******************************************
 
-The Silicom network adapter provides local time sync support via a local |GNSS|
+The Silicom network adaptor provides local time sync support via a local |GNSS|
 module which is based on the Intel Columbiaville device.
 
 -   ``cvl-4.10`` Silicom driver bundle
@@ -697,7 +697,7 @@ In previous releases of |prod-long| this has been set to "false" for backward
 compatibility, but this is no longer an option and it is now hardcoded to "true".
 
 **Workaround**: Any application that relies on this feature gate being disabled
-(i.e. assumes the existance of the "self link") must be updated before
+(i.e. assumes the existence of the "self link") must be updated before
 upgrading to Kubernetes v1.24.
 
 

@@ -89,7 +89,7 @@ The local storage location of backup data files can be customized using
 ``--backup-values <yaml-file>`` option. The ``--backup-values <yaml-file>``is
 specified on the systemController every time you execute ``dcmanager
 subcloud-backup create``, so the backup values are easily re-applied to a
-subcloud regardless of whether it has been re-installled or not.Storage
+subcloud regardless of whether it has been re-installed or not. Storage
 location customization and/or backup filename customization can also lead to
 complications in restoring a group of subclouds.
 

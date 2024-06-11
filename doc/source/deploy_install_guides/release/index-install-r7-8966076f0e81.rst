@@ -9,7 +9,7 @@ Development StarlingX Installation
    This installation guide is for the upcoming release of |prod|, and may not
    work due to pre-release inconsistencies between documentation and code.
 
-   To install the most recent released verion of |prod|, see:
+   To install the most recent released version of |prod|, see:
    https://docs.starlingx.io/r/stx.8.0/deploy_install_guides/release/index-install-r7-8966076f0e81.html
 
 StarlingX provides a pre-defined set of standard :doc:`deployment

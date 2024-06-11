@@ -19,7 +19,7 @@ the following parameters/options:
 
 ``--with-install``
     Perform remote installation of the subcloud prior to execution of restore
-    procedure. The subcloud must support Redfish Virutal Media Service (version
+    procedure. The subcloud must support Redfish Virtual Media Service (version
     1.2 or higher) to use this option.
 
 ``--local-only``

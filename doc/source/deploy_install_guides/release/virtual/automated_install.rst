@@ -86,8 +86,8 @@ deployment of an All-In-One Simplex configuration.
 
 .. note::
    All available configuration options can be found using ``--help``.
-   Parameters as ``--snapshot`` and ``--headless`` may be benefitial if
-   working in a development enviroment. 
+   Parameters as ``--snapshot`` and ``--headless`` may be beneficial if
+   working in a development environment. 
 
 
 .. note::

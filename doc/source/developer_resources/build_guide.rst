@@ -64,7 +64,7 @@ already configured Docker on your system):
 
 #. Install Minikube and Helm.
 #. Build or download the StarlingX k8s development environment.
-#. Enter the stx-builder pod/container to triger the building task.
+#. Enter the stx-builder pod/container to trigger the building task.
 #. Build packages/ISO creation.
 
 .. note::
@@ -311,7 +311,7 @@ Once docker images are available locally, you can start & stop them using the ``
     stx control start
 
 The script pulls build containers from DockerHub by default, where a new version is
-built once per day (ie default container images may be slightly out of date when you
+built once per day (i.e default container images may be slightly out of date when you
 pull them). You can force a local re-build as follows:
 
 ::

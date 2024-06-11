@@ -47,7 +47,7 @@ Standard
    :end-before: end-min-hw-reqs-std
 
 -------------------------------
-Stardard with dedicated storage
+Standard with dedicated storage
 -------------------------------
 
 .. include:: /shared/_includes/prepare-servers-for-installation-91baad307173.rest

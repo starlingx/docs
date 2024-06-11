@@ -22,7 +22,7 @@ Use the following procedure to uninstall the |NFD| application.
        ~(keystone_admin)]$ system application-delete node-feature-discovery        
 
 
-Once uninstallation is complete, all related pods, resources and configurations
-will be removed from the system.
+Once the application is uninstalled, all related pods, resources and
+configurations will be removed from the system.
 
 

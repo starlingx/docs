@@ -97,7 +97,7 @@ Each of the fields are explained below:
    Default value: ``37``
 
    The current offset between TAI and UTC. This value does not need to be
-   altered unless IERS introduces a new leapsecond into UTC. If necessary, the
+   altered unless IERS introduces a new leap-second into UTC. If necessary, the
    value can be altered for testing purposes using a ``ptp4l`` instance
    parameter.
 
@@ -108,14 +108,14 @@ Each of the fields are explained below:
 ``leap61``
    Default value: ``0``
 
-   This attribute is used to handle the addition of a new leapsecond. |prod|
+   This attribute is used to handle the addition of a new leap-second. |prod|
    does not currently support altering the **leap61** attribute.
 
 
 ``leap59``
    Default value: ``0``
 
-   This attribute is used to handle the addition of a new leapsecond. |prod|
+   This attribute is used to handle the addition of a new leap-second. |prod|
    does not currently support altering the **leap59** attribute.
 
 

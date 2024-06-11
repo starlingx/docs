@@ -218,7 +218,7 @@ For example, follow the steps below:
             ``poll_freq_seconds`` sets how frequently, in seconds the services
             are checked.
 
-    #.  To configure the ``ptp-notification`` v2 API in a seperate section,
+    #.  To configure the ``ptp-notification`` v2 API in a separate section,
         include the following in the ``notification-override.yaml`` file.
         Ensure that values are updated to match the configured instance
         names on your system.
