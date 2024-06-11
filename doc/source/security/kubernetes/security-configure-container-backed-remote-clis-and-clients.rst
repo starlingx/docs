@@ -213,16 +213,13 @@ CLIs and Clients for an admin user with cluster-admin clusterrole.
         and download the **Openstack RC file**.
 
 #.  If HTTPS has been enabled for the |prod| RESTAPI Endpoints on your
-    |prod| system, add the following line to the bottom of admin-openrc.sh:
+    |prod| system, add the following line to the bottom of ``admin-openrc.sh``:
 
     .. code-block:: none
 
-        OS_CACERT=<path_to_ca_>
+        OS_CACERT="stx.ca.crt"
 
-    where ``<path_to_ca>`` is the full filename of the PEM file for the CA
-    Certificate that signed the |prod| REST APIs Endpoint Certificate.
-    Copy the file ``admin-openrc.sh`` to the remote workstation. This example
-    assumes it is copied to the location of the extracted tarball.
+    Copy ``admin-openrc.sh`` to the remote workstation.
 
 #.  Copy the admin-kubeconfig file to the remote workstation.
 
@@ -250,6 +247,8 @@ CLIs and Clients for an admin user with cluster-admin clusterrole.
         .. code-block:: none
 
             $ mkdir -p $HOME/remote_cli_wd
+
+        The |CA| certificate needs to be moved to the $HOME/remote\_cli\_wd directory.
 
 
     #.  Run the :command:`configure_client.sh` script.
