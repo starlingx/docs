@@ -75,8 +75,21 @@ Collect Tool Caveats and Usage
             (keystone_admin)$ collect --all [--timeout | -t] <minutes>
 
         .. note::
+
             For large deployments, the default timeout value (20 minutes) may
             need to be increased by using the ``--timeout`` (``-t``) option.
+
+        The timeout for collecting from the local host, the host that collect
+        is run from, does adopt the global timeout.
+
+        To fix that, run ``collect`` with an extended ``--timeout`` locally on
+        the host that is experiencing the timeout. That way the global timeout
+        applies.
+
+        Optionally, you can modify the default ``COLLECT_HOST_TIMEOUT_DEFAULT``
+        value in the ``/etc/collect/collect_timeouts`` file. That requires
+        ``sudo`` command and no processes need to be restarted after the
+        change. All subsequent collects will adopt the new values in that file.
 
 
     -   For subcloud deployments:
