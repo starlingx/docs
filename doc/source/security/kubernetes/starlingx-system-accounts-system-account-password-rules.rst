@@ -59,3 +59,7 @@ LDAP, sysadmin, and other Linux accounts):
     .. note::
 
         This rule does not apply to the root user.
+
+.. warning::
+
+    Ageless passwords are not supported in |prod|.
