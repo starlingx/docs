@@ -1,15 +1,15 @@
 .. _deploy-restore-and-manage-subclouds-of-previous-release-5e986615cb4b:
 
-========================================================
-Deploy, Restore and Manage Subclouds of Previous Release
-========================================================
+=========================================================
+Deploy, Restore, and Manage Subclouds of Previous Release
+=========================================================
 
 .. only:: starlingx
 
-Starting with |prod| |v_r8| and subsequent releases, you can now install,
-restore, and manage subclouds of the previous software release. This capability
-can be used to revert to the previous release when an unforeseen issue is
-encountered during a subcloud upgrade or deployment.
+    Starting with |prod| |v_r8| and subsequent releases, you can now install,
+    restore, and manage subclouds of the previous software release. This
+    capability can be used to revert to the previous release when an unforeseen
+    issue is encountered during a subcloud upgrade or deployment.
 
 .. only:: partner
 
