@@ -46,7 +46,7 @@ abort. It may be necessary to restore the system from a backup.
 
 #.  Lock all storage and worker nodes that don't have ceph-mon configured
     (ceph-mon usually on worker-0 or storage-0). Execute the
-    :command:`system ceph-mon-list` comand to determine which hosts are running
+    :command:`system ceph-mon-list` command to determine which hosts are running
     ceph-mon.
 
     .. code-block:: none

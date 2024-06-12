@@ -8,7 +8,7 @@ You can rename an existing subcloud using the |CLI| or Horizon.
 
 .. rubric:: |prereq|
 
-In order to rename a partucular subcloud, the subcloud must be in the
+In order to rename a particular subcloud, the subcloud must be in the
 **unmanaged** mode and the deployment status must be either **complete** or
 **prestage-complete**. Otherwise, you will get the following error message:
 

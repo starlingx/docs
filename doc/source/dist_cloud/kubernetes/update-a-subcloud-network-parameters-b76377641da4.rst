@@ -301,10 +301,10 @@ procedure is performed only on the subcloud.
 
    .. note::
 
-       The endpoints associated with |prod-dc| management will be
-       updated to the endpoints of the new admin network. This can take a few minutes
-       and can be obatined using the :command:`openstack endpoint list` command on the
-       subcloud.
+       The endpoints associated with |prod-dc| management will be updated to
+       the endpoints of the new admin network. This can take a few minutes and
+       can be obtained using the :command:`openstack endpoint list` command on
+       the subcloud.
 
 #. Before going back to the system controller, perform an additional lock/unlock
    on both controller-0 and controller-1 and the hosts should be available again.

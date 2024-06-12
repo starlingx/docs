@@ -92,7 +92,7 @@ and ``/etc/kubernetes/pki/ca.key``.
 
     ``--subject``
 
-    Optional argment to specify the distinguished name of the new certificate.
+    Optional arguement to specify the distinguished name of the new certificate.
     It has to be in the format ``C=<Country> ST=<State/Province> L=<Locality>
     O=<Organization> OU=<OrganizationUnit> CN=<commonName>``. If not specified,
     the new certificate will have "Kubernetes" as default.

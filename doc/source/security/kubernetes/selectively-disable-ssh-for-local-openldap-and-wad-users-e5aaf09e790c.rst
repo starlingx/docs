@@ -5,7 +5,7 @@ Selectively Disable SSH for Local OpenLDAP and WAD Users
 ========================================================
 
 Local OpenLDAP and |WAD| servers are used for K8s API and |SSH| authentication.
-Thus, it is neccessary to disallow |SSH| authentication for selective users.
+Thus, it is necessary to disallow |SSH| authentication for selective users.
 
 ---------------------------------
 Linux Group denyssh Configuration

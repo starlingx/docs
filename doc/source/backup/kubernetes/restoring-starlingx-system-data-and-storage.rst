@@ -11,7 +11,7 @@ You can perform a system restore (controllers, workers, including or excluding
 storage nodes) of a |prod| cluster from a previous system backup and bring it
 back to the operational state it was when the backup procedure took place.
 
-There are two restore modes- optimized restore and legacy restore. Optmized restore
+There are two restore modes- optimized restore and legacy restore. Optimized restore
 must be used on |AIO-SX| and legacy restore must be used on systems that are not |AIO-SX|.
 
 .. rubric:: |context|

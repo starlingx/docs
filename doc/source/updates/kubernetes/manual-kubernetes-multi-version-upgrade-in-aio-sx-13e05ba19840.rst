@@ -322,7 +322,7 @@ system. This feature is not supported in the system which is not |AIO-SX|.
     this case, we need to repeat steps 9 and 10 twice for the remaining
     versions v1.23.1 and v1.24.4.
 
-#. |optional| Uncordon
+#. |optional| Run the ``uncordon`` subcommand.
 
    Skip this step if you did not perform step 8.
 

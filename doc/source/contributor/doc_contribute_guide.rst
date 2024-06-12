@@ -121,7 +121,7 @@ Documentation for StarlingX is organized into the following sections:
   Release-specific installation and deployment guides.
 
 :ref:`Security <index-security-84d0d8aa401b>`
-  Detailed discusion of security configuration.
+  Detailed discussion of security configuration.
 
 :ref:`System Configuration <index-sysconf-d511820651f0>`
   Detailed discussion of various post-installation configuration changes.
@@ -406,7 +406,7 @@ extension to organize content into tabs.
 Tabs are useful for presenting alternate sets of content in a way that does not
 require that the reader interact with sets that are not of interest. This is
 particularly useful in procedures where some steps vary across two or more
-variable factors. Rather than maintain two or more seperate procedures, tabs
+variable factors. Rather than maintain two or more separate procedures, tabs
 can be used to show one of the alternate sets of content. For example, the
 |prod| installation procedures make heavy use of tabs to allow the reader to
 switch between virtual and bare-metal versions of the procedures. 
@@ -525,7 +525,7 @@ readers 'dig' for relevant content, making it unnecessarily difficult to find.
 
 **Group tabs**
 
-Tab sets can be grouped so that switching to a tab with a certian name in one
+Tab sets can be grouped so that switching to a tab with a certain name in one
 set causes all other tab sets on the page to switch to the same tab. This can
 be very useful when the same alternatives recur many times on the same page.
 The reader only needs to select the tab that is relevant to them once to have
@@ -894,7 +894,7 @@ documents:
 Command prompt conventions
 --------------------------
 
-Command examples in |prod| are preceeded by a shell prompt. These prompts
+Command examples in |prod| are preceded by a shell prompt. These prompts
 provide readers with important hints about the context in which the command is
 to be used. It is important that the following prompts be used consistently
 throughout the |prod| documentation.
@@ -931,8 +931,8 @@ For example:
 "Include" files must not end in ``.rst``. The StarlingX convention is to use
 ``.rest``.
 
-You can store multiple fragements of content in a single include file and use
-them in various places. To do this, use ``rst`` comments to deliniate where
+You can store multiple fragments of content in a single include file and use
+them in various places. To do this, use ``rst`` comments to delineate where
 each begins and ends:
 
 .. code-block::
@@ -1054,10 +1054,11 @@ This will result in the expected numbering sequence:
 
 .. note::
 
-   * Only the start\ |html-comment|-after and end\ |html-comment|-before paramters work with ..
-     pre\ |html-comment|-include::.
+   * Only the start\ |html-comment|-after and end\ |html-comment|-before
+     parameters work with .. pre\ |html-comment|-include::.
 
-   * Indentation within the ``rest`` file being referenced must match the calling context. 
+   * Indentation within the ``rest`` file being referenced must match the
+     calling context. 
 
      * If the list is not indented, the additional step(s) to be inserted should
        not be indented.
@@ -1267,8 +1268,8 @@ Hiding empty table rows
 A table may occasionally contain rows with conditionalized content that applies
 only in one context, resulting in empty rows in the output from other contexts.
 
-You can supress the output of empty rows by adding ``|hide-empty-rows|`` to the
-files in which you want this behavior. All empty rows will be hidden in the
+You can suppress the output of empty rows by adding ``|hide-empty-rows|`` to
+the files in which you want this behavior. All empty rows will be hidden in the
 files where you make this addition.
 
 .. note::
@@ -1553,7 +1554,7 @@ Example RST:
 Release activities
 ------------------
 
-Several activies must be completed in preparation for each release.
+Several activities must be completed in preparation for each release.
 
 *********************
 Release notes updates

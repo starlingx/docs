@@ -20,7 +20,7 @@ Ceph cluster will be containerized and managed by Rook, to improve operation
 and maintenance efficiency.
 
 This guide describes a method to migrate the host-based Ceph cluster deployed with
-StarlingX early releses to the newly containerized Ceph clusters using an upcoming
+StarlingX early releases to the newly containerized Ceph clusters using an upcoming
 StarlingX release, while maintaining user data in :abbr:`OSDs (Object Store Devices)`.
 
 The migration procedure maintains CEPH OSDs and data on OSDs.  Although the procedure

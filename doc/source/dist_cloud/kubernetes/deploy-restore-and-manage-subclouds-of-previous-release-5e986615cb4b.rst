@@ -180,7 +180,7 @@ previous (N-1) release, ensure that the following prerequisites are met:
     upgrading the subcloud, ensure that the system controller has locally
     stored copies (caches) of container images for all the previous versions of
     Kubernetes relevant to the platform release. For example, if the system
-    controlle r is installed with Kubernetes 1.24, we need to ensure that all
+    controller is installed with Kubernetes 1.24, we need to ensure that all
     the system images related to Kubernetes 1.21, 1.22, and 1.23 are stored
     locally (cached) on the system controller for use when the subcloud tries
     to upgrade to those versions.

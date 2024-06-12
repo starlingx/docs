@@ -253,7 +253,7 @@ You can install reboot-required software updates using the CLI.
     .. note::
         Update installations can be triggered in parallel.
 
-        The :command:`sw-patch host-install-async` command ( cooresponding to
+        The :command:`sw-patch host-install-async` command ( corresponding to
         **install patches** on the Horizon Web interface) can be run on all
         locked nodes, without waiting for one node to complete the install
         before triggering the install on the next. If you can lock the nodes at

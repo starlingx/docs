@@ -18,7 +18,7 @@ with the possibility of aborting and resuming the deployment.
 .. rubric:: |context|
 
 After physically installing the hardware and network connectivity of a
-subcloud, the subcloud deployment process excutes the following phases in the
+subcloud, the subcloud deployment process executes the following phases in the
 central cloud:
 
 - The :command:`dcmanager subcloud deploy create` command.
@@ -421,7 +421,7 @@ controllers (for example, ``/home/sysadmin/docker-registry-ca-cert.pem``).
 
     To install the subcloud using  Redfish Virtual Media Service, use the
     :command:`subcloud deploy install` command. Both ``--install-values`` and
-    ``--release`` parameters are optional if they were provided previouslly,
+    ``--release`` parameters are optional if they were provided previously,
     and will replace them if present on request.
 
     .. code-block:: none
@@ -499,7 +499,7 @@ controllers (for example, ``/home/sysadmin/docker-registry-ca-cert.pem``).
 
     To configure the subcloud, use the :command:`subcloud deploy config`
     command. The ``--deploy-config`` parameter is optional if it was
-    provided previouslly, and will replace it if present on request.
+    provided previously, and will replace it if present on request.
 
     .. code-block:: none
 

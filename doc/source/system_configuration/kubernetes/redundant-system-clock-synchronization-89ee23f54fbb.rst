@@ -84,7 +84,7 @@ sources, and manage and monitor the ``phc2sys`` application.
         cmdline_opts='-w'
 
 #.  Assign required interface parameters. The ``ha_domainNumber`` parameter can
-    be ommited if a shared domain number is used and is configured under the
+    be ommitted if a shared domain number is used and is configured under the
     global instance parameters.
 
     .. code-block:: none

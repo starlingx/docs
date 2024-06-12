@@ -85,7 +85,7 @@ the migration procedures.
 
 #.  Update helm override value for application |prefix|-openstack
 
-    Update helm override value for cinder, to change provisoner from
+    Update helm override value for cinder, to change provisioner from
     rbd/ceph.com to kube-system.rbd.csi.ceph.com.
 
 #.  Edit secret ceph-admin to update keyring

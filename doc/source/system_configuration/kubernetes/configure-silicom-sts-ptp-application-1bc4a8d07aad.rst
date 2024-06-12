@@ -19,7 +19,7 @@ parameters using helm-overrides.
 
 .. rubric:: |context|
 
-On multi-node systems, a homogenous deployment of the Silicom TimeSync (STS)
+On multi-node systems, a homogeneous deployment of the Silicom TimeSync (STS)
 cards is necessary since it's not possible to specify different configurations
 for different nodes.
 
