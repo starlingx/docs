@@ -86,8 +86,8 @@ To specify the HTTP proxy URL, use the commands:
 
 ::
 
-    system service-parameter-modify platform docker http_proxy http://my.proxy.com:1080
-    system service-parameter-apply platform
+    system service-parameter-modify docker proxy http_proxy http://my.proxy.com:1080
+    system service-parameter-apply docker
 
 -------------------
 Set HTTPS proxy URL
@@ -97,8 +97,8 @@ To specify the HTTPS proxy URL, use the commands:
 
 ::
 
-    system service-parameter-modify platform docker https_proxy https://my.proxy.com:1443
-    system service-parameter-apply platform
+    system service-parameter-modify docker proxy https_proxy https://my.proxy.com:1443
+    system service-parameter-apply docker
 
 -------------------------
 Set no_proxy address list
@@ -115,5 +115,5 @@ To specify a no_proxy list, use the commands:
 
 ::
 
-    system service-parameter-modify platform docker no_proxy: 1.2.3.4, 5.6.7.8
-    system service-parameter-apply platform
+    system service-parameter-modify docker proxy no_proxy: 1.2.3.4, 5.6.7.8
+    system service-parameter-apply docker
