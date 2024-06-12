@@ -4,11 +4,12 @@
 
 .. _release-notes:
 
-.. _r8-0-release-notes-6a6ef57f4d99:
+.. The Stx 10.0 RN is WIP and not ready for review.
+.. Removed appearances of Armada as its not supported
 
-==================
-R9.0 Release Notes
-==================
+===================
+R10.0 Release Notes
+===================
 
 .. rubric:: |context|
 
@@ -531,13 +532,14 @@ to the SR-IOV port.
 **Workaround**: Manually Power-Off and Power-On (or Hard-Reboot) the instance
 and the IP should be assigned correctly again (no information is lost).
 
+.. Cole please
+
 *****************************************
 Error on Restoring OpenStack after Backup
 *****************************************
 
-The ansible command for restoring the app will fail with |prod-long|
-Release 22.12 Patch 4 (MR2) with an error message mentioning the absence of an
-Armada directory.
+The ansible command for restoring the app will fail with |prod-long| Release 9.0
+with an error message mentioning the absence of an Armada directory.
 
 **Workaround**: Manually change the backup tarball adding the Armada directory
 using the following the steps:
@@ -1279,10 +1281,10 @@ Using Helm with Container-Backed Remote CLIs and Clients
 If **Helm** is used within Container-backed Remote CLIs and Clients:
 
 -   You will NOT see any helm installs from |prod| Platform's system
-    Armada applications.
+    FluxCD applications.
 
     **Workaround**: Do not directly use **Helm** to manage |prod| Platform's
-    system Armada applications. Manage these applications using
+    system FluxCD applications. Manage these applications using
     :command:`system application` commands.
 
 -   You will NOT see any helm installs from end user applications, installed
@@ -1499,7 +1501,14 @@ Airship Armada is deprecated
 
 .. note::
 
-    Airship Armada will be removed in stx.9.0.
+    Airship Armada is removed in stx.9.0 and replaced with FluxCD. All Armada
+    based applications have to be removed before you perform an
+    upgrade from |prod-long| Release 9.0 to |prod-long| Release 10.0.
+
+.. note::
+
+    Some application repositories may still have "armada" in the file path but
+    are now supported by FluxCD. See https://opendev.org/starlingx/?sort=recentupdate&language=&q=armada.
 
 StarlingX Release 7.0 introduces FluxCD based applications that utilize FluxCD
 Helm/source controller pods deployed in the flux-helm Kubernetes namespace.
@@ -1560,23 +1569,23 @@ You can find details about a release on the specific release page.
      - :abbr:`EOL (End of Life)`
    * - StarlingX R4.0
      - 2020-08
-     - 
+     -
      - :abbr:`EOL (End of Life)`
    * - StarlingX R3.0
      - 2019-12
-     - 
+     -
      - :abbr:`EOL (End of Life)`
    * - StarlingX R2.0.1
      - 2019-10
-     - 
+     -
      - :abbr:`EOL (End of Life)`
    * - StarlingX R2.0
      - 2019-09
-     - 
+     -
      - :abbr:`EOL (End of Life)`
    * - StarlingX R12.0
      - 2018-10
-     - 
+     -
      - :abbr:`EOL (End of Life)`
 
 

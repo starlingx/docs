@@ -37,7 +37,6 @@ associated space from the file system. To do so, you must also run the
         | k8s.gcr.io/kube-proxy                                |
         | k8s.gcr.io/kube-scheduler                            |
         | k8s.gcr.io/pause                                     |
-        | quay.io/airshipit/armada                             |
         | quay.io/calico/cni                                   |
         | quay.io/calico/kube-controllers                      |
         | quay.io/calico/node                                  |
