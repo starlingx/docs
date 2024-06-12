@@ -6,9 +6,9 @@ Replace a NIC with a different vendor or device-id
 
 .. rubric:: |context|
 
-The following procedure allows the replacement of a NIC on a host, without
+The following procedure allows the replacement of a |NIC| on a host, without
 requiring a host or system (in case of |AIO-SX|) re-install and
-re-configuration, in the case of the replaced NIC having the different vendor
+re-configuration, in the case of the replaced |NIC| having the different vendor
 or device ID information.
 
 The normal approach to making such a change would be to do a ``system
@@ -18,20 +18,20 @@ result in a full system re-install and full system re-configuration.
 
 This procedure can be used either for a replacement on the same |PCI| slot or
 to a different one. You will first record the current configuration and then
-reapply it after replacing the NIC card.
+reapply it after replacing the |NIC| card.
 
-* To replace a NIC with a different vendor or device-id, you must first remove
+* To replace a |NIC| with a different vendor or device-id, you must first remove
   the current configuration (if it exists) associated with the physical
   interface.
 
 * If a backup was available prior to this operation, it is necessary to
-  regenerate the backup after changing the NIC card as the |PCI| addresses will
+  regenerate the backup after changing the |NIC| card as the |PCI| addresses will
   no longer match the saved database files.
 
 * If the replacement affects the |OAM| interface, plan to have an alternative
   access path or keep the serial console access available.
 
-* If the affected interface configuration was not removed prior to the NIC
+* If the affected interface configuration was not removed prior to the |NIC|
   replacement, an alarm will be raised asking for the host locking, removal of
   dependent configuration, and host unlocking for the port database correction
   to take effect.  After doing so, you must lock the host again to reconfigure
@@ -42,6 +42,11 @@ reapply it after replacing the NIC card.
   then the procedure described in
   :ref:`nic-replacement-with-the-same-vendor-and-device-id-32942b7b05e5` can be
   followed.
+
+  .. note::
+
+      If the |NIC| being replaced is |prod| main |NIC| that is used as
+      |OAM|/MGMT/|PXE|, the system needs to be re-installed.
 
 .. rubric:: |proc|
 
