@@ -31,7 +31,7 @@ Replace OSDs on an AIO-SX Single Disk System without Backup
 
     Keep the names of the removed applications as they will be used in step 11.
 
-#.  Make a backup of /etc/pmon.d/ceph.conf to a safe location and remove the 
+#.  Make a backup of /etc/pmon.d/ceph.conf to a safe location and remove the
     ceph.conf file from the /etc/pmon.d folder.
 
 #.  Stop ``ceph-mds``.
@@ -51,21 +51,26 @@ Replace OSDs on an AIO-SX Single Disk System without Backup
 
     .. code-block:: none
 
-        ~(keystone_admin)$ ceph tell mon.\* injectargs 
+        ~(keystone_admin)$ ceph tell mon.\* injectargs
         '--mon-allow-pool-delete=true'
 
 #.  Remove all the pools.
 
     .. code-block:: none
 
-        ~(keystone_admin)$ ceph osd pool ls | xargs -i ceph osd pool delete {} 
+        ~(keystone_admin)$ ceph osd pool ls | xargs -i ceph osd pool delete {}
         {} --yes-i-really-really-mean-it
 
 #.  Shutdown machine, replace disk, turn it on and wait for boot to finish.
 
-#.  Move the backed up ceph.conf from step 4 to /etc/pmon.d and unlock the 
+#.  Move the backed up ceph.conf from step 4 to /etc/pmon.d and unlock the
     controller.
 
 #.  Add the applications that were removed in step 3.
 
 #.  Verify that all pools and settings listed in step 1 are recreated.
+
+.. warning::
+
+    This procedure does not include a backup, so it might cause the loss of
+    |OSD| data.
