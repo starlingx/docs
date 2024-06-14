@@ -20,6 +20,14 @@ additional details if required.
    section is to explain how these parameters can be set, rather than
    describing each possible configuration.
 
+.. note::
+
+    The SyncE configuration using the ``synce4l`` is not supported in |prod-long|.
+
+    The service type of ``synce4l`` in the :command:`ptp-instance-add` command
+    is not supported in |prod-long|.
+
+
 Basic 'clock' instance configuration
 ====================================
 
