@@ -119,7 +119,7 @@ CLIs and Clients for an admin user with cluster-admin clusterrole.
             ~(keystone_admin)]$ system oam-show | grep oam_ip | awk '{print $4}'
 
     #.  If HTTPS has been enabled for the |prod| RESTAPI Endpoints on your
-        |prod| system, execute the following commands to create the |CA|
+        |prod| system, execute the following commands to get the |CA|
         certificate and copy it to the remote workstation.
 
         .. code-block:: none
@@ -137,6 +137,16 @@ CLIs and Clients for an admin user with cluster-admin clusterrole.
             ~(keystone_admin)]$ scp /etc/kubernetes/pki/ca.crt <remote_workstation_user>@<remote_workstation_IP>:~/k8s-ca.crt
 
 #.  In the remote workstation, do the actions listed below.
+
+    #.  Create a working directory that will be mounted by the container
+        implementing the remote |CLIs|.
+
+        See the description of the :command:`configure_client.sh` -w option
+        below for more details.
+
+        .. code-block:: none
+
+            $ mkdir -p $HOME/remote_cli_wd
 
     #.  Copy the remote client tarball file from the |prod| build servers
         to the remote workstation, and extract its content.
@@ -178,10 +188,9 @@ CLIs and Clients for an admin user with cluster-admin clusterrole.
 
         .. code-block:: none
 
-            export OS_CACERT=<path_to_ca>
+            export OS_CACERT="stx.ca.crt"
 
-        where ``<path_to_ca>`` is the absolute path of the file ``stx.ca.crt``
-        acquired in the steps above.
+        Copy ``admin-openrc.sh`` to the remote workstation.
 
     #.  Create an empty admin-kubeconfig file on the remote workstation using
         the following command.
@@ -199,16 +208,6 @@ CLIs and Clients for an admin user with cluster-admin clusterrole.
             .. parsed-literal::
 
                 $ cd $HOME/|prefix|-remote-clients-<version>/
-
-        #.  Create a working directory that will be mounted by the container
-            implementing the remote |CLIs|.
-
-            See the description of the :command:`configure_client.sh` -w option
-            below for more details.
-
-            .. code-block:: none
-
-                $ mkdir -p $HOME/remote_cli_wd
 
         #.  Run the :command:`configure_client.sh` script.
 
