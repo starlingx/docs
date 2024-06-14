@@ -208,7 +208,7 @@ You can install |O-RAN| O2 application on |prod| from the command line.
    #. Retrieve the |CA| certificate from your |SMO| vendor.
 
       If the |SMO| application provides service via HTTPS, and the server
-      certificate is self-signed, the |CA| certficate should be retrieved from
+      certificate is self-signed, the |CA| certificate should be retrieved from
       the |SMO|.
 
       This procedure assumes that the name of the certificate is ``smo-ca.pem``
