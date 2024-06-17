@@ -93,7 +93,7 @@ Kubernetes
 	* Persistent Volume Claims backed by Ceph
 	* Local Docker Registry
 	* Helm/Tiller – Kubernetes Package Manager
-	* FluxCD or Armada Airship (deprecated)
+	* FluxCD
 
 ----------------------------
 Kubernetes cluster interface

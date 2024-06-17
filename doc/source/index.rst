@@ -5,9 +5,10 @@ Welcome to the StarlingX Documentation
 StarlingX is a fully integrated edge cloud software stack that provides
 everything needed to deploy an edge cloud on one, two, or up to 100 servers.
 
-**The most recent supported release is StarlingX R9.0.**
+**The most recent supported release is StarlingX R10.0.**
 
-* See the :ref:`release-notes`.
+* See the :ref:`Release Notes <release-notes>`.
+
 * Download the pre-built ISO (CentOS and Debian) and Docker images for
   StarlingX latest release that are located at the ``StarlingX mirror`` repos:
 
