@@ -137,7 +137,7 @@ conditions are in place:
 #.  Ensure that the system is at the same patch level as it was when the backup
     was taken. On the |AIO-SX| systems, you must manually reinstall any
     previous patches. This may include doing a reboot if required.
- 
+
     For steps on how to install patches using the :command:`sw-patch install-local` command, see :ref:`aio_simplex_install_kubernetes_r7`;
     ``Install Software on Controller-0``.
 
@@ -176,7 +176,7 @@ conditions are in place:
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ ansible-playbook /usr/share/ansible/stx-ansible/playbooks/restore_user_images.yml -e "initial_backup_dir=/home/sysadmin backup_filename=localhost_user_images_backup_2023_07_15_21_24_22.tgz ansible_become_pass=St8rlingX*"
+        ~(keystone_admin)]$ ansible-playbook /usr/share/ansible/stx-ansible/playbooks/restore_user_images.yml -e "initial_backup_dir=/home/sysadmin backup_filename=localhost_user_images_backup_2023_07_15_21_24_22.tgz ansible_become_pass=St8rlingXCloud*"
 
     .. note::
 

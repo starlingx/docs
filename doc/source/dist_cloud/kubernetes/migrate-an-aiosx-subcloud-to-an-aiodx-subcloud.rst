@@ -93,7 +93,7 @@ using the ansible playbook.
     .. code-block:: none
 
          {
-          "ansible_ssh_pass": "St8rlingX*",
+          "ansible_ssh_pass": "St8rlingXCloud*",
           "external_oam_node_0_address": "10.10.10.13",
           "external_oam_node_1_address": "10.10.10.14",
           }

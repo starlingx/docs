@@ -186,7 +186,7 @@ From a new shell as a root user, without sourcing ``/etc/platform/openrc``:
        endpoint_type: internalURL
        auth:
          username: 'admin'
-         password: 'Li69nux*'
+         password: 'St8rlingXCloud*'
          project_name: 'admin'
          project_domain_name: 'default'
          user_domain_name: 'default'

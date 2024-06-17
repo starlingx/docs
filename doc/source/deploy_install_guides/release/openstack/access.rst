@@ -269,7 +269,7 @@ The following command will request the Keystone token:
             "user": {
               "name": "admin",
               "domain": { "id": "default" },
-              "password": "St8rlingX*"
+              "password": "St8rlingXCloud*"
             }
           }
         },
