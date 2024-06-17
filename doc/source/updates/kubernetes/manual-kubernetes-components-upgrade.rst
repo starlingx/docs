@@ -9,7 +9,6 @@ Manual Kubernetes Version Upgrade
 You can upgrade the Kubernetes version on a running system from one supported
 version to another.
 
-
 .. note::
 
     Each |prod| release supports two or more consecutive Kubernetes releases.
@@ -20,7 +19,6 @@ version to another.
 
     Kubernetes upgrades must be done sequentially without skipping any
     release(s).
-
 
 .. rubric:: |context|
 
@@ -38,9 +36,7 @@ and upgrade various systems.
     This Kubernetes update upgrades kubelet and kubectl RPMs to the new
     Kubernetes version.
 
-
 .. rubric:: |prereq|
-
 
 .. _manual-kubernetes-components-upgrade-ul-jbr-vcn-ylb:
 
@@ -163,7 +159,6 @@ and upgrade various systems.
         | state        | upgrade-started                      |
         +--------------+--------------------------------------+
 
-
     The upgrade process checks the *applied*/*available* updates, the upgrade
     path, the health of the system, the installed applications compatibility and
     validates the system is ready for an upgrade.
@@ -172,12 +167,6 @@ and upgrade various systems.
         The command :command:`system kube-upgrade-start --force` causes the
         upgrade process to ignore non-management-affecting alarms.
         Kubernetes cannot be upgraded if there are management-affecting alarms.
-
-#.  Update all applications that have the ``timing: pre`` metadata setting.
-
-    .. code-block:: none
-
-        ~(keystone_admin)]$ system kube-pre-application-update
 
 #.  Download the Kubernetes images.
 
@@ -212,6 +201,12 @@ and upgrade various systems.
         | created_at   | 2023-06-26T18:44:46.854319+00:00     |
         | updated_at   | 2023-06-26T18:51:29.486448+00:00     |
         +--------------+--------------------------------------+
+
+#.  Update all applications that have the ``timing: pre`` metadata setting.
+
+    .. code-block:: none
+
+        ~(keystone_admin)]$ system kube-pre-application-update
 
 #.  Upgrade Kubernetes networking.
 
@@ -318,7 +313,6 @@ and upgrade various systems.
 
     For each controller, do the following.
 
-
     #.  For non |AIO-SX| systems, lock the controller.
 
         For example:
@@ -358,7 +352,6 @@ and upgrade various systems.
 
             ~(keystone_admin)]$ system host-unlock controller-1
 
-
 #.  Show the Kubernetes upgrade status.
 
     .. code-block:: none
@@ -381,7 +374,6 @@ and upgrade various systems.
     sufficient capacity remaining on other worker hosts.
 
     For each worker host, do the following:
-
 
     #.  Lock the host.
 
@@ -417,7 +409,6 @@ and upgrade various systems.
         .. code-block:: none
 
             ~(keystone_admin)]$ system host-unlock worker-1
-
 
 #.  Complete the Kubernetes upgrade.
 
