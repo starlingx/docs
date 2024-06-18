@@ -161,12 +161,6 @@ system. This feature is not supported in the system which is not |AIO-SX|.
         | updated_at   | None                                 |
         +--------------+--------------------------------------+
 
-#.  Update all applications that have the ``timing: pre`` metadata setting.
-
-    .. code-block:: none
-
-        ~(keystone_admin)]$ system kube-pre-application-update
-
 #.  Confirm that the download has completed.
 
     .. code-block:: none
@@ -182,6 +176,12 @@ system. This feature is not supported in the system which is not |AIO-SX|.
         | created_at   | 2023-08-24T02:33:47.049826+00:00     |
         | updated_at   | 2023-08-24T02:38:16.374677+00:00     |
         +--------------+--------------------------------------+
+
+#.  Update all applications that have the ``timing: pre`` metadata setting.
+
+    .. code-block:: none
+
+        ~(keystone_admin)]$ system kube-pre-application-update
 
 #.  Upgrade Kubernetes networking.
 
@@ -343,19 +343,17 @@ system. This feature is not supported in the system which is not |AIO-SX|.
        | updated_at   | 2023-08-24T11:56:56.178266+00:00     |
        +--------------+--------------------------------------+
 
-    .. code-block:: none
-
-        ~(keystone_admin)]$ system kube-upgrade-show
-        +--------------+--------------------------------------+
-        | Property     | Value                                |
-        +--------------+--------------------------------------+
-        | uuid         | 065e683a-13a3-4229-b3c7-701f90216a3d |
-        | from_version | v1.21.8                              |
-        | to_version   | v1.24.4                              |
-        | state        | uncordon-complete                    |
-        | created_at   | 2023-08-24T11:56:56.178266+00:00     |
-        | updated_at   | 2023-08-24T11:58:35.136866+00:00     |
-        +--------------+--------------------------------------+
+       ~(keystone_admin)]$ system kube-upgrade-show
+       +--------------+--------------------------------------+
+       | Property     | Value                                |
+       +--------------+--------------------------------------+
+       | uuid         | 065e683a-13a3-4229-b3c7-701f90216a3d |
+       | from_version | v1.21.8                              |
+       | to_version   | v1.24.4                              |
+       | state        | uncordon-complete                    |
+       | created_at   | 2023-08-24T11:56:56.178266+00:00     |
+       | updated_at   | 2023-08-24T11:58:35.136866+00:00     |
+       +--------------+--------------------------------------+
 
     The state **uncordon-complete** will be entered when the host uncordon has
     completed.
