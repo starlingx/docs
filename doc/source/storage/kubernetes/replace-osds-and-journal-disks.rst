@@ -15,9 +15,10 @@ the same peer group. Do not substitute a smaller disk than the original.
 
 .. note::
     Due to a limitation in **udev**, the device path of a disk connected through
-    a SAS controller changes when the disk is replaced. Therefore, in the
-    general procedure below, you must lock, delete, and re-install the node.
-    However, for standard, |AIO-SX|, and |AIO-DX| systems, use the following
+    a |SAS| controller changes when the disk is replaced. Therefore, the
+    general procedure below works for controller and storage nodes.
+
+    For standard, |AIO-SX|, and |AIO-DX| systems, use the following
     alternative procedures to replace |OSDs| without reinstalling the host:
 
     -   :ref:`Replace OSDs on a Standard System
