@@ -44,6 +44,9 @@ web page https://packages.debian.org/bullseye/<package name>.
 -   `PCM Tools
     <https://github.com/opcm/pcm>`__: includes ``pcm``, and other ``Processor Counter Monitor`` tools.
 
+
+-   `accel-config tools <https://github.com/intel/idxd-config>`__.
+
 You can launch this container image in a Kubernetes pod and ``exec`` into a shell
 in the container in order to execute the commands. The Kubernetes pod must run
 in a privileged and host context, such that the above tools provide information
