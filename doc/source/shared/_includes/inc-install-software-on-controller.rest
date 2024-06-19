@@ -1,5 +1,6 @@
 .. incl-install-software-controller-0-aio-start
 
+
 .. note::
 
    The disks and disk partitions need to be wiped before the install. Installing
@@ -16,13 +17,13 @@
 
    .. note::
 
-      Refer to :ref:`bootable_usb` for instructions on how
-      to create a bootable USB with the |prod| ISO.
+      Refer to |bootable_usb| for instructions on how to create a bootable USB
+      with the |prod| ISO.
 
    .. note::
 
       Alternatively one can PXEBOOT controller-0. See
-      :ref:`pxe-boot-controller-0-d5da025c2524` for details on how to setup a
+      |pxe-boot-controller-0-d5da025c2524| for details on how to setup a
       PXEBOOT Server and pxe-boot the |prod| load on controller-0
 
 #. Power on the host.

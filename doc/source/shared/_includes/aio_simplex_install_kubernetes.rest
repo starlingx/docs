@@ -36,7 +36,7 @@ your deployment environment, for example eth0:
   ~(keystone_admin)$ system interface-network-assign controller-0 $OAM_IF oam
 
 To configure a vlan or aggregated ethernet interface, see
-:ref:`Node Interfaces <node-interfaces-index>`.
+|node-interfaces-index|.
 
 .. end-config-controller-0-oam-interface-sx
 
@@ -47,8 +47,7 @@ To configure a vlan or aggregated ethernet interface, see
 
       ~(keystone_admin)$ system ntp-modify ntpservers=0.pool.ntp.org,1.pool.ntp.org
 
-To configure |PTP| instead of |NTP|, see :ref:`PTP Server
-Configuration <ptp-server-config-index>`.
+To configure |PTP| instead of |NTP|, see |ptp-server-config-index|.
 
 .. end-config-controller-0-ntp-interface-sx
 

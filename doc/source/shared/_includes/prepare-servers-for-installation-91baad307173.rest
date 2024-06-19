@@ -20,8 +20,8 @@ This section describes the hardware requirements and server preparation for a
    :local:
    :depth: 1
 
-The recommended minimum hardware requirements for |bare-metal| servers for various
-host types are:
+The recommended minimum hardware requirements for |bare-metal| servers for
+various host types are:
 
 .. end-min-hw-reqs-common-intro
 
@@ -33,8 +33,8 @@ host types are:
 .. begin-min-hw-reqs-sx
 
 
-The recommended minimum hardware requirements for |bare-metal| servers for various
-host types are:
+The recommended minimum hardware requirements for |bare-metal| servers for
+various host types are:
 
 
 .. list-table::
@@ -49,18 +49,19 @@ host types are:
 
        or
 
-       Single-CPU Intel® Xeon® D-15xx family, 8 cores (low-power/low-cost option)
+       Single-CPU Intel® Xeon® D-15xx family, 8 cores (low-power/low-cost
+       option)
 
        .. note::
 
-          * Platform: 1 physical core with HT enabled or 2 physical cores with HT
-            disabled, (by default, configurable)
+          * Platform: 1 physical core with HT enabled or 2 physical cores with
+            HT disabled, (by default, configurable)
 
-            The use of single physical core for platform function is only suitable for
-            Intel® 4th Generation Xeon® Scalable Processors or above and should not be
-            configured for previous Intel® Xeon® CPU families. For All-In-One systems
-            with older generation processors, two physical cores (or more) must be
-            configured.
+            The use of single physical core for platform function is only
+            suitable for Intel® 4th Generation Xeon® Scalable Processors or
+            above and should not be configured for previous Intel® Xeon® CPU
+            families. For All-In-One systems with older generation processors,
+            two physical cores (or more) must be configured.
 
           * Application: Remaining cores
    * - Minimum memory
@@ -79,24 +80,24 @@ host types are:
          - Socket 1: Remaining memory
 
    * - Primary disk
-     -  500 GB SSD or |NVMe| (see :ref:`nvme_config`)
+     -  500 GB SSD or |NVMe| (see |nvme_config|)
    * - Additional disks
      - * 1 or more 500 GB (min. 10K RPM) for Ceph |OSD|
 
        * Recommended, but not required: 1 or more |SSDs| or |NVMe| drives for
          Ceph journals (min. 1024 MiB per |OSD| journal)
 
-       * Recommended, but not required: 1 or more 500G HDs (min. 10K RPM), |SSDs|
-         or |NVMe| drives for Container ephemeral disk storage.
+       * Recommended, but not required: 1 or more 500G HDs (min. 10K RPM),
+         |SSDs| or |NVMe| drives for Container ephemeral disk storage.
 
        .. only:: openstack
 
-          * For |prod-os|, we recommend 1 or more 500 GB (min. 10K RPM) for |VM| local
-            ephemeral storage
+          * For |prod-os|, we recommend 1 or more 500 GB (min. 10K RPM) for
+            |VM| local ephemeral storage
 
    * - Minimum network ports
-     - * MGMT: 1x1GE ( Recommended: MGMT 2x10GE LAG ) *Only required if subcloud is
-         in Distributed Cloud*.
+     - * MGMT: 1x1GE ( Recommended: MGMT 2x10GE LAG ) *Only required if
+         subcloud is in Distributed Cloud*.
        * |OAM|: 1x1GE (Recommended: |OAM|: 2x1GE LAG)
 
        * Data: 1 or more x 10GE (Recommended: Data: 2x10GE |LAG|)
@@ -104,8 +105,8 @@ host types are:
    * - USB
      - 1  (Only required if used for initial installation of controller-0).
    * - Power profile
-     - C-states (up to C6) may be configured for some use cases where application
-       workloads can tolerate additional scheduling/timer latency.
+     - C-states (up to C6) may be configured for some use cases where
+       application workloads can tolerate additional scheduling/timer latency.
 
        .. note::
 
@@ -117,10 +118,11 @@ host types are:
 
        .. note::
 
-          |UEFI| Secure Boot and |UEFI| |PXE| boot over IPv6 are not supported. On
-          systems with an IPv6 management network, you can use a separate IPv4
-          network for |PXE| boot. For more information, see
-          :ref:`pxe-boot-controller-0-d5da025c2524`.
+          |UEFI| Secure Boot and |UEFI| |PXE| boot over IPv6 are not supported.
+          On systems with an IPv6 management network, you can use a separate
+          IPv4 network for |PXE| boot. For more information, see
+          |pxe-boot-controller-0-d5da025c2524|.
+      
    * - BIOS settings
      - * Hyper-Threading technology enabled
 
@@ -172,8 +174,8 @@ Prepare bare metal servers
 This section describes the hardware requirements and server preparation for a
 |prod-long| |this-ver| |bare-metal| Duplex deployment configuration.
 
-The recommended minimum hardware requirements for |bare-metal| servers for various
-host types are:
+The recommended minimum hardware requirements for |bare-metal| servers for
+various host types are:
 
 .. list-table::
    :header-rows: 1
@@ -189,18 +191,19 @@ host types are:
 
        or
 
-       * Single-CPU Intel® Xeon® D-15xx family, 8 cores (low-power/low-cost option)
+       * Single-CPU Intel® Xeon® D-15xx family, 8 cores (low-power/low-cost
+         option)
 
        .. note::
 
-          * Platform: 1 physical core with HT enabled or 2 physical cores with HT
-            disabled, (by default, configurable)
+          * Platform: 1 physical core with HT enabled or 2 physical cores with
+            HT disabled, (by default, configurable)
 
-            The use of single physical core for platform function is only suitable for
-            Intel® 4th Generation Xeon® Scalable Processors or above and should not be
-            configured for previous Intel® Xeon® CPU families. For All-In-One systems
-            with older generation processors, two physical cores (or more) must be
-            configured.
+            The use of single physical core for platform function is only
+            suitable for Intel® 4th Generation Xeon® Scalable Processors or
+            above and should not be configured for previous Intel® Xeon® CPU
+            families. For All-In-One systems with older generation processors,
+            two physical cores (or more) must be configured.
 
           * Application: Remaining cores
      - (Same as controller node)
@@ -220,7 +223,7 @@ host types are:
          - Socket 1: Remaining memory
      - 32 GB
    * - Primary disk
-     - 500 GB SSD or |NVMe| (see :ref:`nvme_config`)
+     - 500 GB SSD or |NVMe| (see |nvme_config|)
      - 120 GB (Minimum 10k RPM)
    * - Additional disks
      - * 1 or more 500 GB (min. 10K RPM) for Ceph |OSD|
@@ -228,14 +231,14 @@ host types are:
        * Recommended, but not required: 1 or more |SSDs| or |NVMe| drives for
          Ceph journals (min. 1024 MiB per |OSD| journal)
 
-       * Recommended, but not required: 1 or more 500G HDs (min. 10K RPM), |SSDs|
-         or |NVMe| drives for Container ephemeral disk storage.
+       * Recommended, but not required: 1 or more 500G HDs (min. 10K RPM),
+         |SSDs| or |NVMe| drives for Container ephemeral disk storage.
 
-       * For |prod-os|, we recommend 1 or more 500 GB (min. 10K RPM) for |VM| local
-         ephemeral storage
+       * For |prod-os|, we recommend 1 or more 500 GB (min. 10K RPM) for |VM|
+         local ephemeral storage
 
-     - For |prod-os|, we recommend 1 or more 500 GB (min. 10K RPM) for |VM| local
-       ephemeral storage
+     - For |prod-os|, we recommend 1 or more 500 GB (min. 10K RPM) for |VM|
+       local ephemeral storage
    * - Minimum network ports
      - * MGMT: 1x1GE ( Recommended: MGMT 2x10GE LAG ).
 
@@ -255,8 +258,8 @@ host types are:
      - 1 |BMC|
    * - Power profile
      -
-     - C-states (up to C6) may be configured for some use cases where application
-       workloads can tolerate additional scheduling/timer latency.
+     - C-states (up to C6) may be configured for some use cases where
+       application workloads can tolerate additional scheduling/timer latency.
 
        .. note::
 
@@ -269,10 +272,11 @@ host types are:
 
        .. note::
 
-          |UEFI| Secure Boot and |UEFI| |PXE| boot over IPv6 are not supported. On
-          systems with an IPv6 management network, you can use a separate IPv4
-          network for |PXE| boot. For more information, see
-          :ref:`pxe-boot-controller-0-d5da025c2524`.
+          |UEFI| Secure Boot and |UEFI| |PXE| boot over IPv6 are not supported.
+          On systems with an IPv6 management network, you can use a separate
+          IPv4 network for |PXE| boot. For more information, see
+          |pxe-boot-controller-0-d5da025c2524|.
+
      - BIOS or UEFI
    * - Bios settings
      - * Hyper-Threading technology enabled
@@ -303,8 +307,8 @@ Prepare bare metal servers
 
 * Cabled for networking
 
-  * Far-end switch ports should be properly configured to realize the networking
-    shown in the diagram above.
+  * Far-end switch ports should be properly configured to realize the
+    networking shown in the diagram above.
 
 
 .. end-prepare-servers-dx
@@ -320,8 +324,8 @@ This section describes the hardware requirements and server preparation for a
 |prod-long| |this-ver| |bare-metal| Standard with Controller Storage deployment
 configuration.
 
-The recommended minimum hardware requirements for |bare-metal| servers for various
-host types are:
+The recommended minimum hardware requirements for |bare-metal| servers for
+various host types are:
 
 .. list-table::
    :header-rows: 1
@@ -347,18 +351,18 @@ host types are:
      - 64 GB
      - 32 GB
    * - Primary disk
-     - 500 GB SSD or |NVMe| (see :ref:`nvme_config`)
+     - 500 GB SSD or |NVMe| (see |nvme_config|)
      - 120 GB (Minimum 10k RPM)
    * - Additional disks
      - * 1 or more 500 GB (min. 10K RPM) for Ceph |OSD|
 
        * Recommended, but not required: 1 or more |SSDs| or |NVMe| drives for
          Ceph journals (min. 1024 MiB per |OSD| journal)
-     - For |prod-os|, we recommend 1 or more 500 GB (min. 10K RPM) for |VM| local
-       ephemeral storage
+     - For |prod-os|, we recommend 1 or more 500 GB (min. 10K RPM) for |VM|
+       local ephemeral storage
 
-       Recommended but not required: 1 or more 500G HDs (min. 10K RPM), |SSDs| or
-       |NVMe| drives for Container ephemeral disk storage.
+       Recommended but not required: 1 or more 500G HDs (min. 10K RPM), |SSDs|
+       or |NVMe| drives for Container ephemeral disk storage.
    * - Minimum network ports
      - * MGMT: 1x1GE (Recommended: MGMT 2x10GE LAG)
        * |OAM|: 1x1GE (Recommended: |OAM|: 2x1GE LAG)
@@ -380,10 +384,11 @@ host types are:
 
        .. note::
 
-          |UEFI| Secure Boot and |UEFI| |PXE| boot over IPv6 are not supported. On
-          systems with an IPv6 management network, you can use a separate IPv4
-          network for |PXE| boot. For more information, see
-          :ref:`pxe-boot-controller-0-d5da025c2524`.
+          |UEFI| Secure Boot and |UEFI| |PXE| boot over IPv6 are not supported.
+          On systems with an IPv6 management network, you can use a separate
+          IPv4 network for |PXE| boot. For more information, see
+          |pxe-boot-controller-0-d5da025c2524|.
+
      - BIOS or UEFI
    * - Bios settings
      - * Hyper-Threading technology enabled
@@ -410,8 +415,8 @@ Prepare bare metal servers
 
 * Cabled for networking
 
-  * Far-end switch ports should be properly configured to realize the networking
-    shown in the diagram above.
+  * Far-end switch ports should be properly configured to realize the
+    networking shown in the diagram above.
 
 
 .. end-prepare-servers-std
@@ -428,8 +433,8 @@ This section describes the hardware requirements and server preparation for a
 |prod-long| |this-ver| |bare-metal| Standard with Dedicated Storage deployment
 configuration.
 
-The recommended minimum hardware requirements for |bare-metal| servers for various
-host types are:
+The recommended minimum hardware requirements for |bare-metal| servers for
+various host types are:
 
 .. list-table::
    :header-rows: 1
@@ -464,7 +469,7 @@ host types are:
      - 64 GB
      - 32 GB
    * - Primary disk
-     - 500 GB SSD or |NVMe| (see :ref:`nvme_config`)
+     - 500 GB SSD or |NVMe| (see |nvme_config|)
      - 120 GB (min. 10k RPM)
      - 120 GB (min. 10k RPM)
    * - Additional disks
@@ -473,8 +478,8 @@ host types are:
 
        * Recommended, but not required: 1 or more |SSDs| or |NVMe| drives for
          Ceph journals (min. 1024 MiB per |OSD| journal)
-     - For |prod-os|, we recommend 1 or more 500 GB (min. 10K RPM) for |VM| ephemeral
-       storage
+     - For |prod-os|, we recommend 1 or more 500 GB (min. 10K RPM) for |VM|
+       ephemeral storage
 
        Recommended, but not required: 1 or more 500G HDs (min. 10K RPM), |SSDs|
        or |NVMe| drives for Container ephemeral disk storage.
@@ -504,10 +509,11 @@ host types are:
 
        .. note::
 
-          |UEFI| Secure Boot and |UEFI| |PXE| boot over IPv6 are not supported. On
-          systems with an IPv6 management network, you can use a separate IPv4
-          network for |PXE| boot. For more information, see
-          :ref:`pxe-boot-controller-0-d5da025c2524`.
+          |UEFI| Secure Boot and |UEFI| |PXE| boot over IPv6 are not supported.
+          On systems with an IPv6 management network, you can use a separate
+          IPv4 network for |PXE| boot. For more information, see
+          |pxe-boot-controller-0-d5da025c2524|.
+
      - BIOS or UEFI
      - BIOS or UEFI
    * - Bios settings
@@ -535,8 +541,8 @@ Prepare bare metal servers
 
 * Cabled for networking
 
-  * Far-end switch ports should be properly configured to realize the networking
-    shown in the diagram above.
+  * Far-end switch ports should be properly configured to realize the
+    networking shown in the diagram above.
 
 
 .. end-prepare-servers-ded
@@ -579,7 +585,8 @@ servers are in the following state:
 
     -  Disabled for controller-only servers and storage servers.
 
-    -  Enabled for :hideable:`controller+worker (All-in-one) servers and` worker servers.
+    -  Enabled for :hideable:`controller+worker (All-in-one) servers and`
+       worker servers.
 
 -   The servers are powered off.
 
@@ -631,8 +638,9 @@ servers are in the following state:
          .. note::
 
             |UEFI| Secure Boot and |UEFI| |PXE| boot over IPv6 are not
-            supported. On systems with an IPv6 management network, you can use a
-            separate IPv4 network for |PXE| boot.
+            supported. On systems with an IPv6 management network, you can use
+            a separate IPv4 network for |PXE| boot.
+
        * Hyperthreading: Same as for controllers
        * Power profile: Same as for controllers
        * Intel Virtualization (VTD, VTX): Enabled
@@ -680,8 +688,9 @@ servers are in the following state:
          .. note::
 
             |UEFI| Secure Boot and |UEFI| |PXE| boot over IPv6 are not
-            supported. On systems with an IPv6 management network, you can use a
-            separate IPv4 network for |PXE| boot.
+            supported. On systems with an IPv6 management network, you can use
+            a separate IPv4 network for |PXE| boot.
+
        * Hyperthreading: Same as for controllers
        * Power profile: Same as for controllers
        * Intel Virtualization (VTD, VTX): Disabled

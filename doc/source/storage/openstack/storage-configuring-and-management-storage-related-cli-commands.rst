@@ -1,6 +1,7 @@
 
 .. include:: /_stx-related-links/storage-configuring-and-management-storage-related-cli-commands.rln
-
+.. RL strings
+.. include:: /_vendor/rl-strings.txt
 .. jem1464901298578
 .. _storage-configuring-and-management-storage-related-cli-commands:
 
@@ -10,8 +11,7 @@ Storage-Related CLI Commands
 
 You can use |CLI| commands when working with storage specific to OpenStack.
 
-For more information, see |stor-doc| :ref:`Storage Resources
-<storage-configuration-storage-resources>`.
+For more information, see |stor-doc| |storage-configuration-storage-resources|.
 
 .. _storage-configuring-and-management-storage-related-cli-commands-section-N10044-N1001C-N10001:
 

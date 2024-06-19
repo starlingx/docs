@@ -1,3 +1,5 @@
+.. include:: /_stx-related-links/aio_duplex_extend.rln
+
 =================================
 Extend Capacity with Worker Nodes
 =================================
@@ -86,7 +88,7 @@ Install software on worker nodes
      .. Note::
 
         A node with Edgeworker personality is also available. See
-        :ref:`deploy-edgeworker-nodes` for details.
+        |deploy-edgeworker-nodes| for details.
 
 #. Wait for the install of software on the worker nodes to complete, for the
    worker nodes to reboot, and for both to show as locked/disabled/online in

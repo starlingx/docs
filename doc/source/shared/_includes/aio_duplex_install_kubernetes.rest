@@ -45,8 +45,7 @@ your deployment environment, for example eth0:
 
     ~(keystone_admin)$ system ntp-modify ntpservers=0.pool.ntp.org,1.pool.ntp.org
 
-To configure |PTP| instead of |NTP|, see :ref:`PTP Server
-Configuration <ptp-server-config-index>`.
+To configure |PTP| instead of |NTP|, see |ptp-server-config-index|.
 
 .. end-config-controller-0-ntp-interface-dx
 

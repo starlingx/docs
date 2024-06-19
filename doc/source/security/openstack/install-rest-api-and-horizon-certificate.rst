@@ -1,5 +1,6 @@
 .. include:: /_stx-related-links/install-rest-api-and-horizon-certificate.rln
-
+.. RL strings
+.. include:: /_vendor/rl-strings.txt
 .. pmb1590001656644
 .. _install-rest-api-and-horizon-certificate:
 
@@ -49,9 +50,8 @@ Horizon endpoints by configuring a certificate for these endpoints.
             ~(keystone_admin)$ system service-parameter-apply openstack
             Applying openstack service parameters
 
--   HTTPS must be enabled for |prod|, see :ref:`Configure REST API Applications
-    and Web Administration Server Certificate
-    <configure-rest-api-applications-and-web-administration-server-certificates-after-installation-6816457ab95f>`.
+-   HTTPS must be enabled for |prod|, see
+    |configure-rest-api-applications-and-web-administration-server-certificates-after-installation-6816457ab95f|.
 
 .. rubric:: |proc|
 
@@ -76,5 +76,5 @@ Horizon endpoints by configuring a certificate for these endpoints.
 
         ~(keystone_admin)$ system application-apply |prefix|-openstack
 
-#.  Ensure port 443 is open in |prod| firewall. For details see :ref:`Modify
-    Firewall Options <security-firewall-options>`.
+#.  Ensure port 443 is open in |prod| firewall. For details see
+    |security-firewall-options|.

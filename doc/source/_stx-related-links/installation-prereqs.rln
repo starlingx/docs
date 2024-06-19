@@ -1,0 +1,15 @@
+.. begin-rls
+.. end-rls
+
+.. begin-pxe-boot-controller-0-d5da025c2524
+
+See Appendix :ref:`pxe-boot-controller-0-d5da025c2524` for details.
+
+.. end-pxe-boot-controller-0-d5da025c2524
+
+.. begin-bootable_usb
+
+Refer to |bootable_usb| for instructions on how to create a bootable USB
+with the StarlingX ISO on your system.
+
+.. end-bootable_usb

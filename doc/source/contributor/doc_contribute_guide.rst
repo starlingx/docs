@@ -1,3 +1,5 @@
+.. include:: /_vendor/rl-strings.txt
+
 .. _doc_contribute_guide:
 
 ===============================

@@ -1,5 +1,11 @@
 |hideable|
 
+.. include:: /_vendor/rl-strings.txt
+
+.. include:: /_stx-related-links/installation-prereqs.rln 
+   :start-after: begin-rls
+   :end-before: end-rls
+
 .. Greg updates required for -High Security Vulnerability Document Updates
 
 .. _controller_storage_install_kubernetes_r7:
@@ -450,7 +456,7 @@ Install software on controller-1 and worker nodes
               .. Note::
 
                  A node with Edgeworker personality is also available. See
-                 :ref:`deploy-edgeworker-nodes` for details.
+                 |deploy-edgeworker-nodes| for details.
 
          #. Wait for the software installation on controller-1, worker-0, and
             worker-1 to complete, for all virtual servers to reboot, and for all
@@ -811,14 +817,6 @@ If configuring Ceph Storage Backend, Add Ceph OSDs to controllers
       :start-after: start-add-ceph-osds-to-controllers-std-storage
       :end-before: end-add-ceph-osds-to-controllers-std-storage
 
-.. only:: starlingx
-
-   ----------
-   Next steps
-   ----------
-
-   .. include:: /_includes/kubernetes_install_next.txt
-
 
 .. only:: partner
 
@@ -827,6 +825,6 @@ If configuring Ceph Storage Backend, Add Ceph OSDs to controllers
 
 Complete system configuration by reviewing procedures in:
 
-- :ref:`index-security-kub-81153c1254c3`
-- :ref:`index-sysconf-kub-78f0e1e9ca5a`
-- :ref:`index-admintasks-kub-ebc55fefc368`
+- |index-security-kub-81153c1254c3|
+- |index-sysconf-kub-78f0e1e9ca5a|
+- |index-admintasks-kub-ebc55fefc368|

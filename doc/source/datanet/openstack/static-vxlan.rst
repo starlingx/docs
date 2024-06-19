@@ -1,6 +1,7 @@
 
 .. include:: /_stx-related-links/static-vxlan.rln
-
+.. RL strings
+.. include:: /_vendor/rl-strings.txt
 .. drb1511538596277
 .. _static-vxlan:
 
@@ -50,8 +51,7 @@ segmentation ranges using the |CLI|.
 
 .. _static-vxlan-ol-bpj-dlb-1cb:
 
-#.  Create a |VXLAN| data network, see :ref:`Adding Data Networks Using the CLI
-    <adding-data-networks-using-the-cli>`.
+#.  Create a |VXLAN| data network, see |adding-data-networks-using-the-cli|.
 
 #.  Add segmentation ranges to static |VXLAN| data networks, see :ref:`Adding
     Segmentation Ranges Using the CLI <adding-segmentation-ranges-using-the-cli>`.

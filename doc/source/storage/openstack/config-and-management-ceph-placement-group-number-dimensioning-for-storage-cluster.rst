@@ -1,5 +1,6 @@
 .. include:: /_stx-related-links/config-and-management-ceph-placement-group-number-dimensioning-for-storage-cluster.rln
-
+.. RL strings
+.. include:: /_vendor/rl-strings.txt
 .. cic1603143369680
 .. _config-and-management-ceph-placement-group-number-dimensioning-for-storage-cluster:
 
@@ -13,7 +14,8 @@ pools are created after the Ceph cluster is provisioned (monitor\(s) enabled
 and |OSDs| defined) until it is created by an application or the Rados Gateway
 \(RADOS GW) is configured.
 
-The following is a list of pools created by |prod-os|, and Rados Gateway applications.
+The following is a list of pools created by |prod-os|, and Rados Gateway
+applications.
 
 
 .. _config-and-management-ceph-placement-group-number-dimensioning-for-storage-cluster-table-gvc-3h5-jnb:
@@ -123,9 +125,7 @@ groups for individual pools:
 
 **Too few PGs per OSD**
     Occurs when a new disk is added to the cluster. For more information on how
-    to add a disk as an |OSD|, see, |stor-doc|: :ref:`Provisioning Storage on a
-    Storage Host Using the CLI
-    <provision-storage-on-a-storage-host-using-the-cli>`.
+    to add a disk as an |OSD|, see, |stor-doc|: |provision-storage-on-a-storage-host-using-the-cli|.
 
 To fix this warning, the number of placement groups should be increased, using
 the following commands:
