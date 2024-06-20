@@ -487,29 +487,6 @@ subcloud ansible log files: ``/var/log/dcmanager/ansible``, and named as
         more information, see :ref:`Managing Subclouds Using the CLI
         <managing-subclouds-using-the-cli>`.
 
-
-#.  If ``deploy_status`` shows an installation, bootstrap or deployment failure
-    state, you can use the ``dcmanager subcloud errors`` command in order to
-    get more detailed information about failure.
-
-    For example:
-
-    .. code-block:: none
-
-        [sysadmin@controller-0 ~(keystone_admin)]$ dcmanager subcloud errors 1
-        FAILED bootstrapping playbook of (subcloud).
-         detail: fatal: [subcloud]: FAILED! => changed=true
-          failed_when_result: true
-          msg: non-zero return code
-            500 Server Error: Internal Server Error ("manifest unknown: manifest unknown")
-             Image download failed: admin-2.cumulus.mss.com: 30093/wind-river/cloud-platform-deployment-manager: WRCP_22.06 500 Server Error: Internal Server Error ("Get https://admin-2.cumulus .mss.com: 30093/v2/: dial tcp: lookup admin-2.cumulus.mss.com on 10.41.0.1:53: read udp 10.41.1.3:40251->10.41.0.1:53: i/o timeout")
-             Image download failed: gcd.io/kubebuilder/kube-rdac-proxy:v0.11.0 500 Server Error: Internal Server Error ("Get https://gcd.io/v2/: dial tcp: lookup gcd.io on 10.41.0.1:53: read udp 10.41.1.3:52485->10.41.0.1:53: i/o timeout")
-            raise Exception("Failed to download images %s" % failed_downloads)
-             Exception: Failed to download images ["admin-2.cumulus.mss.com: 30093/wind-river/cloud-platform-deployment-manager: WRCP_22.06", "gcd.io kubebuilder/kube-rdac-proxy:v0.11.0"]
-        FAILED TASK: TASK [common/push-docker-images Download images and push to local registry] Wednesday 12 October 2022 12:27:31 +0000 (0:00:00.042)
-        0:16:34.495
-
-
 #.  You can also monitor detailed logging of the subcloud installation,
     bootstrapping and deployment by monitoring the following log files on the
     active controller in the Central Cloud.
