@@ -50,12 +50,13 @@ Configure OIDC Auth Applications
       will be used to issue this certificate.
 
       .. note::
-          If a signing |CA| is not a well-known trusted |CA|, you must ensure the
-          system trusts the |CA| by specifying it either during the bootstrap
-          phase of system installation, by specifying ``ssl_ca_cert: <certificate_file>``
-          in the ansible bootstrap overrides localhost.yml file, or by using the
-          :command:`system certificate-install -m ssl_ca <certificate_file>`
-          command.
+
+          If a signing |CA| is not a well-known trusted |CA|, you must ensure
+          the system trusts the |CA| by specifying it either during the
+          bootstrap phase of system installation, by specifying ``ssl_ca_cert:
+          <certificate_file>`` in the ansible bootstrap overrides
+          ``localhost.yml`` file, or by using the
+          :command:`system ca-certificate-install <certificate_file>` command.
 
       Also refer to :ref:`Add a Trusted CA <add-a-trusted-ca>`
       for installing a root |CA|, which includes instruction to `lock/unlock`
