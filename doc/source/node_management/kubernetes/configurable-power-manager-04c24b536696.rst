@@ -35,6 +35,8 @@ Manager is delivered as a |prod| Application.
 
 -   intel_idle or acpi_idle module
 
+-   3rd and 4th Generation Intel® Xeon® Scalable Processors
+
 .. rubric:: **Dependencies**
 
 The installer will look for the |NFD| application on the cluster. In case the
