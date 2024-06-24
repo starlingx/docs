@@ -62,3 +62,7 @@ LDAP, sysadmin, and other Linux accounts):
 
 For more details on Linux Accounts password rules see:
 :ref:`linux-accounts-password-3dcad436dce4`.
+
+.. warning::
+
+    Ageless passwords are not supported in |prod|.
