@@ -221,6 +221,7 @@
 .. |VNIs| replace:: :abbr:`VNIs (VXLAN Network Interfaces)`
 .. |VPC| replace:: :abbr:`VPC (Virtual Port Channel)`
 .. |vRAN| replace:: :abbr:`vRAN (virtualized Radio Access Network)`
+.. |VRB| replace:: :abbr:`VRB (vRAN Boost)`
 .. |VRF| replace:: :abbr:`VRF (Virtual Routing and Forwarding)`
 .. |VRFs| replace:: :abbr:`VRFs (Virtual Routing and Forwarding)`
 .. |VTEP| replace:: :abbr:`VTEP (Virtual Tunnel End Point)`
