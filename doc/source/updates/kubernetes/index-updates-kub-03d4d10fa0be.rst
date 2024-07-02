@@ -19,42 +19,61 @@ Introduction
    software-updates-and-upgrades-software-updates
    software-upgrades
 
------------------------
-Manual software updates
------------------------
+------------------------
+Host software deployment
+------------------------
 
 .. toctree::
    :maxdepth: 1
 
-   managing-software-updates
-   in-service-versus-reboot-required-software-updates
-   identifying-the-software-version-and-update-level-using-horizon
-   identifying-the-software-version-and-update-level-using-the-cli
-   populating-the-storage-area
-   update-status-and-lifecycle
-   installing-software-updates-before-initial-commissioning
-   installing-reboot-required-software-updates-using-horizon
-   installing-reboot-required-software-updates-using-the-cli
-   installing-in-service-software-update-using-horizon
-   installing-in-service-software-updates-using-the-cli
-   removing-reboot-required-software-updates
-   software-update-space-reclamation
-   reclaiming-disk-space
+   manual-host-software-deployment-ee17ec6f71a4
+   manual-rollback-host-software-deployment-9295ce1e6e29
+   manual-removal-host-software-deployment-24f47e80e518
+   orchestrated-deployment-host-software-deployment-d234754c7d20
+   orchestrated-rollback-host-software-deployment-c6b12f13a8a1
+   orchestrated-removal-host-software-deployment-3f542895daf8
 
-----------------------------
-Orchestrated Software Update
-----------------------------
+--------------------------
+Kubernetes Version Upgrade
+--------------------------
+
+******
+Manual
+******
 
 .. toctree::
    :maxdepth: 1
 
-   update-orchestration-overview
-   configuring-update-orchestration
-   update-orchestration-cli
+   manual-kubernetes-components-upgrade
+   manual-kubernetes-multi-version-upgrade-in-aio-sx-13e05ba19840
 
-----------------------------------------
+************
+Orchestrated
+************
+
+.. toctree::
+   :maxdepth: 1
+
+   about-kubernetes-orchestrated-upgrades
+   the-kubernetes-update-orchestration-process
+   configuring-kubernetes-update-orchestration
+   configuring-kubernetes-multi-version-upgrade-orchestration-aio-b0b59a346466
+   handling-kubernetes-update-orchestration-failures
+
+--------
+Appendix
+--------
+
+.. toctree::
+   :maxdepth: 1
+
+**********
+Deprecated
+**********
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 N3000 FPGA Firmware Update Orchestration
-----------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. toctree::
    :maxdepth: 1
@@ -66,78 +85,6 @@ N3000 FPGA Firmware Update Orchestration
    firmware-update-orchestration-using-the-cli
    handle-firmware-update-orchestration-failures
 
----------------------------------
-Manual Kubernetes Version Upgrade
----------------------------------
-
-.. toctree::
-   :maxdepth: 1
-
-   manual-kubernetes-components-upgrade
-   manual-kubernetes-multi-version-upgrade-in-aio-sx-13e05ba19840
-
-----------------------------------------------
-Kubernetes Version Upgrade Cloud Orchestration
-----------------------------------------------
-
-.. toctree::
-   :maxdepth: 1
-
-   about-kubernetes-orchestrated-upgrades
-   the-kubernetes-update-orchestration-process
-   configuring-kubernetes-update-orchestration
-   configuring-kubernetes-multi-version-upgrade-orchestration-aio-b0b59a346466
-   handling-kubernetes-update-orchestration-failures
-
-----------------------------------
-Manual Platform components upgrade
-----------------------------------
-
-.. toctree::
-   :maxdepth: 1
-
-   manual-upgrade-overview
-
-******************
-All-in-one Simplex
-******************
-
-.. toctree::
-   :maxdepth: 1
-
-   upgrading-all-in-one-simplex
-   aborting-simplex-system-upgrades
-
-******************
-All-in-one Duplex
-******************
-
-.. toctree::
-   :maxdepth: 1
-
-   upgrading-all-in-one-duplex-or-standard
-   overview-of-upgrade-abort-procedure
-
-******************
-Roll back upgrades
-******************
-
-.. toctree::
-   :maxdepth: 1
-
-   rolling-back-a-software-upgrade-before-the-second-controller-upgrade
-   rolling-back-a-software-upgrade-after-the-second-controller-upgrade
-
----------------------------------------
-Orchestrated Platform component upgrade
----------------------------------------
-
-.. toctree::
-   :maxdepth: 1
-
-   orchestration-upgrade-overview
-   performing-an-orchestrated-upgrade
-   performing-an-orchestrated-upgrade-using-the-cli
 
 ------------------------------
 Appendix - Kubernetes Platform

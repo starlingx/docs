@@ -17,11 +17,11 @@ Software Upgrades
 hosts are upgraded one at time while continuing to provide its hosting services
 to its hosted applications. An upgrade can be performed manually or using
 Upgrade Orchestration, which automates much of the upgrade procedure, leaving a
-few manual steps to prevent operator oversight. For more information on manual
-upgrades, see :ref:`Manual Platform Components Upgrade
-<manual-upgrade-overview>`. For more information on upgrade orchestration, see
-:ref:`Orchestrated Platform Component Upgrade
-<orchestration-upgrade-overview>`.
+few manual steps to prevent operator oversight.
+
+.. For more information on manual upgrades, see :ref:`Manual Platform Components Upgrade <manual-upgrade-overview>`.
+
+.. For more information on upgrade orchestration, see :ref:`Orchestrated Platform Component Upgrade <orchestration-upgrade-overview>`.
 
 .. warning::
     Do NOT use information in the |updates-doc| guide for |prod-dc|
@@ -59,9 +59,9 @@ running in a 'compatibility' mode where all inter-node messages are using
 message formats from the old release of software. Prior to upgrading the second
 controller, you reach a "point-of-no-return for an in-service abort" of the
 upgrades process. The second controller is loaded with the new release of
-software and becomes the new Standby controller. For more information on manual
-upgrades, see :ref:`Manual Platform Components Upgrade
-<manual-upgrade-overview>` .
+software and becomes the new Standby controller.
+
+.. For more information on manual upgrades, see :ref:`Manual Platform Components Upgrade <manual-upgrade-overview>` .
 
 If present, storage nodes are locked, upgraded and unlocked one at a time in
 order to respect the redundancy model of |prod| storage nodes. Storage nodes
@@ -107,13 +107,13 @@ abort:
 
 -   Before controller-0 has been upgraded (that is, only controller-1 has been
     upgraded): In this case the upgrade can be aborted and the system will
-    remain in service during the abort, see, :ref:`Rolling Back a Software
-    Upgrade Before the Second Controller Upgrade
-    <rolling-back-a-software-upgrade-before-the-second-controller-upgrade>`.
+    remain in service during the abort.
+
+    .. See, :ref:`Rolling Back a Software Upgrade Before the Second Controller Upgrade <rolling-back-a-software-upgrade-before-the-second-controller-upgrade>`.
 
 -   After controller-0 has been upgraded (that is, both controllers have been
     upgraded): In this case the upgrade can only be aborted with a complete
     outage and a reinstall of all hosts. This would only be done as a last
-    resort, if there was absolutely no other way to recover the system, see,
-    :ref:`Rolling Back a Software Upgrade After the Second Controller Upgrade
-    <rolling-back-a-software-upgrade-after-the-second-controller-upgrade>`.
+    resort, if there was absolutely no other way to recover the system.
+
+    .. See, :ref:`Rolling Back a Software Upgrade After the Second Controller Upgrade <rolling-back-a-software-upgrade-after-the-second-controller-upgrade>`.

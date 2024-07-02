@@ -50,8 +50,9 @@ Update the RegionOne
 
 To fully deploy the Central Cloud's RegionOne through Horizon:
 
-#.  Upload and apply updates to SystemController region, for more details see
-    :ref:`configuring-update-orchestration`.
+#.  Upload and apply updates to SystemController region.
+
+    .. For more details see :ref:`configuring-update-orchestration`.
 
 #.  Update the RegionOne region:
 
@@ -69,11 +70,10 @@ To fully deploy the Central Cloud's RegionOne through Horizon:
 
     #.  Click **Apply Strategy** to apply the update strategy.
 
-To update the RegionOne using the CLI see :ref:`update-orchestration-cli`.
+.. To update the RegionOne using the CLI see :ref:`update-orchestration-cli`.
 
-.. note::
 
-    This procedure closely resembles what is described in
+   .. This procedure closely resembles what is described in
     :ref:`configuring-update-orchestration`. The key difference lies in the
     necessity to preselect RegionOne.
 

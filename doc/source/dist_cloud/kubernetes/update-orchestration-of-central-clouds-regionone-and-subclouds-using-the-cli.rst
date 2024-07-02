@@ -329,8 +329,9 @@ individual subclouds.
 
     **alarm restriction type**
         relaxed or strict — determines whether the orchestration is aborted for
-        alarms that are not management-affecting. For more information, refer
-        to |updates-doc|: :ref:`configuring-update-orchestration`.
+        alarms that are not management-affecting.
+
+    .. For more information, refer to |updates-doc|: :ref:`configuring-update-orchestration`.
 
     **default instance action**
         .. note::

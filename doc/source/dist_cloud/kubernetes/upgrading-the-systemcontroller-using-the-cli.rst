@@ -77,8 +77,6 @@ Follow the steps below to manually upgrade the system controller:
           :start-after: wrsbegin
           :end-before: wrsend
 
-    For more information, see |updates-doc|: :ref:`Managing Software Updates <managing-software-updates>`.
-
 #.  Confirm that the system is healthy.
 
     Check the current system health status, resolve any alarms and other issues

@@ -39,8 +39,9 @@ ignored even when the default strict restrictions are selected:
 
 -   Hosts that need to be updated must be in the ``unlocked-enabled`` state.
 
--   The firmware update image must be in the ``applied`` state. For more
-    information, see :ref:`Managing Software Updates <managing-software-updates>`.
+-   The firmware update image must be in the ``applied`` state.
+
+    .. For more information, see :ref:`Managing Software Updates <managing-software-updates>`.
 
 .. rubric:: |proc|
 

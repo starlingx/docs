@@ -27,9 +27,6 @@ following items:
 
 Software updates can be installed manually or by the Update Orchestrator, which
 automates a rolling install of an update across all of the |prod-long| hosts.
-For more information on manual updates, see :ref:`Manage Software Updates
-<managing-software-updates>`. For more information on upgrade orchestration,
-see :ref:`Orchestrated Software Update <update-orchestration-overview>`.
 
 .. warning::
     Do NOT use the |updates-doc| guide for |prod-dc| orchestrated
@@ -42,8 +39,10 @@ see :ref:`Orchestrated Software Update <update-orchestration-overview>`.
 
 |prod| handles multiple updates being applied and removed at once. Software
 updates can modify and update any area of |prod| software, including the kernel
-itself. For information on populating, installing and removing software
-updates, see :ref:`Manage Software Updates <managing-software-updates>`.
+itself.
+
+.. For information on populating, installing and removing software
+.. updates, see :ref:`Manage Software Updates <managing-software-updates>`.
 
 There are two different kinds of Software updates that you can use to update
 the |prod| software:
@@ -59,8 +58,7 @@ the |prod| software:
     which automates a rolling install of an update across all of the
     |prod-long| hosts.
 
-    For information on populating, installing and removing software updates,
-    see :ref:`Manage Software Updates <managing-software-updates>`.
+    .. For information on populating, installing and removing software updates, see :ref:`Manage Software Updates <managing-software-updates>`.
 
     .. note::
         A 10 GB internal management network is required for reboot-required
