@@ -56,6 +56,7 @@
 .. |DORA| replace:: :abbr:`DORA (Dell Open RAN Accelerator)`
 .. |DRBD| replace:: :abbr:`DRBD (Distributed Replicated Block Device)`
 .. |DSCP| replace:: :abbr:`DSCP (Differentiated Services Code Point)`
+.. |DTLS| replace:: :abbr:`DTLS (Datagram Transport Layer Security)`
 .. |DVR| replace:: :abbr:`DVR (Distributed Virtual Router)`
 .. |EMS| replace:: :abbr:`EMS (Element Management System)`
 .. |ePRTC| replace:: :abbr:`ePRTC (Enhanced Primary Reference Time Clock)`
