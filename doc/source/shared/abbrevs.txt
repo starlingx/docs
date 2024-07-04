@@ -47,6 +47,7 @@
 .. |DDP| replace:: :abbr:`DDP (Dynamic Device Personalization)`
 .. |DOR| replace:: :abbr:`DOR (Dead Office Recovery)`
 .. |DHCP| replace:: :abbr:`DHCP (Dynamic Host Configuration Protocol)`
+.. |DLB| replace:: :abbr:`DLB (Dynamic Load Balancer)`
 .. |DMA| replace:: :abbr:`DMA (Direct Memory Access)`
 .. |DMS| replace:: :abbr:`DMS (O-Cloud Deployment Management Services)`
 .. |DNAT| replace:: :abbr:`DNAT (Destination Network Address Translation)`
@@ -55,8 +56,10 @@
 .. |DN| replace:: :abbr:`DN (Distinguished Name)`
 .. |DORA| replace:: :abbr:`DORA (Dell Open RAN Accelerator)`
 .. |DRBD| replace:: :abbr:`DRBD (Distributed Replicated Block Device)`
+.. |DSA| replace:: :abbr:`DSA (Data Streaming Accelerator)`
 .. |DSCP| replace:: :abbr:`DSCP (Differentiated Services Code Point)`
 .. |DVR| replace:: :abbr:`DVR (Distributed Virtual Router)`
+.. |DWQ| replace:: abbr:`DWQ (Dedicated Work Queue)`
 .. |EMS| replace:: :abbr:`EMS (Element Management System)`
 .. |ePRTC| replace:: :abbr:`ePRTC (Enhanced Primary Reference Time Clock)`
 .. |FEC| replace:: :abbr:`FEC (Forward Error Correction)`
@@ -147,6 +150,7 @@
 .. |PVCs| replace:: :abbr:`PVCs (Persistent Volume Claims)`
 .. |PXE| replace:: :abbr:`PXE (Preboot Execution Environment)`
 .. |PW| replace:: :abbr:`PW (Per Worker)`
+.. |QAT| replace:: :abbr:`QAT (QuickAssist Technology)`
 .. |QoS| replace:: :abbr:`QoS (Quality of Service)`
 .. |RAID| replace:: :abbr:`RAID (Redundant Array of Inexpensive Disks)`
 .. |RAN| replace:: :abbr:`RAN (Radio Access Network)`
@@ -165,6 +169,7 @@
 .. |SBR| replace:: :abbr:`SBR (Source-Based Routing)`
 .. |SCTP| replace:: :abbr:`SCTP (Stream Control Transmission Protocol)`
 .. |SDO| replace:: :abbr:`SDO (Secure Device Onboard)`
+.. |SGX| replace:: :abbr:`SGX (Software Guard Extensions)`
 .. |SLA| replace:: :abbr:`SLA (Service Level Agreement)`
 .. |SLAs| replace:: :abbr:`SLAs (Service Level Agreements)`
 .. |SM| replace:: :abbr:`SM (Service Manager)`
@@ -186,6 +191,7 @@
 .. |SSHD| replace:: :abbr:`SSHD (Secure Shell Daemon)`
 .. |STP| replace:: :abbr:`STP (Spanning Tree Protocol)`
 .. |SWACT| replace:: :abbr:`SWACT (SWitch ACTivity)`
+.. |SWQ| replace:: :abbr:`SWQ (Shared Work Queue)`
 .. |TAI| replace:: :abbr:`TAI (International Atomic Time)`
 .. |T-BC| replace:: :abbr:`T-BC (Telecom Boundary Clock)`
 .. |TBF| replace:: :abbr:`TBF (Token Bucket Filter)`
