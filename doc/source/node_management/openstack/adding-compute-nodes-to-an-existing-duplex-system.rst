@@ -1,5 +1,6 @@
 .. include:: /_stx-related-links/adding-compute-nodes-to-an-existing-duplex-system.rln
-
+.. RL strings
+.. include:: /_vendor/rl-strings.txt
 .. sjf1596039104044
 .. _adding-compute-nodes-to-an-existing-duplex-system:
 
@@ -47,8 +48,8 @@ The requirements for each added compute node are as follows:
 #.  Provision the resources.
 
     To allocate resources to the controller, update the controller resource
-    inventory in |prod-os|. See |node-doc|: :ref:`Memory Tab <memory-tab>` and
-    :ref:`Processor Tab <processor-tab>`.
+    inventory in |prod-os|. See |node-doc|: |memory-tab| and
+    |processor-tab|.
 
 #.  Add the hosts (compute nodes).
 

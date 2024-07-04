@@ -15,8 +15,8 @@ your server is isolated from the public Internet.
 
 .. rubric:: |proc|
 
-#.  Update your /home/sysadmin/localhost.yml bootstrap overrides file with the
-    following lines to use a Private Docker Registry pre-populated from the
+#.  Update your ``/home/sysadmin/localhost.yml`` bootstrap overrides file with
+    the following lines to use a Private Docker Registry pre-populated from the
     |org| Docker Registry:
 
     .. code-block:: none
@@ -50,7 +50,7 @@ your server is isolated from the public Internet.
     .. note::
         ``<my-registry.io>`` must be a DNS name resolvable by the dns servers
         configured in the ``dns_servers:`` structure of the ansible bootstrap
-        override file /home/sysadmin/localhost.yml.
+        override file ``/home/sysadmin/localhost.yml``.
 
 #.  For any additional local registry images required, use the full image name
     as shown below.

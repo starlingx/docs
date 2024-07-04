@@ -1,5 +1,8 @@
 
 .. kdl1464894372485
+
+.. include:: /_vendor/rl-strings.txt
+
 .. _starlingx-hardware-requirements:
 
 ============================

@@ -1,3 +1,9 @@
+.. include:: /_vendor/rl-strings.txt
+
+.. include:: /_stx-related-links/installation-prereqs.rln 
+   :start-after: begin-rls
+   :end-before: end-rls
+
 .. _aio_simplex_install_kubernetes_r7:
 
 =================================================
@@ -405,9 +411,8 @@ Bootstrap system on controller-0
 
          If a firewall is blocking access to Docker hub or your private
          registry from your StarlingX deployment, you will need to add the
-         following lines in $HOME/localhost.yml  (see :ref:`Docker Proxy
-         Configuration <docker_proxy_config>` for more details about Docker
-         proxy settings):
+         following lines in ``$HOME/localhost.yml``  (see |docker_proxy_config|
+         for more details about Docker proxy settings):
 
       .. only:: partner
 
@@ -494,8 +499,7 @@ The newly installed controller needs to be configured.
 
                   ~(keystone_admin)$ system ntp-modify ntpservers=0.pool.ntp.org,1.pool.ntp.org
 
-            To configure |PTP| instead of |NTP|, see :ref:`PTP Server
-            Configuration <ptp-server-config-index>`.
+            To configure |PTP| instead of |NTP|, see |ptp-server-config-index|.
 
             .. end-config-controller-0-ntp-interface-sx
 
@@ -976,14 +980,6 @@ machine.
        rook--ceph-tools-5778d7f6c-22tms                         1/1     Running     0          64m
        rook--discover-kmv6c                                     1/1     Running     0          65m
 
-.. only:: starlingx
-
-   ----------
-   Next steps
-   ----------
-
-   .. include:: /_includes/kubernetes_install_next.txt
-
 
 .. only:: partner
 
@@ -991,6 +987,6 @@ machine.
 
 Complete system configuration by reviewing procedures in:
 
-- :ref:`index-security-kub-81153c1254c3`
-- :ref:`index-sysconf-kub-78f0e1e9ca5a`
-- :ref:`index-admintasks-kub-ebc55fefc368`
+- |index-security-kub-81153c1254c3|
+- |index-sysconf-kub-78f0e1e9ca5a|
+- |index-admintasks-kub-ebc55fefc368|

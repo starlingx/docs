@@ -17,7 +17,7 @@ A Standard with Dedicated Storage configuration provides the following benefits:
 .. note::
 
    If you are behind a corporate firewall or proxy, you need to set proxy
-   settings. Refer to :ref:`docker_proxy_config` for details.
+   settings. Refer to |docker_proxy_config| for details.
 
 .. figure:: /shared/figures/deploy_install_guides/starlingx-deployment-options-dedicated-storage.png
    :scale: 50%

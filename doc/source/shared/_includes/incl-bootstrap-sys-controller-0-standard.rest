@@ -145,10 +145,9 @@
       .. only:: starlingx
 
          If a firewall is blocking access to Docker hub or your private
-         registry from your StarlingX deployment, you will need to add
-         the following lines in $HOME/localhost.yml  (see :ref:`Docker
-         Proxy Configuration <docker_proxy_config>` for more details
-         about Docker proxy settings):
+         registry from your StarlingX deployment, you will need to add the
+         following lines in ``$HOME/localhost.yml``  (see |docker_proxy_config|
+         for more details about Docker proxy settings):
 
       .. only:: partner
 

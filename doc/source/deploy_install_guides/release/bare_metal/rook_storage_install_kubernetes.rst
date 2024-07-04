@@ -1,3 +1,5 @@
+.. include:: /_vendor/rl-strings.txt
+
 .. _install-rook-storage-on-bare-metal:
 
 ====================================================================
@@ -156,11 +158,11 @@ Bootstrap system on controller-0
 
         EOF
 
-   Refer to :ref:`Ansible Bootstrap Configurations <ansible_bootstrap_configs_r7>`
-   for information on additional Ansible bootstrap configurations for advanced
-   Ansible bootstrap scenarios, such as Docker proxies when deploying behind a
-   firewall, etc. Refer to :ref:`Docker Proxy Configuration <docker_proxy_config>`
-   for details about Docker proxy settings.
+   Refer to :ref:`Ansible Bootstrap Configurations
+   <ansible_bootstrap_configs_r7>` for information on additional Ansible
+   bootstrap configurations for advanced Ansible bootstrap scenarios, such as
+   Docker proxies when deploying behind a firewall, etc. Refer to
+   |docker_proxy_config| for details about Docker proxy settings.
 
 #. Run the Ansible bootstrap playbook:
 
@@ -220,8 +222,7 @@ Configure controller-0
 
        system service-parameter-list platform docker
 
-   #. Refer to :ref:`docker_proxy_config` for
-      details about Docker proxy settings.
+   #. Refer to |docker_proxy_config| for details about Docker proxy settings.
 
 
 OpenStack-specific host configuration
@@ -411,11 +412,11 @@ Install software on controller-1 and worker nodes
      .. Note::
 
         A node with Edgeworker personality is also available. See
-        :ref:`deploy-edgeworker-nodes` for details.
+        |deploy-edgeworker-nodes| for details.
 
 #. Wait for the software installation on controller-1, worker-0, and worker-1
    to complete, for all servers to reboot, and for all to show as
-   locked/disabled/online in 'system host-list'.
+   locked/disabled/online in ``system host-list``.
 
    ::
 
@@ -753,4 +754,6 @@ On host storage-0 and storage-1:
 Next steps
 ----------
 
-.. include:: /_includes/kubernetes_install_next.txt
+- |index-security-kub-81153c1254c3|
+- |index-sysconf-kub-78f0e1e9ca5a|
+- |index-admintasks-kub-ebc55fefc368|

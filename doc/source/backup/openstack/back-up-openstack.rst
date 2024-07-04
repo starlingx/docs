@@ -1,5 +1,7 @@
 
 .. include:: /_stx-related-links/back-up-openstack.rln
+.. RL strings
+.. include:: /_vendor/rl-strings.txt
 
 .. mdt1596804427371
 .. _back-up-openstack:
@@ -50,5 +52,5 @@ of restoring the underlying platform.
     After export, copy the data off-box for safekeeping.
 
 For details on performing a |prod| back-up, see
-:ref:`System Backup and Restore <backing-up-starlingx-system-data>`.
+|backing-up-starlingx-system-data|.
 

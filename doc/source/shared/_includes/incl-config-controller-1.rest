@@ -14,7 +14,7 @@
       system interface-network-assign controller-1 $OAM_IF oam
 
    To configure a vlan or aggregated ethernet interface, see
-   :ref:`Node Interfaces <node-interfaces-index>`.
+   |node-interfaces-index|.
 
 #. The MGMT interface is partially set up by the network install
    procedure; configuring the port used for network install as the MGMT

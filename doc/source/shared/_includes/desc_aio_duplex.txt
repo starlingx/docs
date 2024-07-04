@@ -1,3 +1,5 @@
+
+
 The All-in-one Duplex (AIO-DX) deployment option provides a pair of high
 availability (HA) servers with each server providing all three cloud functions
 (controller, worker, and storage).
@@ -20,8 +22,7 @@ An AIO-DX configuration provides the following benefits:
 .. note::
 
    If you are behind a corporate firewall or proxy, you need to set proxy
-   settings. Refer to :ref:`docker_proxy_config` for
-   details.
+   settings. Refer to |docker_proxy_config| for details.
 
 .. figure:: /shared/figures/deploy_install_guides/starlingx-deployment-options-duplex.png
    :scale: 50%

@@ -1,6 +1,7 @@
 
 .. include:: /_stx-related-links/specifying-the-storage-type-for-vm-ephemeral-disks.rln
-
+.. RL strings
+.. include:: /_vendor/rl-strings.txt
 .. zjx1464641246986
 .. _specifying-the-storage-type-for-vm-ephemeral-disks:
 
@@ -46,7 +47,7 @@ default. On a system that offers both LVM and Ceph storage backends for Cinder
 storage, you can specify to use the LVM backend when you launch an instance.
 
 To specify the type of storage offered by a compute host, see |stor-doc|:
-:ref:`Work with Local Volume Groups <work-with-local-volume-groups>`.
+|work-with-local-volume-groups|.
 
 .. rubric:: |context|
 

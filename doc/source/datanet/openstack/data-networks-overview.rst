@@ -1,5 +1,7 @@
 
 .. include:: /_stx-related-links/data-networks-overview.rln
+.. RL strings
+.. include:: /_vendor/rl-strings.txt
 
 .. wdq1463583173409
 .. _data-networks-overview:
@@ -31,23 +33,17 @@ data networks, see the following |prod| documentation:
 
 .. _data-networks-overview-ul-yj1-dtq-3nb:
 
--   :ref:`Adding Data Networks Using the CLI
-    <adding-data-networks-using-the-cli>`
+-   |adding-data-networks-using-the-cli|
 
--   :ref:`Assigning a Data Network to an Interface
-    <assigning-a-data-network-to-an-interface>`
+-   |assigning-a-data-network-to-an-interface|
 
--   :ref:`Removing a Data Network Using the CLI
-    <removing-a-data-network-using-the-cli>`
+-   |removing-a-data-network-using-the-cli| 
 
--  :ref:`Display Data Network information using Horizon
-   <displaying-data-network-information-using-horizon>`
+-   |displaying-data-network-information-using-horizon|
 
--  :ref:`Display Data Network information using the CLI
-   <displaying-data-network-information-using-the-cli>`
+-   |displaying-data-network-information-using-horizon|
 
--  :ref:`The Data Network topology view
-   <the-data-network-topology-view>`
+-   |the-data-network-topology-view|
 
 
 

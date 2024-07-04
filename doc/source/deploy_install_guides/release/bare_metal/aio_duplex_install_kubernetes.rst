@@ -1,3 +1,9 @@
+.. include:: /_vendor/rl-strings.txt
+
+.. include:: /_stx-related-links/installation-prereqs.rln 
+   :start-after: begin-rls
+   :end-before: end-rls
+
 
 .. Greg updates required for -High Security Vulnerability Document Updates
 
@@ -430,9 +436,8 @@ Bootstrap system on controller-0
 
          If a firewall is blocking access to Docker hub or your private
          registry from your StarlingX deployment, you will need to add the
-         following lines in $HOME/localhost.yml  (see :ref:`Docker Proxy
-         Configuration <docker_proxy_config>` for more details about Docker
-         proxy settings):
+         following lines in $HOME/localhost.yml  (see |docker_proxy_config| for
+         more details about Docker proxy settings):
 
       .. only:: partner
 
@@ -501,8 +506,8 @@ Configure controller-0
          :start-after: begin-config-controller-0-oam-interface-dx
          :end-before: end-config-controller-0-oam-interface-dx
 
-   To configure a |VLAN| or aggregated ethernet interface, see :ref:`Node
-   Interfaces <node-interfaces-index>`.
+   To configure a |VLAN| or aggregated ethernet interface, see
+   |node-interfaces-index|.
 
 #. Configure the MGMT interface of controller-0 and specify the attached
    networks of both "mgmt" and "cluster-host".
@@ -555,8 +560,8 @@ Configure controller-0
          :start-after: begin-config-controller-0-mgmt-interface
          :end-before: end-config-controller-0-mgmt-interface
 
-   To configure a vlan or aggregated ethernet interface, see :ref:`Node
-   Interfaces <node-interfaces-index>`.
+   To configure a vlan or aggregated ethernet interface, see
+   |node-interfaces-index|.
 
 #. Configure |NTP| servers for network time synchronization:
 
@@ -1113,8 +1118,8 @@ Configure controller-1
                ~(keystone_admin)$ system interface-network-assign controller-1 $OAM_IF oam
 
 
-   To configure a |VLAN| or aggregated ethernet interface, see :ref:`Node
-   Interfaces <node-interfaces-index>`.
+   To configure a |VLAN| or aggregated ethernet interface, see
+   |node-interfaces-index|.
 
    .. only:: partner
 
@@ -1549,14 +1554,6 @@ Optionally Extend Capacity with Worker Nodes
    :start-after: start-aio-duplex-extend
    :end-before: end-aio-duplex-extend
 
-.. only:: starlingx
-
-   ----------
-   Next steps
-   ----------
-
-   .. include:: /_includes/kubernetes_install_next.txt
-
 
 .. only:: partner
 
@@ -1565,7 +1562,7 @@ Optionally Extend Capacity with Worker Nodes
 
 Complete system configuration by reviewing procedures in:
 
-- :ref:`index-security-kub-81153c1254c3`
-- :ref:`index-sysconf-kub-78f0e1e9ca5a`
-- :ref:`index-admintasks-kub-ebc55fefc368`
+- |index-security-kub-81153c1254c3|
+- |index-sysconf-kub-78f0e1e9ca5a|
+- |index-admintasks-kub-ebc55fefc368|
 

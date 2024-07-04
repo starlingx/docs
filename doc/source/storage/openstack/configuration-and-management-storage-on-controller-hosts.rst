@@ -1,5 +1,6 @@
 .. include:: /_stx-related-links/configuration-and-management-storage-on-controller-hosts.rln
-
+.. RL strings
+.. include:: /_vendor/rl-strings.txt
 .. mkh1590590274215
 .. _configuration-and-management-storage-on-controller-hosts:
 
@@ -31,8 +32,7 @@ two-disk controller) or use a third disk for nova-local storage.
 Underlying Platform Filesystem Storage
 --------------------------------------
 
-See the :ref:`platform Planning <overview-of-starlingx-planning>` documentation
-for details.
+See the |overview-of-starlingx-planning| documentation for details.
 
 To pass the disk-space checks, any replacement disks must be installed before
 the allotments are changed.

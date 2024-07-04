@@ -1,5 +1,6 @@
 .. include:: /_stx-related-links/use-local-clis.rln
-
+.. RL strings
+.. include:: /_vendor/rl-strings.txt
 .. tok1566218039402
 .. _use-local-clis:
 
@@ -41,7 +42,7 @@ A **Local LDAP Linux User Account**, on the other hand, is an account with SSH
 privileges that is typically configured with only access to the credentials of
 a Keystone user *who has the same username* as the |LDAP| account. To create
 such a composite Local |LDAP| and Keystone user account, see
-:ref:`Manage Composite Local LDAP Accounts at Scale <manage-local-ldap-39fe3a85a528>`.
+|manage-local-ldap-39fe3a85a528|.
 
 .. important::
     The Local |LDAP| Linux User Account *must* be a member of the |LDAP| group
@@ -55,8 +56,7 @@ such a composite Local |LDAP| and Keystone user account, see
 
         sudo ldapaddusertogroup <USER> openstack
 
-    See :ref:`Local LDAP Linux User Accounts <local-ldap-linux-user-accounts>`
-    for more details.
+    See |local-ldap-linux-user-accounts| for more details.
 
 If this is your first access to the system, you can use the **Sysadmin Local
 Linux Account** for Local CLI access.

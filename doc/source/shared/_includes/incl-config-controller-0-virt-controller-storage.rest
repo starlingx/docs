@@ -62,7 +62,6 @@ On virtual controller-0:
 
        system service-parameter-list platform docker
 
-   #. Refer to :ref:`docker_proxy_config` for
-      details about Docker proxy setting
+   #. Refer to |docker_proxy_config| for details about Docker proxy setting.
 
 .. incl-config-controller-0-virt-controller-storage-end:      

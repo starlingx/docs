@@ -1,6 +1,7 @@
 
 .. include:: /_stx-related-links/dynamic-vxlan.rln
-
+.. RL strings
+.. include:: /_vendor/rl-strings.txt
 .. rcy1511538457696
 .. _dynamic-vxlan:
 
@@ -69,8 +70,7 @@ segmentation ranges using the |CLI|.
 
 .. _dynamic-vxlan-ol-bpj-dlb-1cb:
 
-#.  Create a VXLAN data network, see :ref:`Adding Data Networks
-    <adding-data-networks-using-the-cli>`.
+#.  Create a VXLAN data network, see |adding-data-networks-using-the-cli|.
 
 #.  Add segmentation ranges to dynamic |VXLAN| (Multicast |VXLAN|) data
     networks, see :ref:`Adding Segmentation Ranges Using the CLI

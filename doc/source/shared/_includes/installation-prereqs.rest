@@ -1,5 +1,6 @@
 .. _installation-prereqs:
 
+.. .. include:: /_vendor/rl-strings.txt
 
 ==========================
 Installation Prerequisites
@@ -117,12 +118,12 @@ Before attempting to install |prod|, ensure that you have the following:
 
     -   a bootable USB drive with the |prod-long| host installer ISO.
 
-        Refer to :ref:`bootable_usb` for instructions on how to create a
+        Refer to |bootable_usb| for instructions on how to create a
         bootable USB with the StarlingX ISO on your system.
 
     -   the ISO image on a |PXE| boot server on the same network as the server
         that will be used as the initial controller-0. See Appendix
-        :ref:`pxe-boot-controller-0-d5da025c2524` for details.
+        |pxe-boot-controller-0-d5da025c2524| for details.
 
 
 -   For all controller or AIO controller servers, |OAM| Network connectivity to:

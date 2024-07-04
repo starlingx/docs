@@ -90,11 +90,10 @@ On virtual controller-0:
         EOF
 
    Refer to :ref:`Ansible Bootstrap Configurations
-   <ansible_bootstrap_configs_r7>` for information on additional
-   Ansible bootstrap configurations for advanced Ansible bootstrap
-   scenarios, such as Docker proxies when deploying behind a firewall,
-   etc. Refer to :ref:`Docker Proxy Configuration
-   <docker_proxy_config>` for details about Docker proxy settings.
+   <ansible_bootstrap_configs_r7>` for information on additional Ansible
+   bootstrap configurations for advanced Ansible bootstrap scenarios, such as
+   Docker proxies when deploying behind a firewall, etc. Refer to
+   |docker_proxy_config| for details about Docker proxy settings.
 
 #. Run the Ansible bootstrap playbook:
 

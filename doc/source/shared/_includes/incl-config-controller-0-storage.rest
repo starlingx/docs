@@ -19,8 +19,8 @@
      system host-if-modify controller-0 $OAM_IF -c platform
      system interface-network-assign controller-0 $OAM_IF oam
 
-   To configure a vlan or aggregated ethernet interface, see :ref:`Node
-   Interfaces <node-interfaces-index>`.
+   To configure a vlan or aggregated ethernet interface, see
+   |node-interfaces-index|.
 
 #. Configure the MGMT interface of controller-0 and specify the attached
    networks of both "mgmt" and "cluster-host".
@@ -46,8 +46,8 @@
      system interface-network-assign controller-0 $MGMT_IF mgmt
      system interface-network-assign controller-0 $MGMT_IF cluster-host
 
-   To configure a vlan or aggregated ethernet interface, see :ref:`Node
-   Interfaces <node-interfaces-index>`.
+   To configure a vlan or aggregated ethernet interface, see
+   |node-interfaces-index|.
 
 #. Configure |NTP| servers for network time synchronization:
 
@@ -55,8 +55,7 @@
 
      system ntp-modify ntpservers=0.pool.ntp.org,1.pool.ntp.org
 
-   To configure |PTP| instead of |NTP|, see :ref:`PTP Server Configuration
-   <ptp-server-config-index>`.
+   To configure |PTP| instead of |NTP|, see |ptp-server-config-index|.
 
 #. If required, configure Ceph storage backend:
 

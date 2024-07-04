@@ -1,3 +1,5 @@
+.. include:: /_vendor/rl-strings.txt
+
 ===============================================
 Virtual Standard with Rook Storage Installation
 ===============================================

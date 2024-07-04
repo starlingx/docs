@@ -1,3 +1,6 @@
+.. RL strings
+.. include:: /_vendor/rl-strings.txt
+
 The system inventory and maintenance service reports system changes with
 different degrees of severity. Use the reported alarms to monitor the overall
 health of the system.
@@ -8,7 +11,7 @@ A management-affecting alarm is one that cannot be ignored at the indicated
 severity level or higher by using relaxed alarm rules during an orchestrated
 patch or upgrade operation.
 
-For more information, see :ref:`fault-management-overview`.
+For more information, see |fault-management-overview|.
 
 .. note::
 

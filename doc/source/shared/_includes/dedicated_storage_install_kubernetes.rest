@@ -76,7 +76,7 @@
      .. Note::
 
         A node with Edgeworker personality is also available. See
-        :ref:`deploy-edgeworker-nodes` for details.
+        |deploy-edgeworker-nodes| for details.
 
 #. Wait for the software installation on controller-1, storage-0,
    storage-1, worker-0, and worker-1 to complete, for all servers to

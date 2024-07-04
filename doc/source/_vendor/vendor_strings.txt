@@ -7,7 +7,6 @@
 .. Load container versions
 .. include:: /_vendor/container-subs-stx.txt
 
-
 .. Organization name
 .. |org| replace:: StarlingX
 

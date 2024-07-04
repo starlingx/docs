@@ -1,5 +1,11 @@
 |hideable|
 
+.. include:: /_vendor/rl-strings.txt
+
+.. include:: /_stx-related-links/installation-prereqs.rln 
+   :start-after: begin-rls
+   :end-before: end-rls
+
 .. _dedicated_storage_install_kubernetes_r7:
 
 
@@ -403,7 +409,7 @@ Install software on controller-1, storage nodes, and worker nodes
               .. Note::
          
                  A node with Edgeworker personality is also available. See
-                 :ref:`deploy-edgeworker-nodes` for details.
+                 |deploy-edgeworker-nodes| for details.
          
          #. Wait for the software installation on controller-1, storage-0,
             storage-1, worker-0, and worker-1 to complete, for all virtual
@@ -732,14 +738,6 @@ Unlock worker nodes
       :start-after: begin-dedicated-unlock-workers
       :end-before: end-dedicated-unlock-workers
 
-.. only:: starlingx
-
-   ----------
-   Next steps
-   ----------
-
-   .. include:: /_includes/kubernetes_install_next.txt
-
 
 .. only:: partner
 
@@ -748,6 +746,6 @@ Unlock worker nodes
 
 Complete system configuration by reviewing procedures in:
 
-- :ref:`index-security-kub-81153c1254c3`
-- :ref:`index-sysconf-kub-78f0e1e9ca5a`
-- :ref:`index-admintasks-kub-ebc55fefc368`
+- |index-security-kub-81153c1254c3|
+- |index-sysconf-kub-78f0e1e9ca5a|
+- |index-admintasks-kub-ebc55fefc368|
