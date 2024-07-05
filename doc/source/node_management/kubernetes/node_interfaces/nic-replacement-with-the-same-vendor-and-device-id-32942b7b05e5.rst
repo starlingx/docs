@@ -4,10 +4,9 @@
 Replace a NIC with the same vendor and device-id
 ================================================
 
-The following procedure allows the replacement of a NIC on a host, without
-requiring a host or system (in case of |AIO-SX|) re-install and
-re-configuration, in the case of the replaced NIC having the same vendor or
-device ID information.
+The following procedure allows the replacement of a |NIC| on an |AIO-SX| system
+without requiring a system re-install and re-configuration, in the case of the
+replaced |NIC| having the same vendor or device ID information.
 
 The normal approach to doing such a change would be to do a ``system
 host-delete``, a ``system host-add`` (re-install) and a re-configure of the
