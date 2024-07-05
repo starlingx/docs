@@ -83,7 +83,7 @@ Use the following steps to install the |NFD| application:
 
 - Additionally, there is one master pod that gathers all the updated data from
   worker pods and reports it for efficient feature management and a garbage
-  collection of stake node feature objects pod.
+  collection of stale node feature objects pod.
 
 The |NFD| application is now installed on your system, and the hardware
 features available on each node in the kubernetes cluster will be detected and
