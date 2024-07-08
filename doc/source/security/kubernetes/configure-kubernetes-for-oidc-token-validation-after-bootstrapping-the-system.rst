@@ -68,6 +68,11 @@ you can do so at any time using service parameters.
             oidc_groups_claim. These are equivalent to: oidc-client-id, oidc-issuer-url,
             oidc-username-claim and oidc-groups-claim.
 
+    .. only:: partner
+
+        .. include:: /_includes/oidc-service-parameters-migration.rest
+
+
 #.  Apply the service parameters.
 
     .. code-block:: none

@@ -356,10 +356,10 @@ Configure OIDC Auth Applications
 
     The overall Dex documentation is available on `dexidp.io
     <https://dexidp.io/docs/>`__.  The configuration of dex server version
-    v2.37.0 is described on github
-    (https://github.com/dexidp/dex/blob/v2.37.0/config.yaml.dist) with example
+    v2.40.0 is described on github
+    (https://github.com/dexidp/dex/blob/v2.40.0/config.yaml.dist) with example
     ``config.dev.yaml``
-    (https://github.com/dexidp/dex/blob/v2.37.0/config.dev.yaml).
+    (https://github.com/dexidp/dex/blob/v2.40.0/config.dev.yaml).
 
     The examples below configure a token expiry of ten hours, the |LDAP|
     connectors to the remote servers using HTTPS (LDAPS) using the servers |CA|
@@ -599,7 +599,7 @@ are:
     image:
       repository: ghcr.io/dexidp/dex
       pullPolicy: IfNotPresent
-      tag: v2.37.0
+      tag: v2.40.0
     imagePullSecrets:
       - name: default-registry-key
     env:
