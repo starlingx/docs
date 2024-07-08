@@ -24,7 +24,7 @@ commonly used in the |org| community and in this documentation.
 
      In a configuration running OpenStack, a worker node:
 
-     - is labeled as 'compute' 
+     - is labeled as 'compute'
      - may be referred to as a compute node.
      - runs virtual switch for realizing virtual networks.
      - provides L3 routing and NET services.
@@ -44,7 +44,7 @@ commonly used in the |org| community and in this documentation.
        functions either active/active or active/standby.
 
    Data Network(s)
-     Networks attached to pci-passthrough and/or sriov interfaces that are made 
+     Networks attached to pci-passthrough and/or sriov interfaces that are made
      available to hosted containers or hosted |VMs| for pci-passthrough and/or |SRIOV|
      interfaces.
 
@@ -61,6 +61,11 @@ commonly used in the |org| community and in this documentation.
    Deployment Tools
      Tools that make the process of distributing, installing, and managing
      updates.
+
+   Elliptic Curve Digital Signature Algorithm (ECDSA)
+
+     ECDSA is an asymmetric key encryption algorithm that uses Elliptic curve
+     cryptography to produce keys and sign data.
 
    Edge Computing
      The delivery of computing capabilities to the logical extremes of a
@@ -185,7 +190,7 @@ commonly used in the |org| community and in this documentation.
      An instance of a node provided by software (a hypervisor), which runs
      within the host operating system and hardware.
 
-   Rollback 
+   Rollback
      The process of reverting changes made to a system or database to a
      previous state. For |prod|, *Rollback* is a capability that is supported
      during an upgrade or update.
@@ -216,6 +221,6 @@ commonly used in the |org| community and in this documentation.
      the existing deployment in preparation for an upgrade.
 
    Shared NIC
-     A single physical port that can be shared by two or more system networks (oam, mgmt., 
+     A single physical port that can be shared by two or more system networks (oam, mgmt.,
      cluster-host, pxeboot and data)
      For more information, see :ref:`sriov-port-sharing`.
