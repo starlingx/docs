@@ -1,6 +1,4 @@
 
-.. Greg updates required for -High Security Vulnerability Document Updates
-
 .. _rehoming-a-subcloud:
 
 =================
@@ -32,6 +30,14 @@ controller using the rehoming playbook.
 
     When using parallel rehoming on subclouds, the rehoming duration may result
     in an extended time period.
+
+.. note::
+
+    A backup of the subcloud should be taken prior to the rehoming procedure
+    in the event that a subcloud restore is required to recover from a failed
+    migration.
+
+    **See**: :ref:`Backup a Subcloud/Group of Subclouds using DCManager CLI <backup-a-subcloud-group-of-subclouds-using-dcmanager-cli-f12020a8fc42>`
 
 .. warning::
 

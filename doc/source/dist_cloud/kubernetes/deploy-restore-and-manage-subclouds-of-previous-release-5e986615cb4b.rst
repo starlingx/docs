@@ -526,6 +526,15 @@ release. Use the :command:`dcmanager subcloud add --migrate` command with the
 subcloud running N software release to a system controller running N-1 software
 release.
 
+.. note::
+
+    A backup of the subcloud should be taken prior to the rehoming procedure
+    in the event that a subcloud restore is required to recover from a failed
+    migration.
+
+    **See**: :ref:`Backup a Subcloud/Group of Subclouds using DCManager CLI <backup-a-subcloud-group-of-subclouds-using-dcmanager-cli-f12020a8fc42>`
+
+
 Rehome |prod| |v_r6| Subcloud to |prod| |v_r8| System Controller
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
