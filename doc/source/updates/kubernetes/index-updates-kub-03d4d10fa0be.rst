@@ -16,8 +16,7 @@ Introduction
 .. toctree::
    :maxdepth: 1
 
-   software-updates-and-upgrades-software-updates
-   software-upgrades
+   introduction-platform-software-updates-upgrades-06d6de90bbd0
 
 ------------------------
 Host software deployment

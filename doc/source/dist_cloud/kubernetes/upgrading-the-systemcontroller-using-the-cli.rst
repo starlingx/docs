@@ -43,15 +43,16 @@ Follow the steps below to manually upgrade the system controller:
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ system --os-region-name SystemController load-import --local <bootimage>.iso <bootimage>.sig
-
-    .. note::
-        Move the iso to ``/opt/backups`` before importing the load to avoid any
-        disk space issues during the load import.
+        ~(keystone_admin)]$ software --os-region-name SystemController upload --local <bootimage>.iso <bootimage>.sig
+        +-------------------------------+-------------------+
+        | Uploaded File                 | Release           |
+        +-------------------------------+-------------------+
+        | starlingx-intel-x86-64-cd.iso | starlingx-24.09.0 |
+        +-------------------------------+-------------------+
 
     .. note::
         If you face any issue while importing the load, go to
-        ``/var/log/load-import.log`` and examine the error messages.
+        ``/var/log/software.log`` and examine the error messages.
 
     .. note::
         This can take several minutes. After the system controller is successfully
@@ -80,42 +81,29 @@ Follow the steps below to manually upgrade the system controller:
 #.  Confirm that the system is healthy.
 
     Check the current system health status, resolve any alarms and other issues
-    reported by the :command:`system health-query-upgrade` command then recheck
-    the system health status to confirm that all **System Health** fields are
-    set to **OK**. "If the upgrade health query fails 'Boot Device and Root file
-    system Device' check as seen below:"
+    reported by the :command:`software deploy precheck <release-id>` command
+    then recheck the system health status to confirm that all **System Health**
+    fields are set to **OK**. "If the upgrade health query fails 'Boot Device
+    and Root file system Device' check as seen below:"
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ system health-query-upgrade
+        ~(keystone_admin)]$ software deploy precheck <release-id>
             System Health:
             All hosts are provisioned: [OK]
             All hosts are unlocked/enabled: [OK]
             All hosts have current configurations: [OK]
-            All hosts are patch current: [OK]
             Ceph Storage Healthy: [OK]
             No alarms: [OK]
             All kubernetes nodes are ready: [OK]
             All kubernetes control plane pods are ready: [OK]
-            All PodSecurityPolicies are removed: [OK]
-            Required patches are applied: [OK]
-            License valid for upgrade: [OK]
-            No instances running on controller-1: [OK]
             All kubernetes applications are in a valid state: [OK]
-            Active controller is controller-0: [OK]
-            Disk space requirement: [OK]
-            Boot Device and Root file system Device: [Fail]
-            boot_device (/dev/sde) for controller-0 does not match root disk /dev/sda
-            rootfs_device (/dev/disk/by-path/pci-0000:00:1f.2-ata-1.0) for controller-0 does not match root disk /dev/sda
+            All hosts are patch current: [OK]
+            Valid upgrade path from release 22.12 to 24.09: [OK]
+            Required patches are applied: [OK]
 
-    Use the following commands to correct the boot_device and/or rootfs_device
-    settings if you encounter an error:
-
-    .. code-block:: none
-
-        ~(keystone_admin)]$ system host-lock <hostname_or_id>
-        ~(keystone_admin)]$ system host-update <hostname_or_id> boot_device=<boot_device> rootfs_device=<rootfs_device>
-        ~(keystone_admin)]$ system host-unlock <hostname_or_id>
+    Where ``<release-id>`` is ``starlingx-24.09.0`` for above software upload
+    example, or it can be found out by running :command:`software list`.
 
     By default, the upgrade process cannot run and is not recommended to run
     with active alarms present. It is strongly recommended that you clear your
@@ -136,15 +124,22 @@ Follow the steps below to manually upgrade the system controller:
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ system upgrade-start
-        +--------------+--------------------------------------+
-        | Property     | Value                                |
-        +--------------+--------------------------------------+
-        | uuid         | 61e5fcd7-a38d-40b0-ab83-8be55b87fee2 |
-        | state        | starting                             |
-        | from_release | nn.nn                                |
-        | to_release   | nn.nn                                |
-        +--------------+--------------------------------------+
+        ~(keystone_admin)]$ software deploy start <release-id>
+        +--------------+------------+------+--------------+
+        | From Release | To Release | RR   | State        |
+        +--------------+------------+------+--------------+
+        | 22.12.0      | 24.09.0    | True | deploy-start |
+        +--------------+------------+------+--------------+
+
+    When ``deploy start`` is complete:
+
+    .. code-block:: none
+
+        +--------------+------------+------+-------------------+
+        | From Release | To Release | RR   | State             |
+        +--------------+------------+------+-------------------+
+        | 22.12.0      | 24.09.0    | True | deploy-start-done |
+        +--------------+------------+------+-------------------+
 
     This will make a copy of the system data to be used in the upgrade.
     Configuration changes must not be made after this point, until the
@@ -196,63 +191,9 @@ Follow the steps below to manually upgrade the system controller:
 
         .. code-block:: none
 
-            ~(keystone_admin)]$ system host-upgrade controller-1
-
-        Wait for controller-1 to reinstall with the load N+1 and enter the
-        ``locked-disabled-online`` state.
-
-        controller-1 must pxe-boot over the management network and its load
-        must be served from controller-0, and not from any external
-        pxe-boot server attached to the |OAM| network. To ensure this,
-        check that the network boot list/order of BIOS |NIC| is correct.
-
-        The following data migration states apply when this command is executed.
-
-
-        -   data-migration:
-
-            -   State entered when :command:`system host-upgrade controller-1`
-                is executed.
-
-            -   System data is being migrated from release N to release N+1.
-
-        -   data-migration-complete or upgrading-controllers:
-
-            -   State entered when controller-1 upgrade is complete.
-
-            -   System data has been successfully migrated from release <nn.nn>
-                to release <nn.nn>.
-
-                where *nn.nn* in the update file name is the |prod| release number.
-
-        -   data-migration-failed:
-
-            -   State entered if data migration on controller-1 fails.
-
-            -   Upgrade must be aborted.
-
-    #.  Check the upgrade state.
-
-        .. code-block:: none
-
-            ~(keystone_admin)]$ system upgrade-show
-            +--------------+--------------------------------------+
-            | Property     | Value                                |
-            +--------------+--------------------------------------+
-            | uuid         | e7c8f6bc-518c-46d4-ab81-7a59f8f8e64b |
-            | state        | data-migration-complete              |
-            | from_release | nn.nn                                |
-            | to_release   | nn.nn                                |
-            +--------------+--------------------------------------+
-
-        If the :command:`upgrade-show` status indicates
-        'data-migration-failed', then there is an issue with the data
-        migration. Check the issue before proceeding to the next step.
-
-        .. note::
-
-            Do not unlock controller-1, before running the :command:`system upgrade-show`
-            command to display the upgrade status **data-migration-complete** or **upgrading-controllers**.
+            ~(keystone_admin)]$ software deploy host controller-1
+            Running major release deployment, major_release=24.09, force=False, async_req=False, commit_id=<commit-id>
+            Host installation was successful on controller-1
 
     #.  Unlock controller-1.
 
@@ -276,8 +217,15 @@ Follow the steps below to manually upgrade the system controller:
         controller-1, (for example, Error logs in
         controller1:``/var/log/puppet``).
 
-    #.  Run the :command:`system application-list` and :command:`system host-upgrade-list`
+    #.  Run the :command:`system application-list` and :command:`software deploy host-list`
         commands to view the current progress.
+
+        After controller-1 is unlocked/enabled/available, insert step to check
+        controller-1 is running the new release:
+
+        .. code-block:: none
+
+            ~(keystone_admin)]$ system host-show controller-1
 
 #.  Set controller-1 as the active controller. Swact to controller-1.
 
@@ -296,8 +244,8 @@ Follow the steps below to manually upgrade the system controller:
 
 #.  Upgrade controller-0.
 
-    For more information, see :ref:`Updates and Upgrades
-    <software-updates-and-upgrades-software-updates>`.
+    For more information, see
+    :ref:`introduction-platform-software-updates-upgrades-06d6de90bbd0`.
 
     #.  Lock controller-0.
 
@@ -309,10 +257,10 @@ Follow the steps below to manually upgrade the system controller:
 
         .. code-block:: none
 
-            ~(keystone_admin)]$ system host-upgrade controller-0
+            ~(keystone_admin)]$ software deploy host controller-0
 
         .. note::
-            
+
             controller-0 must pxe-boot over the management network and its load
             must be served from controller-1, and not from any external
             pxe-boot server attached to the |OAM| network. To ensure this,
@@ -320,10 +268,14 @@ Follow the steps below to manually upgrade the system controller:
 
     #.  Unlock controller-0.
 
-        .. code-block:: none
+        .. code-block:: none 
 
             ~(keystone_admin)]$ system host-unlock controller-0
-        
+
+        .. code-block:: none
+
+            ~(keystone_admin)]$ software deploy host controller-0
+
         You may encounter the following error message:
 
         .. code-block:: none
@@ -372,7 +324,7 @@ Follow the steps below to manually upgrade the system controller:
 
         .. code-block:: none
 
-            ~(keystone_admin)]$ system host-upgrade storage-0
+            ~(keystone_admin)]$ software deploy host storage-0
 
         The upgrade is complete when the node comes online, and at that point,
         you can safely unlock the node.
@@ -412,12 +364,11 @@ Follow the steps below to manually upgrade the system controller:
 
             ~(keystone_admin)]$ system host-lock worker-0
 
-
     #.  Upgrade worker-0.
 
         .. code-block:: none
 
-            ~(keystone_admin)]$ system host-upgrade worker-0
+            ~(keystone_admin)]$ software deploy host worker-0
 
         Wait for the host to run the installer, reboot, and go online before
         unlocking it in the next step.
@@ -448,15 +399,29 @@ Follow the steps below to manually upgrade the system controller:
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ system upgrade-activate
-        +--------------+--------------------------------------+
-        | Property     | Value                                |
-        +--------------+--------------------------------------+
-        | uuid         | 61e5fcd7-a38d-40b0-ab83-8be55b87fee2 |
-        | state        | activating                           |
-        | from_release | nn.nn                                |
-        | to_release   | nn.nn                                |
-        +--------------+--------------------------------------+
+        ~(keystone_admin)]$ software deploy activate
+        Deploy activate has started
+
+    Check deploy state:
+
+    .. code-block:: none 
+
+        ~(keystone_admin)]$ software deploy show
+        +--------------+------------+------+-----------------+
+        | From Release | To Release | RR   | State           |
+        +--------------+------------+------+-----------------+
+        | 22.12.0      | 24.09.0    | True | deploy-activate |
+        +--------------+------------+------+-----------------+
+
+    When activate is complete:
+
+    .. code-block:: none 
+
+        +--------------+------------+------+----------------------+
+        | From Release | To Release | RR   | State                |
+        +--------------+------------+------+----------------------+
+        | 22.12.0      | 24.09.0    | True | deploy-activate-done |
+        +--------------+------------+------+----------------------+
 
     During the running of the :command:`upgrade-activate` command, new
     configurations are applied to the controller. 250.001 (**hostname
@@ -514,18 +479,37 @@ Follow the steps below to manually upgrade the system controller:
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ system upgrade-complete
-        +--------------+--------------------------------------+
-        | Property     | Value                                |
-        +--------------+--------------------------------------+
-        | uuid         | 61e5fcd7-a38d-40b0-ab83-8be55b87fee2 |
-        | state        | completing                           |
-        | from_release | nn.nn                                |
-        | to_release   | nn.nn                                |
-        +--------------+--------------------------------------+
+        ~(keystone_admin)]$ software deploy complete
+        Deployment has been completed
+
+    Verify deploy state:
+
+    .. code-block:: none
+
+        ~(keystone_admin)]$ software deploy show,
+        +--------------+------------+------+------------------+
+        | From Release | To Release | RR   | State            |
+        +--------------+------------+------+------------------+
+        | 22.12.0      | 24.09.0    | True | deploy-completed |
+        +--------------+------------+------+------------------+
 
     Run the :command:`system upgrade-show` command, and the status will display
     "no upgrade in progress". The subclouds will be out-of-sync.
+
+#.  Upgrade Kubernetes, after deploy is completed. When Kubernetes upgrade
+    completes, conclude the deploy by deleting it.
+
+    .. code-block:: none
+
+        ~(keystone_admin)]$ software deploy delete, output
+        Deploy deleted with success
+
+    Verify deploy state:
+    
+    .. code-block:: none 
+        
+        ~(keystone_admin)]$ software deploy show, output
+        No deploy in progress
 
 .. only:: partner
 
