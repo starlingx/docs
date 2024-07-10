@@ -38,6 +38,7 @@
 .. |CSIs| replace:: :abbr:`CSIs (Container Storage Interfaces)`
 .. |CSK| replace:: :abbr:`CSK (Code Signing Key)`
 .. |CSKs| replace:: :abbr:`CSKs (Code Signing Keys)`
+.. |CSR| replace:: :abbr:`CSR (Certificate Signing Request)`
 .. |CSV| replace:: :abbr:`CSV (Comma-Separated Values)`
 .. |CVE| replace:: :abbr:`CVE (Common Vulnerabilities and Exposures)`
 .. |CVSS| replace:: :abbr:`CVSS (Common Vulnerability Scoring System)`
@@ -129,6 +130,7 @@
 .. |PHB| replace:: :abbr:`PHB (Per-Hop Behavior)`
 .. |PHC| replace:: :abbr:`PHC (PTP Hardware Clock)`
 .. |PHCs| replace:: :abbr:`PHCs (PTP Hardware Clocks)`
+.. |PKI| replace:: :abbr:`PKI (Public Key Infrastructure)`
 .. |PMC| replace:: :abbr:`PMC (PTP Management Client)`
 .. |PMD| replace:: :abbr:`PMD (Pole Mode Driver)`
 .. |PMU| replace:: :abbr:`PMU (Performance Monitor Unit)`

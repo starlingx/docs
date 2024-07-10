@@ -90,19 +90,73 @@ playbook are:
     The inventory parameters have the following meanings:
 
     ``system_local_ca_cert`` and ``system_local_ca_key``
-        Both values being the single-line base64 encoding of the corresponding
-        pem file; i.e. the output of :command:`base64 -w0 <pem-file>`.
+        Platform issuer (system-local-ca) public certificate and private key
+        pair, both values being the single-line base64 encoding of the
+        corresponding pem file; i.e. the output of :command:`base64 -w0 <pem-file>`.
 
         It is highly recommended that you use an Intermediate |CA|
-        ``system-local-ca``, where the ``system-local-ca``'s certificate and
-        key are generated and signed by an external trusted Root |CA|.  Refer
+        ``system-local-ca``, where the ``system-local-ca``'s certificate is
+        generated and signed by an external trusted Root |CA|.  Refer
         to the documentation for the external trusted Root |CA| that you are
-        using, on how to create a public certificate and private key pair, for
-        use in an Intermediate |CA|.
+        using, on how to create an Intermediate |CA| public certificate and
+        private key pair.
 
-        The duration of the Intermediate CA public certificate and private key
-        pair should be at least 3 years.  See *rca_duration/ica_duration* to
-        modify this semantic check.
+        The ``system_local_ca_cert`` override must contain a single certificate
+        directly signed by the Root |CA| (i.e. if it is an Intermediate |CA|, it
+        *cannot* be issued by another Intermediate |CA|).
+
+        The duration of the Intermediate |CA| public certificate should be at
+        least 3 years. See *ca_duration* to modify this semantic check..
+
+        .. warning::
+
+            The private key for ``system-local-ca`` should be handled carefully,
+            avoiding any possibility of transference between the cluster and
+            the external |CA|.
+
+        .. note::
+
+            It is recommended that the private key is generated locally and
+            used to create a Certificate Signing Request (CSR). The |CSR| and
+            its challenge password should be exchanged securely with the
+            external |CA| to obtain the signed public certificate for the
+            Intermediate |CA|, while the private key is never transferred.
+
+        Using OpenSSL, the private key and the |CSR| can be generated via
+        the CLI using the following command:
+
+        .. code-block::
+
+            $ openssl req -newkey rsa:4096 -keyout private_key.key -out cert.csr
+
+        You will be prompted to fill the certificate subject fields and to
+        provide a challenge password. Refer to your external |CA| to generate
+        an Intermediate |CA| public certificate that matches this private key
+        that can be used to issue the internal platform certificates. The
+        certificate should have the following extensions:
+
+        .. code-block::
+
+            subjectKeyIdentifier = hash
+            authorityKeyIdentifier = keyid:always,issuer
+            basicConstraints = critical, CA:true
+            keyUsage = critical, digitalSignature, cRLSign, keyCertSign
+
+        For example, if you are running a private |PKI|, you can generate
+        the Intermediate |CA| certificate ``cert.pem`` from ``cert.csr``
+        using the following extensions:
+
+        .. code-block::
+
+            cat <<eof> extensions.conf
+            [v3_req]
+            subjectKeyIdentifier = hash
+            authorityKeyIdentifier = keyid:always,issuer
+            basicConstraints = critical, CA:true
+            keyUsage = critical, digitalSignature, cRLSign, keyCertSign
+            eof
+
+            $ openssl x509 -req -CA <CA-certificate-path> -CAkey <CA-private-key> -days <expiration-days> -in cert.csr -out cert.pem -extensions v3_req -extfile extensions.conf
 
     ``system_root_ca_cert``
         The public certificate of the Root |CA| that signed
@@ -167,7 +221,7 @@ playbook are:
     If a separate set of overrides are required for a group of hosts,
     ``children`` groups can be added under ``target_group``.
 
-    .. include:: /shared/_includes/recommended-renewbefore-value-for-certificates-c929cf42b03b.rest 
+    .. include:: /shared/_includes/recommended-renewbefore-value-for-certificates-c929cf42b03b.rest
 
     The following example illustrates using one set of ssh/sudo passwords for
     subcloud1 and subcloud2 and another set of ssh/sudo passwords for
