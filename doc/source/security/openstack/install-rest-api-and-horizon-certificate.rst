@@ -66,9 +66,9 @@ Horizon endpoints by configuring a certificate for these endpoints.
 
     .. code-block:: none
 
-        ~(keystone_admin)$ system certificate-install -m ssl_ca openstack-ca-cert.pem
-        ~(keystone_admin)$ system certificate-install -m openstack_ca openstack-ca-cert.pem
-        ~(keystone_admin)$ system certificate-install -m openstack openstack-cert-key.pem
+        ~(keystone_admin)$ system ca-certificate-install openstack-ca-cert.pem
+        ~(keystone_admin)$ system os-certificate-install -m ca openstack-ca-cert.pem
+        ~(keystone_admin)$ system os-certificate-install -m server openstack-cert-key.pem
 
 #.  Apply the Helm chart overrides containing the certificate changes.
 

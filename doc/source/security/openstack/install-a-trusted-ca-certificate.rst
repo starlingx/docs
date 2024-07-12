@@ -21,7 +21,7 @@ service REST API endpoints.
 
     .. code-block:: none
 
-        ~(keystone_admin)$ system certificate-install -m openstack_ca <certificate_file>
+        ~(keystone_admin)$ system os-certificate-install -m ca certificate_file>
 
     where ``<certificate_file>`` contains a single |CA| certificate to be trusted.
 

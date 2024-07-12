@@ -61,7 +61,7 @@ and the file may contain one or more |CA| certificates.
 .. _add-a-trusted-ca-section-N10047-N1001C-N10001:
 
 -------------------------------------------
-System CLI – Trusted CA certificate install
+System CLI – Trusted CA Certificate Install
 -------------------------------------------
 
 After installation, adding a trusted |CA| to the |prod| system may be required.
@@ -74,11 +74,11 @@ including multiple |CA| certificates in the specified |PEM| file.
 
 The certificate must be in |PEM| file format.
 
-From the command line, run the :command:`certificate-install` command.
+From the command line, run the :command:`ca-certificate-install` command.
 
 .. code-block:: none
 
-    ~(keystone_admin)]$ system certificate-install -m ssl_ca <trusted-ca-bundle-pem-file>
+    ~(keystone_admin)]$ system ca-certificate-install <trusted-ca-bundle-pem-file>
 
 where ``<trusted-ca-bundle-pem-file>`` contains 1 or more public certificates
 of |CAs| that should be trusted by |prod|.
@@ -110,15 +110,14 @@ For example:
 
 .. note::
 
-    Installing a new ``ssl_ca`` with ``system certificate-install -m ssl_ca``
-    or deleting an old ``ssl_ca`` with ``system certificate-uninstall`` must be
-    followed by locking and unlocking all controller nodes for the change to
-    take effect.
+    Installing a new ``ssl_ca with system ca-certificate-install`` or deleting
+    an old ``ssl_ca with system ca-certificate-uninstall`` must be followed by
+    locking and unlocking all controller nodes for the change to take effect.
 
 .. _add-a-trusted-ca-section-phr-jw4-3mb:
 
 ---------------------------------------------
-System CLI – Trusted CA certificate uninstall
+System CLI – Trusted CA Certificate Uninstall
 ---------------------------------------------
 
 To remove a Trusted |CA| Certificate, first list the trusted |CAs| by
@@ -126,7 +125,7 @@ running the following command:
 
 .. code-block:: none
 
-    ~(keystone_admin)]$ system certificate-list
+    ~(keystone_admin)]$ system ca-certificate-list
 
 where, all entries with certtype = ssl_ca are trusted |CA| certificates.
 
@@ -135,19 +134,18 @@ running the following command:
 
 .. code-block:: none
 
-    ~(keystone_admin)]$ system certificate-uninstall -m ssl_ca <UUID>
+    ~(keystone_admin)]$ system ca-certificate-uninstall <UUID>
 
 where, <UUID> is the UUID of the ssl_ca certtype to be removed.
 
 .. note::
 
-    Installing a new ``ssl_ca`` with ``system certificate-install -m ssl_ca``
-    or deleting an old ``ssl_ca`` with ``system certificate-uninstall`` must be
-    followed by locking and unlocking all controller nodes for the change to
-    take effect.
+    Installing a new ``ssl_ca with system ca-certificate-install`` or deleting
+    an old ``ssl_ca with system ca-certificate-uninstall`` must be followed by
+    locking and unlocking all controller nodes for the change to take effect.
 
 ------------------------------------
-Update/Renew trusted CA certificates
+Update/Renew Trusted CA Certificates
 ------------------------------------
 
 .. warning::

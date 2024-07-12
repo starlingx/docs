@@ -91,12 +91,12 @@ Update the following fields:
    See the example below where a Root |CA| ``system-local-ca`` was used to sign
    the ``system-registry-local-certificate``, the ``ca.crt`` of the
    ``system-local-ca`` SECRET is extracted and added as a trusted |CA| for
-   |prod| (i.e. ``system certificate-install -m ssl_ca``).
+   |prod| (i.e. ``system ca-certificate-install``).
 
    .. code-block:: none
 
       ~(keystone_admin)]$ kubectl -n cert-manager get secret system-local-ca -o yaml | fgrep tls.crt | awk '{print $2}' | base64 --decode >> system-local-ca.pem
-      ~(keystone_admin)]$ system certificate-install -m ssl_ca system-local-ca.pem
+      ~(keystone_admin)]$ system ca-certificate-install system-local-ca.pem
 
 .. rubric:: |result|
 

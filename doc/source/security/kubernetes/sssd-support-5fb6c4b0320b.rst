@@ -54,7 +54,7 @@ The command to add |WAD| |CA| certificate:
 
 .. code-block:: none
 
-    system certificate-install --mode ssl_ca <AD CA certificate file>
+    system ca-certificate-install <AD CA certificate file>
 
 ---------------------
 Add Remote WAD Domain
