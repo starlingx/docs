@@ -54,3 +54,4 @@ For more information, refer to the following:
    kubernetes-cli-from-local-ldap-linux-account-login
    manage-local-ldap-39fe3a85a528
    selectively-disable-ssh-for-local-openldap-and-wad-users-e5aaf09e790c
+   add-ldap-users-to-linux-groups-using-pamcconfiguration-d31d95e255e1

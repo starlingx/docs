@@ -162,6 +162,13 @@ Extra-vars parameter options:
         Specifies the number of days before password expiration that the Local
         |LDAP| user is warned.
 
+.. note::
+
+    There is another procedure to set ``sudo`` and ``sys_protected`` capabilities for a
+    local |LDAP| account. For details, see
+    :ref:`add-ldap-users-to-linux-groups-using-pamcconfiguration-d31d95e255e1`.
+    It is recommended to use either of the procedures but not both to avoid
+    overlapping.
 
 ---------------------------------------------
 Use the created composite Local LDAP accounts
