@@ -125,7 +125,7 @@ system. This feature is not supported in the system which is not |AIO-SX|.
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ system kube-upgrade-start 1.24.4
+        ~(keystone_admin)]$ system kube-upgrade-start v1.24.4
         +--------------+--------------------------------------+
         | Property     | Value                                |
         +--------------+--------------------------------------+
@@ -318,13 +318,13 @@ system. This feature is not supported in the system which is not |AIO-SX|.
     The status **upgraded-kubelet** will be entered when the kubelet upgrade
     has completed.
 
-    Repeat steps 9 and 10 to reach the target Kubernetes version. For example, in
-    this case, we need to repeat steps 9 and 10 twice for the remaining
+    Repeat steps 8 and 9 to reach the target Kubernetes version. For example, in
+    this case, we need to repeat steps 8 and 9 twice for the remaining
     versions v1.23.1 and v1.24.4.
 
 #. |optional| Run the ``uncordon`` subcommand.
 
-   Skip this step if you did not perform step 8.
+   Skip this step if you did not perform step 7.
 
    The :command:`kube-host-uncordon` command will allow the regular pods on the
    host again.
