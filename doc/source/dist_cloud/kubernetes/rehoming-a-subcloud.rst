@@ -20,6 +20,10 @@ Controller using the rehoming playbook.
     The system time should be accurately configured on the System Controllers
     and the subcloud's controllers before rehoming the subcloud.
 
+.. note::
+
+    The system controllers and subclouds must run the same software versions.
+
 .. warning::
 
     Do not rehome a subcloud if the RECONCILED status on the system resource or
