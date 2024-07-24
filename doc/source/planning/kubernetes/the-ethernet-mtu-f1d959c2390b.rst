@@ -1,10 +1,11 @@
 
 .. acc1552590687558
+.. _the-ethernet-mtu-f1d959c2390b:
 .. _the-ethernet-mtu:
 
-============
-Ethernet MTU
-============
+================
+The Ethernet MTU
+================
 
 The |MTU| of an Ethernet frame is a configurable attribute in |prod|. Changing
 its default size must be done in coordination with other network elements on
