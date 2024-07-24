@@ -72,7 +72,7 @@ Ethernet interfaces
 
    about-ethernet-interfaces
    network-planning-ethernet-interface-configuration
-   the-ethernet-mtu
+   the-ethernet-mtu-f1d959c2390b
    shared-vlan-or-multi-netted-ethernet-interfaces
 
 ****************
