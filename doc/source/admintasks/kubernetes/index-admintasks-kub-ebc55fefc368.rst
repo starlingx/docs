@@ -88,6 +88,15 @@ O-RAN O2 Interface
 
    oran-o2-application-b50a0c899e66
 
+--------------------
+Harbor as System App
+--------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   harbor-as-system-app-1d1e3ec59823
+
 --------------------------------------
 Technology Preview - Istio Application
 --------------------------------------

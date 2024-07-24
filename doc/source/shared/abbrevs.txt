@@ -27,6 +27,8 @@
 .. |CDI| replace:: :abbr:`CDI (Containerized Data Importer)`
 .. |CLI| replace:: :abbr:`CLI (Command Line Interface)`
 .. |CLIs| replace:: :abbr:`CLIs (Command Line Interfaces)`
+.. |CNAB| replace:: :abbr:`CNAB (Cloud Native Application Bundle)`
+.. |CNABs| replace:: :abbr:`CNABs (Cloud Native Application Bundles)`
 .. |CNI| replace:: :abbr:`CNI (Container Networking Interface)`
 .. |CNIs| replace:: :abbr:`CNIs (Container Networking Interfaces)`
 .. |CoW| replace:: :abbr:`CoW (Copy on Write)`
@@ -121,9 +123,12 @@
 .. |OAM| replace:: :abbr:`OAM (Operations, administration and management)`
 .. |OEM| replace:: :abbr:`OEM (Original Equipment Manufacturer)`
 .. |OC| replace:: :abbr:`OC (Ordinary Clock)`
+.. |OCI| replace:: :abbr:`OCI (Open Container Initiative)`
 .. |OID| replace:: :abbr:`OID (Object Identifier)`
 .. |OIDC| replace:: :abbr:`OIDC (OpenID Connect)`
 .. |ONAP| replace:: :abbr:`ONAP (Open Network Automation Program)`
+.. |OPA| replace:: :abbr:`OPA (Open Policy Agent)`
+.. |OPAs| replace:: :abbr:`OPAs (Open Policy Agents)`
 .. |OVS| replace:: :abbr:`OVS (Open Virtual Switch)`
 .. |OSD| replace:: :abbr:`OSD (Object Storage Daemons)`
 .. |OSDs| replace:: :abbr:`OSDs (Object Storage Daemons)`
