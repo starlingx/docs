@@ -75,7 +75,7 @@ For example:
 -   Hosts that need to be upgraded must be in the ``unlocked-enabled`` state.
 
 -   If you are using NetApp Trident, ensure that your NetApp version is
-    compatible with Trident 22.07 before upgrading Kubernetes to version
+    compatible with Trident 24.02 before upgrading Kubernetes to version
     |kube-ver| and after updating |prod| to version |prod-ver|. For more
     information, see :ref:`Upgrade the NetApp Trident Software
     <upgrade-the-netapp-trident-software-c5ec64d213d3>`.
@@ -88,7 +88,7 @@ For example:
 
 .. rubric:: |proc|
 
-#. List available upgrades.
+#. List available upgrades, for example:
 
    .. code-block:: none
 
@@ -202,7 +202,7 @@ For example:
        specify the maximum worker hosts to upgrade in parallel (minimum: 2,
        maximum: 10).
 
-    ``–instance-action``
+    ``-instance-action``
        This option only has significance when the |prefix|-openstack
        application is loaded and there are instances running on worker hosts.
        It specifies how the strategy deals with worker host instances over the
@@ -331,7 +331,7 @@ For example:
 
 
     -   Use the :command:`kube-upgrade-show` command to monitor Kubernetes
-        upgrade state and percentage completion.
+        upgrade state and percentage completion, for example:
 
 
     .. code-block:: none
@@ -359,7 +359,7 @@ For example:
     used to abort the Kubernetes version upgrade strategy after the current
     step of the currently applying stage is completed.
 
-#.  Confirm that the upgrade has completed successfully.
+#.  Confirm that the upgrade has completed successfully, for example:
 
     .. code-block:: none
 
