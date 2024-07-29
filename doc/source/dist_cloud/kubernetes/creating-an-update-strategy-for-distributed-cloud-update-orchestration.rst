@@ -6,12 +6,12 @@
 Create an Update Strategy for Distributed Cloud Update Orchestration
 ====================================================================
 
-To update the subclouds with updates in the **Partial-Apply** state, you must
-create an update strategy for |prod-dc| Update Orchestration.
+To update previous release subclouds with updates in the **Partial-Apply**
+state, you must create an update strategy for |prod-dc| Update Orchestration.
 
-After a patch (update) has been **applied/removed/committed** on the
-Central Cloud's RegionOne, the subclouds are audited and their patching sync
-status is updated. This can take up to 15 minutes.
+After an update is **activated/completed/deleted** on the Central Cloud's
+RegionOne, the subclouds are audited and their patching sync status is updated.
+This can take up to 15 minutes.
 
 If the Subclouds are in a **Managed** state and if the patching sync status is
 "out-of-sync", it can be orchestrated.
@@ -22,8 +22,8 @@ Only one update strategy can exist at a time. The strategy controls how the
 subclouds are updated (for example, serially or in parallel).
 
 To determine how the nodes on each subcloud are updated, the update strategy
-refers to separate configuration settings available on the Cloud Patching
-Configuration tab.
+refers to separate configuration settings available on the **Subcloud Strategy
+Configurations** tab.
 
 .. rubric:: |prereq|
 
@@ -36,19 +36,18 @@ You must be in **SystemController** region. To change the region, see
 
 #.  Select **Distributed Cloud Admin** \> **Orchestration**.
 
-#.  On the **Orchestration** page, select the **Orchestration Strategy**
+#.  On the **Orchestration** page, select the **Strategy**
     tab.
 
-    .. image:: figures/create-strategy.png
-        :width: 444px
-
-
-#.  On the **Cloud Strategy Orchestration** tab, click **Create Strategy**.
+#.  Click **Create Strategy**.
 
     In the **Create Strategy** dialog box, adjust the settings as needed.
 
     **Strategy Type**
         Patch.
+
+    **Patch**
+        The patch ID to upload/apply on the subcloud.
 
     **Apply to**
         Subcloud or Subcloud Group.
@@ -80,19 +79,10 @@ You must be in **SystemController** region. To change the region, see
         This option is available when **Apply to** is set to "Subcloud" and
         **Subcloud** is set to **All subclouds**.
 
-    **Force**
-        default False.
+    **Upload Only**
+        Stops strategy after uploading patches to subclouds.
 
-        Offline subcloud is not skipped. Applicable only when the strategy is
-        created to a single subcloud.
-
-        This option is available when **Strategy Type** is set to "Upgrade".
-
-    .. image:: figures/update-strategy-2.png
-        :width: 444
-
-    .. image:: figures/update-strategy-3.png
-        :width: 444
+        This option is available when **Strategy Type** is set to "Patch".
 
 #.  Adjust how nodes are updated on the subclouds.
 

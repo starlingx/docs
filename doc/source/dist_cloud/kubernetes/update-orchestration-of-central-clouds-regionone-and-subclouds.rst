@@ -48,29 +48,54 @@ To use update orchestration, complete the following workflow:
 
     As each subcloud is updated, it moves through the following states:
 
-    **initial**
-        The update has not started.
+    -   For software deployment of a patch:
 
-    **pre-check**
-        Subcloud alarm status is being checked for management-affecting alarms.
+        **Initial**
+            The update has not started.
 
-    **updating patches**
-        Patches are being updated to synchronize with System Controller
-        updates.
+        **Precheck**
+            Subcloud alarm status is being checked for management-affecting
+            alarms.
 
-    **creating strategy**
-        The strategy is being created in the subcloud.
+        **Create VIM strategy**
+            The strategy is being created in the subcloud.
 
-    **applying strategy**
-        The strategy is being applied in the subcloud.
+        **Apply VIM strategy**
+            The strategy is being applied in the subcloud.
 
-    **finishing**
-        Updates that are no longer required are being deleted.
+        **Finish strategy**
+            Updates that are no longer required are being deleted.
 
-        Updates that require committing are being committed.
+            Updates that require committing are being committed.
 
-    **complete**
-        Updating has been completed successfully.
+        **Complete**
+            Updating has been completed successfully.
+
+    -   For software deployment of a major release (upgrade):
+
+        **Initial**
+            The update has not started.
+
+        **Precheck**
+            Subcloud alarm status is being checked for management-affecting
+            alarms.
+
+        **Install license**
+            Installing release license.
+
+        **Create VIM strategy**
+            The strategy is being created in the subcloud.
+
+        **Apply VIM strategy**
+            The strategy is being applied in the subcloud.
+
+        **Finish strategy**
+            Updates that are no longer required are being deleted.
+
+            Updates that require committing are being committed.
+
+        **Complete**
+            Updating has been completed successfully.
 
     During this process, alarms **900.001** and **900.101** are raised
     temporarily.

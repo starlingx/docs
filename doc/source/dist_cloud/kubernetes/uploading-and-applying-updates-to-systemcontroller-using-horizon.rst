@@ -20,28 +20,26 @@ If you prefer, you can use the |CLI|. For more information, see
 
 #.  Select **Distributed Cloud Admin** \> **Software Management**.
 
-#.  On the **Software Management** page, select the **Patches** tab.
+#.  On the **Software Management** page, select the **Releases** tab.
 
-    .. image:: figures/tmj1525095688715.png
+    .. image:: figures/software-management-system-controller.png
         :width: 1000px
 
 
-#.  On the **Patches** tab, click **Upload Patches**.
+#.  On the **Releases** tab, click **Upload Releases**.
 
-    In the **Upload Patches** dialog box, click **Browse** to select updates
-    (patches) for upload.
+    In the **Upload Releases** dialog box, click **Choose Files** to select
+    updates (releases) for upload.
 
-    .. image:: figures/cah1525101473925.png
+#.  In the dialog, click **Upload Releases**.
 
-#.  In the dialog, click **Upload Patches**.
-
-    The update is added to the Patches list in the **Available** state.
+    The update is added to the Releases list in the **Available** state.
 
     .. image:: figures/uzw1525102534768.png
 
-#.  Click **Apply Patch**.
+#.  Click **Deploy Start**.
 
-    The state is updated to **Partial-Apply**.
+    The state is updated to **Deploying**.
 
 
 .. _uploading-and-applying-updates-to-systemcontroller-using-horizon-update-the-regionone:
@@ -50,7 +48,7 @@ If you prefer, you can use the |CLI|. For more information, see
 Update the RegionOne
 --------------------
 
-To fully patch the Central Cloud's RegionOne through Horizon:
+To fully deploy the Central Cloud's RegionOne through Horizon:
 
 #.  Upload and apply updates to SystemController region, for more details see
     :ref:`configuring-update-orchestration`.
@@ -62,7 +60,7 @@ To fully patch the Central Cloud's RegionOne through Horizon:
         .. image:: figures/regionone.png
 
     #.  Go to **Admin** \> **Platform** \> **Software Management** and open the
-        **Patch Orchestration** tab.
+        **Deploy Orchestration** tab.
 
     #.  Select **Create Strategy**.
 

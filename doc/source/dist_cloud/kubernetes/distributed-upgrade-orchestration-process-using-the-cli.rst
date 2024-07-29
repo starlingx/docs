@@ -94,7 +94,7 @@ following conditions:
 
 You can configure an upgrade Distributed Cloud orchestration strategy using the
 dcmanager CLI or the Horizon web interface. If you prefer to use Horizon, see
-:ref:`create-an-upgrade-orchestration-using-horizon-9f8c6c2f3706`.
+:ref:`create-a-software-deploy-orchestration-using-horizon-9f8c6c2f3706`.
 
 
 .. rubric:: |proc|

@@ -34,9 +34,9 @@ You can use the Horizon Web interface to check the alarm states:
 
 #. Select **Distributed Cloud Admin** > **Orchestration**.
 
-#. On the **Orchestration** page, select the **Orchestration Strategy** tab.
+#. On the **Orchestration** page, select the **Strategy** tab.
 
-   .. figure:: figures/update-strategy-1.png
+   .. figure:: figures/orchestration-strategy-tab.png
        :scale: 55%
 
        Orchestration Strategy
@@ -80,25 +80,6 @@ You can use the Horizon Web interface to check the alarm states:
       If this is not specified using the CLI, the values for
       ``max_parallel_subclouds`` defined for each subcloud group will be used
       by default.
-
-   **Force**
-      Default: False
-
-      Force kube upgrade to a subcloud which is in-sync with system controller.
-
-   .. figure:: figures/create-k8s-strategy.png
-       :width: 550
-
-   .. figure:: figures/create-k8s-strategy-2.png
-       :width: 550
-
-   .. figure:: figures/create-k8s-strategy-3.png
-       :width: 550
-
-   .. figure:: figures/create-k8s-strategy-4.png
-       :width: 550
-
-       Create a strategy
 
 #. Adjust how Kubernetes is upgraded on RegionOne and on subclouds.
 
