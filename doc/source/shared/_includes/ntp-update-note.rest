@@ -8,11 +8,5 @@
        # check the current server time
        $ date
 
-       # if the current server time is not correct, update with NTP
-
-             # first add nameserver for DNS resolution
-             $ echo "nameserver 8.8.8.8" >> /etc/resolv.conf
-             $ echo "nameserver 8.8.4.4" >> /etc/resolv.conf
-
-             # run ntpdate
-             $ sudo ntpdate 0.pool.ntp.org 1.pool.ntp.org
+       # if the current server time is not correct, update the NTP Servers configuration.
+       For more information, see :ref:`Configure NTP Servers <configuring-ntp-servers-and-services-using-the-cli>`.
