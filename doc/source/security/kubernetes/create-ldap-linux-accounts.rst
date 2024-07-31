@@ -82,6 +82,13 @@ For convenience, identify the user's Keystone account user name in |prod-long|.
            Add teamadmin to sudoer list? (yes/NO): yes
            Successfully added sudo access for user teamadmin to LDAP
 
+       .. note::
+
+          There is another procedure to add ``sudo`` capabilities to a local |LDAP|
+          linux account. For details, see :ref:`add-ldap-users-to-linux-groups-using-pamcconfiguration-d31d95e255e1`.
+          It is recommended to use either of the procedures but not both to
+          avoid overlapping.
+
     #.  Specify a secondary user group for this |LDAP| user. For example, ``sys_protected group``.
 
         The purpose of having OpenLDAP/WAD users as a part of the ``sys_protected`` group on the |prod|
@@ -97,6 +104,14 @@ For convenience, identify the user's Keystone account user name in |prod-long|.
             Add teamadmin to secondary user group? (yes/NO): yes
             Secondary group to add user to? [sys_protected]:
             Successfully added user teamadmin to group cn=sys_protected,ou=Group,dc=cgcs,dc=local
+
+        .. note::
+
+            There is another procedure to add ``sys_protected`` capabilities to
+            a local |LDAP| linux account. For details, see
+            :ref:`add-ldap-users-to-linux-groups-using-pamcconfiguration-d31d95e255e1`.
+            It is recommended to use either of the procedures but not both to
+            avoid overlapping.
 
     #.  Change the password duration.
 
