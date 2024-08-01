@@ -54,10 +54,10 @@ and upgrade various systems.
 
 -   If you are using NetApp Trident in |prod| |prod-ver| and have upgraded from
     the |prod| previous version, ensure that your NetApp backend version is
-    compatible with Trident 22.07 and follow the steps in :ref:`Upgrade the
+    compatible with Trident 24.02 and follow the steps in :ref:`Upgrade the
     NetApp Trident Software <upgrade-the-netapp-trident-software-c5ec64d213d3>`
-    to upgrade the Trident drivers to 21.04 before upgrading Kubernetes to
-    version 1.19.
+    to upgrade the Trident drivers to 24.02 before upgrading Kubernetes to
+    version 1.29.
 
 .. rubric:: |proc|
 
@@ -68,7 +68,8 @@ and upgrade various systems.
 
 #.  List the available Kubernetes versions.
 
-    On a fresh install of |prod| |prod-ver|, the following output appears:
+    On a fresh install of |prod| |prod-ver|, the following output appears, for
+    example:
 
     .. code-block:: none
 
@@ -208,7 +209,7 @@ and upgrade various systems.
 
         ~(keystone_admin)]$ system kube-pre-application-update
 
-#.  Upgrade Kubernetes networking.
+#.  Upgrade Kubernetes networking, for example:
 
     .. code-block:: none
 
@@ -227,7 +228,7 @@ and upgrade various systems.
     The state *upgraded-networking* will be entered when the networking
     upgrade has completed.
 
-#.  Upgrade the storage.
+#.  Upgrade the storage, for example:
 
     .. code-block:: none
 
@@ -246,7 +247,7 @@ and upgrade various systems.
     The state ``upgraded-storage`` will be entered when the storage upgrade has
     completed.
 
-#.  Upgrade the control plane on the first controller.
+#.  Upgrade the control plane on the first controller, for example:
 
     .. code-block:: none
 
@@ -268,7 +269,7 @@ and upgrade various systems.
     The state *upgraded-first-master* will be entered when the first control
     plane upgrade has completed.
 
-#.  Upgrade the control plane on the second controller.
+#.  Upgrade the control plane on the second controller, for example:
 
     .. code-block:: none
 
@@ -288,7 +289,7 @@ and upgrade various systems.
     The state *upgraded-second-master* will be entered when the upgrade has
     completed.
 
-#.  Show the Kubernetes upgrade status for all hosts.
+#.  Show the Kubernetes upgrade status for all hosts, for example:
 
     .. code-block:: none
 

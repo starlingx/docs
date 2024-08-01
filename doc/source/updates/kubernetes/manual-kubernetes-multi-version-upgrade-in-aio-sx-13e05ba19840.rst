@@ -38,13 +38,13 @@ system. This feature is not supported in the system which is not |AIO-SX|.
 
 -   If you are using NetApp Trident in |prod| |prod-ver| and if you have
     upgraded from the |prod| previous version, ensure that your NetApp backend
-    version is compatible with Trident 22.07. Follow the steps in
+    version is compatible with Trident 24.02. Follow the steps in
     :ref:`upgrade-the-netapp-trident-software-c5ec64d213d3` to upgrade Trident
-    to 22.07 before upgrading Kubernetes to version 1.24.
+    to 24.02 before upgrading Kubernetes to version 1.29.
 
 .. rubric:: |proc|
 
-#.  List the available Kubernetes versions.
+#.  List the available Kubernetes versions, for example:
 
     On a fresh install of |prod| |prod-ver|, the following output appears:
 
@@ -183,7 +183,7 @@ system. This feature is not supported in the system which is not |AIO-SX|.
 
         ~(keystone_admin)]$ system kube-pre-application-update
 
-#.  Upgrade Kubernetes networking.
+#.  Upgrade Kubernetes networking, for example:
 
     .. code-block:: none
 
