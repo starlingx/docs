@@ -57,6 +57,7 @@ Application management
    :maxdepth: 1
 
    kubernetes-user-tutorials-helm-package-manager
+   kubernetes-user-tutorials-fluxcd-deploy-00d5706c3358
 
 ---------------------
 Local Docker registry
