@@ -142,7 +142,7 @@ platform: **Coyote Pass** (housing ICX-SP).
        system host-unlock $NODE
 
 #. After the system has been unlocked and available for the first time,
-   configure ACC100/ACC200 :
+   configure ACC100/VRB1 :
 
    .. code:: bash
 
