@@ -48,17 +48,18 @@ Optimize application performance
    isolating-cpu-cores-to-enhance-application-performance
    kubernetes-topology-manager-policies
 
-.. only:: starlingx
 
-   -----------------
-   QAT Device Plugin
-   -----------------
+---------------------------------
+QAT Device and GPU Device Plugins
+---------------------------------
 
-   .. toctree::
-      :maxdepth: 1
+.. toctree::
+   :maxdepth: 1
 
-      k8s_qat_device_plugin
-
+   intel-device-plugins-operator-application-overview-c5de2a6212ae
+   qat-device-plugin-configuration-616551306371
+   gpu-device-plugin-configuration-615e2f6edfba
+   uninstall-intel-device-plugins-operator-application-e712eabc1e49
 
 --------------
 Metrics Server
