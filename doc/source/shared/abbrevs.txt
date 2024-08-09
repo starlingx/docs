@@ -137,7 +137,8 @@
 .. |PAC| replace:: :abbr:`PAC (Programmable Acceleration Card)`
 .. |PAM| replace:: :abbr:`PAM (Privileged Access Management)`
 .. |PCI| replace:: :abbr:`PCI (Peripheral Component Interconnect)`
-.. |PCIe| replace:: :abbr:`PCIe (Peripheral Component Interconnect extended)`
+.. |PCIe| replace:: :abbr:`PCIe (Peripheral Component Interconnect Express)`
+.. |PCI-X| replace:: :abbr:`PCI-X (Peripheral Component Interconnect eXtended)`
 .. |PDU| replace:: :abbr:`PDU (Packet Data Unit)`
 .. |PEM| replace:: :abbr:`PEM (Privacy Enhanced Mail)`
 .. |PF| replace:: :abbr:`PF (Physical Function)`
