@@ -54,7 +54,11 @@ Use Horizon GUI
 ###############
 
 #. Access the StarlingX Horizon GUI by entering the OAM floating IP address in
-   your browser: `\http://<oam-floating-ip-address>:8080`
+   your browser: `\https://<oam-floating-ip-address>:8443`
+
+   .. note::
+
+		If https is not enabled, the URL is `http://<oam-floating-ip-address>:8080`.
 
    Discover your OAM floating IP address with the :command:`system oam-show` command.
 
