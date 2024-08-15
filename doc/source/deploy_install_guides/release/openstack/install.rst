@@ -46,7 +46,7 @@ Install application manifest and helm-charts
       `StarlingX mirror <https://mirror.starlingx.windriver.com/mirror/starlingx/>`_.
 
       After you select a release, helm charts are located in
-      ``release/latest_release/debian/monolithic/outputs/helm-charts``.
+      ``release/latest_release/debian/openstack/outputs/helm-charts``.
 
 #. Load the |prefix|-openstack application's package into StarlingX. The tarball
    package contains |prefix|-openstack's manifest and
