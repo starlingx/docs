@@ -197,6 +197,17 @@ Distributed Cloud System Controller GEO Redundancy
     overview-of-distributed-cloud-geo-redundancy
     configure-distributed-cloud-system-controller-geo-redundancy-e3a31d6bf662
 
+-----------------------------
+Management Network Parameters 
+-----------------------------
+
+.. toctree::
+    :maxdepth: 1
+
+    manage-subcloud-management-network-parameters-ffde7da356dc
+    manage-management-network-parameters-for-a-standalone-aiosx-18c7aaace64d
+
+
 --------
 Appendix
 --------
