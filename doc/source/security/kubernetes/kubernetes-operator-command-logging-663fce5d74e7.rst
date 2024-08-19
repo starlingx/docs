@@ -87,6 +87,7 @@ my-audit-policy-file ...}`` parameter. By configuring the parameter
     apiserver_extra_volumes:
       - name: my-audit-policy-file
         mountPath: '/etc/kubernetes/my-audit-policy-file.yml'
+        hostPath: '/etc/kubernetes/my-audit-policy-file.yml'
         pathType: File
         readOnly: true
         content: |
