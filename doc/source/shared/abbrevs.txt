@@ -64,7 +64,7 @@
 .. |DTLS| replace:: :abbr:`DTLS (Datagram Transport Layer Security)`
 .. |DVR| replace:: :abbr:`DVR (Distributed Virtual Router)`
 .. |DWQ| replace:: abbr:`DWQ (Dedicated Work Queue)`
-.. |ECK| replace:: abbr:`ECK (Elastic Cloud on Kubernetes)`
+.. |ECK| replace:: :abbr:`ECK (Elastic Cloud on Kubernetes)`
 .. |EMS| replace:: :abbr:`EMS (Element Management System)`
 .. |ECDSA| replace:: :abbr:`ECDSA (Elliptic Curve Digital Signature Algorithm)`
 .. |ePRTC| replace:: :abbr:`ePRTC (Enhanced Primary Reference Time Clock)`
