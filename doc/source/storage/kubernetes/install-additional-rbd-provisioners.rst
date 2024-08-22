@@ -111,7 +111,7 @@ This procedure uses standard Helm mechanisms to install a second
 
         ~(keystone_admin)]$ helm list -n isolated-app
         NAME              	NAMESPACE   	REVISION	UPDATED                                	STATUS  	CHART             	APP VERSION
-        my-2nd-provisioner	isolated-app	1       	2022-12-14 04:20:00.345212618 +0000 UTC	deployed	ceph-csi-rbd-3.6.2	3.6.2
+        my-2nd-provisioner	isolated-app	1       	2022-12-14 04:20:00.345212618 +0000 UTC	deployed	ceph-csi-rbd-3.11.0	3.11.0
 
 #.  Confirm that the ``2nd-storage`` storage class was created.
 
