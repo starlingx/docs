@@ -703,14 +703,29 @@ On host storage-0 and storage-1:
    ::
 
     $ source /etc/platform/openrc
-    $ system application-list
-    +---------------------+---------+-------------------------------+---------------+----------+-----------+
-    | application         | version | manifest name                 | manifest file | status   | progress  |
-    +---------------------+---------+-------------------------------+---------------+----------+-----------+
-    | oidc-auth-apps      | 1.0-0   | oidc-auth-manifest            | manifest.yaml | uploaded | completed |
-    | platform-integ-apps | 1.0-8   | platform-integration-manifest | manifest.yaml | uploaded | completed |
-    | rook-ceph-apps      | 1.0-1   | rook-ceph-manifest            | manifest.yaml | uploaded | completed |
-    +---------------------+---------+-------------------------------+---------------+----------+-----------+
+
+   .. only:: starlingx
+
+       .. code-block:: none
+
+           ~(keystone_admin)]$ system application-list
+           +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+           | application              | version   | manifest name                             | manifest file    | status   | progress  |
+           +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+           | cert-manager             | 24.09-79  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
+           | dell-storage             | 24.09-25  | dell-storage-fluxcd-manifests             | fluxcd-manifests | uploaded | completed |
+           | nginx-ingress-controller | 24.09-64  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
+           | oidc-auth-apps           | 24.09-59  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
+           | platform-integ-apps      | 24.09-141 | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | applied  | completed |
+           | rook-ceph                | 24.09-48  | rook-ceph-fluxcd-manifests                | fluxcd-manifests | uploaded | completed |
+           | snmp                     | 24.09-89  | snmp-fluxcd-manifests                     | fluxcd-manifests | applied  | completed |
+           +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+
+   .. only:: partner
+
+       .. include:: /_includes/system-application-list.rest
+          :start-after: system-application-list-begin
+          :end-before: system-application-list-end
 
 #. Edit values.yaml for rook-ceph-apps.
 

@@ -39,16 +39,24 @@ commands to manage containerized applications provided as part of |prod|.
 
         .. parsed-literal::
 
-            ~(keystone_admin)]$ system application-list --nowrap
+            ~(keystone_admin)]$ system application-list
+            +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+            | application              | version   | manifest name                             | manifest file    | status   | progress  |
+            +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+            | cert-manager             | 24.09-79  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
+            | dell-storage             | 24.09-25  | dell-storage-fluxcd-manifests             | fluxcd-manifests | uploaded | completed |
+            | nginx-ingress-controller | 24.09-64  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
+            | oidc-auth-apps           | 24.09-59  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
+            | platform-integ-apps      | 24.09-141 | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | applied  | completed |
+            | rook-ceph                | 24.09-48  | rook-ceph-fluxcd-manifests                | fluxcd-manifests | uploaded | completed |
+            | snmp                     | 24.09-89  | snmp-fluxcd-manifests                     | fluxcd-manifests | applied  | completed |
+            +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
 
-            +--------------------------+---------+-------------------------------------------+------------------+----------+-----------+
-            | application              | version | manifest name                             | manifest file    | status   | progress  |
-            +--------------------------+---------+-------------------------------------------+------------------+----------+-----------+
-            | cert-manager             | 1.0-34  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
-            | nginx-ingress-controller | 1.1-35  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
-            | oidc-auth-apps           | 1.0-68  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
-            | platform-integ-apps      | 1.0-52  | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | applied  | completed |
-            +--------------------------+---------+-------------------------------------------+------------------+----------+-----------+
+    .. only:: partner
+
+        .. include:: /_includes/system-application-list.rest
+           :start-after: system-application-list-begin
+           :end-before: system-application-list-end
 
 ``application-show``
     Use the following command to show details for |prod|.
@@ -62,25 +70,12 @@ commands to manage containerized applications provided as part of |prod|.
     **<app_name>**
         is the name of the application to show details for.
 
-    For example:
+    For example, run the following command to show details of the ``cert-manager``
+    application.
 
-    .. parsed-literal::
+    .. code-block:: none
 
         ~(keystone_admin)]$ system application-show cert-manager
-
-        +---------------+----------------------------------+
-        | Property      | Value                            |
-        +---------------+----------------------------------+
-        | active        | True                             |
-        | app_version   | 1.0-34                           |
-        | created_at    | 2022-06-21T02:21:24.218835+00:00 |
-        | manifest_file | fluxcd-manifests                 |
-        | manifest_name | cert-manager-fluxcd-manifests    |
-        | name          | cert-manager                     |
-        | progress      | completed                        |
-        | status        | applied                          |
-        | updated_at    | 2022-06-21T03:13:01.051293+00:00 |
-        +---------------+----------------------------------+
 
 ``application-upload``
     Use the following command to upload application Helm chart\(s) and
@@ -105,25 +100,11 @@ commands to manage containerized applications provided as part of |prod|.
         is the path to the tar file containing the application to be uploaded.
 
 
-    For example:
+    Run the following command to upload the application contained in the tar file.
 
-    .. parsed-literal::
+    .. code-block:: none
 
-        ~(keystone_admin)]$ system application-upload metrics-server-1.0-17.tgz
-        +---------------+----------------------------------+
-        | Property      | Value                            |
-        +---------------+----------------------------------+
-        | active        | False                            |
-        | app_version   | 1.0-17                           |
-        | created_at    | 2022-06-21T15:40:36.152383+00:00 |
-        | manifest_file | fluxcd-manifests                 |
-        | manifest_name | metrics-server-fluxcd-manifests  |
-        | name          | metrics-server                   |
-        | progress      | None                             |
-        | status        | uploading                        |
-        | updated_at    | None                             |
-        +---------------+----------------------------------+
-        Please use 'system application-list' or 'system application-show metrics-server' to view the current progress.
+        ~(keystone_admin)]$ system application-upload metrics-server-*.tgz
 
 ``helm-override-list``
     To list the Helm chart overrides for the |prod|, use the following
@@ -354,25 +335,11 @@ commands to manage containerized applications provided as part of |prod|.
     **<app_name>**
         is the name of the application to apply.
 
-    For example:
+    For example, run the following command to apply the ``metrics-server`` application.
 
-    .. parsed-literal::
+    .. code-block:: none
 
         ~(keystone_admin)]$ system application-apply metrics-server
-        +---------------+----------------------------------+
-        | Property      | Value                            |
-        +---------------+----------------------------------+
-        | active        | False                            |
-        | app_version   | 1.0-17                           |
-        | created_at    | 2022-06-21T15:40:36.152383+00:00 |
-        | manifest_file | fluxcd-manifests                 |
-        | manifest_name | metrics-server-fluxcd-manifests  |
-        | name          | metrics-server                   |
-        | progress      | None                             |
-        | status        | applying                         |
-        | updated_at    | 2022-06-21T15:40:42.727918+00:00 |
-        +---------------+----------------------------------+
-        Please use 'system application-list' or 'system application-show metrics-server' to view the current progress.
 
 ``application-abort``
     Use the following command to abort the current application.
@@ -423,14 +390,23 @@ commands to manage containerized applications provided as part of |prod|.
             .. code-block:: none
 
                 ~(keystone_admin)]$ system application-list
-                +--------------------------+---------+-------------------------------------------+------------------+----------+-----------+
-                | application              | version | manifest name                             | manifest file    | status   | progress  |
-                +--------------------------+---------+-------------------------------------------+------------------+----------+-----------+
-                | cert-manager             | 1.0-34  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
-                | nginx-ingress-controller | 1.1-35  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
-                | oidc-auth-apps           | 1.0-68  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
-                | platform-integ-apps      | 1.0-52  | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | applied  | completed |
-                +--------------------------+---------+-------------------------------------------+------------------+----------+-----------+
+                    +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+                    | application              | version   | manifest name                             | manifest file    | status   | progress  |
+                    +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+                    | cert-manager             | 24.09-79  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
+                    | dell-storage             | 24.09-25  | dell-storage-fluxcd-manifests             | fluxcd-manifests | uploaded | completed |
+                    | nginx-ingress-controller | 24.09-64  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
+                    | oidc-auth-apps           | 24.09-59  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
+                    | platform-integ-apps      | 24.09-141 | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | applied  | completed |
+                    | rook-ceph                | 24.09-48  | rook-ceph-fluxcd-manifests                | fluxcd-manifests | uploaded | completed |
+                    | snmp                     | 24.09-89  | snmp-fluxcd-manifests                     | fluxcd-manifests | applied  | completed |
+                    +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+
+        .. only:: partner
+
+            .. include:: /_includes/system-application-list.rest
+               :start-after: system-application-list-begin
+               :end-before: system-application-list-end
 
         The output indicates that the currently installed version of **cert-manager** is 1.0-34.
 
@@ -467,25 +443,11 @@ commands to manage containerized applications provided as part of |prod|.
     **<app_name>**
         is the name of the application to remove.
 
-    For example:
+    For example, run the following command to remove the ``metric-server`` application.
 
-    .. parsed-literal::
+    .. code-block:: none
 
         ~(keystone_admin)]$ system application-remove metrics-server
-        +---------------+----------------------------------+
-        | Property      | Value                            |
-        +---------------+----------------------------------+
-        | active        | False                            |
-        | app_version   | 1.0-17                           |
-        | created_at    | 2022-06-21T15:40:36.152383+00:00 |
-        | manifest_file | fluxcd-manifests                 |
-        | manifest_name | metrics-server-fluxcd-manifests  |
-        | name          | metrics-server                   |
-        | progress      | None                             |
-        | status        | removing                         |
-        | updated_at    | 2022-06-21T15:45:55.204697+00:00 |
-        +---------------+----------------------------------+
-        Please use 'system application-list' or 'system application-show metrics-server' to view the current progress.
 
     This command places the application in the uploaded state.
 

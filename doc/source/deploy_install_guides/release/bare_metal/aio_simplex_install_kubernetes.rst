@@ -1,6 +1,6 @@
 .. include:: /_vendor/rl-strings.txt
 
-.. include:: /_stx-related-links/installation-prereqs.rln 
+.. include:: /_stx-related-links/installation-prereqs.rln
    :start-after: begin-rls
    :end-before: end-rls
 
@@ -935,14 +935,18 @@ machine.
       ::
 
        $ source /etc/platform/openrc
-       ~(keystone_admin)$  system application-list
-       +---------------------+---------+-------------------------------+---------------+----------+-----------+
-       | application         | version | manifest name                 | manifest file | status   | progress  |
-       +---------------------+---------+-------------------------------+---------------+----------+-----------+
-       | oidc-auth-apps      | 1.0-0   | oidc-auth-manifest            | manifest.yaml | uploaded | completed |
-       | platform-integ-apps | 1.0-8   | platform-integration-manifest | manifest.yaml | uploaded | completed |
-       | rook-ceph-apps      | 1.0-1   | rook-ceph-manifest            | manifest.yaml | uploaded | completed |
-       +---------------------+---------+-------------------------------+---------------+----------+-----------+
+       ~(keystone_admin)]$ system application-list
+         +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+         | application              | version   | manifest name                             | manifest file    | status   | progress  |
+         +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+         | cert-manager             | 24.09-79  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
+         | dell-storage             | 24.09-25  | dell-storage-fluxcd-manifests             | fluxcd-manifests | uploaded | completed |
+         | nginx-ingress-controller | 24.09-64  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
+         | oidc-auth-apps           | 24.09-59  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
+         | platform-integ-apps      | 24.09-141 | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | applied  | completed |
+         | rook-ceph                | 24.09-48  | rook-ceph-fluxcd-manifests                | fluxcd-manifests | uploaded | completed |
+         | snmp                     | 24.09-89  | snmp-fluxcd-manifests                     | fluxcd-manifests | applied  | completed |
+         +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
 
    #. Configure rook to use /dev/sdb disk on controller-0 as a ceph |OSD|.
 
