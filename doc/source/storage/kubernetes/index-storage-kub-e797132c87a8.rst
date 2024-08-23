@@ -131,6 +131,19 @@ Configure Ceph OSDs on a Host
    replace-osds-on-an-aio-sx-single-disk-system-without-backup-951eefebd1f2
    replace-osds-on-an-aio-sx-single-disk-system-with-backup-770c9324f372
 
+
+---------------------
+Rook Ceph Application
+---------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   install-rook-ceph-a7926a1f9b70
+   uninstall-rook-ceph-cbb046746782
+   deployment-models-for-rook-ceph-b855bd0108cf
+
+
 -------------------------
 Persistent Volume Support
 -------------------------
