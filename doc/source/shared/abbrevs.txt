@@ -32,6 +32,7 @@
 .. |CNI| replace:: :abbr:`CNI (Container Networking Interface)`
 .. |CNIs| replace:: :abbr:`CNIs (Container Networking Interfaces)`
 .. |CoW| replace:: :abbr:`CoW (Copy on Write)`
+.. |CO| replace:: :abbr:`CO (Container Orchestrator)`
 .. |CR| replace:: :abbr:`CR (Custom Resource)`
 .. |CRs| replace:: :abbr:`CRs (Custom Resources)`
 .. |CRD| replace:: :abbr:`CRD (Custom Resource Definition)`
@@ -40,6 +41,8 @@
 .. |CSIs| replace:: :abbr:`CSIs (Container Storage Interfaces)`
 .. |CSK| replace:: :abbr:`CSK (Code Signing Key)`
 .. |CSKs| replace:: :abbr:`CSKs (Code Signing Keys)`
+.. |CSM| replace:: :abbr:`CSM (Container Storage Module)`
+.. |CSMs| replace:: :abbr:`CSMs (Container Storage Modules)`
 .. |CSR| replace:: :abbr:`CSR (Certificate Signing Request)`
 .. |CSV| replace:: :abbr:`CSV (Comma-Separated Values)`
 .. |CVE| replace:: :abbr:`CVE (Common Vulnerabilities and Exposures)`
@@ -72,6 +75,7 @@
 .. |FPGA| replace:: :abbr:`FPGA (Field Programmable Gate Array)`
 .. |FQDN| replace:: :abbr:`FQDN (Fully Qualified Domain Name)`
 .. |FQDNs| replace:: :abbr:`FQDNs (Fully Qualified Domain Names)`
+.. |JWT| replace:: :abbr:`JWT (JSON Web Token)`
 .. |GC| replace:: :abbr:`GC (Garbage Collection)`
 .. |GM| replace:: :abbr:`GM (Grand Master)`
 .. |GNP| replace:: :abbr:`GNP (Global Network Policy)`
@@ -110,9 +114,11 @@
 .. |MNFA| replace:: :abbr:`MNFA (Multi-Node Failure Avoidance)`
 .. |MOTD| replace:: :abbr:`MOTD (Message of the Day)`
 .. |MSR| replace:: :abbr:`MSR (Model-specific Registers)`
+.. |mTLS| replace:: :abbr:`mTLS (Mutual Transport Layer Security)`
 .. |MTU| replace:: :abbr:`MTU (Maximum Transmission Unit)`
 .. |NA| replace:: :abbr:`NA (Not Applicable)`
 .. |NAT| replace:: :abbr:`NAT (Network Address Translation)`
+.. |NAS| replace:: :abbr:`NAS (Network Attached Storage)`
 .. |NF| replace:: :abbr:`NF (Network Function)`
 .. |NFD| replace:: :abbr:`NFD (Node Feature Discovery)`
 .. |NFs| replace:: :abbr:`NFs (Network Functions)`
@@ -123,6 +129,7 @@
 .. |NUMA| replace:: :abbr:`NUMA (Non-Uniform Memory Access)`
 .. |NVMe| replace:: :abbr:`NVMe (Non-Volatile Memory express)`
 .. |OAM| replace:: :abbr:`OAM (Operations, administration and management)`
+.. |OAuth| replace:: :abbr:`OAuth (Open standard for authorization)`
 .. |OEM| replace:: :abbr:`OEM (Original Equipment Manufacturer)`
 .. |OC| replace:: :abbr:`OC (Ordinary Clock)`
 .. |OCI| replace:: :abbr:`OCI (Open Container Initiative)`
@@ -171,6 +178,8 @@
 .. |RBD| replace:: :abbr:`RBD (RADOS Block Device)`
 .. |RCA| replace:: :abbr:`RCA (Root Certificate Authority)`
 .. |RCAs| replace:: :abbr:`RCAs (Root Certificate Authorities)`
+.. |RG| replace:: :abbr:`RG (Replication Group)`
+.. |RPOs| replace:: :abbr:`RPOs (Recovery Point Objective)`
 .. |RPC| replace:: :abbr:`RPC (Remote Procedure Call)`
 .. |RST| replace:: :abbr:`rST (reStructuredText)`
 .. |RVMC| replace:: :abbr:`RVMC (Redfish Virtual Media Controller)`
@@ -179,6 +188,7 @@
 .. |SAS| replace:: :abbr:`SAS (Serial Attached SCSI)`
 .. |SATA| replace:: :abbr:`SATA (Serial AT Attachment)`
 .. |SBR| replace:: :abbr:`SBR (Source-Based Routing)`
+.. |SCSI| replace:: :abbr:`SCSI (Small Computer System Interface)`
 .. |SCTP| replace:: :abbr:`SCTP (Stream Control Transmission Protocol)`
 .. |SDO| replace:: :abbr:`SDO (Secure Device Onboard)`
 .. |SGX| replace:: :abbr:`SGX (Software Guard Extensions)`
@@ -195,6 +205,8 @@
 .. |SPO| replace:: :abbr:`SPO (Security Profiles Operator)`
 .. |SRIOV| replace:: :abbr:`SR-IOV (Single Root I/O Virtualization)`
 .. |SRIOVs| replace:: :abbr:`SR-IOVs (Single Root I/O Virtualizations)`
+.. |SRDF| replace:: :abbr:`SRDF (Symmetrix Remote Data Facility)`
+.. |SRP| replace:: :abbr:`SRP (Storage Resource Pool)`
 .. |SSD| replace:: :abbr:`SSD (Solid State Drive)`
 .. |SSDs| replace:: :abbr:`SSDs (Solid State Drives)`
 .. |SSH| replace:: :abbr:`SSH (Secure Shell)`
@@ -219,6 +231,7 @@
 .. |UDS| replace:: :abbr:`UDS (Unix Domain Socket)`
 .. |UEFI| replace:: :abbr:`UEFI (Unified Extensible Firmware Interface)`
 .. |UFT| replace:: :abbr:`UFT (Unified Flow Tool)`
+.. |USM| replace:: :abbr:`USM (Unified Software Management)`
 .. |UUID| replace:: :abbr:`UUID (Universally Unique Identifier)`
 .. |UUIDs| replace:: :abbr:`UUIDs (Universally Unique Identifiers)`
 .. |VF| replace:: :abbr:`VF (Virtual Function)`
