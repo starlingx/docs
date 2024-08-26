@@ -48,6 +48,23 @@ PTP-notification consists of two main components:
     Probe, if required. See, :ref:`Liveness Probe <liveness-probe>` for more
     information.
 
+-   The ``ptp-notification`` system application supports automatic upgrade
+    functionality via the application framework. When a higher version tarball
+    is installed at /usr/local/share/applications/helm/, the application
+    framework will detect and deploy the new version automatically.
+
+**ptp-notification Limitations**
+
+-  Deployment of ``ptp-notification`` at bootstrap time is not supported due
+   to dependencies on the system |PTP| configuration which is handled
+   post-bootstrap.
+
+-  The :command:`helm-chart-attribute-modify` command is not supported for
+   ``ptp-notification`` because the application consists of a single chart.
+   Disabling the chart would render ``ptp-notification`` non-functional.
+   See :ref:`sysconf-application-commands-and-helm-overrides` for details on
+   this command.
+
 .. _ptp-notifications-overview-simpletable-n1r-dcf-t4b:
 
 ---------------------------------------
@@ -103,7 +120,7 @@ probe, if required. You can edit the Sidecar values in the deployment
 manifest to include these parameters.
 
 .. note::
-    
+
     Port and timeout values can be configured to meet user preferences.
     The ``periodSeconds`` and ``timeoutSeconds`` values can be adjusted based
     on system performance. A shorter value places more resource demand on the
@@ -125,6 +142,12 @@ manifest to include these parameters.
               failureThreshold: 3
               initialDelaySeconds: 30
               periodSeconds: 5
+              httpGet:
+                path: /health
+                port: 8080
+                scheme: HTTP
+              initialDelaySeconds: 60
+              periodSeconds: 3
               successThreshold: 1
               timeoutSeconds: 5
     EOF

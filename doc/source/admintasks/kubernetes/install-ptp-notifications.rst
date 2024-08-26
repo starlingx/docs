@@ -369,6 +369,57 @@ For example, follow the steps below:
 
             ~(keystone_admin)]$ kubectl get pods -n notification -o wide
 
+.. _configure-liveness-probes:
+
+---------------------------------------------------
+Configure Liveness Probes for PTP Notification Pods
+---------------------------------------------------
+
+Helm overrides can be used to configure liveness probes for the following
+``ptp-notification`` containers:
+
+- locationservice-base
+
+- notificationservice-base
+
+- notificationservice-base-v2
+
+To enable the liveness probe for each container, include the following in the
+notification-override.yaml file:
+
+.. code-block::
+
+    location:
+      endpoint:
+        port: 8080
+        liveness: True
+        livenessDelaySeconds: 60
+        livenessPeriodSeconds: 3
+        livenessFailureThreshold: 3
+        livenessTimeoutSeconds: 3
+    ptptracking:
+      endpoint:
+        port: 8081
+        liveness: True
+        livenessDelaySeconds: 60
+        livenessPeriodSeconds: 3
+        livenessFailureThreshold: 3
+        livenessTimeoutSeconds: 3
+    ptptrackingv2:
+      endpoint:
+        port: 8082
+        liveness: True
+        livenessDelaySeconds: 60
+        livenessPeriodSeconds: 3
+        livenessFailureThreshold: 3
+        livenessTimeoutSeconds: 3
+
+Apply the override values using the following commands:
+
+.. code-block:: none
+
+    ~(keystone_admin)]$ system helm-override-update ptp-notification ptp-notification notification --values <notification-override.yaml>
+    ~(keystone_admin)]$ system application-apply ptp-notification
 
 .. rubric:: |postreq|
 
