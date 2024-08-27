@@ -24,13 +24,13 @@ in |prod|.
 
       .. code-block::
 
-         $ for i in 4942 4940; do lspci -d** **8086:$i; done
+         $ for i in 4942 4940; do lspci -d 8086:$i; done
 
    -  Verify |QAT| |SRIOV| virtual functions are configured.
 
       .. code-block::
 
-         $ for i in 4943 4941; do lspci -d** **8086:$i; done
+         $ for i in 4943 4941; do lspci -d 8086:$i; done
 
          $ sudo /etc/init.d/qat_service status # Must list all the virtual functions
 
@@ -58,7 +58,7 @@ in |prod|.
 
          vfio_pci 69632 0
          vfio_virqfd 16384 1 vfio_pci
-         vfio 45056 4 intel_qat,vfio_mdev,vfio_iommu_type1,\ **vfio_pci**
+         fio 45056 4 intel_qat,vfio_mdev,vfio_iommu_type1,vfio_pci
          irqbypass 16384 3 intel_qat,vfio_pci,kvm
 
 -  Node Feature Discovery application must be installed, using the following
@@ -66,9 +66,10 @@ in |prod|.
 
    .. code-block::
 
-      ~(keystone_admin)]$ system application-upload /usr/local/share/applications/helm/node-feature-discovery*.tgz
+      ~(keystone_admin)]$ system application-upload /usr/local/share/applications/helm/node-feature-discovery-<version>.tgz
       ~(keystone_admin)]$ system application-apply node-feature-discovery
 
+   Replace ``<version>`` with the latest version number.
 
 Enable Intel QAT Device Plugin
 ------------------------------
@@ -86,7 +87,7 @@ Kubernetes host.
 
    .. code-block::
 
-      ~(keystone_admin**\ **)]$ system application-upload intel-device-plugins-operator-<version>.tgz
+      ~(keystone_admin)]$ system application-upload intel-device-plugins-operator-<version>.tgz
 
    Replace ``<version>`` with the latest version number.
 
@@ -94,13 +95,13 @@ Kubernetes host.
 
    .. code-block::
 
-      ~(keystone_admin**\ **)]$ system application-list
+      ~(keystone_admin)]$ system application-list
 
-#. Check the Hellm chart status.
+#. Check the Helm chart status.
 
    .. code-block::
 
-      ~(keystone_admin*)]$ system helm-override-list intel-device-plugins-operator -long**
+      ~(keystone_admin)]$ system helm-override-list intel-device-plugins-operator --long
 
 #. Enable QAT helm chart.
 
@@ -118,7 +119,7 @@ Kubernetes host.
 
    .. code-block::
 
-      ~(keystone_admin*)]$ watch -n 5 system application-list
+      ~(keystone_admin)]$ watch -n 5 system application-list
 
    OR
 
@@ -144,7 +145,7 @@ Kubernetes host.
 
    .. code-block::
 
-      $ kubectl describe node <node name> \| grep qat.intel.com/asym-dc
+      $ kubectl describe node <node name> | grep qat.intel.com/asym-dc
 
       Capacity:
       ---
@@ -231,7 +232,7 @@ This section describes the steps for using |QAT| device plugin.
       NAME                  READY STATUS  RESTARTS AGE
       dpdk-test-crypto-perf 1/1   Running 0        27m
 
-      $ kubectl describe pod dpdk-test-crypto-perf**
+      $ kubectl describe pod dpdk-test-crypto-perf
 
       Requests:
       ---
