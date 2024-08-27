@@ -8,77 +8,19 @@
       :start-after: kub-begin
       :end-before: kub-end
 
-***************
-System Accounts
-***************
-
-.. toctree::
-   :maxdepth: 2
-
-   types-of-system-accounts
-   overview-of-system-accounts
-   keystone-accounts
-   remote-windows-active-directory-accounts
-   starlingx-system-accounts-system-account-password-rules
-   manage-local-ldap-39fe3a85a528
-   linux-accounts-password-3dcad436dce4
-
-*****************
-Access the System
-*****************
-
-.. toctree::
-   :maxdepth: 2
-
-   configure-local-cli-access
-   remote-access-index
-   security-access-the-gui
-   security-rest-api-access
-   connect-to-container-registries-through-a-firewall-or-proxy
-
-***************************
-Manage Non-Admin Type Users
-***************************
-
-.. toctree::
-   :maxdepth: 1
-
-   private-namespace-and-restricted-rbac
-   resource-management
-   pod-security-admission-controller-8e9e6994100f
-
-.. _user-authentication-using-windows-active-directory-security-index:
-
-
-******************************************************
-SSH User Authentication Using Windows Active Directory
-******************************************************
-
-.. toctree::
-   :maxdepth: 1
-
-   sssd-support-5fb6c4b0320b
-
-
-*********************************************
-K8S API User Authentication Using LDAP Server
-*********************************************
-
-.. toctree::
-   :maxdepth: 1
-
-   overview-of-ldap-servers
-   centralized-vs-distributed-oidc-auth-setup
-   configure-kubernetes-for-oidc-token-validation-while-bootstrapping-the-system
-   configure-kubernetes-for-oidc-token-validation-after-bootstrapping-the-system
-   configure-oidc-auth-applications
-   configure-users-groups-and-authorization
-   configure-kubernetes-client-access
-   deprovision-ldap-server-authentication
-
 ****************
-Firewall Options
+UEFI Secure Boot
 ****************
+
+.. toctree::
+   :maxdepth: 1
+
+   overview-of-uefi-secure-boot
+   use-uefi-secure-boot
+
+*******************
+Firewall Management
+*******************
 
 .. toctree::
    :maxdepth: 1
@@ -86,9 +28,9 @@ Firewall Options
    security-default-firewall-rules
    security-firewall-options
 
-****************************
-HTTPS Certificate Management
-****************************
+**********************
+Certificate Management
+**********************
 
 .. toctree::
    :maxdepth: 2
@@ -120,11 +62,34 @@ Cert Manager
    the-cert-manager-bootstrap-process
    cert-manager-post-installation-setup
 
+***************
+User Management
+***************
+
+.. toctree::
+   :maxdepth: 5
+
+   introduction-to-user-management-6c0b13c6d325
+   index-example-common-tasks-97773f3a82f0
+   index-reference-material-4e1c59258fa8
+
+********
+Auditing
+********
+.. toctree::
+   :maxdepth: 1
+
+   auditd-support-339a51d8ce16
+   operator-login-authentication-logging
+   operator-command-logging
+   kubernetes-operator-command-logging-663fce5d74e7
+
+
 .. _portieris-admission-controller-security-index:
 
-******************************
-Portieris Admission Controller
-******************************
+************************************************
+Container Image Integrity (Signature Validation)
+************************************************
 
 .. toctree::
    :maxdepth: 1
@@ -134,20 +99,39 @@ Portieris Admission Controller
    portieris-clusterimagepolicy-and-imagepolicy-configuration
    remove-portieris
 
-.. _vault-secret-and-data-management-security-index:
 
-********************************
-Vault Secret and Data Management
-********************************
-
+**************************
+Container AppArmor Profile
+**************************
 .. toctree::
    :maxdepth: 1
 
-   security-vault-overview
-   install-vault
-   configure-vault
-   configure-vault-using-the-cli
-   remove-vault
+   about-apparmor-ebdab8f1ed87
+   enable-disable-apparmor-on-a-host-63a7a184d310
+   enable-disable-apparmor-on-a-host-using-horizon-a318ab726396
+   install-security-profiles-operator-1b2f9a0f0108
+   profile-management-a8df19c86a5d
+   apply-a-profile-to-a-pod-c2fa4d958dec
+   enable-apparmor-log-bb600560d794
+   author-apparmor-profiles-b02de0a22771
+
+***********************
+Encrypting Data at Rest
+***********************
+.. toctree::
+   :maxdepth: 1
+
+   partial-disk-transparent-encryption-support-via-software-enc-27a570f3142c
+   encrypt-kubernetes-secret-data-at-rest
+   index-vault-secret-and-data-management-050a998960d0
+
+***************************
+Software Delivery Integrity
+***************************
+.. toctree::
+   :maxdepth: 1
+
+   authentication-of-software-delivery
 
 ***************************
 IPsec on Management Network
@@ -161,88 +145,6 @@ IPsec on Management Network
    ipsec-certificates-2c0655a2a888
    ipsec-clis-5f38181d077f
 
-**************************************
-Encrypt Kubernetes Secret Data at Rest
-**************************************
-
-.. toctree::
-   :maxdepth: 1
-
-   encrypt-kubernetes-secret-data-at-rest
-
-
-****************************************************************************
-Partial Disk (Transparent) Encryption Support via Software Encryption (LUKS)
-****************************************************************************
-
-.. toctree::
-   :maxdepth: 1
-
-   partial-disk-transparent-encryption-support-via-software-enc-27a570f3142c
-
-*********************
-Linux Auditing System
-*********************
-
-.. toctree::
-   :maxdepth: 1
-
-   auditd-support-339a51d8ce16
-
-
-********
-AppArmor
-********
-.. toctree::
-   :maxdepth: 1
-
-   about-apparmor-ebdab8f1ed87
-   enable-disable-apparmor-on-a-host-63a7a184d310
-   enable-disable-apparmor-on-a-host-using-horizon-a318ab726396
-   install-security-profiles-operator-1b2f9a0f0108
-   profile-management-a8df19c86a5d
-   apply-a-profile-to-a-pod-c2fa4d958dec
-   enable-apparmor-log-bb600560d794
-   author-apparmor-profiles-b02de0a22771
-
-
-*************************************
-Operator Login/Authentication Logging
-*************************************
-
-.. toctree::
-   :maxdepth: 1
-
-   operator-login-authentication-logging
-
-************************
-Operator Command Logging
-************************
-
-.. toctree::
-   :maxdepth: 1
-
-   operator-command-logging
-   kubernetes-operator-command-logging-663fce5d74e7
-
-****************
-UEFI Secure Boot
-****************
-
-.. toctree::
-   :maxdepth: 1
-
-   overview-of-uefi-secure-boot
-   use-uefi-secure-boot
-
-***********************************
-Authentication of Software Delivery
-***********************************
-
-.. toctree::
-   :maxdepth: 1
-
-   authentication-of-software-delivery
 
 ***************
 CVE Maintenance
