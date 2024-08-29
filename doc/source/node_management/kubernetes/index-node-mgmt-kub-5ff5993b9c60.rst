@@ -401,6 +401,16 @@ Intel Ethernet Operator |prod| Application
 
    configure-intel-e810-nics-using-intel-ethernet-operator
 
+-----------------------------------------
+Intel Device Plugins Operator Application
+-----------------------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   intel-device-plugins-operator-application-overview-c5de2a6212ae
+   
+
 -------------
 Provision BMC
 -------------

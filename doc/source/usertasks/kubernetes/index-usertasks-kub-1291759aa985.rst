@@ -195,12 +195,3 @@ Tools
    :maxdepth: 1
 
    vran-tools-2c3ee49f4b0b
-
---------------------------
-Data Streaming Accelerator
---------------------------
-
-.. toctree::
-   :maxdepth: 1
-
-   data-streaming-accelerator-db88a67c930c

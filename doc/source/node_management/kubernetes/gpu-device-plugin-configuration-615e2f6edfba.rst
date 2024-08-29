@@ -27,8 +27,10 @@ in |prod|.
 
    .. code-block::
 
-      ~(keystone_admin)]$ system application-upload /usr/local/share/applications/helm/node-feature-discovery*.tgz
+      ~(keystone_admin)]$ system application-upload /usr/local/share/applications/helm/node-feature-discovery-<version>.tgz
       ~(keystone_admin)]$ system application-apply node-feature-discovery
+
+   Replace ``<version>`` with the latest version number.
 
 Enable Intel GPU Device Plugin
 ------------------------------
@@ -56,7 +58,7 @@ Enable Intel GPU Device Plugin
 
    .. code-block::
 
-      ~(keystone_admin)]$ system helm-override-list intel-device-plugins-operator-long
+      ~(keystone_admin)]$ system helm-override-list intel-device-plugins-operator --long
 
 #. Enable |GPU| Helm chart using the following command:
 
