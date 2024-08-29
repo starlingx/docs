@@ -101,9 +101,16 @@ Below you can find other ``-e`` command line options:
     contains all the ssl_ca certificates that will be installed during the
     restore. It will replace
     ``/opt/platform/config/<software-version>/ca-cert.pem``, which is a
-    single certificate containing all the ssl_ca certificates installed in
+    single file containing all the ssl_ca certificates installed in
     the host when the backup was done. The certificate assigned to this
     parameter must follow this same pattern.
+
+    .. note::
+
+      The ssl_ca certificates are not automatically renewed, you MUST renew
+      the soon-to-expire certificates before the backup operation. The expired
+      ssl_ca certificates are not restored.
+      For more details, see :ref: `Recommended Backup and Retention Policies<recommended-backup-and-retention-policies>`.
 
     For example:
 

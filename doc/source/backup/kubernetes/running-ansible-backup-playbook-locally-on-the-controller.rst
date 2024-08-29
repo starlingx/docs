@@ -10,6 +10,16 @@ Run Ansible Backup Playbook Locally on the Controller
 
 In this method the Ansible Backup playbook is run on the active controller.
 
+.. note::
+
+    Ensure that all certificates are valid and not expiring soon prior to the
+    backup. The certificates are not automatically renewed, you MUST renew the
+    soon-to-expire certificates before the backup operation.
+
+.. warning::
+
+    The restore cannot recover expired certificates.
+
 Use one of the following commands to run the Ansible Backup playbook and back
 up the |prod| configuration, data, and user container images in registry.local:
 

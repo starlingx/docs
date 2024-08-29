@@ -193,6 +193,7 @@ Execution Time for System Backups
 
 - Systems with at least 4 platform cores will have much faster execution times.
 
+.. _recommended-backup-and-retention-policies:
 
 Recommended Backup and Retention Policies
 -----------------------------------------
@@ -225,7 +226,8 @@ Recommended Backup and Retention Policies
 - Backups should be performed prior to performing maintenance operations or
   applying configuration changes to the platform or hosted applications.
 
-- The retention period of backups should be approximately one month.
+- The retention period of backups should be shorter than the shortest certificate
+  duration on the system to avoid backup files with expired certificates.
 
   - Since Kubernetes is an intent-based system, the most recent backup is the
     most important.
