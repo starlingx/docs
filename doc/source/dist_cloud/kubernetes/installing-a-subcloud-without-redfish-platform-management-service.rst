@@ -290,9 +290,12 @@ subcloud, the subcloud installation process has two phases:
 
         ~(keystone_admin)]$ system certificate-install -m docker_registry path_to_cert
 
+#. Post installation, run the following command to add a subcloud on the system
+   controller.
 
+   .. code-block:: none
 
-
+       ~(keystone_admin)]$ dcmanager subcloud add --bootstrap-address <bootstrap_address> --deploy-config <deploy_config.yaml> --bootstrap-values <bootstrap_values.yaml> --sysadmin-password <password>
 
 #.  At the Central Cloud / system controller, monitor the progress of the
     subcloud bootstraping and deployment by using the deploy status field of
