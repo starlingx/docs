@@ -11,7 +11,7 @@ You can perform a system restore (controllers, workers, including or excluding
 storage nodes) of a |prod| cluster from a previous system backup and bring it
 back to the operational state it was when the backup procedure took place.
 
-There are two restore modes- optimized restore and legacy restore. Optimized restore
+There are two restore modes; optimized restore and legacy restore. Optimized restore
 must be used on |AIO-SX| and legacy restore must be used on systems that are not |AIO-SX|.
 
 .. rubric:: |context|
@@ -22,7 +22,7 @@ start immediately. |prod| specific applications must be re-applied once a
 storage cluster is configured.
 
 Everything is restored as it was when the backup was created, except for
-optional data if not defined.-
+optional data if not defined.
 
 See :ref:`Back Up System Data <backing-up-starlingx-system-data>` for more
 details on the backup.
@@ -141,8 +141,8 @@ conditions are in place:
 
     .. note::
 
-        This is mandatory for |AIO-SX| (optimized) deployments. For legacy
-        patches it is only mandatory if either the exclude_patches
+        This is mandatory for |AIO-SX| optimized restore deployments. For legacy
+        restore deployments it is only mandatory if either the exclude_patches
         (backup) or skip_patches_restore (restore) flags are used.
 
         It is recommended to restore subclouds only when there is an existing
