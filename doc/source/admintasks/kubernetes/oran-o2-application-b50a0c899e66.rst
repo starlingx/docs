@@ -310,7 +310,7 @@ You will need to integrate |prod| with an |SMO| application that performs
 management of O-Cloud infrastructure and the deployment life cycle management
 of O-RAN cloudified |NFs|. See the following API reference for details:
 
--  `API O-RAN O2 interface <https://docs.o-ran-sc.org/projects/o-ran-sc-pti-o2/en/g-release/api.html>`__
+-  `API O-RAN O2 interface <https://docs.o-ran-sc.org/projects/o-ran-sc-pti-o2/en/j-release/api.html>`__
 
 ---------
 Uninstall
