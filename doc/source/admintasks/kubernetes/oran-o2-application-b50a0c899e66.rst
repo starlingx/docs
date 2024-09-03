@@ -57,9 +57,16 @@ You can install |O-RAN| O2 application on |prod| from the command line.
 
 #. Download ``admin_openrc.sh`` from the |prod| admin dashboard.
 
-   * Visit `http://<oam-floating-ip-address>:8080/project/api_access/`
-   * Click the **Download OpenStack RC File"/"OpenStack RC File** button
+   * Visit `https://<oam-floating-ip-address>:8443/project/api_access/`
+   
+     .. note::
 
+         If https is not enabled, the URL is `http://<oam-floating-ip-address>:8080`.
+
+
+
+   * Click the **Download OpenStack RC File"/"OpenStack RC File** button
+  
 #. Copy the file to the controller host.
 
 #. Source the platform environment.

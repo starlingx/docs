@@ -19,7 +19,11 @@ from a browser.
 
       Access the Horizon in your browser at the address:
 
-      `http://<oam-floating-ip-address>:8080`
+      `https://<oam-floating-ip-address>:8443`
+
+      .. note::
+
+          If https is not enabled, the URL is `http://<oam-floating-ip-address>:8080`.
 
       Use the username **admin** and the sysadmin password to log in.
 
