@@ -77,9 +77,9 @@ O-RAN O2 Interface
 
    oran-o2-application-b50a0c899e66
 
---------------------
-Harbor as System App
---------------------
+-------------------------
+Harbor Container Registry
+-------------------------
 
 .. toctree::
    :maxdepth: 1
