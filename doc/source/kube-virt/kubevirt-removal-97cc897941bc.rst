@@ -1,8 +1,8 @@
-.. _removal-97cc897941bc:
+.. _kubevirt-removal-97cc897941bc:
 
-=======
-Removal
-=======
+================
+KubeVirt Removal
+================
 
 .. rubric:: |proc|
 
