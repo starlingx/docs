@@ -104,7 +104,7 @@ release directory
 
     container-image1.tar.gz ... a set of container images. 2.5G max file size
     container-image2.tar.gz ... another set of container images. 2.5G max file size
-    container-images.tar.gz.md5 ... text file containing the output of the following command
+    container-image.tar.gz.md5 ... text file containing the output of the following command
                                   'md5sum container-image1.tar.gz container-image2.tar.gz'
                                   e.g.
                                   cb1b51f019c612178f14df6f03131a18  container-image1.tar.gz
@@ -506,3 +506,4 @@ following reason logs:
 -   ``<date> - Miniboot  pre: mount of /dev/disk/by-partlabel/Platform\x20Backup to /mnt/platform-backup failed rc:#``
 
 -   ``<date> - Miniboot  pre: backup device /dev/disk/by-partlabel/Platform\x20Backup does not exist``
+
