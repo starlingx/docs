@@ -44,6 +44,16 @@ Below you can find other ``-e`` command line options:
     The basename of the platform backup tgz.  The full path will be a
     combination ``{initial_backup_dir}/{backup_filename}``
 
+``-e backup_encryption_enabled=false``
+    If ``backup encryption`` is selected during platform backup, then this option
+    is also required when you run the platform restore procedure. Select this
+    option if the platform backup archive file includes the '.gpg' extension.
+
+``-e backup_encryption_passphrase=<encryption_password>``
+    When ``backup_encryption_enabled`` is set to true, then the
+    ``backup_encryption_passphrase`` option is also required. Consider using
+    ansible-vault to store and specify passwords.
+
 .. _running-restore-playbook-locally-on-the-controller-steps-usl-2c3-pmb:
 
 (Optional): You can select one of the following restore modes:

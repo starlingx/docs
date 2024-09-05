@@ -83,6 +83,9 @@ conditions are in place:
     accessible remotely, if restore is done by running Ansible Restore playbook
     remotely.
 
+-   If ``backup encryption`` is enabled during platform backup, you have the
+    encryption passphrase needed to decrypt the archive file.
+
 -   You have the original |prod| ISO installation image available on a USB
     flash drive. It is mandatory that you use the exact same version of the
     software used during the original installation, otherwise the restore
@@ -394,6 +397,14 @@ conditions are in place:
             $ system application-delete |prefix|-openstack
             $ system application-upload |prefix|-openstack-20.12-0.tgz
             $ system application-apply |prefix|-openstack
+
+#. If Hashicorp Vault data was also backed up, it can be restored using the
+   vault_restore playbook. For more information on Hashicorp Vault restore
+   see:
+
+   -  :ref:`Run Hashicorp Vault Restore Playbook Locally on the Controller <run-hashicorp-vault-restore-playbook-locally-on-the-controller-10daacd4abdc>`
+
+   -  :ref:`Run Hashicorp Vault Restore Playbook Remotely <run-hashicorp-vault-restore-playbook-remotely-436250ea3ed7>`.
 
 #. Run the :command:`system restore-complete` command.
 

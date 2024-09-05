@@ -32,7 +32,9 @@ Contents of System Backup
 
 .. _backing-up-starlingx-system-data-ul-s3t-bz4-kjb:
 
-The following content is included in the backup:
+The following content is included in the backup list:
+
+- Hashicorp Vault contents (when ``backup_hc_vault`` ansible option is selected)
 
 - All platform configuration data required to fully restore the system to a
   working state following the platform restore procedure.
@@ -75,6 +77,9 @@ System Backup Size
 ------------------
 
 Consider the following for backup size:
+
+- The size of the backup for the Vault application depends on the amount of data
+  stored in the Vault.
 
 - The base size of a platform system backup sizes range from 10MB to 30MB,
   depending on the size of the system and deployment. |AIO-SX| systems are

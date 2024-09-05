@@ -71,7 +71,7 @@ In this method you can run Ansible Restore playbook and point to controller-0.
 
            wipe_ceph_osds=true
 
-    -   To set a convinient place to store the backup files defined by
+    -   To set a convenient place to store the backup files defined by
         ``initial-backup_dir`` on the system (such as the home folder for
         sysadmin, or /tmp, or even a mounted USB device), use the following
         parameter:
@@ -110,6 +110,12 @@ In this method you can run Ansible Restore playbook and point to controller-0.
         the ``-e`` option on the command line or in the Ansible secret file.
         :command:`ansible_ssh_pass` is the password to the sysadmin user
         on controller-0.
+
+    -   If ``backup encryption`` was enabled during a platform backup then the
+        options ``backup_encryption_enabled=true`` and
+        ``backup_encryption_passphrase="<encryption_password>"`` are also
+        required when restoring the platform. Consider storing the
+        ``backup_encryption_passphrase`` in the Ansible secret file.
 
     -   The :command:`ansible_remote_tmp` should be set to a new directory (not
         required to create it ahead of time) under ``/home/sysadmin`` on
