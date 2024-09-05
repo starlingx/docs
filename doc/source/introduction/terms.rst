@@ -224,3 +224,13 @@ commonly used in the |org| community and in this documentation.
      A single physical port that can be shared by two or more system networks (oam, mgmt.,
      cluster-host, pxeboot and data)
      For more information, see :ref:`sriov-port-sharing`.
+
+   |CSM| Observability
+     An OpenTelemetry agent that collects array-level metrics for Dell storage.
+
+   Prometheus
+     An open source software application that is used to monitor and alert
+     events. For more information, see `<https://prometheus.io/>`__.
+
+   Unity XT
+     A simple, fast, flexible, and all-inclusive unified storage platform.
