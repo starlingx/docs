@@ -115,9 +115,15 @@ Once uninstallation is complete, all related resources and configurations will
 be removed from the system.
 
 
------------
-Limitations
------------
+-----------------------------------
+Node Interface Metrics Exporter API
+-----------------------------------
 
-The Node Interface Metrics Exporter application supports node statistics only
-for NIC X7xx and E8xx device families.
+.. note::
+
+    The following APIs are expected to be accessed only from applications
+    running internal to the cluster and should not be exported.
+
+
+`Node Interface Metrics Exporter API <https://docs.starlingx.io/api-ref/app-node-interface-metrics-exporter/index.html>`__ 
+section contains the API details
