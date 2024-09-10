@@ -61,6 +61,7 @@
 .. |DPDK| replace:: :abbr:`DPDK (Data Plane Development Kit)`
 .. |DN| replace:: :abbr:`DN (Distinguished Name)`
 .. |DORA| replace:: :abbr:`DORA (Dell Open RAN Accelerator)`
+.. |DRAM| replace:: :abbr:`DRAM (Dynamic Random Access Memory)`
 .. |DRBD| replace:: :abbr:`DRBD (Distributed Replicated Block Device)`
 .. |DSA| replace:: :abbr:`DSA (Data Streaming Accelerator)`
 .. |DSCP| replace:: :abbr:`DSCP (Differentiated Services Code Point)`
@@ -221,6 +222,7 @@
 .. |T-BC| replace:: :abbr:`T-BC (Telecom Boundary Clock)`
 .. |TBF| replace:: :abbr:`TBF (Token Bucket Filter)`
 .. |TCP| replace:: :abbr:`TCP (Transition Control Protocol)`
+.. |TDP| replace:: :abbr:`TDP (Thermal Design Power)`
 .. |TFTP| replace:: :abbr:`TFTP (Trivial File Transfer Protocol)`
 .. |T-GM| replace:: :abbr:`T-GM (Telecom Grand Primary)`
 .. |TLS| replace:: :abbr:`TLS (Transport Layer Security)`
