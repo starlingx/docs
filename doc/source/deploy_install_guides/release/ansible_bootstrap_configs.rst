@@ -441,3 +441,40 @@ configuration file.
 
    Default authentication via service account tokens is always supported,
    even when OpenID Connect authentication is configured.
+
+
+.. _ansible_bootstrap_configs_platform_issuer:
+
+---------------------------------
+Platform Issuer (system-local-ca)
+---------------------------------
+
+.. code-block:: none
+
+    'system_local_ca_cert': # the certificate encoded in a single-line base64 string (via base64 -w0).
+    'system_local_ca_key': # the key encoded in a single-line base64 string (via base64 -w0).
+    'system_root_ca_cert': # the certificate encoded in a single-line base64 string (via base64 -w0).
+    'ica_duration':  # optional override for changing the minimum expected expiration time for the ICA provided in years (default is 3).
+    'rca_duration': # optional override for changing the minimum expected expiration time for the RCA provided in years (default is 3).
+    'system_platform_certificate': # Dictionary containing data for customize the platform certificates (DNS, expiration, SANs). Supported fields:
+      dns_domain             # e.g. <lab domain name>.<domain>.com
+      duration               # Amount of time from emission to expiration date - e.g. '2160h'
+      renewBefore            # Amount of time to renew the certificate before expiration date - e.g. '360h'
+                             # 'subject_' fields override common Relative Distinguished Names (RDNs) to be included in the certs.
+      subject_C              # Country
+      subject_ST             # State or Province
+      subject_L              # Location
+      subject_O              # Organization
+      subject_OU             # Organizational Unit
+      subject_CN             # CommonName
+
+.. note::
+
+    The ``system-local-ca`` |TLS| certs and key are shared between
+    SystemController and subclouds in DC systems. Considering this, the
+    overrides for the |RCA|/|ICA| certs and key are not applicable to
+    subclouds, but the leaf certificates can still be configured with the
+    override ``system_platform_certificate`` in separate ways.
+
+For more info about the overrides, look into the inventory parameters described
+in :ref:`migrate-platform-certificates-to-use-cert-manager-c0b1727e4e5d`.

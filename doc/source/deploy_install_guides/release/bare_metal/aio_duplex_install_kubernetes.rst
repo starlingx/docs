@@ -454,9 +454,15 @@ Bootstrap system on controller-0
             - 1.2.3.4
 
 
-      Refer to :ref:`Ansible Bootstrap Configurations <ansible_bootstrap_configs_r7>`
-      for information on additional Ansible bootstrap configurations for advanced
-      Ansible bootstrap scenarios.
+      Configure ``system_local_ca_cert``, ``system_local_ca_key`` and
+      ``system_root_ca_cert`` to setup a local intermediate |CA| (signed by an
+      external Root |CA|) for managing / signing all of the |prod|
+      Certificates. See :ref:`ansible_bootstrap_configs_platform_issuer` for
+      more details.
+
+      Refer to :ref:`ansible_bootstrap_configs_r7` for information on
+      additional Ansible bootstrap configurations for advanced Ansible
+      bootstrap scenarios.
 
 #. Run the Ansible bootstrap playbook:
 
