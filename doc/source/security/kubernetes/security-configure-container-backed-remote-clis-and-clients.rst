@@ -118,9 +118,11 @@ CLIs and Clients for an admin user with cluster-admin clusterrole.
 
             ~(keystone_admin)]$ system oam-show | grep oam_ip | awk '{print $4}'
 
-    #.  If HTTPS has been enabled for the |prod| RESTAPI Endpoints on your
-        |prod| system, execute the following commands to get the |CA|
-        certificate and copy it to the remote workstation.
+    #.  Copy the public certificate of the Root |CA| that anchors |prod| REST
+        API and Web Server's |SSL| certificate to the remote workstation.
+
+        If the certificate in your system is anchored by the platform's issuer
+        (``system-local-ca``), you can do this using the following commands:
 
         .. code-block:: none
 
@@ -182,9 +184,10 @@ CLIs and Clients for an admin user with cluster-admin clusterrole.
             Cloud Regions** \> **RegionOne** \> and download the **Openstack RC
             file**.
 
-    #.  If HTTPS has been enabled for the |prod| RESTAPI Endpoints on your
-        |prod| system, add the following line to the bottom of
-        ``admin-openrc.sh``:
+    #.  Add the following line to the bottom of ``admin-openrc.sh`` file with
+        the the filename for the public certificate from the Root |CA| that
+        anchors |prod| REST API and Web Server's |SSL| certificate in the
+        remote workstation:
 
         .. code-block:: none
 
