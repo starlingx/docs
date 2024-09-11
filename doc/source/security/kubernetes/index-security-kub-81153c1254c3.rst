@@ -101,7 +101,7 @@ HTTPS Certificate Management
    utility-script-to-display-certificates
    etcd-certificates-c1fc943e4a9c
    kubernetes-certificates-f4196d7cae9c
-   starlingx-rest-api-applications-and-the-web-admin-server-cert-9196c5794834
+   system-local-ca-issuer-9196c5794834
    local-ldap-certificates-4e1df1e39341
    configure-rest-api-apps-and-web-admin-server-certs-after-inst-6816457ab95f
    configure-docker-registry-certificate-after-installation-c519edbfe90a

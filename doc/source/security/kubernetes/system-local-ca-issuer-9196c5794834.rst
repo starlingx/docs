@@ -1,25 +1,61 @@
-.. _starlingx-rest-api-applications-and-the-web-admin-server-cert-9196c5794834:
+.. _system-local-ca-issuer-9196c5794834:
 
 ======================
 System Local CA Issuer
 ======================
 
 
-At installation time, a ``system-local-ca`` ClusterIssuer is created. The
-intent is that the ``system-local-ca`` can be the single root of trust for
-Platform Certificates, such that external clients, using Platform APIs, need
-only add the single ``system-local-ca`` public certificate to their list of
-trusted |CAs| for the purpose of validating Platform server certificates. 
+At installation time, a ClusterIssuer named ``system-local-ca`` is created,
+intended to be the single root of trust for Platform Certificates, such that
+external clients, using Platform APIs, need only add a single Root |CA| public
+certificate in their list of trusted |CAs| for the purpose of validating Platform
+server certificates.
 
-At installation time, the ``cert-manager/system-local-ca`` TLS Secret, which is
-used for CA Signing by the ``system-local-ca`` ClusterIssuer, is initially set
-to the Kubernetes Root CA. At installation time, the Kubernetes Root |CA| is
-either auto-generated or explicitly set thru bootstrap playbook overrides (see
-:ref:`kubernetes-root-ca-certificate`).
+The Intermediate |CA| |TLS| cert and key are customizable during installation
+using bootstrap overrides, see :ref:`ansible_bootstrap_configs_r7`. If the
+overrides are not provided, the issuer will be set to use the Kubernetes Root
+|CA|. The data is stored in a K8s |TLS| secret in namespace ``cert-manager``,
+named ``system-local-ca``.
 
-In a Distributed Cloud System, by default, the Subclouds are deployed with the
-same Kubernetes Root |CA| and the same ``system-local-ca`` as the
-SystemController.
+In a Distributed Cloud System, by default, the subclouds are deployed with the
+same |TLS| cert and key in ``system-local-ca`` issuer as the SystemController.
+
+This ClusterIssuer, during bootstrap, will automatically issue:
+
+- Local OpenLDAP certificate (in DC SystemController or Standalone controller).
+
+- REST API & Web Server certificate.
+
+- Docker Registry certificate.
+
+The Root |CA| public certificate of ``system-local-ca`` can be retrieve with the
+following command trough the CLI:
+
+.. code-block:: none
+
+    $ kubectl get secret system-local-ca -n cert-manager -o=jsonpath='{.data.ca\.crt}' | base64 --decode
+
+You can also create other server certificates using this issuer and use it in
+you applications. These certificates will be renewed automatically by
+cert-manager. A snippet of how this can be included in a Kubernetes resource
+file (to be applied afterwards), for reference:
+
+.. code-block:: none
+
+    apiVersion: cert-manager.io/v1
+    kind: Certificate
+    metadata:
+        name: <cert-name>
+        namespace: <cert-namespace>
+    spec:
+        secretName: <secret-name (where the cert will be stored) >
+        dnsNames:
+        - ...
+        ipAddresses:
+        - ...
+        issuerRef:
+            name: system-local-ca
+            kind: ClusterIssuer
 
 .. note::
 

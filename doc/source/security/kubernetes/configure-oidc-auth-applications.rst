@@ -46,7 +46,7 @@ Configure OIDC Auth Applications
       Certificates used by ``oidc-auth-apps`` can be managed by Cert-Manager.
       Doing so will automatically renew the certificates before they expire.
       The ``system-local-ca`` ClusterIssuer (see
-      :ref:`starlingx-rest-api-applications-and-the-web-admin-server-cert-9196c5794834`)
+      :ref:`system-local-ca-issuer-9196c5794834`)
       will be used to issue this certificate.
 
       .. note::
