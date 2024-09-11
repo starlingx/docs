@@ -139,4 +139,25 @@ Orchestrated Platform component upgrade
    performing-an-orchestrated-upgrade
    performing-an-orchestrated-upgrade-using-the-cli
 
+------------------------------
+Appendix - Kubernetes Platform
+------------------------------
 
+.. toctree::
+   :maxdepth: 1
+
+   patch-release-deployment-before-bootstrap-and-commissioning-of-7d0a97144db8
+
+------------------------------------------------------
+N3000 FPGA Firmware Update Orchestration is deprecated
+------------------------------------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   overview-of-firmware-update-orchestration
+   the-firmware-update-orchestration-process
+   firmware-update-operations-requiring-manual-migration
+   configure-firmware-update-orchestration
+   firmware-update-orchestration-using-the-cli
+   handle-firmware-update-orchestration-failures
