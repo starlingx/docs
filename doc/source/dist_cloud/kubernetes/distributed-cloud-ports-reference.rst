@@ -14,7 +14,7 @@ function correctly.
 .. begin-dc-ports-table
 
 .. csv-table:: Table 1. |prod-dc| port requirements
-   :file: /dist_cloud/kubernetes/FW_PORTS.csv
+   :file: /shared/FW_PORTS.csv
    :header-rows: 1
 
 .. end-dc-ports-table

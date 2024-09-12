@@ -70,7 +70,7 @@ tmp/
 # templates/events.yaml
 *-series-log-messages.rst
 *-series-alarm-messages.rst
-doc/source/dist_cloud/kubernetes/FW_PORTS.csv
+doc/source/shared/FW_PORTS.csv
 
 # API Reference Guide
 api-ref/build/
