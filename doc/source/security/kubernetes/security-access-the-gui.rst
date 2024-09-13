@@ -21,10 +21,6 @@ from a browser.
 
       `https://<oam-floating-ip-address>:8443`
 
-      .. note::
-
-          If https is not enabled, the URL is `http://<oam-floating-ip-address>:8080`.
-
       Use the username **admin** and the sysadmin password to log in.
 
     * **For the Kubernetes Dashboard**
