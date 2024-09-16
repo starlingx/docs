@@ -45,7 +45,8 @@
 .. |CSMs| replace:: :abbr:`CSMs (Container Storage Modules)`
 .. |CSR| replace:: :abbr:`CSR (Certificate Signing Request)`
 .. |CSV| replace:: :abbr:`CSV (Comma-Separated Values)`
-.. |CVE| replace:: :abbr:`CVE (Common Vulnerabilities and Exposures)`
+.. |CVE| replace:: :abbr:`CVE (Common Vulnerabilities and Exposure)`
+.. |CVEs| replace:: :abbr:`CVEs (Common Vulnerabilities and Exposures)`
 .. |CVSS| replace:: :abbr:`CVSS (Common Vulnerability Scoring System)`
 .. |DAD| replace:: :abbr:`DAD (Duplicate Address Detection)`
 .. |DC| replace:: :abbr:`DC (Distributed Cloud)`
@@ -62,6 +63,7 @@
 .. |DN| replace:: :abbr:`DN (Distinguished Name)`
 .. |DORA| replace:: :abbr:`DORA (Dell Open RAN Accelerator)`
 .. |DRAM| replace:: :abbr:`DRAM (Dynamic Random Access Memory)`
+.. |DRAMs| replace:: :abbr:`DRAMs (Dynamic Random Access Memories)`
 .. |DRBD| replace:: :abbr:`DRBD (Distributed Replicated Block Device)`
 .. |DSA| replace:: :abbr:`DSA (Data Streaming Accelerator)`
 .. |DSCP| replace:: :abbr:`DSCP (Differentiated Services Code Point)`
