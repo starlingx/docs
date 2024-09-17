@@ -94,6 +94,86 @@ The figure below describes the subscription framework for |PTP| notifications.
 .. image:: figures/gvf1614702096862.png
    :width: 500
 
+---------------------------------------------------
+PTP Notification Helm App High CPU usage Limitation
+---------------------------------------------------
+
+When the liveness probe is configured, the |PTP| Notification and |PTP|
+Notification Client applications can cause a high CPU load. This issue was
+first reported on https://github.com/jfrog/charts/issues/1657.
+
+This issue occurs when using exec-style probes, and can be identified by the
+following chart block:
+
+.. code-block:: none
+
+    livenessProbe:
+        exec:
+           command:
+            - curl
+            - http://127.0.0.1:8181/health
+
+
+**Workaround**: To prevent this issue, edit the application's daemonset chart
+or the application's deployment chart, and replace the liveness portion using
+the following steps:
+
+.. rubric:: |proc|
+
+#. Remove the ``existing exec`` command block:
+
+   .. code-block:: none
+
+       {{- if .Values.location.endpoint.liveness }}
+           livenessProbe:
+               exec:
+                   command:
+                   - curl
+                   - http://127.0.0.1:8080/health
+               failureThreshold: 3
+               initialDelaySeconds: 30
+               periodSeconds: 5
+               successThreshold: 1
+               timeoutSeconds: 5
+       {{ end }}
+
+#. Replace the ``existing exec`` command block with the ``httpGet`` block:
+
+   .. code-block:: none
+
+        {{- if .Values.location.endpoint.liveness }}
+                livenessProbe:
+                failureThreshold: 3
+                httpGet:
+                    path: /health
+                    port: {{ .Values.location.endpoint.port }}
+                    scheme: HTTP
+                initialDelaySeconds: 60
+                periodSeconds: 3
+                successThreshold: 1
+                timeoutSeconds: 3
+        {{ end }}
+
+#. Upload and apply the new application.
+
+   .. code-block:: none
+
+       ~(keystone_admin)]$ system application-upload /usr/local/share/applications/helm/ptp-notification-xx.xx-xxx.tgz
+       ~(keystone_admin)]$ system helm-override-update ptp-notification ptp-notification notification --values notification-override.yaml
+       ~(keystone_admin)]$ system application-apply ptp-notification
+
+#. Verify that the pod can respond to the liveness probe.
+
+   Get the pod's IP address using the :command:`kubectl get pods -n <namespace> -o wide -w`
+   command. Then use curl to verify that the pod can respond to the liveness
+   probe.
+
+   curl http://<pods-ip-address>:8080/health
+
+   It must respond with:
+
+   {"health": true}
+
 **Liveness Probe**
 
 .. _liveness-probe:
@@ -103,7 +183,7 @@ probe, if required. You can edit the Sidecar values in the deployment
 manifest to include these parameters.
 
 .. note::
-    
+
     Port and timeout values can be configured to meet user preferences.
     The ``periodSeconds`` and ``timeoutSeconds`` values can be adjusted based
     on system performance. A shorter value places more resource demand on the
@@ -118,10 +198,10 @@ manifest to include these parameters.
         spec:
           containers:
             livenessProbe:
-              exec:
-                command:
-                - curl
-                - http://127.0.0.1:8080/health
+              httpGet:
+                  path: /health
+                  port: 8080
+                  scheme: HTTP
               failureThreshold: 3
               initialDelaySeconds: 30
               periodSeconds: 5
