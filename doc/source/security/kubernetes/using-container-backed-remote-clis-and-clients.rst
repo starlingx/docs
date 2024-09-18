@@ -86,14 +86,9 @@ variables and aliases for the remote |CLI| commands.
 
     .. note::
 
-        See the procedure for configuring the |SSL| platform certificate at
-        :ref:`install-update-the-starlingx-rest-and-web-server-certificate`.
-
-        If HTTPS is enabled for the StarlingX REST API Server on the |prod|
-        system, copy the certificate of the |CA| that issued/signed the
-        StarlingX REST API Server's |SSL| certificate to the folder
-        ``$HOME/remote_wd_cli`` on the remote machine and execute commands as
-        follows:
+        Copy the certificate of the Root |CA| that anchors |prod| REST API and
+        Web Server's |SSL| certificate to the folder ``$HOME/remote_wd_cli`` on
+        the remote machine and execute commands as follows:
 
         * For ``system`` commands:
 
