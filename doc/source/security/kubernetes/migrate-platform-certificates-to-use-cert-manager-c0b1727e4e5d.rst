@@ -78,7 +78,6 @@ playbook are:
                   subject_O: myorganization
                   subject_OU: engineering
                   subject_CN: myorganization.com
-                  subject_prefix: starlingx2`
                 # SSH password to connect to all subclouds
                 ansible_ssh_user: sysadmin
                 ansible_ssh_pass: <sysadmin-passwd>
@@ -88,7 +87,6 @@ playbook are:
     The inventory parameters have the following meanings:
 
     ``system_local_ca_cert`` and ``system_local_ca_key``
-
         Platform issuer (system-local-ca) public certificate and private key
         pair, both values being the single-line base64 encoding of the corresponding
         pem file; i.e. the output of :command:`base64 -w0 <pem-file>`.
@@ -214,8 +212,6 @@ playbook are:
         - ``system_platform_certificate.subject_OU``: Organization Unit
 
         - ``system_platform_certificate.subject_CN``: Common Name
-
-        - ``system_platform_certificate.subject_prefix``: An optional field to add a prefix to further identify the certificate, such as |prod| for instance.
 
     ``ansible_ssh_user``
         The username to use to connect to the target system using ``ssh``.
