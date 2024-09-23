@@ -28,6 +28,102 @@ Horizon Web Interface. You can use IPv4 or IPv6 addresses.
     addresses in their |SANs|. However, any optional applications must have
     their certificate |SANs| updated manually.
 
+------------------------------
+OAM Address Pool Configuration
+------------------------------
+
+The system supports the dual-stack (IPv4 and IPv6) values for the affected pools.
+To modify the values, use the following command:
+
+.. code-block:: none
+
+    system addrpool-modify [--name <name>] [--network <network address>] \
+                           [--prefix <network prefix>] [--ranges <ranges>] \
+                           [--order <sequential | random>] \
+                           [--floating-address <floating address>] \
+                           [--controller0-address <controller0 address>] \
+                           [--controller1-address <controller1 address>] \
+                           [--gateway-address <gateway address>] \
+                            <address_pool uuid>
+
+To view the existing |OAM| pools, use the following command.
+
+.. code-block:: none
+
+    ~(keystone_admin)]# system network-addrpool-list
+    +-------...----------------+-----------------+-----------------------------+
+    | uuid  ...                | network_name    | addrpool_name               |
+    +-------...----------------+-----------------+-----------------------------+
+    | 54911d...b6-62266582a8f4 | admin           | admin-ipv6                  |
+    | 7a54f0...61-55eb6b12b1c5 | cluster-host    | cluster-host-subnet-ipv6    |
+    | 12204f...24-1ea6400da629 | cluster-pod     | cluster-pod-subnet-ipv6     |
+    | 6d6795...3c-2506fdf386b1 | cluster-service | cluster-service-subnet-ipv6 |
+    | f82081...48-662f8c48466c | mgmt            | management-ipv6             |
+    | 7fbd42...4a-4807cf039a0e | multicast       | multicast-subnet-ipv6       |
+    | 0f1ab4...0c-bca519d752b6 | oam             | oam-ipv4                    |
+    | a1d33e...f1-a5523c2bf079 | oam             | oam-ipv6                    |
+    | 55a0d2...a0-eff1e72ff05a | pxeboot         | pxeboot                     |
+    +-------...----------------+-----------------+-----------------------------+
+
+Get the |OAM| pool uuid with the following command:
+
+.. code-block:: none
+
+    ~(keystone_admin)]# system addrpool-list --nowrap
+    +--------------------------------------+-----------------------------+---------------+--------+-...-+------------------+---------------------+---------------------+-----------------+
+    | uuid                                 | name                        | network       | prefix | ... | floating_address | controller0_address | controller1_address | gateway_address |
+    +--------------------------------------+-----------------------------+---------------+--------+-...-+------------------+---------------------+---------------------+-----------------+
+    | 7ac2e794-184f-4b40-8529-e07b52bfd2c2 | admin-ipv6                  | 3333::        | 64     | ... | 3333::2          | 3333::3             | 3333::4             | None            |
+    | 6250edb8-15f5-4204-80f1-8e54b9e28a5a | cluster-host-subnet-ipv6    | fd02::        | 64     | ... | fd02::1          | fd02::2             | fd02::3             | None            |
+    | f4c9560c-47e5-46bd-aff5-18642831b1da | cluster-pod-subnet-ipv6     | fd03::        | 64     | ... | None             | None                | None                | None            |
+    | a6366aab-b3c1-4947-97e5-f5171e0e2f3e | cluster-service-subnet-ipv6 | fd04::        | 112    | ... | None             | None                | None                | None            |
+    | 412aebff-9a86-40b1-a379-752f00a0c3a0 | management-ipv6             | fd01::        | 64     | ... | fd01::1          | fd01::2             | fd01::3             | None            |
+    | 7c445f38-067c-4b3c-a511-d8e00da5791c | multicast-subnet-ipv6       | ff08::1:1:0   | 124    | ... | None             | None                | None                | None            |
+    | 4affb8fb-6b67-467a-9674-cfa6743ca5c5 | oam-ipv4                    | 20.20.20.0    | 24     | ... | 20.20.20.1       | 20.20.20.2          | 20.20.20.3          | None            |
+    | b46512d7-5404-4daa-a64d-fc510e0c5864 | oam-ipv6                    | fd00::        | 64     | ... | fd00::a14:103    | fd00::a14:104       | fd00::a14:105       | fd00::1         |
+    | 05fde56d-f26a-4ea4-8b32-1ebf868743e2 | pxeboot                     | 169.254.202.0 | 24     | ... | 169.254.202.1    | 169.254.202.2       | 169.254.202.3       | None            |
+    +--------------------------------------+-----------------------------+---------------+--------+-...-+------------------+---------------------+---------------------+-----------------+
+    ~(keystone_admin)]# system addrpool-show b46512d7-5404-4daa-a64d-fc510e0c5864
+    +---------------------+---------------------------------------+
+    | Property            | Value                                 |
+    +---------------------+---------------------------------------+
+    | uuid                | b46512d7-5404-4daa-a64d-fc510e0c5864  |
+    | name                | oam-ipv6                              |
+    | network             | fd00::                                |
+    | prefix              | 64                                    |
+    | order               | random                                |
+    | ranges              | ['fd00::1-fd00::ffff:ffff:ffff:fffe'] |
+    | floating_address    | fd00::a14:103                         |
+    | controller0_address | fd00::a14:104                         |
+    | controller1_address | fd00::a14:105                         |
+    | gateway_address     | fd00::1                               |
+    +---------------------+---------------------------------------+
+
+
+Modify the pool, in this example ``oam-ipv6``, using the following parameters:
+
+.. note::
+    If the system is dual-stack open a ssh session via the other |OAM| network
+    configured before proceding, to not loose the connection.
+
+.. code-block:: none
+
+    system addrpool-modify b46512d7-5404-4daa-a64d-fc510e0c5864 \
+        --floating-address fd00::3 \
+        --controller0-address fd00::4 \
+        --controller1-address fd00::5 \
+        --gateway-address fd00::2
+
+For |AIO-SX| ``controller0-address`` and ``controller1-address`` do not take effect.
+
+-------------------------
+Legacy OAM Configuration
+-------------------------
+
+The set of commands below can also be used instead of ``addrpool`` commands. It
+affects only the |OAM| primary address pool. If using CLI a warning is displayed
+showing the command is deprecated, but can still be used.
+
 To view the existing |OAM| IP configuration, use the following command.
 
 .. code-block:: none
@@ -47,7 +143,7 @@ To view the existing |OAM| IP configuration, use the following command.
     | uuid            | 2818e7c4-f730-43bd-b33d-eaff53a92ee1 |
     +-----------------+--------------------------------------+
 
-To change the OAM IP subnet, floating IP address, gateway IP address, or
+To change the |OAM| IP subnet, floating IP address, gateway IP address, or
 controller IP addresses, use the following command syntax.
 
 .. code-block:: none
@@ -69,7 +165,7 @@ For example:
     oam_c1_ip=10.10.10.4
 
 .. note::
-    On AIO Simplex systems, the
+    On |AIO-SX| systems, the
     oam_floating_ip, oam_c0\_ip and oam_c0\_ip parameters are not
     supported. To change the |OAM| IP address of a Simplex System, the parameter
     oam_ip must be used in combination with oam_gateway_ip and oam_subnet.
@@ -84,13 +180,16 @@ For example:
     If you change the IP address version (IPv4 or IPv6), ensure that the
     same version is used for the DNS and NTP servers.
 
+
+.. rubric:: |postreq|
+
 After changing the |OAM| server configuration, you must lock and unlock the
 controllers. This process requires a swact on the controllers. Then you must
 lock and unlock the worker nodes one at a time, ensuring that sufficient
 resources are available to migrate any running instances.
 
 .. note::
-   On AIO Simplex systems you do not need to lock and unlock the host. The
+   On |AIO-SX| systems you do not need to lock and unlock the host. The
    changes are applied automatically.
 
 In the |prod-dc| system, if the system controller |OAM| address is changed
@@ -107,8 +206,6 @@ points to the new value. Run the following command on all subclouds:
                           --floating-address [new system-controller OAM floating address]
 
 Adjust the necessary parameters based on the altered values in the system controller.
-
-.. rubric:: |postreq|
 
 (Optional) If you are running Docker proxy on your system, you need to
 change the **no_proxy** service parameter using the CLI to append the new
@@ -128,10 +225,13 @@ OAM IP, using the following steps:
 #.  To apply the changes, use the :command:`system service-parameter-apply docker`
     command.
 
-#.  Lock and unlock the controller(s).
+#.  If it is not |AIO-SX|, then lock and unlock the controller(s), otherwise the
+    |OAM| modification will be applied immediately.
 
 .. seealso::
 
     :ref:`Default Firewall Rules <security-default-firewall-rules>`
 
     :ref:`Modify Firewall Options <security-firewall-options>`
+
+    :ref:`IPv4/IPv6 Dual Stack Networking <dual-stack-support-318550fd91b5>`
