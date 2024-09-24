@@ -143,7 +143,7 @@ The following sections provide details on managing these certificates:
 
 -   :ref:`Kubernetes Certificates <kubernetes-certificates-f4196d7cae9c>`
 
--   :ref:`Local Registry Server Certificates <security-install-update-the-docker-registry-certificate>`
+-   :ref:`configure-docker-registry-certificate-after-installation-c519edbfe90a`
 
 -   :ref:`System Trusted CA Certificates <add-a-trusted-ca>`
 

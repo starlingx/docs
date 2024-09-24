@@ -258,7 +258,6 @@
 .. |pod-security-policies| replace:: :ref:`Pod Security Policies <pod-security-policies>`
 .. |remove-portieris| replace:: :ref:`Remove Portieris <remove-portieris>`
 .. |delete-ldap-linux-accounts-7de0782fbafd| replace:: :ref:`Delete LDAP Linux Accounts <delete-ldap-linux-accounts-7de0782fbafd>`
-.. |security-install-update-the-docker-registry-certificate| replace:: :ref:`Local Registry Server Certificates <security-install-update-the-docker-registry-certificate>`
 .. |security-rest-api-access| replace:: :ref:`REST API Access <security-rest-api-access>`
 .. |auditd-support-339a51d8ce16| replace:: :ref:`Linux Auditing System <auditd-support-339a51d8ce16>`
 .. |the-cert-manager-bootstrap-process| replace:: :ref:`Configure cert-manager at Bootstrap <the-cert-manager-bootstrap-process>`

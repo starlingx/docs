@@ -275,7 +275,6 @@ Deprecated Functionality
    :maxdepth: 1
 
    starlingx-rest-api-applications-and-the-web-administration-server-deprecated
-   security-install-update-the-docker-registry-certificate-deprecated
 
 
 ***************************************
