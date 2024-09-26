@@ -19,9 +19,9 @@ It supports operations such as pulling, pushing, deleting, tagging,
 replicating, and scanning these artifacts. Additionally, you can now sign
 images and manifest lists.
 
-Harbor also supports the replication of images between registries, and offers
-advanced replication of images between registries, and offers advanced security
-features such as user management, access control and activity auditing.
+Harbor also supports the replication of images between registries and offers
+advanced security features such as user management, access control, and
+activity auditing.
 
 See https://goharbor.io/docs/2.0.0/ for more details on Harbor.
 
