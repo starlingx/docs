@@ -476,5 +476,4 @@ Platform Issuer (system-local-ca)
     subclouds, but the leaf certificates can still be configured with the
     override ``system_platform_certificate`` in separate ways.
 
-For more info about the overrides, look into the inventory parameters described
-in :ref:`migrate-platform-certificates-to-use-cert-manager-c0b1727e4e5d`.
+.. include:: /_myincludes/migrate-platform-certificates-to-use-cert-manager-c0b1727e4e5d.rest
