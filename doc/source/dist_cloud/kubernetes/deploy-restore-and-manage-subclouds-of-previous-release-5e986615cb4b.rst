@@ -268,7 +268,7 @@ run the following command:
 
 .. code-block:: none
 
-    ~(keystone_admin)]$ dcmanager subcloud add --bootstrap-address
+    ~(keystone_admin)]$ dcmanager subcloud add
     --bootstrap-address <oam_ip_address_of_subclouds_controller-0>
     --bootstrap-values /home/sysadmin/subcloud1-bootstrap-values.yaml
     --install-values /home/sysadmin/subcloud1-install-values.yaml
