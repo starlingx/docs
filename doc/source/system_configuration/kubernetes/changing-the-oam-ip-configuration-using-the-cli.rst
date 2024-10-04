@@ -24,11 +24,9 @@ Horizon Web Interface. You can use IPv4 or IPv6 addresses.
     settings may also be required. In addition, |VNC| console access to
     worker-node hosts is interrupted until the hosts are locked and unlocked.
 
-    Once the |OAM| IP addresses are changed, any existing server certificates
-    (ssl, docker_registry, OpenStack etc.) that have the old |OAM| IP addresses
-    in their |SANs| must be updated with new certificates reflecting the new
-    addresses. For more information, see :ref:`Install/Update Local Registry
-    Certificates <installing-updating-the-docker-registry-certificate>`.
+    The registry and SSL certificates will automatically update the |OAM|
+    addresses in their |SANs|. However, any optional applications must have
+    their certificate |SANs| updated manually.
 
 To view the existing |OAM| IP configuration, use the following command.
 

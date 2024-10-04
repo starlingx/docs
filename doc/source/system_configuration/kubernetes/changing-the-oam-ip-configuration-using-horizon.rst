@@ -22,10 +22,9 @@ interface or the CLI. You can use IPv4 or IPv6 addresses.
     be required. In addition, |VNC| console access to worker-node hosts is
     interrupted until the hosts are locked and unlocked.
 
-    Once the |OAM| IP addresses are changed, any existing server certificates
-    (ssl, docker_registry, OpenStack etc.) that have the old |OAM| IP
-    addresses in their |SANs| must be updated with new certificates reflecting
-    the new addresses.
+    The registry and SSL certificates will automatically update the |OAM|
+    addresses in their |SANs|. However, any optional applications must have
+    their certificate |SANs| updated manually.
 
 .. note::
     If you are running docker proxy on your system, you need to change the
