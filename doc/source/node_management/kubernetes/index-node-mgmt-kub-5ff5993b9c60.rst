@@ -392,21 +392,23 @@ Configurable Power Manager
    configurable-power-manager-04c24b536696
 
 
-------------------------------------------
-Intel Ethernet Operator |prod| Application
-------------------------------------------
+.. only:: starlingx
 
-.. toctree::
-   :maxdepth: 1
+   ------------------------------------------
+   Intel Ethernet Operator |prod| Application
+   ------------------------------------------
 
-   configure-intel-e810-nics-using-intel-ethernet-operator
+   .. toctree::
+      :maxdepth: 1
+
+      configure-intel-e810-nics-using-intel-ethernet-operator
 
 -----------------------------------------
 Intel Device Plugins Operator Application
 -----------------------------------------
 
 .. toctree::
-   :maxdepth: 1
+   :maxdepth: 2
 
    intel-device-plugins-operator-application-overview-c5de2a6212ae
    
