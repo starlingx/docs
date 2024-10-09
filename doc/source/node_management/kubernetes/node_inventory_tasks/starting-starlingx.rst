@@ -34,11 +34,11 @@ shut down and physically moved.
     #.  Use the :command:`system host-list` command to ensure that the host
         is fully booted before proceeding.
 
-#.  Power on **storage-0**.
+#.  Power on storage node with monitor (**storage-0**).
 
     .. note::
-        This step applies to Ceph-backed systems  (systems with storage
-        nodes) only.
+        This step applies to Ceph-backend systems  (systems with dedicated
+        storage nodes) only.
 
     #.  Apply power to the system.
 
@@ -47,11 +47,11 @@ shut down and physically moved.
     #.  Use the :command:`system host-list` command to ensure that the
         host is fully booted before proceeding.
 
-#.  Power on and unlock **storage-1**.
+#.  Power on and unlock the remaining storage nodes.
 
     .. note::
-        This step applies to Ceph-backed systems (systems with storage nodes)
-        only.
+        This step applies to Ceph-backend systems (systems with dedicated
+        storage nodes) only.
 
     #.  Apply power to the system.
 
@@ -62,7 +62,18 @@ shut down and physically moved.
     #.  Use the :command:`system host-list` command to ensure that the
         host is fully booted before proceeding.
 
-#.  Power on and unlock each worker node.
+#.  Power on worker node with monitor.
+
+    .. note::
+        This step applies to Ceph-backend systems (systems with controller
+        storage) only.
+
+    #.  Apply power to the system.
+
+    #.  Use the :command:`system host-list` command to ensure that the
+        host is fully booted before proceeding.
+
+#.  Power on and unlock the remaining worker nodes.
 
     #.  Follow the instructions for the node's hardware to power it up.
 
