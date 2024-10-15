@@ -200,7 +200,21 @@ ts2phc
       ~(keystone_admin)]$ system host-if-ptp-assign controller-0 data0 tsint1
 
       This value is the path to the GNSS serial port that is connected, will vary system to system
-      ~(keystone_admin)]$ system ptp-instance-parameter-add ts1 ts2phc.nmea_serialport=/dev/ttyGNSS_BBDD_0
+      ~(keystone_admin)]$ system ptp-instance-parameter-add ts1 ts2phc.nmea_serialport=/dev/gnss0
+
+#. Additionally, find the NMEA serial port name of a given interface or NIC.
+
+   .. code-block::
+
+      ~(keystone_admin)]$ ls /sys/class/net/<network-interface>/device/gnss/
+
+
+   For example, to find the NMEA serial port name of the enp81s0f0 interface:
+
+      .. code-block::
+
+         ~(keystone_admin)]$ ls /sys/class/net/enp81s0f0/device/gnss/
+
 
 #. Assign the instance to a host.
 

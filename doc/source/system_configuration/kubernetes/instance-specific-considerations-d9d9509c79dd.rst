@@ -94,7 +94,7 @@ ts2phc
 This value is the path to the GNSS serial port that is connected, it will be
 named differently on each system.
 
-``ts2phc.nmea_serialport=/dev/ttyGNSS_BBDD_0``
+``ts2phc.nmea_serialport=/dev/gnss0``
 
 **Other requirements**
 

@@ -330,7 +330,7 @@ The offset spike mitigation can be disabled by setting ``max_phc_update_skip_cnt
     ##
     leapfile /usr/share/zoneinfo/leap-seconds.list
     message_tag ts11
-    ts2phc.nmea_serialport /dev/ttyGNSS_5100_0
+    ts2phc.nmea_serialport /dev/gnss0
     ts2phc.pulsewidth 100000000
     logging_level 7
     max_phc_update_skip_cnt 120
