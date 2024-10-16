@@ -14,7 +14,7 @@ environment configurations to prevent an automatic reinstall.
 
 .. rubric:: |proc|
 
-#. Remove the application by running the script:
+#.  Remove the application by running the script:
 
     .. code-block:: none
 
