@@ -6,6 +6,8 @@ PyYAML==6.0
 sphinx-tabs<=3.4.1
 pandas
 openpyxl
+bs4
+lxml
 
 # API Reference Guide
 os-api-ref>=1.5.0 # Apache-2.0
