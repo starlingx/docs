@@ -9,6 +9,10 @@ Network Addressing Requirements
 Network addressing requirements must be taken into consideration when planning
 a |prod-long| installation.
 
+.. note::
+
+    If the default subnets of cluster-pod and cluster-service are not changed,
+    ensure that no IP overlaps with other provisioned subnets.
 
 .. _minimum_subnet_sizes-simpletable-kfn-qwk-nx:
 
@@ -20,7 +24,7 @@ a |prod-long| installation.
      - Recommended Prefix Length
      - Minimum Hosts
      - Maximum Hosts
-     - Example
+     - Default Subnets Assigned
    * - oam
      - 24
      - 3
