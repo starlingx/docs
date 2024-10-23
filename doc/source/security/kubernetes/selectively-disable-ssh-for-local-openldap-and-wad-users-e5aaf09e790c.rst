@@ -1,35 +1,23 @@
 .. _selectively-disable-ssh-for-local-openldap-and-wad-users-e5aaf09e790c:
 
-========================================================
-Selectively Disable SSH for Local OpenLDAP and WAD Users
-========================================================
+====================================================
+Selectively Disable SSH for Local LDAP and WAD Users
+====================================================
 
-Local OpenLDAP and |WAD| servers are used for K8s API and |SSH| authentication.
-Thus, it is necessary to disallow |SSH| authentication for selective users.
+Local LDAP and |WAD| servers are used for K8s API and |SSH| authentication.
+In some cases, it may be necessary to disallow |SSH| authentication for selective users or a
+group of users.
 
----------------------------------
-Linux Group denyssh Configuration
----------------------------------
+The Linux group ``denyssh`` is a system created group which is preconfigured in
+the |SSHD| configuration such that any member of this group is denied |SSH| access.
 
-The Linux group ``denyssh`` is a pre-configured group to which all the |LDAP| users with
-denied |SSH| access will be added. The group is configured in the |SSHD|
-configuration file ``/etc/ssh/sshd_config`` and will be available to use after
-system deployment.
-
-Check the ``denyssh`` Linux group created at platform installation:
-
-.. code-block::
-
-    [sysadmin@controller-0 ~(keystone_admin)]$ getent group denyssh
-    denyssh:x:10000
-
-----------------------------------
-Deny SSH Access for OpenLDAP Users
-----------------------------------
+--------------------------------
+Deny SSH Access Local LDAP Users
+--------------------------------
 
 .. rubric:: |proc|
 
-#. Create an OpenLDAP user with the :command:`ldapusersetup` command and add
+#. Create a local |LDAP| user with the :command:`ldapusersetup` command and add
    the user to Linux group ``denyssh`` during the creation of the |LDAP| user
    account.
 
@@ -67,15 +55,11 @@ Deny SSH Access for OpenLDAP Users
        sysadmin@controller-0:~$ getent group|grep denyssh
        denyssh:x:10000:test1
 
-#. Log in as user ``test1``.
+#. Ssh as user ``test1``.
 
-   The login should be denied.
+   The ssh should be denied.
 
 #. Remove the user from ``denyssh`` group.
-
-#. Attempt to :command:`ssh` as the user.
-
-   The :command:`ssh` should be successful.
 
    Example:
 
@@ -87,25 +71,48 @@ Deny SSH Access for OpenLDAP Users
        [sysadmin@controller-0 ~(keystone_admin)]$ id test1
        uid=10005(test1) gid=100(users) groups=100(users)
 
+#. Ssh as user ``test1``.
+
+   The ssh should be allowed.
+
 -----------------------------
 Deny SSH Access for WAD Users
 -----------------------------
 
 .. rubric:: |proc|
 
-#. Create a |WAD| group ``denyssh`` with the same GID as the Linux group ``denyssh``.
+#. Create a |WAD| group or use an existing |WAD| group for the users that
+   should not have access to the platform.
 
-#. Add the |WAD| user to the ``denyssh`` |WAD| group.
+   .. note::
 
-#. Attempt to :command:`ssh` as the |WAD| user.
+       The |WAD| group used should have a name other than ``denyssh``.
 
-   The login should be denied.
+#. Add the |WAD| user to the |WAD| group.
 
-#. Remove the user from |WAD| group ``denyssh``.
+   .. note::
 
-   The user should be able to :command:`ssh`.
+       The |WAD| user you want to deny access to should not be a member of a
+       |WAD| group that has allowed access. The allowed user groups are
+       configured with the |SSSD| parameter ``ldap_access_filter``. Giving and
+       denying access to the user at the same time leads to inconsistent
+       authentication results.
 
+#. Map the |WAD| group to the existing Linux group ``denyssh`` following the |PAM|
+   group configuration described in :ref:`add-ldap-users-to-linux-groups-using-pamcconfiguration-d31d95e255e1`.
 
+   Example: Add the following line in ``/etc/security/group.conf`` to map the
+   |WAD| group to the ``denysssh`` Linux group.
+
+   ``*;*;%disallowed_users@wad.mydomain.com;Al0000-2400;denyssh``
+
+#. Attempt to ssh as the |WAD| user.
+
+   The ssh should be denied.
+
+#. Remove the user from the |WAD| group.
+
+   The user should be able to ssh.
 
 
 

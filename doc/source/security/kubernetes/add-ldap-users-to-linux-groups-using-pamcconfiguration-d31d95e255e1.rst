@@ -8,9 +8,10 @@ Add LDAP Users to Linux Groups Using PAM Configuration
 ======================================================
 
 The Linux pam_group module enables binding/mapping of |LDAP| users/groups to a
-specified list of one or more Linux groups. The mapping will occur after the
-|SSSD| service has discovered the |LDAP| users and groups and cached them on the
-host.
+specified list of one or more Linux groups. The mapping allows Linux
+capabilities (via the Linux groups) to be assigned to the |LDAP| users/groups.
+The mapping will occur after the |SSSD| service has discovered the |LDAP| users
+and groups and cached them on the host.
 
 The mapping between the discovered |LDAP| users and their group membership to the
 local Linux groups works for all Linux groups, including system groups, such as
@@ -18,8 +19,9 @@ local Linux groups works for all Linux groups, including system groups, such as
 
 .. note::
 
-    The procedure described in this section applies to all the |LDAP| users, both local
-    OpenLDAP and |LDAP| users in the remote Windows Active Directory servers.
+    The procedure described in this section applies to all the |LDAP| users,
+    both Local |LDAP| and |LDAP| users in the remote Windows Active Directory
+    servers.
 
 .. rubric:: |proc|
 
@@ -89,11 +91,15 @@ privileges:
     [pvtest1@wad.mydomain.com@controller-0 ~(keystone_admin)]$ groups
     eng@wad.mydomain.com root sudo sys_protected pvtest@wad.mydomain.com
 
-Local OpenLDAP user example:
+Local |LDAP| user example:
 
-Add the line ``;%managers;Al0000-2400;sys_protected,root,sudo`` in
-``/etc/security/group.conf`` to map users of the local OpenLDAP group
-``managers`` to linux groups: ``sys_protected``, ``root`` and ``sudo``.
+Add the following line in ``/etc/security/group.conf`` to map users of the
+Local |LDAP| group ``managers`` to linux groups: ``sys_protected``, ``root``
+and ``sudo``.
+
+.. code-block::
+
+    *;*;%managers;Al0000-2400;sys_protected,root,sudo
 
 Log in with user ``johndole`` from ``managers`` group and check the user's
 group memberships and privileges.
