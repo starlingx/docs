@@ -18,10 +18,6 @@ Before attempting to install |prod|, ensure that you have the following:
 
 -   The ``update-iso.sh`` script.
 
-    .. include:: /_includes/installation-prereqs.rest
-       :start-after: begin-vdr-additional-prereqs
-       :end-before: end-vdr-additional-prereqs
-
 -   *Optionally*, if required, update the ISO image to modify installation boot
     parameters, automatically select boot menu options and/or add a kickstart
     file to automatically perform configurations such as configuring the initial
