@@ -77,19 +77,19 @@ See |datanet-doc|: :ref:`Add Data Networks using the CLI
    :command:`host-label-assign` command to assign the ``sriovdp-vhostnet``
    label to the node.
 
-    For example, to set ``sriovdp-vhostnet`` on worker-0:
+   For example, to set ``sriovdp-vhostnet`` on worker-0:
 
-    .. code-block:: none
+   .. code-block:: none
 
-        [sysadmin@controller-0 ~(keystone_admin)]$ system host-label-assign compute-0 sriovdp-vhostnet=enabled
-        +-------------+--------------------------------------+
-        | Property    | Value                                |
-        +-------------+--------------------------------------+
-        | uuid        | d2eff38a-889d-46e2-ae4f-43acb1c957a9 |
-        | host_uuid   | 8c28fe10-8849-4597-8a5d-89a97ea8febf |
-        | label_key   | sriovdp-vhostnet                     |
-        | label_value | enabled                              |
-        +-------------+--------------------------------------+
+      [sysadmin@controller-0 ~(keystone_admin)]$ system host-label-assign compute-0 sriovdp-vhostnet=enabled
+      +-------------+--------------------------------------+
+      | Property    | Value                                |
+      +-------------+--------------------------------------+
+      | uuid        | d2eff38a-889d-46e2-ae4f-43acb1c957a9 |
+      | host_uuid   | 8c28fe10-8849-4597-8a5d-89a97ea8febf |
+      | label_key   | sriovdp-vhostnet                     |
+      | label_value | enabled                              |
+      +-------------+--------------------------------------+  
 
 #.  Identify the interfaces to be configured.
 

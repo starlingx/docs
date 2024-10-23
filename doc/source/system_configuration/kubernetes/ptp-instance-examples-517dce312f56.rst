@@ -211,9 +211,9 @@ ts2phc
 
    For example, to find the NMEA serial port name of the enp81s0f0 interface:
 
-      .. code-block::
+   .. code-block::
 
-         ~(keystone_admin)]$ ls /sys/class/net/enp81s0f0/device/gnss/
+      ~(keystone_admin)]$ ls /sys/class/net/enp81s0f0/device/gnss/
 
 
 #. Assign the instance to a host.

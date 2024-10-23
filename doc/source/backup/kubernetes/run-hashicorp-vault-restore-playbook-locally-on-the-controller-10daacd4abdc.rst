@@ -67,11 +67,11 @@ Below you can find other ``-e`` command line options:
    case, both the ``initial_backup_dir`` and ``backup_filename`` must be
    specified in the command.
 
-    Example of a backup file in ``/home/sysadmin``:
+   Example of a backup file in ``/home/sysadmin``:
 
-    .. code-block:: none
+   .. code-block:: none
 
-        ~(keystone_admin)]$ ansible-playbook /usr/share/ansible/stx-ansible/playbooks/vault_restore.yml -e "initial_backup_dir=/home/sysadmin backup_filename=localhost_hc_vault_backup_2020_07_27_07_48_48.tgz"
+      ~(keystone_admin)]$ ansible-playbook /usr/share/ansible/stx-ansible/playbooks/vault_restore.yml -e "initial_backup_dir=/home/sysadmin backup_filename=localhost_hc_vault_backup_2020_07_27_07_48_48.tgz"
 
 
 
