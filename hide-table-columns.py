@@ -1,9 +1,19 @@
 import sys
+import os
 from bs4 import BeautifulSoup
+
+BUILD_CONTEXT=os.environ.get('DOCS_BUILD_CONTEXT')
 
 def remove_column_from_tables(file_path):
     with open(file_path, 'r', encoding='utf-8') as file:
         soup = BeautifulSoup(file, 'lxml')
+
+    if BUILD_CONTEXT:
+        context_tag = soup.find('meta', attrs={'name': 'docs-build-context'})
+        if context_tag:
+           if context_tag.get('content') != BUILD_CONTEXT:
+               print("Not in", context_tag.get('content'), "- skipping", file_path)
+               return
 
     # Find column to delete
     column_tag = soup.find('meta', attrs={'name': 'remove-column-from-html-table'})
