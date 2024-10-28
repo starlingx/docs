@@ -44,10 +44,6 @@ Manage Non-Admin Type Users
    :maxdepth: 1
 
    private-namespace-and-restricted-rbac
-   pod-security-policies
-   enable-pod-security-policy-checking
-   disable-pod-security-policy-checking
-   assign-pod-security-policies
    resource-management
    pod-security-admission-controller-8e9e6994100f
 

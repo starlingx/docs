@@ -8,7 +8,7 @@ Pod Security Admission (PSA) Controller is the |PSP| replacement, and this
 document describes the |PSA| functionality, which is 'beta' quality in
 Kubernetes v1.24 .
 
-The |PSA| admission controller acts on creation and modification of the pod and
+The |PSA| controller acts on creation and modification of the pod and
 determines if it should be admitted based on the requested security context and
 the policies defined by Pod Security Standards.
 

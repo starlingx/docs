@@ -1,3 +1,4 @@
+
 =================
 Resource Policies
 =================
@@ -35,7 +36,7 @@ Specifically a LimitRange policy provides constraints that can:
 See https://kubernetes.io/docs/concepts/policy/limit-range/ for more details.
 
 An example of LimitRange policies for the ``billing-dept-ns`` namespace in the
-:doc:`k8s_pod_sec_policies` example is shown below:
+:ref:`private-namespace-and-restricted-rbac` example is shown below:
 
 ::
 
@@ -96,6 +97,8 @@ An example of LimitRange policies for the ``billing-dept-ns`` namespace in the
           memory: 10
         type: Pod
 
+
+
 -------------
 ResourceQuota
 -------------
@@ -108,20 +111,4 @@ created for CPU, memory, storage, and resource counts for all standard
 namespaced resource types such as secrets, configmaps, and others.
 
 See https://kubernetes.io/docs/concepts/policy/resource-quotas/ for more details.
-
-An example of ResourceQuota policies for the ``billing-dept-ns`` namespace of
-the :doc:`k8s_pod_sec_policies` example is shown below:
-
-::
-
-    apiVersion: v1
-    kind: ResourceQuota
-    metadata:
-      name: resource-quotas
-      namespace: billing-dept-ns
-    spec:
-      hard:
-        persistentvolumeclaims: "1"
-        services.loadbalancers: "2"
-        services.nodeports: "0"
 

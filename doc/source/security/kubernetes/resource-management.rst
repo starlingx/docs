@@ -44,8 +44,8 @@ Specifically a **LimitRange** policy provides constraints that can:
 See `https://kubernetes.io/docs/concepts/policy/limit-range/ <https://kubernetes.io/docs/concepts/policy/limit-range/>`__ for more details.
 
 An example of **LimitRange** policies for the billing-dept-ns namespace of
-the example in :ref:`Assign Pod Security Policies
-<assign-pod-security-policies>` is shown below:
+the example in :ref:`Private Namespace and Restricted RBAC
+<private-namespace-and-restricted-rbac>` is shown below:
 
 .. code-block:: none
 
@@ -107,7 +107,6 @@ the example in :ref:`Assign Pod Security Policies
         type: Pod
 
 
-
 .. _resource-management-section-ur2-q5m-tlb:
 
 -------------
@@ -127,7 +126,7 @@ See `https://kubernetes.io/docs/concepts/policy/resource-quotas/
 details.
 
 An example of **ResourceQuota** policies for the billing-dept-ns namespace
-of :ref:`Assign Pod Security Policies <assign-pod-security-policies>`
+of :ref:`Private Namespace and Restricted RBAC <private-namespace-and-restricted-rbac>`
 is shown below:
 
 .. code-block:: none
@@ -142,4 +141,3 @@ is shown below:
         persistentvolumeclaims: "1"
         services.loadbalancers: "2"
         services.nodeports: "0"
-

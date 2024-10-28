@@ -23,8 +23,6 @@ General Configuration
    system_config
    time_sync_config
 
-
-
 ------------------------
 Kubernetes Configuration
 ------------------------
@@ -34,7 +32,6 @@ Kubernetes Configuration
 
    k8s_auth_winactivedir
    k8s_persistent_vol
-   k8s_pod_sec_policies
    k8s_res_policies
    k8s_upgrade
 
