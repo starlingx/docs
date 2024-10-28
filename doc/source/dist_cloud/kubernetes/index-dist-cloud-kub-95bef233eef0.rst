@@ -38,6 +38,7 @@ Installation
     subcloud-deployment-phases-0ce5f6fbf696
     reinstalling-a-subcloud-with-redfish-platform-management-service
     subcloud-deployment-with-local-installation-4982449058d5
+    enroll-a-factory-installed-nondc-standalone-system-as-a-s-87b2fbf81be3
 
 ---------
 Operation
@@ -198,7 +199,7 @@ Distributed Cloud System Controller GEO Redundancy
     configure-distributed-cloud-system-controller-geo-redundancy-e3a31d6bf662
 
 -----------------------------
-Management Network Parameters 
+Management Network Parameters
 -----------------------------
 
 .. toctree::

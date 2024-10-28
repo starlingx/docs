@@ -114,6 +114,10 @@ release directory
 Create the Prestaged ISO with gen-prestaged-iso.sh
 --------------------------------------------------
 
+.. note::
+
+    Prestaged ISO can be used to prepare for factory installation.
+
 You can prepare and manually prestage the Install Bundle or use the
 ``gen-prestaged-iso.sh`` tool to create a self-installing prestaging ISO image.
 
@@ -192,6 +196,11 @@ functions. You will find it in the same software distribution location as
 #.  Obtain any other patches applicable to your ISO.
 
 #.  (Optional) Obtain archived Docker images.
+
+    .. note::
+
+        This step is required if the prestaged ISO is being prepared for
+        factory installation.
 
     |prod| uses a large number of Docker images. You can embed Docker images
     within your Prestaged ISO.
@@ -313,6 +322,11 @@ Use the ``--output`` directive to specify the path/filename of the created
                              Specify default boot menu option:
                              0 - Serial Console
                              1 - Graphical Console (default)
+                             2 - Prestage cloud-init All-in-one Serial Console
+                             3 - Prestage cloud-init All-in-one Graphical Console
+                             4 - Prestage cloud-init Controller Serial Console
+                             5 - Prestage cloud-init Controller Graphical Console
+
             --timeout <menu timeout>:
                              Specify boot menu timeout, in seconds.  (default 30)
                              A value of -1 will wait forever.
