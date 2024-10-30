@@ -133,17 +133,8 @@ Horizon endpoints by configuring a certificate for these endpoints.
 
         ~(keystone_admin)$ system application-apply |prefix|-openstack
 
-.. only:: starlingx or platform
 
-   .. note::
+.. note::
    
-         For both methods, ensure port 443 is open in |prod| firewall. For
-         details see :ref:`Security Firewall Options
-         <security-firewall-options>`.
-
-.. only:: openstack and platform
-
-    .. note::
-
-         For both methods, ensure port 443 is open in |prod| firewall. For
-         details see the platform *Security Guide*.
+    For both methods, ensure port 443 is open in |prod| firewall. For
+    details see |_security-firewall-options|.

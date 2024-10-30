@@ -122,6 +122,10 @@
 
 .. |_link-inst-book| replace:: :ref:`Installation guide <index-install-e083ca818006>`
 
+.. Used in security/openstack/install-rest-api-and-horizon-certificate.rst
+
+.. |_security-firewall-options| replace:: :ref:`Security Firewall Options <security-firewall-options>`
+
 
 .. Debian Tech Preview
 
