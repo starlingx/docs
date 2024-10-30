@@ -1296,8 +1296,9 @@ but not another.
 You can supress the output of one or more columns from a publishing context by
 adding metadata to the reStructuredText file containing the table.
 
-If the conditionalization is unidirectional, you can add the metadata directly
-to the :file:`rst` file.
+If the conditionalization is unidirectional (applies to only one build or is
+the same everywhere used), you can add the metadata directly to the :file:`rst`
+file.
 
 .. rubric:: |eg|
 
@@ -1342,8 +1343,8 @@ where:
 
    .. warning::
 
-      If you embed metadata directly into a reStructuredText and do not set
-      ``docs-build-context``, then columns will be removed in all build
+      If you embed metadata directly into a reStructuredText file and do not
+      set ``docs-build-context``, then columns will be removed in all build
       contexts. This is probably not what you want.
 
    .. include:: /_includes/build-contexts-c86d03c16918.rest
@@ -1409,11 +1410,15 @@ removed from the third.
 
 * To use the ``docs-build-context``, an environment variable named
   ``DOCS_BUILD_CONTEXT`` must be set and readable by the build toolchain. The
-  value passed to ``docs-build-context`` must match the value of this variable.
+  value of this variable must be passed to ``docs-build-context`` for a
+  reStructuredText file to be processed in the build.
 
 * This feature will not work with tables that do not have header rows. Columns
   to be removed must be named.
 
+* This feature relies on the HTML ''<table>`` syntax. It will not work with
+  tables that are constructed using other elements such as ``<div>``.
+  reStructuredText tables are rendered using HTML ``<table>`` elements.
 
 .. end-hide-table-columns
 
