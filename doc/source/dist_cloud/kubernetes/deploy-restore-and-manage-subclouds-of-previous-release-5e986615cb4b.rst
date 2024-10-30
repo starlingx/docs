@@ -219,8 +219,8 @@ release version.
     .. note::
 
         The deploy files for N-1 release are automatically uploaded when
-        running the :command:`system --os-region-name SystemController
-        load-import --inactive` command. It is not mandatory to upload deploy
+        running the :command:`software --os-region-name SystemController upload
+        <bootimage>.iso <bootimage>.sig` command. It is not mandatory to upload deploy
         files for the N release. If the deploy files are not uploaded, the
         software will use the default deploy files included in the active load.
 
@@ -428,7 +428,7 @@ one or both of the following steps:
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ system --os-region-name SystemController load-import --inactive --local <bootimage.iso> <bootimage.sig>
+        ~(keystone_admin)]$ software --os-region-name SystemController upload <bootimage>.iso <bootimage>.sig
 
 #.  |optional| Upload the N-1 release images list by using the following
     command:
@@ -449,23 +449,36 @@ one or both of the following steps:
     +----------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------+
 
 -   To prestage a single subcloud, use :command:`dcmanager subcloud prestage`
-    command. The following command prestages a single subcloud with |prod|
-    |v_r6| data:
+    command. The following commands can be used to prestage a single subcloud
+    with |prod| |v_r6| data:
 
     .. code-block:: none
 
         ~(keystone_admin)]$ dcmanager subcloud prestage --release <xx.xx> --sysadmin-password <sysadmin_password> <subcloud-name-or-id>
 
+    or
+
+    .. code-block:: none
+
+        ~(keystone_admin)]$ dcmanager subcloud prestage --for-install --sysadmin-password <sysadmin-password> --release <xx.xx> <subcloud-name-or-id>
+
     Where, <xx.xx> is the |prod| |v_r6| version.
 
-
 -   To prestage a group of subclouds use :command:`dcmanager prestage-strategy`
-    related commands. The following commands prestages a group of subclouds
-    with |prod| |v_r8| data:
+    related commands. The following commands can be used to prestage a group of
+    subclouds with |prod| |v_r8| data:
 
     .. code-block:: none
 
         ~(keystone_admin)]$ dcmanager prestage-strategy create --release <xx.xx> --sysadmin-password <sysadmin_password> --group <group_name>
+
+        ~(keystone_admin)]$ dcmanager prestage-strategy apply
+
+    or
+
+    .. code-block:: none
+
+        ~(keystone_admin)]$ dcmanager prestage-strategy create --for-install --release <xx.xx> --sysadmin-password <sysadmin_password> --group <group_name>
 
         ~(keystone_admin)]$ dcmanager prestage-strategy apply
 

@@ -17,29 +17,33 @@ fails, delete subclouds, and monitor or change the managed status of subclouds.
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ dcmanager subcloud list
-        +----+-----------+--------------+--------------------+-------------+
-        | id | name      | management   | availability       | sync        |
-        +----+-----------+--------------+--------------------+-------------+
-        |  1 | subcloud1 | managed      | online             | in-sync     |
-        |  2 | subcloud2 | managed      | online             | in-sync     |
-        |  3 | subcloud3 | managed      | online             | out-of-sync |
-        |  4 | subcloud4 | managed      | offline            | unknown     |
-        +----+-----------+--------------+--------------------+-------------+
+        [sysadmin@controller-0 ~(keystone_admin)]$ dcmanager subcloud list
+        +----+-----------+------------+--------------+---------------+-------------+------------------+-----------------+
+        | id | name      | management | availability | deploy status | sync        | backup status    | prestage status |
+        +----+-----------+------------+--------------+---------------+-------------+------------------+-----------------+
+        | 1  | subcloud1 | managed    | online       | complete      | in-sync     | complete-central | Complete        |
+        | 2  | subcloud2 | managed    | online       | complete      | in-sync     | None             | None            |
+        | 3  | subcloud3 | managed    | online       | complete      | out-of-sync | None             | None            |
+        | 4  | subcloud4 | unmanaged  | offline      | rehome-failed | unknown     | None             | None            |
+        +----+-----------+------------+--------------+---------------+-------------+------------------+-----------------+
+
+        Options:
+        'd/-detail': Display all columns for the subclouds.
+        'c/-column': Specify the column(s) for the subclouds. eg. '-c column1 -c column2 ...'
 
 
 -   To show information for a subcloud, use the :command:`subcloud show` command.
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ dcmanager subcloud show <subcloud-name>
+        [sysadmin@controller-0 ~(keystone_admin)]$ dcmanager subcloud show <subcloud-name>
 
 
     For example:
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ dcmanager subcloud show subcloud2
+        [sysadmin@controller-0 ~(keystone_admin)]$ dcmanager subcloud show subcloud2
         +-----------------------------+----------------------------+
         | Field                       | Value                      |
         +-----------------------------+----------------------------+
@@ -71,7 +75,7 @@ fails, delete subclouds, and monitor or change the managed status of subclouds.
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ dcmanager subcloud show subcloud2 --detail
+        [sysadmin@controller-0 ~(keystone_admin)]$ dcmanager subcloud show subcloud2 --detail
         +-----------------------------+----------------------------+
         | Field                       | Value                      |
         +-----------------------------+----------------------------+
@@ -102,7 +106,7 @@ fails, delete subclouds, and monitor or change the managed status of subclouds.
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ dcmanager subcloud update \
+        [sysadmin@controller-0 ~(keystone_admin)]$ dcmanager subcloud update \
         [–- description] <description> \
         [– location] <location> \
         <subcloud-name>
@@ -115,12 +119,12 @@ fails, delete subclouds, and monitor or change the managed status of subclouds.
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ dcmanager subcloud unmanage <subcloud-name>
+        [sysadmin@controller-0 ~(keystone_admin)]$ dcmanager subcloud unmanage <subcloud-name>
 
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ dcmanager subcloud manage <subcloud-name>
+        [sysadmin@controller-0 ~(keystone_admin)]$ dcmanager subcloud manage <subcloud-name>
 
 
 -   To reconfigure a subcloud, if deployment fails, use the :command:`subcloud deploy config` command.
@@ -130,7 +134,7 @@ fails, delete subclouds, and monitor or change the managed status of subclouds.
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ dcmanager subcloud deploy config <subcloud-id/name> --deploy-config \
+        [sysadmin@controller-0 ~(keystone_admin)]$ dcmanager subcloud deploy config <subcloud-id/name> --deploy-config \
         <filepath> --sysadmin-password <password>
 
 
@@ -150,14 +154,14 @@ fails, delete subclouds, and monitor or change the managed status of subclouds.
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ dcmanager subcloud manage <subcloud-id/name>
+        [sysadmin@controller-0 ~(keystone_admin)]$ dcmanager subcloud manage <subcloud-id/name>
 
 
 -   To delete a subcloud, use the :command:`subcloud delete` command.
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ dcmanager subcloud delete <subcloud-name>
+        [sysadmin@controller-0 ~(keystone_admin)]$ dcmanager subcloud delete <subcloud-name>
 
 
     .. caution::
