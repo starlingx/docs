@@ -31,11 +31,11 @@ You must be in the SystemController region. To change the mode, see
 
 #. Select **Distributed Cloud Admin** > **Orchestration**.
 
-#. Select the **Orchestration Strategy** tab on the **Orchestration** page.
+#. Select the **Strategy** tab on the **Orchestration** page.
 
-   .. figure:: figures/update-strategy-1.png
+   .. figure:: figures/orchestration-strategy-tab.png
 
-       Orchestration Strategy
+       Strategy
 
 #. Create a new strategy.
 
@@ -72,14 +72,6 @@ You must be in the SystemController region. To change the mode, see
       ``max_parallel_subclouds`` defined for each subcloud group will be used
       by default.
 
-   **Force**
-      Default: False
-
-   .. figure:: figures/create-strategy.png
-
-   .. figure:: figures/create-strategy-2.png
-
-       Create a strategy
 
 #. Adjust how device image nodes are updated on RegionOne and the subclouds.
 
@@ -96,4 +88,3 @@ settings, you must delete the current strategy and create a new one. You must
 confirm before applying the strategy. If the created strategy is older than 60
 minutes, a warning message will be displayed. You can simply apply
 the strategy or first verify that it is still valid.
-

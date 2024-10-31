@@ -1,8 +1,8 @@
-.. _create-an-upgrade-orchestration-using-horizon-9f8c6c2f3706:
+.. _create-a-software-deploy-orchestration-using-horizon-9f8c6c2f3706:
 
-=============================================
-Create an Upgrade Orchestration using Horizon
-=============================================
+====================================================
+Create a Software Deploy Orchestration using Horizon
+====================================================
 
 .. rubric:: |prereq|
 
@@ -27,15 +27,21 @@ You must have completed the procedure in
 
     #. Select **Distributed Cloud Admin** > **Orchestration**.
 
-    #. On the **Orchestration** page, select the **Orchestration Strategy** tab.
+    #. On the **Orchestration** page, select the **Strategy** tab.
 
     #. Create the new strategy.
 
-       On the **Orchestration Strategy** tab, click **Create Strategy**. In the
-       **Create Strategy** dialog box, adjust the settings as needed.
+       On the **Strategy** tab, click **Create Strategy**. In the **Create
+       Strategy** dialog box, adjust the settings as needed.
 
        **Strategy Type**
-          Upgrade
+          Software Deploy
+
+       **Release**
+          Release name.
+
+          This option is available when **Strategy Type** is set to "Software
+          Deploy".
 
        **Apply to**
           Subcloud or Subcloud Group
@@ -66,20 +72,6 @@ You must have completed the procedure in
           ``max_parallel_subclouds`` defined for each subcloud group will be
           used by default.
 
-       **Force**
-          Default: False
-
-          Offline subcloud is not skipped. Applicable only when the strategy is
-          created to a single subcloud.
-
-          .. image:: figures/create-upgrade-strategy.png
-             :width: 444
-   
-          .. image:: figures/create-upgrade-strategy-2.png
-             :width: 444
-
-          Create an orchestration strategy
-
     #. Adjust how the Upgrade on subclouds will be performed.
 
     #. Save the new strategy.
@@ -91,5 +83,3 @@ You must have completed the procedure in
        strategy is older than 60 minutes, a warning message will be display on
        this popup. The user can apply the strategy or verify if it is still
        valid.
-
-

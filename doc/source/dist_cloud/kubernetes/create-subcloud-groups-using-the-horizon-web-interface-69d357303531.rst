@@ -16,10 +16,9 @@ You must be in **SystemController** region. To change the region, see
 
 #.  Select **Distributed Cloud Admin** > **Orchestration**.
 
-#.  On the **Orchestration** page, select the **Subcloud Group
-    Management** tab.
+#.  On the **Orchestration** page, select the **Subcloud Group** tab.
 
-#.  On the **Subcloud Group Management** tab, click **Add Subcloud Group**.
+#.  On the **Subcloud Group** tab, click **Add Subcloud Group**.
 
     .. image:: figures/create-subcloud-1.jpg
         :width: 800
@@ -31,7 +30,5 @@ You must be in **SystemController** region. To change the region, see
     -   Description
     -   Update apply type: Parallel or Serial; default Parallel.
     -   Maximum parallel subclouds: default 2
-
-    .. image:: figures/create-subcloud-2.png
 
 #.  Click **Create Subcloud Group**.

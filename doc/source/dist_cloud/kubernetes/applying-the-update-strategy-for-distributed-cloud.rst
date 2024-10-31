@@ -34,22 +34,18 @@ For more information, see :ref:`Update Management for Distributed Cloud
 
 .. _applying-the-update-strategy-for-distributed-cloud-steps-hrv-4nl-rdb:
 
-Use |prod-dc| patch orchestration to update the subclouds:
+Use |prod-dc| orchestration to update the subclouds:
 
 #.  Select the **SystemController** region.
 
 #.  Select **Distributed Cloud Admin** \> **Orchestration**.
 
-#.  On the **Orchestration** page, select the **Orchestration Strategy**
-    tab.
-
-    .. image:: figures/bqu1525123082913.png
-        :width: 1000px
+#.  On the **Orchestration** page, select the **Strategy** tab.
 
 #.  Click **Apply Strategy**.
 
     To monitor the progress of the overall update orchestration, use the
-    **Orchestration Strategy** tab.
+    **Strategy** tab.
 
     To monitor the progress of host updates on a subcloud, use the **Host
     Inventory** page on the subcloud.

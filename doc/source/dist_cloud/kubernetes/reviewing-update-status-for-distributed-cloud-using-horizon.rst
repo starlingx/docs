@@ -23,17 +23,16 @@ subclouds.
 
 #.  Select **Distributed Cloud Admin** \> **Software Management**.
 
-#.  On the **Software Management** page, select the **Patches** tab.
+#.  On the **Software Management** page, select the **Releases** tab.
 
-    .. image:: figures/tmj1525095688715.png
+    .. image:: figures/software-management-system-controller.png
         :width: 1000px
 
     .. note::
 
-        The Patch State indicates whether the patch is available,
-        partially-applied or applied. Applied indicates that the update has
-        been installed on all hosts of the cloud (SystemController in this
-        case).
+        The Release State indicates whether the release is available, deploying
+        or deployed. Deployed indicates that the update has been installed on
+        all hosts of the cloud (SystemController in this case).
 
 #.  Check the Update Sync Status of the subclouds.
 

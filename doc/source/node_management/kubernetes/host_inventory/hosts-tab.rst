@@ -246,8 +246,12 @@ A sample **Hosts** tab is illustrated below:
         drive. For more information,
         see :ref:`Delete a Host Using Horizon <deleting-a-host-using-horizon>`.
 
-    **Install Patches**
+    **Deploy Software**
         Initiates any pending software update operations. Once successfully
+        executed, the host returns back to the locked state.
+
+    **Rollback Software**
+        Initiates any pending software rollback operations. Once successfully
         executed, the host returns back to the locked state.
 
 .. xbookref See |updates-doc|:

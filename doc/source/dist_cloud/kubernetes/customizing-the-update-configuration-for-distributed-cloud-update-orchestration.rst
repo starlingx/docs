@@ -25,10 +25,10 @@ independently.
 
 #.  Select **Distributed Cloud Admin** \> **Orchestration**.
 
-#.  On the **Orchestration** page, select the **Cloud Patching Configuration**
-    tab.
+#.  On the **Orchestration** page, select the **Subcloud Strategy
+    Configurations** tab.
 
-    .. image:: figures/qfq1525194569886.png
+    .. image:: figures/orchestration-subcloud-strategy-config-tab.png
         :width: 1000px
 
     Take one of the following actions:
@@ -39,17 +39,15 @@ independently.
 
         .. image:: figures/brk1525194697928.png
 
-        To save your changes, click **Edit Cloud Patching Configuration**.
+        To save your changes, click **Edit Subcloud Strategy Configurations**.
 
     -   To create custom settings for an individual subcloud, click **Create
-        New Cloud Patching Configuration**.
-
-        .. image:: figures/vzc1525194338519.png
+        New Subcloud Strategy Configurations**.
 
         In the **Subcloud** field, select the subcloud for the custom settings.
 
-        To save your configuration changes, click **Create Cloud Patching
-        Configuration**. The new configuration is added to the list.
+        To save your configuration changes, click **Create Subcloud Strategy
+        Configurations**. The new configuration is added to the list.
 
         .. image:: figures/vwa1525194889921.png
 

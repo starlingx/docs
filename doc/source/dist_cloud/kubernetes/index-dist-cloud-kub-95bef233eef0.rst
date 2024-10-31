@@ -179,8 +179,8 @@ Upgrade Orchestration for Distributed Cloud SubClouds
     :maxdepth: 1
 
     distributed-upgrade-orchestration-process-using-the-cli
-    create-an-upgrade-orchestration-using-horizon-9f8c6c2f3706
-    apply-the-upgrade-strategy-using-horizon-d0aab18cc724
+    create-a-software-deploy-orchestration-using-horizon-9f8c6c2f3706
+    apply-the-software-deploy-strategy-using-horizon-d0aab18cc724
     aborting-the-distributed-upgrade-orchestration
     configuration-for-specific-subclouds
     robust-error-handling-during-an-orchestrated-upgrade

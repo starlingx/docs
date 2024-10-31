@@ -14,16 +14,12 @@ Update Orchestration.
 
 #. Select **Distributed Cloud Admin** > **Orchestration**.
 
-#. On the **Orchestration** page, select the **Orchestration Strategy** tab.
-
-   .. figure:: figures/bqu1525123082913.png
-
-       Orchestration Strategy
+#. On the **Orchestration** page, select the **Strategy** tab.
 
 #. Click **Apply Strategy**.
 
    * To monitor the progress of the overall firmware update orchestration, use
-     the **Orchestration Strategy** tab.
+     the **Strategy** tab.
 
    * To monitor the progress of host firmware updates on RegionOne or a
      subcloud, use the **Host Inventory** page on the subcloud.
