@@ -130,9 +130,7 @@ Supported hardware components for use with |prod| are listed here.
     | GPUs Verified for PCI Passthrough                                              | -   NVIDIA Corporation: VGA compatible controller - GM204GL (Tesla M60 rev a1)                                                                                                     |
     |                                                                                |                                                                                                                                                                                    |
     +--------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-    | Board Management Controllers                                                   | -   HPE iLO4                                                                                                                                                                       |
-    |                                                                                |                                                                                                                                                                                    |
-    |                                                                                | -   HPE iLO5                                                                                                                                                                       |
+    | Board Management Controllers                                                   | -   HPE iLO5                                                                                                                                                                       |
     |                                                                                |                                                                                                                                                                                    |
     |                                                                                | -   Quanta                                                                                                                                                                         |
     |                                                                                |                                                                                                                                                                                    |
@@ -144,7 +142,7 @@ Supported hardware components for use with |prod| are listed here.
 
 .. only:: partner
 
-   **FlexRAN 23.07: Verified CPU / NICs / Accelerators**
+   **FlexRAN 24.03: Verified CPU / NICs / Accelerators**
 
    -  Intel® vRAN Accelerator ACC100
 
@@ -156,7 +154,7 @@ Supported hardware components for use with |prod| are listed here.
 
    .. note::                                                                                                                                                                   |
 
-       FlexRAN 23.07 has been validated and tested with |prod-long| for lab usage
+       FlexRAN 24.03 has been validated and tested with |prod-long| for lab usage
        only.
 
 .. _cert-hw-details:
