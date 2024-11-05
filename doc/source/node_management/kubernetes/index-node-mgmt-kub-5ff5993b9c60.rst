@@ -419,9 +419,10 @@ Provision BMC using the CLI
    provisioning_bmc/provisioning-bmc-after-adding-a-host
    provisioning_bmc/deprovisioning-board-management-control-from-the-cli
 
-----------------------------------
-Technology Preview - Power Metrics
-----------------------------------
+-------------
+Power Metrics
+-------------
+
 .. toctree::
    :maxdepth: 1
 
