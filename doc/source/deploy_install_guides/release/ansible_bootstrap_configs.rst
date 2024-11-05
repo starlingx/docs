@@ -476,4 +476,7 @@ Platform Issuer (system-local-ca)
     subclouds, but the leaf certificates can still be configured with the
     override ``system_platform_certificate`` in separate ways.
 
+    The data provided through ``system_local_ca_key`` has to contain a RSA
+    private key, in unencrypted |PEM| format.
+
 .. include:: /_myincludes/migrate-platform-certificates-to-use-cert-manager-c0b1727e4e5d.rest

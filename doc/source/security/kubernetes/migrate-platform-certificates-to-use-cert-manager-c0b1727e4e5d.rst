@@ -98,7 +98,7 @@ playbook are:
         using, on how to create an Intermediate |CA| public certificate and
         private key pair.
 
-        The 'system_local_ca_cert' override must provide either:
+        The ``system_local_ca_cert`` override must provide either:
 
         - A single certificate, directly signed by the Root |CA|; or
 
@@ -109,10 +109,15 @@ playbook are:
           be included in this bundle.
 
         The ``system_local_ca_key`` override must provide only the private
-        key for ``system-local-ca``. Only RSA and |ECDSA| keys are supported.
+        key for ``system-local-ca``. Only RSA is supported for the key, which
+        must be provided in unencrypted |PEM| format.
 
         The duration of the Intermediate |CA| public certificate should be at
         least 3 years. See *ica_duration* to modify this semantic check.
+
+        .. only:: partner
+
+           .. include:: /_includes/migrate-platform-certificates-to-use-cert-manager-c0b1727e4e5d.rest
 
         .. warning::
 
