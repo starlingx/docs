@@ -39,23 +39,23 @@ to controller-1 and perform the same steps.
 
    .. code-block:: none
 
-       ~(keystone_admin)]$ system registry-image-tags quay.io/kubernetes-ingress-controller/nginx-ingress-controller
+       ~(keystone_admin)]$ system registry-image-tags registry.k8s.io/ingress-nginx/controller
        +-----------+
        | Image Tag |
        +-----------+
-       | 0.23.0    |
+       | v1.11.1   |
        +-----------+
 
-       system registry-image-delete quay.io/kubernetes-ingress-controller/nginx-ingress-controller:0.23.0
+       system registry-image-delete registry.k8s.io/ingress-nginx/controller:v1.11.1
        system registry-garbage-collect
-       crictl images ls | grep  quay.io/kubernetes-ingress-controller/nginx-ingress-controller
-       registry.local:9001/quay.io/kubernetes-ingress-controller/nginx-ingress-controller   0.23.0                                                   42d47fe0c78f5       242MB
+       crictl images ls | grep registry.k8s.io/ingress-nginx/controller
+       registry.local:9001/registry.k8s.io/ingress-nginx/controller v1.11.1 5a3c471280784 105MB                                                   42d47fe0c78f5       242MB
 
-       crictl rmi registry.local:9001/quay.io/kubernetes-ingress-controller/nginx-ingress-controller:0.23.0
+       crictl rmi registry.local:9001/registry.k8s.io/ingress-nginx/controller:v1.11.1
        # Note an error on this step means there is no image in the cache
 
        # SSH to controller-1 (or the standby controller)
-       crictl rmi registry.local:9001/quay.io/kubernetes-ingress-controller/nginx-ingress-controller:0.23.0
+       crictl rmi registry.local:9001/registry.k8s.io/ingress-nginx/controller:v1.11.1
 
    .. note::
 
@@ -73,28 +73,38 @@ to controller-1 and perform the same steps.
 
    .. parsed-literal::
 
-       sysinv 2020-09-09 23:42:23.476 14930 INFO sysinv.conductor.kube_app [-] Image registry.local:9001/quay.io/kubernetes-ingress-controller/nginx-ingress-controller:0.23.0 is not available in local registry, download started from public/private registry
-       sysinv 2020-09-09 23:42:23.526 14930 INFO sysinv.conductor.kube_app [-] Image registry.local:9001/k8s.gcr.io/defaultbackend:|v_defaultbackend-amd64| download succeeded in 0 seconds
-       sysinv 2020-09-09 23:43:10.226 14930 INFO sysinv.conductor.kube_app [-] Remove image <hostname>:5001/<quay.io path>/quay.io/kubernetes-ingress-controller/nginx-ingress-controller:0.23.0 after push to local registry.
-       sysinv 2020-09-09 23:43:10.595 14930 INFO sysinv.conductor.kube_app [-] Image registry.local:9001/quay.io/kubernetes-ingress-controller/nginx-ingress-controller:0.23.0 download succeeded in 47 seconds
-       sysinv 2020-09-09 23:43:10.596 14930 INFO sysinv.conductor.kube_app [-] All docker images for application nginx-ingress-controller were successfully downloaded in 50 seconds
+       sysinv 2024-10-09 23:42:23.476 14930 INFO sysinv.conductor.kube_app [-] Image registry.local:9001/registry.k8s.io/ingress-nginx/controller:v1.11.1 is not available in local registry, download started from public/private registry
+       sysinv 2024-10-09 23:42:23.526 14930 INFO sysinv.conductor.kube_app [-] Image registry.local:9001/registry.k8s.io/defaultbackend-amd64:1.5 download succeeded in 0 seconds
+       sysinv 2024-10-09 23:43:10.226 14930 INFO sysinv.conductor.kube_app [-] Remove image <hostname>:5001/registry.k8s.io/ingress-nginx/controller:v1.11.1 after push to local registry.
+       sysinv 2024-10-09 23:43:10.595 14930 INFO sysinv.conductor.kube_app [-] Image registry.local:9001/registry.k8s.io/ingress-nginx/controller:v1.11.1 download succeeded in 47 seconds
+       sysinv 2024-10-09 23:43:10.596 14930 INFO sysinv.conductor.kube_app [-] All docker images for application nginx-ingress-controller were successfully downloaded in 50 seconds
 
 #. Validate that the application is running:
 
    .. begin-eg-system-aplication-list
 
-   .. code-block:: none
+   .. only:: starlingx
 
-       ~(keystone_admin)]$ system application-list
-       +--------------------------+---------+-------------------------------------------+------------------+----------+----------------------+
-       | application              | version | manifest name                             | manifest file    | status   | progress             |
-       +--------------------------+---------+-------------------------------------------+------------------+----------+----------------------+
-       | cert-manager             | 1.0-34  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed            |
-       | nginx-ingress-controller | 1.1-35  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed            |
-       | oidc-auth-apps           | 1.0-68  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed            |
-       | platform-integ-apps      | 1.0-52  | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | applied  | completed            |
-       | rook-ceph-apps           | 1.0-17  | rook-ceph-manifest                        | manifest.yaml    | uploaded | completed            |
-       +--------------------------+---------+-------------------------------------------+------------------+----------+----------------------+
+       .. code-block:: none
+
+           ~(keystone)admin)$ system application-list
+           +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+           | application              | version   | manifest name                             | manifest file    | status   | progress  |
+           +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+           | cert-manager             | 24.09-79  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
+           | dell-storage             | 24.09-25  | dell-storage-fluxcd-manifests             | fluxcd-manifests | uploaded | completed |
+           | nginx-ingress-controller | 24.09-64  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
+           | oidc-auth-apps           | 24.09-59  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
+           | platform-integ-apps      | 24.09-141 | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | applied  | completed |
+           | rook-ceph                | 24.09-40  | rook-ceph-fluxcd-manifests                | fluxcd-manifests | uploaded | completed |
+           | snmp                     | 24.09-88  | snmp-fluxcd-manifests                     | fluxcd-manifests | applied  | completed |
+           +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+
+   .. only:: partner
+
+       .. include:: /_includes/system-application-list.rest
+          :start-after: system-application-list-begin
+          :end-before: system-application-list-end
 
    .. end-eg-system-aplication-list
 
@@ -102,11 +112,11 @@ to controller-1 and perform the same steps.
 
    .. code-block:: none
 
-       ~(keystone_admin)]$ system registry-image-tags quay.io/kubernetes-ingress-controller/nginx-ingress-controller
+       ~(keystone_admin)]$ system registry-image-tags registry.k8s.io/ingress-nginx/controller
         +-----------+
         | Image Tag |
         +-----------+
-        | 0.23.0    |
+        | v1.11.1   |
         +-----------+
 
 

@@ -32,18 +32,28 @@ In order to enable and configure |SNMP|, complete the following steps.
     already configured and enabled, see :ref:`Change Configuration of the SNMP
     application <change-configuration-of-SNMP>` to make configuration changes.
 
-    .. code-block:: none
+    .. only:: starlingx
 
-       ~(keystone)admin)$ system application-list
-       +--------------------------+---------+-------------------------------------------+------------------+----------+-----------+
-       | application              | version | manifest name                             | manifest file    | status   | progress  |
-       +--------------------------+---------+-------------------------------------------+------------------+----------+-----------+
-       | cert-manager             | 1.0-34  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
-       | nginx-ingress-controller | 1.1-35  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
-       | oidc-auth-apps           | 1.0-68  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
-       | platform-integ-apps      | 1.0-52  | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | applied  | completed |
-       | rook-ceph-apps           | 1.0-17  | rook-ceph-manifest                        | manifest.yaml    | uploaded | completed |
-       +--------------------------+---------+-------------------------------------------+------------------+----------+-----------+
+        .. code-block:: none
+
+            ~(keystone)admin)$ system application-list
+            +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+            | application              | version   | manifest name                             | manifest file    | status   | progress  |
+            +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+            | cert-manager             | 24.09-79  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
+            | dell-storage             | 24.09-25  | dell-storage-fluxcd-manifests             | fluxcd-manifests | uploaded | completed |
+            | nginx-ingress-controller | 24.09-64  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
+            | oidc-auth-apps           | 24.09-59  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
+            | platform-integ-apps      | 24.09-141 | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | applied  | completed |
+            | rook-ceph                | 24.09-48  | rook-ceph-fluxcd-manifests                | fluxcd-manifests | uploaded | completed |
+            | snmp                     | 24.09-89  | snmp-fluxcd-manifests                     | fluxcd-manifests | applied  | completed |
+            +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+
+    .. only:: partner
+
+        .. include:: /_includes/system-application-list.rest
+           :start-after: system-application-list-begin
+           :end-before: system-application-list-end
 
 #.  In order to load the |SNMP| application definitions (FluxCD manifest and
     Helm charts), where **[snmp-<Major>.<Minor>-<Build>.tgz]**, for example,
@@ -71,19 +81,28 @@ In order to enable and configure |SNMP|, complete the following steps.
 #.  List the |SNMP| application using the following command to see the status
     of the upload and wait for the upload to complete.
 
-    .. code-block:: none
+    .. only:: starlingx
 
-        ~(keystone)admin)$ system application-list
-        +--------------------------+---------+-------------------------------------------+------------------+----------+-----------+
-        | application              | version | manifest name                             | manifest file    | status   | progress  |
-        +--------------------------+---------+-------------------------------------------+------------------+----------+-----------+
-        | cert-manager             | 1.0-34  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
-        | nginx-ingress-controller | 1.1-35  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
-        | oidc-auth-apps           | 1.0-68  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
-        | platform-integ-apps      | 1.0-52  | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | applied  | completed |
-        | rook-ceph-apps           | 1.0-17  | rook-ceph-manifest                        | manifest.yaml    | uploaded | completed |
-        | snmp                     | 1.0-36  | snmp-fluxcd-manifests                     | fluxcd-manifests | uploaded | completed |
-        +--------------------------+---------+-------------------------------------------+------------------+----------+-----------+
+        .. code-block:: none
+
+            ~(keystone)admin)$ system application-list
+            +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+            | application              | version   | manifest name                             | manifest file    | status   | progress  |
+            +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+            | cert-manager             | 24.09-79  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
+            | dell-storage             | 24.09-25  | dell-storage-fluxcd-manifests             | fluxcd-manifests | uploaded | completed |
+            | nginx-ingress-controller | 24.09-64  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
+            | oidc-auth-apps           | 24.09-59  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
+            | platform-integ-apps      | 24.09-141 | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | applied  | completed |
+            | rook-ceph                | 24.09-48  | rook-ceph-fluxcd-manifests                | fluxcd-manifests | uploaded | completed |
+            | snmp                     | 24.09-89  | snmp-fluxcd-manifests                     | fluxcd-manifests | applied  | completed |
+            +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+
+    .. only:: partner
+
+        .. include:: /_includes/system-application-list.rest
+           :start-after: system-application-list-begin
+           :end-before: system-application-list-end
 
 #.  Create a Helm chart values file (for example, ``user_conf.yaml``) with the
     definition of the ``configmap:user_conf`` attribute, defining your |SNMP|
@@ -191,7 +210,7 @@ In order to enable and configure |SNMP|, complete the following steps.
         | Property      | Value                            |
         +---------------+----------------------------------+
         | active        | False                            |
-        | app_version   | 1.0-36                           |
+        | app_version   | 24.09-89                         |
         | created_at    | 2022-06-27T10:45:42.733267+00:00 |
         | manifest_file | fluxcd-manifests                 |
         | manifest_name | snmp-fluxcd-manifests            |
@@ -204,19 +223,28 @@ In order to enable and configure |SNMP|, complete the following steps.
 #.  List the |SNMP| application and check the status. Wait for the SNMP
     application to have fully started and is in the "applied" state.
 
-    .. code-block:: none
+    .. only:: starlingx
 
-        ~(keystone)admin)$ system application-list
-        +--------------------------+---------+-------------------------------------------+------------------+----------+----------------------+
-        | application              | version | manifest name                             | manifest file    | status   | progress             |
-        +--------------------------+---------+-------------------------------------------+------------------+----------+----------------------+
-        | cert-manager             | 1.0-34  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed            |
-        | nginx-ingress-controller | 1.1-35  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed            |
-        | oidc-auth-apps           | 1.0-68  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed            |
-        | platform-integ-apps      | 1.0-52  | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | applied  | completed            |
-        | rook-ceph-apps           | 1.0-17  | rook-ceph-manifest                        | manifest.yaml    | uploaded | completed            |
-        | snmp                     | 1.0-36  | snmp-fluxcd-manifests                     | fluxcd-manifests | applied  | completed            |
-        +--------------------------+---------+-------------------------------------------+------------------+----------+----------------------+
+        .. code-block:: none
+
+            ~(keystone)admin)$ system application-list
+            +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+            | application              | version   | manifest name                             | manifest file    | status   | progress  |
+            +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+            | cert-manager             | 24.09-79  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
+            | dell-storage             | 24.09-25  | dell-storage-fluxcd-manifests             | fluxcd-manifests | uploaded | completed |
+            | nginx-ingress-controller | 24.09-64  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
+            | oidc-auth-apps           | 24.09-59  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
+            | platform-integ-apps      | 24.09-141 | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | applied  | completed |
+            | rook-ceph                | 24.09-48  | rook-ceph-fluxcd-manifests                | fluxcd-manifests | uploaded | completed |
+            | snmp                     | 24.09-89  | snmp-fluxcd-manifests                     | fluxcd-manifests | applied  | completed |
+            +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+
+    .. only:: partner
+
+        .. include:: /_includes/system-application-list.rest
+           :start-after: system-application-list-begin
+           :end-before: system-application-list-end
 
 #.  Create a Helm chart values file (for example, ``snmp_port.yaml``) with UDP
     and TCP port mapping rules, for the nginx-ingress-controller application,
@@ -271,7 +299,7 @@ In order to enable and configure |SNMP|, complete the following steps.
       | Property      | Value                                |
       +---------------+--------------------------------------+
       | active        | True                                 |
-      | app_version   | 1.0-52                               |
+      | app_version   | 24.09-64                             |
       | created_at    | 2022-06-26T21:21:47.428225+00:00     |
       | manifest_file | fluxcd-manifests                     |
       | manifest_name | platform-integ-apps-fluxcd-manifests |
@@ -430,14 +458,14 @@ update its configuration.
        | Property      | Value                            |
        +---------------+----------------------------------+
        | active        | False                            |
-       | app_version   | 1.0-36                           |
-       | created_at    | 2022-06-27T10:45:42.733267+00:00 |
+       | app_version   | 24.09-89                         |
+       | created_at    | 2024-06-27T10:45:42.733267+00:00 |
        | manifest_file | fluxcd-manifests                 |
        | manifest_name | snmp-fluxcd-manifests            |
        | name          | snmp                             |
        | progress      | None                             |
        | status        | applying                         |
-       | updated_at    | 2022-06-27T10:45:51.253949+00:00 |
+       | updated_at    | 2024-06-27T10:45:51.253949+00:00 |
        +---------------+----------------------------------+
 
 .. _modifying-161udp-port:
@@ -501,7 +529,7 @@ Modify the external UDP port used for receiving |SNMP| requests.
       | Property      | Value                                     |
       +---------------+-------------------------------------------+
       | active        | True                                      |
-      | app_version   | 1.1-35                                    |
+      | app_version   | 24.09-64                                  |
       | created_at    | 2022-06-26T20:49:02.437688+00:00          |
       | manifest_file | fluxcd-manifests                          |
       | manifest_name | nginx-ingress-controller-fluxcd-manifests |
