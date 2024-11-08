@@ -254,8 +254,8 @@ to control and monitor their progress manually.
          to or greater than its management affecting severity. That is, it will use
          the ``-f`` (force) option on the precheck or start of the deployment.
 
-    ``[--delete]``
-        (Optional) Specifies if the software deployment needs to be deleted or not.
+   ``[--delete]``
+       (Optional) Specifies if the software deployment needs to be deleted or not.
 
 #. Wait for the ``build`` phase of the software deployment orchestration
    strategy create to be 100% complete and its state to be ``ready-to-apply``.
