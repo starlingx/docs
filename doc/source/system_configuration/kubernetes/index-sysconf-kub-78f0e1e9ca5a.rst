@@ -120,6 +120,15 @@ Change Intel Multi-Driver Version
 
    intel-multi-driver-version-5e23e989daf5
 
+----------------------------
+Switch Intel Driver Versions
+----------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   intel-driver-version-c6e3fa384ff7
+
 ----------------------
 Application Management
 ----------------------
