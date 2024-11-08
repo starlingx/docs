@@ -151,3 +151,10 @@ Reinstall a system or a host
 
    ansible_bootstrap_configs
 
+Modify the Kernel
+*****************
+
+.. toctree::
+   :maxdepth: 1
+
+   modify-the-kernel-in-the-cli-39f25220ec1b
