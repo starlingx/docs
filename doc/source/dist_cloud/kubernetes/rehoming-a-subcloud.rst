@@ -205,9 +205,6 @@ There are six phases for Rehoming a subcloud:
         system controller using the :command:`dcmanager subcloud update --install-values`
         command after rehoming the subcloud.
 
-        **Delete the "image:" line from the install-values file, if it exists, so
-        that the image is correctly located based on the new system controller
-        configuration**.
 
 #.  If the previous system controller is still running, delete the subcloud
     after it goes offline, using the following command.
