@@ -184,6 +184,14 @@ Guest integration
 
    guest_integration/index-guest-ef8c9a20bf6c
 
+------------------------------
+Platform Application Reference
+------------------------------
+
+.. toctree::
+   :maxdepth: 2
+
+   application-ref/index-platform-application-reference-88eec414685e
 
 ---------
 Reference
@@ -204,9 +212,9 @@ Distributed Cloud
 
    dist_cloud/index-dist-cloud-f5dbeb16b976
 
-------------------------------
-Sample Application Deployments
-------------------------------
+-----------------------
+Application Deployments
+-----------------------
 
 .. toctree::
    :maxdepth: 2
