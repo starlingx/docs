@@ -149,7 +149,7 @@ Commands to add mandatory parameters for a remote ldap domain:
     The ``ldap_access_filter`` service parameter can be configured to allow
     access to the Linux host. In the following example, the access is
     restricted to members of the group ``allowedusers``. Users that are not
-    part of ``allowedusers`` will get the message ``Authentication failed``.
+    part of ``allowedusers`` will get the message ``authentication failed``.
     Here, ``allowedusers`` is an example of a |WAD| group.
 
     .. code-block:: none
@@ -220,7 +220,7 @@ Default WAD  Domain Configuration
 The default |WAD| domain configuration parameters are pre-configured. Main |SSSD|
 default configuration settings include:
 
--   Offline Authentication is enabled, allowing users to still authenticate
+-   Offline authentication is enabled, allowing users to still authenticate
     even if the ldap identity provider is unavailable. using their cached
     credentials. User credentials caching is enabled by parameter setting
     ``cache_credentials = true``. After a successful login user credentials are

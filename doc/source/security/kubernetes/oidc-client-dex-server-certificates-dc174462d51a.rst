@@ -90,8 +90,7 @@ and restarting the ``oidc-auth`` application.
 
     .. note::
         This step is only required if you are not using cert-manager for your
-        certificate as described in :ref:`Configure OIDC Auth Applications
-        <configure-oidc-auth-applications>`.
+        certificate as described in :ref:`configure-oidc-auth-applications`.
 
     .. code-block:: none
 
