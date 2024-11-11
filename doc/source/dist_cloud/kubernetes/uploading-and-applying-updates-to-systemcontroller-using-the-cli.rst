@@ -18,7 +18,7 @@ however the specific procedure for incrementally uploading and applying one or
 more patches for the SystemController is provided below.
 
 For standard |prod| updating procedures, see the |updates-doc|:
-:ref:`software-updates-and-upgrades-software-updates` guide.
+:ref:`introduction-platform-software-updates-upgrades-06d6de90bbd0` guide.
 
 For SystemController of |prod-dc| (and the central update repository), you
 must include the additional |CLI| parameter ``--os-region-name`` with the value
