@@ -6,6 +6,8 @@
    :remove-column-emptied-row: 1
    :docs-build-context: starlingx
 
+|hide-empty-rows|
+
 .. _application-reference-8916dfe370cd:
 
 =====================
@@ -365,7 +367,7 @@ the table to navigate to the applications based on your requirement.
    * - sriov-fec-operator
      - sriov-fec-operator-1.0.5
      - Optional
-     - v1.0.5
+     - v2.9.0
      - :ref:`configure-sriov-fec-operator-to-enable-hw-accelerators-for-hosted-vran-containarized-workloads`
      - docker.io/starlingx/sriov-fec-daemon:stx.10.0-v2.9.0
 
@@ -407,7 +409,7 @@ the table to navigate to the applications based on your requirement.
 
        docker.io/intel/power-operator:v2.5.0
    * - app-netapp-storage
-     -
+     - N/A
      - Optional
      - v24.02
      - :ref:`configure-an-external-netapp-deployment-as-the-storage-backend`
@@ -484,3 +486,45 @@ the table to navigate to the applications based on your requirement.
      - .. only:: starlingx
 
           N/A
+   * - helm
+     - N/A
+     - Optional
+     - v3.12.2
+     - :ref:`kubernetes-user-tutorials-helm-package-manager`
+     - N/A
+   * - FluxCD helm-controller
+     - N/A
+     - Optional
+     - v1.0.1
+     - :ref:`kubernetes-user-tutorials-fluxcd-deploy-00d5706c3358`
+     - docker.io/fluxcd/helm-controller:v1.0.1
+
+       docker.io/fluxcd/source-controller:v1.3.0
+   * - .. only:: partner
+
+          deployment-manager
+     - .. only:: partner
+
+          .. include:: /_includes/application-reference-8916dfe370cd.rest
+            :start-after: deployment-manager-chart-begin
+            :end-before: deployment-manager-chart-end
+     - .. only:: partner
+
+          .. include:: /_includes/application-reference-8916dfe370cd.rest
+            :start-after: deployment-manager-optional-begin
+            :end-before: deployment-manager-optional-end
+     - .. only:: partner
+
+          .. include:: /_includes/application-reference-8916dfe370cd.rest
+            :start-after: deployment-manager-version-begin
+            :end-before: deployment-manager-version-end
+     - .. only:: partner
+
+          .. include:: /_includes/application-reference-8916dfe370cd.rest
+            :start-after: deployment-manager-ref-begin
+            :end-before: deployment-manager-ref-end
+     - .. only:: partner
+
+          .. include:: /_includes/application-reference-8916dfe370cd.rest
+            :start-after: deployment-manager-image-begin
+            :end-before: deployment-manager-image-end
