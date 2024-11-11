@@ -434,7 +434,7 @@ the table to navigate to the applications based on your requirement.
        rook-ceph-floating-monitor-1.0.0
      - Optional
      - v1.13.7
-     - To be added - document not ready yet
+     - :ref:`install-rook-ceph-a7926a1f9b70`
      - registry.local:9001/quay.io/ceph/ceph:v18.2.2
 
        registry.local:9001/quay.io/cephcsi/cephcsi:v3.10.2
