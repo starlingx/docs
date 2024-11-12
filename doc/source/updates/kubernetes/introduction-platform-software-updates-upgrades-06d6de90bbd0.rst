@@ -10,13 +10,13 @@ Introduction
 |prod| software management enables you to upversion your |prod| software to a
 new Patch Release or a new Major Release.
 
-**Major Releases**
+**Major Releases** (versioned as 'X.Y.0', for example, starlingx-10.0.0)
 
 -  deliver new and enhanced feature content,
 
 -  are packaged and delivered as Install ISOs containing all software packages.
 
-**Patch Releases**
+**Patch Releases** (versioned as 'X.Y.P', for example, starlingx-10.0.3)
 
 -  deliver fixes for known bugs and CVE vulnerabilities,
 
