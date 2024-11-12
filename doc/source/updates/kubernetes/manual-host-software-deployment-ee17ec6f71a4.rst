@@ -29,10 +29,11 @@ standard configuration.
 
 .. note::
 
-    For a major release software deployment, the following procedure can be
-    aborted and rolled back at any time between the :command:`software deploy start` and
-    :command:`software deploy delete`. For procedure on rolling back, see
-    Manual Rollback Host Software Deployment.
+    For a major release software deployment or patched release deployment, the
+    following procedure can be aborted and rolled back at any time between the
+    :command:`software deploy start` and :command:`software deploy delete`. For
+    procedure on rolling back, see
+    :ref:`manual-rollback-host-software-deployment-9295ce1e6e29`.
 
 .. rubric:: |prereq|
 
