@@ -9,13 +9,13 @@ Deployment of Patch Releases before Bootstrap and Commissioning of initial Insta
 
 .. rubric:: |context|
 
-When initially installing a |prod-long| system, occassionally it is required
+When initially installing a |prod-long| system, occasionally it is required
 to deploy the latest available patch release for the major release
 being deployed.
 
 The patch releases should be deployed using the procedure below.
 
--  *AFTER* the intial install of software on the first host
+-  *AFTER* the initial install of software on the first host
    (controller-0), and
 
 -  *BEFORE* running the Ansible Bootstrap Playbook and configuring and

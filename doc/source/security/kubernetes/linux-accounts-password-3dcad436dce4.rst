@@ -17,8 +17,8 @@ password expiry settings you want to view.
 
 .. rubric:: Change Password Expiry Settings
 
-To change the password expiry period of Linux accounts, run the :command:`chage`
-command, as bellow:
+To change the password expiry period of Linux accounts, run the
+:command:`chage` command, as below:
 
 .. code-block:: none
 
