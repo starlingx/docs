@@ -105,6 +105,14 @@ Follow the steps below to manually upgrade the system controller:
     Where ``<release-id>`` is ``starlingx-24.09.0`` for above software upload
     example, or it can be found out by running :command:`software list`.
 
+    The platform issuer (system-local-ca) is required to have an RSA
+    certificate/private key pair before upgrading. If ``system-local-ca`` was
+    configured with a different type of certificate/private key, the upgrade
+    pre check will fail with an informative message. In this case, the
+    :ref:`migrate-platform-certificates-to-use-cert-manager-c0b1727e4e5d` procedure
+    needs to be executed to reconfigure ``system-local-ca`` with the RSA
+    certificate/private key targeting the ``SystemController`` and all subclouds.
+
     By default, the upgrade process cannot run and is not recommended to run
     with active alarms present. It is strongly recommended that you clear your
     system of all alarms before doing an upgrade.

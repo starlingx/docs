@@ -139,6 +139,12 @@ to control and monitor their progress manually.
         | <new-release-id>         | True  | available |
         +--------------------------+-------+-----------+
 
+- For a major release deployment, the platform issuer (system-local-ca) must be
+  configured beforehand with an RSA certificate/private key. If ``system-local-ca``
+  was configured with a different type of certificate/private key, use the
+  :ref:`migrate-platform-certificates-to-use-cert-manager-c0b1727e4e5d` procedure
+  to reconfigure it with RSA certificate/private key.
+
 .. rubric:: |proc|
 
 #. Create a software deployment orchestration strategy for a specified software

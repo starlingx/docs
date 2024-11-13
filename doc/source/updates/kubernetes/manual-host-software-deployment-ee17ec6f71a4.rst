@@ -58,6 +58,12 @@ standard configuration.
   - The system should be patch current, that is, all the available patch
     releases for the current major release should be deployed.
 
+-   The platform issuer (system-local-ca) must be configured with an RSA
+    certificate/private key. If ``system-local-ca`` was configured with a
+    different type of certificate/private key, use the 
+    :ref:`migrate-platform-certificates-to-use-cert-manager-c0b1727e4e5d` procedure
+    to reconfigure it with the RSA certificate/private key.
+
 .. rubric:: |proc|
 
 #. For a duplex (dual controller) system, switch the activity from
