@@ -138,8 +138,11 @@ User Account Types
 
          -  **sudo group** - provides sudo all capabilities.
 
-         -  **sys_protected group** - provides access to 'collect'
-            tool for collecting system diagnostic info.
+         -  **sys_protected group** - provides access to ``collect`` tool
+            for collecting system diagnostic info.
+
+            .. note::
+               The ``collect`` tool also requires sudo capability.
 
          -  **root group** - provides read access to log files.
 
