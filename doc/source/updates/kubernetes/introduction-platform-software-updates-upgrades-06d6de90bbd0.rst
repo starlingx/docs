@@ -70,10 +70,10 @@ Reboot-Required (RR)
    in this mode, the upversioning to a new Patch Release will result in a
    reboot of each host, as the host is upversioned to the new Patch Release.
 
-For a Major Release only, an **Abort and Rollback** of the active software
-deployment is supported.  The deployment of a Major Release can be aborted and
-rolled back at any step of the deployment process, as long as the active
-deployment has not been both completed and deleted.
+For either a Patch Release or a Major Release, an **Abort and Rollback** of the
+active software deployment is supported.  The deployment of a Release can be
+aborted and rolled back at any step of the deployment process, as long as the
+active deployment has not been both completed and deleted.
 
 For a Patch Release only, a **removal or un-deployment of a release** is
 supported. One or more Patch Releases can be removed/un-deployed by deploying a

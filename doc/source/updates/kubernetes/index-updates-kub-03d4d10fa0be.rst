@@ -4,6 +4,12 @@
 
 .. only:: partner
 
+   .. include:: /_includes/upgrade-note.rest
+      :start-after: important-begin
+      :end-before: important-end
+
+.. only:: partner
+
    .. include:: /updates/index-updates-e3b970bb69ce.rst
       :start-after: kub-begin
       :end-before: kub-end

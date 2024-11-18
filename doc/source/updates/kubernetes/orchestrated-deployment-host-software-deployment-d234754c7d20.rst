@@ -23,17 +23,19 @@ Software deployment Orchestration supports all standalone configurations:
 
 .. note::
 
-    Orchestrating the software deployment of a |DC| system is different from
-    orchestrating the software deployment of standalone |prod| configurations.
+    Orchestrating the software deployment of subclouds in a |DC| system is
+    different from orchestrating the software deployment of standalone |prod|
+    configurations. See
+    :ref:`distributed-upgrade-orchestration-process-using-the-cli`.
 
 Software deployment orchestration automatically iterates through all the hosts
 and deploys the new software load on each host: first the controller hosts,
 then the storage hosts, and lastly the worker hosts, and finally activates and
 completes the software deployment. During software deployment on a worker host
 (and duplex |AIO| controllers), pods or |VMs| are automatically moved to the
-alternate worker hosts. After software deployment orchestration has deployed
-the new software on all hosts, it will activate, complete, and delete the new
-software deployment.
+alternate worker hosts, if a reboot of the host is required. After software
+deployment orchestration has deployed the new software on all hosts, it will
+activate, complete, and delete the new software deployment.
 
 .. note::
 
@@ -327,9 +329,8 @@ to control and monitor their progress manually.
 
    ``wait-data-sync``
 
-   This waits for a period of time (up to many hours) and ensures that data
-   synchronization has completed after the upgrade of a controller or storage
-   node.
+   This waits for a period of time and ensures that data synchronization has
+   completed after the upgrade of a controller or storage node.
 
    .. code-block::
 
@@ -650,6 +651,11 @@ After a successful software deployment orchestration,
         No deploy in progress
 
   - Remove the old major release to reclaim disk space.
+
+    .. note::
+
+         If this is a System Controller, the old major release should NOT be
+         deleted until all the subclouds have moved to new major release.
 
     .. code-block::
 
