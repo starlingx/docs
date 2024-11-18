@@ -12,7 +12,6 @@ subcloud group or a specific subcloud group.
 For more information on prerequisites for prestage upgrade and reinstall, see
 :ref:`prestage-a-subcloud-using-dcmanager-df756866163f`.
 
-
 .. note::
 
    Any existing strategy must be deleted first as only one type
@@ -34,65 +33,59 @@ For more information on prerequisites for prestage upgrade and reinstall, see
     To create a prestage strategy for a specific subcloud, use the following
     command:
 
-    .. code-block:: none
+    .. parsed-literal::
 
-        ~(keystone_admin)]$ dcmanager prestage-strategy create subcloud1
-
+        [sysadmin@controller-0 ~(keystone_admin)]$ dcmanager prestage-strategy create --for-install --release nn.nn subcloud7
         Enter the sysadmin password for the subcloud:
         Re-enter sysadmin password to confirm:
+        +--------------------------+-----------------------------+
+        | Field                    | Value                       |
+        +--------------------------+-----------------------------+
+        | strategy type            | prestage                    |
+        | subcloud apply type      | None                        |
+        | max parallel subclouds   | 2                           |
+        | stop on failure          | False                       |
+        | prestage software version| 22.12                       |
+        | state                    | initial                     |
+        | created_at               | 2024-10-25T05:37:54.607307  |
+        | updated_at               | None                        |
+        +--------------------------+-----------------------------+
 
-        +-----------------------------+----------------------------+
-        | Field                       | Value                      |
-        +-----------------------------+----------------------------+
-        | id                          | 1                          |
-        | name                        | subcloud1                  |
-        | description                 | None                       |
-        | location                    | False                      |
-        | software_version            | nn.nn                      |
-        | management                  | managed                    |
-        | availability                | online                     |
-        | deploy_status               | prestage-prepare           |
-        | management_subnet           | 2620:10a:a001:ac01::20/123 |
-        | management_start_ip         | 2620:10a:a001:ac01::22     |
-        | management_end_ip           | 2620:10a:a001:ac01::3e     |
-        | management_gateway_ip       | 2620:10a:a001:ac01::21     |
-        | systemcontroller_gateway_ip | 2620:10a:a001:a113::1      |
-        | group_id                    | 3                          |
-        | created_at                  | 2202-03-18 20:31:16.548903 |
-        | updated_at                  | 2202-03-22 18:55:56:251643 |
-        +-----------------------------+----------------------------+
 
     To create a prestage strategy for the default subcloud group, use the
     following command:
 
-    .. code-block:: none
+    .. parsed-literal::
 
-        ~(keystone_admin)]$ dcmanager prestage-strategy create
+        [sysadmin@controller-0 ~(keystone_admin)]$ dcmanager prestage-strategy create --for-sw-deploy
         Enter the sysadmin password for the subcloud:
         Re-enter sysadmin password to confirm:
+        +--------------------------+-----------------------------+
+        | Field                    | Value                       |
+        +--------------------------+-----------------------------+
+        | strategy type            | prestage                    |
+        | subcloud apply type      | None                        |
+        | max parallel subclouds   | 50                          |
+        | stop on failure          | False                       |
+        | prestage software version| 24.09                       |
+        | state                    | initial                     |
+        | created_at               | 2024-10-25T05:37:54.607307  |
+        | updated_at               | None                        |
+        +--------------------------+-----------------------------+
 
-        +------------------------+-----------------------------+
-        | Field                  | Value                       |
-        +------------------------+-----------------------------+
-        | strategy type          | prestage                    |
-        | subcloud apply type    | parallel                    |
-        | max parallel subclouds | 50                          |
-        | stop on failure        | False                       |
-        | state                  | initial                     |
-        | created_at             | 2202-03-22T18:54:45.037336  |
-        | updated_at             | None                        |
-        +------------------------+-----------------------------+
+    .. note::
+        
+        If the ``--release`` option is not specified, the release version of the
+        system controller will be used.
 
     To create a prestage strategy for a specific subcloud group, use the
     following command:
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ dcmanager prestage-strategy create –group First_10_Subclouds
-
+        ~(keystone_admin)]$ dcmanager prestage-strategy create --group First_10_Subclouds
         Enter the sysadmin password for the subcloud:
         Re-enter sysadmin password to confirm:
-
         +------------------------+-----------------------------+
         | Field                  | Value                       |
         +------------------------+-----------------------------+
@@ -104,6 +97,11 @@ For more information on prerequisites for prestage upgrade and reinstall, see
         | created_at             | 2202-03-22T18:54:45.037336  |
         | updated_at             | None                        |
         +------------------------+-----------------------------+
+
+    .. note::
+
+        If the prestage type is not specified, the default prestage type
+        (``--for-install``) will be applied.
 
     .. note::
 
