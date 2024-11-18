@@ -31,7 +31,7 @@ kernel Ethernet Bonding Driver documentation available online
     * - Mode
       - Description
       - Supported Interface Types
-    * - Active-backup
+    * - Active Backup (value = active_standby)
 
         (default value)
       - Provides fault tolerance. Only one standby interface at a time is
@@ -43,7 +43,7 @@ kernel Ethernet Bonding Driver documentation available online
         |MAC| address as the primary interface when all standby interfaces are
         enabled.
       - Management, |OAM|, cluster-host, and data interface
-    * - Balanced XOR
+    * - Balanced XOR (value = balanced)
       - Provides aggregated bandwidth and fault tolerance. The same
         standby interface is used for each destination |MAC| address.
 
@@ -55,7 +55,7 @@ kernel Ethernet Bonding Driver documentation available online
         For details, see :ref:`Table 2
         <link-aggregation-settings-xmit-hash-policy>`.
       - |OAM|, cluster-host, and data interfaces
-    * - 802.3ad
+    * - 802.3ad (value = 802.3ad)
       - Provides aggregated bandwidth and fault tolerance. Implements dynamic
         link aggregation as per the IEEE 802.3ad |LACP| specification.
 
@@ -135,7 +135,7 @@ kernel Ethernet Bonding Driver documentation available online
       - 802.3ad
       - N/A
     * - Layer2
-      - balance-xor
+      - balanced
       - N/A
     * -
       -
@@ -147,7 +147,7 @@ kernel Ethernet Bonding Driver documentation available online
       - 802.3ad
       - N/A
     * - Layer2+3
-      - balance-xor
+      - balanced
       - N/A
     * -
       -
@@ -156,7 +156,7 @@ kernel Ethernet Bonding Driver documentation available online
       - active_standby
       - Supported
     * - Layer3+4
-      - balance-xor
+      - balanced
       - N/A
     * - Layer3+4
       - 802.3ad
