@@ -20,8 +20,13 @@ Collect Tool Caveats and Usage
 
 .. _troubleshooting-log-collection-ul-dpj-bxp-jdb:
 
--   Log in as **sysadmin**, NOT as root, on the active controller and use the
+-   Log in via SSH or local console on the active controller and use the
     :command:`collect` command.
+
+    .. note::
+        The user must have sudo capability and be in the ``sys_protected`` group
+        to use the ``collect`` tool.
+
 
 -   All usage options can be found by using the following command:
 
