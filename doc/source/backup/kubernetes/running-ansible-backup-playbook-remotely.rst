@@ -1,6 +1,4 @@
 
-.. Greg updates required for -High Security Vulnerability Document Updates
-
 .. kpt1571265015137
 
 .. _running-ansible-backup-playbook-remotely:

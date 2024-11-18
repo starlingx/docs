@@ -174,8 +174,6 @@ CONF.ipmi_capture options:
 1: enabled based on rvmc_debug_level
 2: globally enabled
 
-.. Greg updates required for -High Security Vulnerability Document Updates
-
 .. rubric:: |proc|
 
 #.  At the subcloud location, physically install the servers and network

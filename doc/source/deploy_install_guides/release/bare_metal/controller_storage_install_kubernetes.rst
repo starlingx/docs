@@ -6,8 +6,6 @@
    :start-after: begin-rls
    :end-before: end-rls
 
-.. Greg updates required for -High Security Vulnerability Document Updates
-
 .. _controller_storage_install_kubernetes_r7:
 
 ===============================================================

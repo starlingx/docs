@@ -1,5 +1,3 @@
-.. Greg updates required for -High Security Vulnerability Document Updates
-
 .. rzp1584539804482
 .. _configure-an-external-netapp-deployment-as-the-storage-backend:
 

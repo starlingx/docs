@@ -5,8 +5,6 @@
    :end-before: end-rls
 
 
-.. Greg updates required for -High Security Vulnerability Document Updates
-
 .. _aio_duplex_install_kubernetes_r7:
 
 ================================================

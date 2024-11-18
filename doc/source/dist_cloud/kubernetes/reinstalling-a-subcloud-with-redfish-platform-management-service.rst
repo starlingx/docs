@@ -1,7 +1,3 @@
-
-
-.. Greg updates required for -High Security Vulnerability Document Updates
-
 .. _reinstalling-a-subcloud-with-redfish-platform-management-service:
 
 =============================================================
