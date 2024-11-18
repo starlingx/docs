@@ -1,6 +1,5 @@
-
 .. afr1600186951848
-.. _ochestration-strategy-using-subcloud-groups:
+.. _orchestration-strategy-using-subcloud-groups:
 
 ============================================
 Orchestration Strategy Using Subcloud Groups
@@ -23,5 +22,3 @@ subcloud groups, is the order they are processed by orchestration.
 #.  Subclouds from different groups will never be included in the same stage of
     the strategy to ensure they are not upgraded, updated (patched) at the
     same time.
-
-

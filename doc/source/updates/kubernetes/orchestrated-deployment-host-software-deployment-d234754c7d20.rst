@@ -26,7 +26,7 @@ Software deployment Orchestration supports all standalone configurations:
     Orchestrating the software deployment of subclouds in a |DC| system is
     different from orchestrating the software deployment of standalone |prod|
     configurations. See
-    :ref:`distributed-upgrade-orchestration-process-using-the-cli`.
+    :ref:`distributed-software-deploy-orchestration-process-using-the-cli`.
 
 Software deployment orchestration automatically iterates through all the hosts
 and deploys the new software load on each host: first the controller hosts,

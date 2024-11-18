@@ -21,7 +21,7 @@ the Central Cloud.
 
     Any updates that were applied to the Central Cloud prior to running
     :command:`ansible bootstrap playbook`, including updates incorporated in
-    the installation ISO file and updates installed using :command:`sw-patch`
+    the installation ISO file and updates installed using :command:`software`
     commands, must be uploaded to the System Controller. This ensures that the
     updates are in the central update repository and the subclouds can be
     updated with them.

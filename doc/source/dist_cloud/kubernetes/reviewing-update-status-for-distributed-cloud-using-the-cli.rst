@@ -24,20 +24,19 @@ Distributed Cloud Using Horizon
 
     For example:
 
-    .. parsed-literal::
+    .. code-block:: none
 
-        ~(keystone_admin)]$ sw-patch --os-region-name SystemController query
-        Patch ID              RR  Release   Patch State
-        ===================   ==  =======   ===========
-        wrcp_nn.nn_PATCH_0001  N   nn.nn     Applied
-        wrcp_nn.nn_PATCH_0002  N   nn.nn     Applied
-        wrcp_nn.nn_PATCH_0003  N   nn.nn     Partial
-        wrcp_nn.nn_PATCH_0004  N   nn.nn     Available
-        wrcp_nn.nn_PATCH_0005  N   nn.nn     Available
+        ~(keystone_admin)]$ software --os-region-name SystemController list
+        +-------------------+-------+----------+
+        | Release           | RR    |  State   |
+        +-------------------+-------+----------+
+        | starlingx-24.09.0 | True  | deployed |
+        | starlingx-24.09.1 | False | deployed |
+        +-------------------+-------+----------+
 
-    The **Patch State** column indicates whether the Patch is available,
-    partially-applied or applied. **Applied** indicates that the update has
-    been installed on all hosts of the cloud (SystemController in this case).
+    The **State** column indicates whether the release is available, or
+    deployed. **deployed** indicates that the release has been installed on all
+    hosts of the cloud (SystemController in this case).
 
 -   To identify which subclouds are update-current (**in-sync**), use the
 
@@ -50,14 +49,13 @@ Distributed Cloud Using Horizon
         |  1 | subcloud1 | managed      | online             | in-sync     |
         |  2 | subcloud2 | managed      | online             | in-sync     |
         |  3 | subcloud3 | managed      | online             | out-of-sync |
-        |  4 | subcloud4 | managed      | offline            | unknown     |
         +----+-----------+--------------+--------------------+-------------+
 
     .. note::
 
         The **sync** status is the rolled up sync status of
         **platform-sync-status**, **identity-sync-status**, and
-        **patching-sync-status**.
+        **software-sync-status**.
 
 -   To see synchronization details for a subcloud:
 
@@ -85,7 +83,8 @@ Distributed Cloud Using Horizon
         | updated_at                  | 2020-07-17 12:36:28.815655 |
         | dc-cert_sync_status         | in-sync                    |
         | identity_sync_status        | in-sync                    |
-        | load_sync_status            | in-sync                    |
-        | patching_sync_status        | in-sync                    |
+        | load_sync_status            | not-available              |
+        | patching_sync_status        | not-available              |
+        | software_sync_status        | in-sync                    |
         | platform_sync_status        | in-sync                    |
         +-----------------------------+----------------------------+

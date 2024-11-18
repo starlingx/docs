@@ -90,7 +90,7 @@ You can use the Horizon Web interface to check the alarm states:
 
 .. rubric:: |result|
 
-Only subclouds in the Managed state and whose patching sync status is
+Only subclouds in the Managed state and whose kubernetes sync status is
 ``out-of-sync`` are added to the list. To change the Kubernetes Upgrade
 strategy settings, you must delete the current strategy and create a new one.
 You must confirm before applying the strategy. If the strategy is older than 60

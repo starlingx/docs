@@ -28,7 +28,7 @@ follows:
     System Controller. See :ref:`upgrading-the-systemcontroller-using-the-cli`.
 
 #.  Use |prod-dc| Upgrade Orchestration to upgrade the subclouds. See
-    :ref:`distributed-upgrade-orchestration-process-using-the-cli`.
+    :ref:`distributed-software-deploy-orchestration-process-using-the-cli`.
 
 #.  To handle errors during an orchestrated upgrade, see :ref:`robust-error-handling-during-an-orchestrated-upgrade`.
 

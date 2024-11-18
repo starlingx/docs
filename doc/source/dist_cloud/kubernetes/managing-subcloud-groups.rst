@@ -42,7 +42,7 @@ or firmware updates, see:
 
 .. xbooklink For more information see, :ref:`Distributed
     Upgrade Orchestration Process Using the CLI
-    <distributed-upgrade-orchestration-process-using-the-cli>`.
+    <distributed-software-deploy-orchestration-process-using-the-cli>`.
 
 -   To create an update (patch) orchestration strategy use the
     :command:`dcmanager patch-strategy create` command.
@@ -60,8 +60,6 @@ or firmware updates, see:
 
 .. seealso::
 
-    :ref:`Creating Subcloud Groups <creating-subcloud-groups>`
+    :ref:`creating-subcloud-groups`
 
-    :ref:`Orchestration Strategy Using Subcloud Groups <ochestration-strategy-using-subcloud-groups>`
-
-
+    :ref:`orchestration-strategy-using-subcloud-groups`

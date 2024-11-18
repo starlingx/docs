@@ -7,15 +7,15 @@ Create a Software Deploy Orchestration using Horizon
 .. rubric:: |prereq|
 
 You must have completed the procedure in
-:ref:`distributed-upgrade-orchestration-process-using-the-cli`.
+:ref:`distributed-software-deploy-orchestration-process-using-the-cli`.
 
 .. rubric:: |proc|
 
-#.  Review the upgrade status for the subclouds.
+#.  Review the software deploy status for the subclouds.
 
-    After the System Controller upgrade is completed, wait for 10 minutes for
-    the ``load_sync_status`` of all subclouds to be updated. To check the
-    subclouds status:
+    After the System Controller software deploy/update is completed, wait for
+    40 seconds for the ``software_sync_status`` of all subclouds to be updated.
+    To check the subclouds status:
 
     #. Select the **SystemController** region.
 
@@ -38,7 +38,7 @@ You must have completed the procedure in
           Software Deploy
 
        **Release**
-          Release name.
+          Release ID.
 
           This option is available when **Strategy Type** is set to "Software
           Deploy".
@@ -72,14 +72,14 @@ You must have completed the procedure in
           ``max_parallel_subclouds`` defined for each subcloud group will be
           used by default.
 
-    #. Adjust how the Upgrade on subclouds will be performed.
+    #. Adjust how the Software Deploy on subclouds will be performed.
 
     #. Save the new strategy.
 
-       Only subclouds in the Managed state and whose patching sync status is
-       ``out-of-sync`` are added to the list. To change the Upgrade strategy
-       settings, you must delete the current strategy and create a new one.
-       Confirmation before applying strategy will be needed. If the created
-       strategy is older than 60 minutes, a warning message will be display on
-       this popup. The user can apply the strategy or verify if it is still
-       valid.
+       Only subclouds in the Managed state and whose software sync status is
+       ``out-of-sync`` are added to the list. To change the Software Deploy
+       strategy settings, you must delete the current strategy and create a new
+       one. Confirmation before applying strategy will be needed. If the
+       created strategy is older than 60 minutes, a warning message will be
+       display on this popup. The user can apply the strategy or verify if it
+       is still valid.
