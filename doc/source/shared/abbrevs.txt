@@ -111,6 +111,7 @@
 .. |LUKS| replace:: :abbr:`LUKS (Linux Unified Key Setup)`
 .. |LVG| replace:: :abbr:`LVG (Local Volume Groups)`
 .. |MAC| replace:: :abbr:`MAC (Media Access Control)`
+.. |MDS| replace:: :abbr:`MDS (MetaData Server for cephfs)`
 .. |MEC| replace:: :abbr:`MEC (Multi-access Edge Computing)`
 .. |MLD| replace:: :abbr:`MLD (Multicast Listener Discovery)`
 .. |ML| replace:: :abbr:`ML (Machine Learning)`

@@ -142,7 +142,7 @@ Rook Ceph Application
    install-rook-ceph-a7926a1f9b70
    uninstall-rook-ceph-cbb046746782
    deployment-models-for-rook-ceph-b855bd0108cf
-
+   performance-configurations-rook-ceph-9e719a652b02
 
 -------------------------
 Persistent Volume Support

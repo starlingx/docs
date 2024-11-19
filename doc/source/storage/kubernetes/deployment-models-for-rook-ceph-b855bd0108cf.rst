@@ -217,3 +217,62 @@ them following the rules:
 
 ``object``
     - Will enable the ceph object store (RGW).
+
+Services Parameterization for the Open Model
+********************************************
+
+In the 'open' deployment model, no specific configurations are enforced. Users are responsible
+for customizing settings based on their specific needs. To update configurations, a Helm override is required.
+
+When applying a helm-override update, list-type values are completely replaced, not incrementally updated.
+For example, modifying cephFileSystems (or cephBlockPools, cephECBlockPools, cephObjectStores) via
+Helm override will overwrite the entire entry.
+
+Here is an **example** of how to change a parameter, using failureDomain as
+an example, for **Cephfs** and **RBD**:
+
+.. tabs::
+
+    .. group-tab:: Cephfs
+
+        .. code-block:: none
+
+            # Get the current crush rule information
+            ceph osd pool get kube-cephfs-data crush_rule
+
+            # Get the current default values
+            helm get values -n rook-ceph rook-ceph-cluster -o yaml | sed -n  '/^cephFileSystems:/,/^[[:alnum:]_-]*:/p;' | sed '$d' > cephfs_overrides.yaml
+
+            # Update the failure domain
+            sed -i 's/failureDomain: osd/failureDomain: host/g' cephfs_overrides.yaml
+
+            # Get the current user override values ("combined overrides" is what will be deployed):
+            system helm-override-show rook-ceph rook-ceph-cluster rook-ceph
+
+            # Set the new overrides
+            system helm-override-update rook-ceph rook-ceph-cluster rook-ceph --reuse-values --values cephfs_overrides.yaml
+
+            # Get the updated user override values
+            system helm-override-show rook-ceph rook-ceph-cluster rook-ceph
+
+            # Apply the application
+            system application-apply rook-ceph
+
+            # Confirm the current crush rule information:
+            ceph osd pool get kube-cephfs-data crush_rule
+
+    .. group-tab:: RBD
+
+        .. code-block:: none
+
+            # Retrieve the current values and extract the cephBlockPools section:
+            helm get values -n rook-ceph rook-ceph-cluster -o yaml | sed -n '/^cephBlockPools:/,/^[[:alnum:]_-]*:/p;' | sed '$d' > rbd_overrides.yaml
+
+            # Modify the failureDomain parameter from osd to host in the rbd_overrides.yaml file:
+            sed -i 's/failureDomain: osd/failureDomain: host/g' rbd_overrides.yaml
+
+            # Set the update configuration:
+            system helm-override-update rook-ceph rook-ceph-cluster rook-ceph --reuse-values --values rbd_overrides.yaml
+
+            # Apply the application
+            system application-apply rook-ceph
