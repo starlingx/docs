@@ -921,9 +921,9 @@ Optionally Configure PCI-SRIOV Interfaces
             :end-before: end-config-controller-0-OS-k8s-sriov-dx
 
 
-***************************************************************
-If required, initialize a Ceph-based Persistent Storage Backend
-***************************************************************
+*******************************************************
+Optional - Initialize a Ceph Persistent Storage Backend
+*******************************************************
 
 A persistent storage backend is required if your application requires |PVCs|.
 
@@ -933,10 +933,18 @@ A persistent storage backend is required if your application requires |PVCs|.
 
        The StarlingX OpenStack application **requires** |PVCs|.
 
-.. only:: starlingx
+.. note::
 
-    There are two options for persistent storage backend: the host-based Ceph
-    solution and the Rook container-based Ceph solution.
+   Each deployment model enforces a different structure for the Rook Ceph
+   cluster and its integration with the platform.
+
+There are two options for persistent storage backend: the host-based Ceph
+solution and the Rook container-based Ceph solution.
+
+.. note::
+
+   Host-based Ceph will be deprecated and removed in an upcoming release.
+   Adoption of Rook-Ceph is recommended for new deployments.
 
 For host-based Ceph:
 
@@ -960,23 +968,32 @@ For host-based Ceph:
       # List OSD storage devices
       ~(keystone_admin)$ system host-stor-list controller-0
 
-.. only:: starlingx
+For Rook-Ceph:
 
-   For Rook container-based Ceph:
+#. Add Storage-Backend with Deployment Model.
 
-   #. Initialize with add ceph-rook backend:
+   .. code-block:: none
 
-      ::
+      ~(keystone_admin)$ system storage-backend-add ceph-rook --deployment controller
+      ~(keystone_admin)$ system storage-backend-list
+      +--------------------------------------+-----------------+-----------+----------------------+----------+------------------+------------------------------------------------------+
+      | uuid                                 | name            | backend   | state                | task     | services         | capabilities                                         |
+      +--------------------------------------+-----------------+-----------+----------------------+----------+------------------+------------------------------------------------------+
+      | 45e3fedf-c386-4b8b-8405-882038dd7d13 | ceph-rook-store | ceph-rook | configuring-with-app | uploaded | block,filesystem | deployment_model: controller replication: 2          |
+      |                                      |                 |           |                      |          |                  | min_replication: 1                                   |
+      +--------------------------------------+-----------------+-----------+----------------------+----------+------------------+------------------------------------------------------+
 
-         ~(keystone_admin)$ system storage-backend-add ceph-rook --confirmed
+#. Set up a ``contorllerfs ceph-float`` filesystem.
 
-   #. Assign Rook host labels to controller-0 in support of installing the
-      rook-ceph-apps manifest/helm-charts later:
+   .. code-block:: none
 
-      ::
+      ~(keystone_admin)$ system controllerfs-add ceph-float=20
 
-         ~(keystone_admin)$ system host-label-assign controller-0 ceph-mon-placement=enabled
-         ~(keystone_admin)$ system host-label-assign controller-0 ceph-mgr-placement=enabled
+#. Set up a ``host-fs ceph`` filesystem on controller-0.
+
+   .. code-block:: none
+
+      ~(keystone_admin)$ system host-fs-add controller-0 ceph=20
 
 
 -------------------
@@ -1441,18 +1458,13 @@ For host-based Ceph:
       # List OSD storage devices
       ~(keystone_admin)$ system host-stor-list controller-1
 
-   .. only:: starlingx
+For Rook-Ceph:
 
-      For Rook container-based Ceph:
+#. Set up a ``host-fs ceph`` filesystem on controller-1.
 
-      #. Assign Rook host labels to controller-1 in support of installing the
-         rook-ceph-apps manifest/helm-charts later:
+   .. code-block:: none
 
-      .. code-block:: bash
-
-         ~(keystone_admin)$ system host-label-assign controller-1 ceph-mon-placement=enabled
-         ~(keystone_admin)$ ~(keystone_admin)$ system host-label-assign controller-1 ceph-mgr-placement=enabled
-
+      ~(keystone_admin)$ system host-fs-add controller-1 ceph=20
 
 -------------------
 Unlock controller-1
@@ -1460,95 +1472,122 @@ Unlock controller-1
 
 Unlock controller-1 in order to bring it into service:
 
-.. code-block:: bash
+.. code-block:: none
 
-  system host-unlock controller-1
+   system host-unlock controller-1
 
 Controller-1 will reboot in order to apply configuration changes and come into
 service. This can take 5-10 minutes, depending on the performance of the host
 machine.
 
-.. only:: starlingx
+-------------------------------------------------------------------
+If configuring Rook Ceph Storage Backend, configure the environment
+-------------------------------------------------------------------
 
-   -----------------------------------------------------------------------------------------------
-   If using Rook container-based Ceph, finish configuring the ceph-rook Persistent Storage Backend
-   -----------------------------------------------------------------------------------------------
+#. Check if the rook-ceph app is uploaded.
 
-   For Rook container-based Ceph:
+   .. code-block:: none
 
-   On active controller:
+      ~(keystone_admin)$ source /etc/platform/openrc
+      ~(keystone_admin)$ system application-list
+      +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+      | application              | version   | manifest name                             | manifest file    | status   | progress  |
+      +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+      | cert-manager             | 24.09-76  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
+      | dell-storage             | 24.09-25  | dell-storage-fluxcd-manifests             | fluxcd-manifests | uploaded | completed |
+      | deployment-manager       | 24.09-13  | deployment-manager-fluxcd-manifests       | fluxcd-manifests | applied  | completed |
+      | nginx-ingress-controller | 24.09-57  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
+      | oidc-auth-apps           | 24.09-53  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
+      | platform-integ-apps      | 24.09-138 | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | uploaded | completed |
+      | rook-ceph                | 24.09-12  | rook-ceph-fluxcd-manifests                | fluxcd-manifests | uploaded | completed |
+      +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
 
-   #. Wait for the ``rook-ceph-apps`` application to be uploaded
+#. List all the disks.
 
-      ::
+   .. code-block:: none
 
-        ~(keystone_admin)$  source /etc/platform/openrc
-        ~(keystone_admin)]$ system application-list
-         +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
-         | application              | version   | manifest name                             | manifest file    | status   | progress  |
-         +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
-         | cert-manager             | 24.09-79  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
-         | dell-storage             | 24.09-25  | dell-storage-fluxcd-manifests             | fluxcd-manifests | uploaded | completed |
-         | nginx-ingress-controller | 24.09-64  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
-         | oidc-auth-apps           | 24.09-59  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
-         | platform-integ-apps      | 24.09-141 | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | applied  | completed |
-         | rook-ceph                | 24.09-48  | rook-ceph-fluxcd-manifests                | fluxcd-manifests | uploaded | completed |
-         | snmp                     | 24.09-89  | snmp-fluxcd-manifests                     | fluxcd-manifests | applied  | completed |
-         +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+      ~(keystone_admin)$ system host-disk-list controller-0
+      +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
+      | uuid                                 | device_node | device_num | device_type | size_gib | available_gib | rpm          | serial_id           | device_path                                |
+      +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
+      | 7ce699f0-12dd-4416-ae43-00d3877450f7 | /dev/sda    | 2048       | HDD         | 292.968  | 0.0           | Undetermined | VB0e18230e-6a8780e1 | /dev/disk/by-path/pci-0000:00:0d.0-ata-1.0 |
+      | bfb83b6f-61e2-4f9f-a87d-ecae938b7e78 | /dev/sdb    | 2064       | HDD         | 9.765    | 9.765         | Undetermined | VB144f1510-14f089fd | /dev/disk/by-path/pci-0000:00:0d.0-ata-2.0 |
+      | 937cfabc-8447-4dbd-8ca3-062a46953023 | /dev/sdc    | 2080       | HDD         | 9.765    | 9.761         | Undetermined | VB95057d1c-4ee605c2 | /dev/disk/by-path/pci-0000:00:0d.0-ata-3.0 |
+      +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
 
+      (keystone_admin)]$ system host-disk-list controller-1
+      +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
+      | uuid                                 | device_node | device_num | device_type | size_gib | available_gib | rpm          | serial_id           | device_path                                |
+      +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
+      | 52c8e1b5-0551-4748-a7a0-27b9c028cf9d | /dev/sda    | 2048       | HDD         | 292.968  | 0.0           | Undetermined | VB9b565509-a2edaa2e | /dev/disk/by-path/pci-0000:00:0d.0-ata-1.0 |
+      | 93020ce0-249e-4db3-b8c3-6c7e8f32713b | /dev/sdb    | 2064       | HDD         | 9.765    | 9.765         | Undetermined | VBa08ccbda-90190faa | /dev/disk/by-path/pci-0000:00:0d.0-ata-2.0 |
+      | dc0ec403-67f8-40bf-ada0-6fcae3ed76da | /dev/sdc    | 2080       | HDD         | 9.765    | 9.761         | Undetermined | VB16244caf-ab36d36c | /dev/disk/by-path/pci-0000:00:0d.0-ata-3.0 |
+      +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
 
-   #. Configure Rook to use /dev/sdb on controller-0 and controller-1 as a ceph
-      |OSD|.
+#. Choose empty disks and provide hostname and uuid to finish |OSD|
+   configuration:
 
-      .. code-block:: bash
+   .. code-block:: none
 
-         ~(keystone_admin)$ system host-disk-wipe -s --confirm controller-0 /dev/sdb
-         ~(keystone_admin)$ system host-disk-wipe -s --confirm controller-1 /dev/sdb
+      ~(keystone_admin)$ system host-stor-add controller-0 osd bfb83b6f-61e2-4f9f-a87d-ecae938b7e78
+      ~(keystone_admin)$ system host-stor-add controller-1 osd 93020ce0-249e-4db3-b8c3-6c7e8f32713b
 
-      ``values.yaml`` for rook-ceph-apps.
+#. Wait for |OSDs| pod to be ready.
 
-      .. code-block:: yaml
+   .. code-block:: none
 
-       cluster:
-         storage:
-           nodes:
-           - name: controller-0
-             devices:
-             - name: /dev/disk/by-path/pci-0000:00:03.0-ata-2.0
-           - name: controller-1
-             devices:
-             - name: /dev/disk/by-path/pci-0000:00:03.0-ata-2.0
+      $ kubectl get pods -n rook-ceph
+      NAME                                                     READY   STATUS      RESTARTS      AGE
+      ceph-mgr-provision-w55rh                                 0/1     Completed   0             10m
+      csi-cephfsplugin-8j7xz                                   2/2     Running     1 (11m ago)   12m
+      csi-cephfsplugin-lmmg2                                   2/2     Running     0             12m
+      csi-cephfsplugin-provisioner-5467c6c4f-mktqg             5/5     Running     0             12m
+      csi-rbdplugin-8m8kd                                      2/2     Running     1 (11m ago)   12m
+      csi-rbdplugin-provisioner-fd84899c-kpv4q                 5/5     Running     0             12m
+      csi-rbdplugin-z92sk                                      2/2     Running     0             12m
+      mon-float-post-install-sw8qb                             0/1     Completed   0             6m5s
+      mon-float-pre-install-nfj5b                              0/1     Completed   0             6m40s
+      rook-ceph-crashcollector-controller-0-589f5f774-sp6zf    1/1     Running     0             7m49s
+      rook-ceph-crashcollector-controller-1-68d66b9bff-zwgp9   1/1     Running     0             7m36s
+      rook-ceph-exporter-controller-0-5fd477bb8-jgsdk          1/1     Running     0             7m44s
+      rook-ceph-exporter-controller-1-6f5d8695b9-ndksh         1/1     Running     0             7m32s
+      rook-ceph-mds-kube-cephfs-a-5f584f4bc-tbk8q              2/2     Running     0             7m49s
+      rook-ceph-mgr-a-6845774cb5-lgjjd                         3/3     Running     0             9m1s
+      rook-ceph-mgr-b-7fccfdf64d-4pcmc                         3/3     Running     0             9m1s
+      rook-ceph-mon-a-69fd4895c7-2lfz4                         2/2     Running     0             11m
+      rook-ceph-mon-b-7fd8cbb997-f84ng                         2/2     Running     0             11m
+      rook-ceph-mon-float-85c4cbb7f9-k7xwj                     2/2     Running     0             6m27s
+      rook-ceph-operator-69b5674578-z456r                      1/1     Running     0             13m
+      rook-ceph-osd-0-5f59b5bb7b-mkwrg                         2/2     Running     0             8m17s
+      rook-ceph-osd-prepare-controller-0-rhjgx                 0/1     Completed   0             8m38s
+      rook-ceph-provision-5glpc                                0/1     Completed   0             6m17s
+      rook-ceph-tools-7dc9678ccb-nmwwc                         1/1     Running     0             12m
+      stx-ceph-manager-664f8585d8-5lt8c                        1/1     Running     0             10m
 
-      ::
+#. Check ceph cluster health.
 
-       ~(keystone_admin)$ system helm-override-update rook-ceph-apps rook-ceph kube-system --values values.yaml
+   .. code-block:: none
 
-   #. Apply the rook-ceph-apps application.
+      $ ceph -s
+          cluster:
+              id:     c18dfe3a-9b72-46e4-bb6e-6984f131598f
+              health: HEALTH_OK
 
-      ::
+          services:
+              mon: 2 daemons, quorum a,b (age 9m)
+              mgr: a(active, since 6m), standbys: b
+              mds: 1/1 daemons up, 1 hot standby
+              osd: 2 osds: 2 up (since 7m), 2 in (since 7m)
 
-       ~(keystone_admin)$ system application-apply rook-ceph-apps
+          data:
+              volumes: 1/1 healthy
+              pools:   4 pools, 113 pgs
+              objects: 25 objects, 594 KiB
+              usage:   72 MiB used, 19 GiB / 20 GiB avail
+              pgs:     113 active+clean
 
-   #. Wait for |OSDs| pod to be ready.
-
-      ::
-
-        ~(keystone_admin)$ kubectl get pods -n kube-system
-        rook-ceph-crashcollector-controller-0-f984688ff-jsr8t    1/1     Running     0          4m9s
-        rook-ceph-crashcollector-controller-1-7f9b6f55b6-699bb   1/1     Running     0          2m5s
-        rook-ceph-mgr-a-7f9d588c5b-49cbg                         1/1     Running     0          3m5s
-        rook-ceph-mon-a-75bcbd8664-pvq99                         1/1     Running     0          4m27s
-        rook-ceph-mon-b-86c67658b4-f4snf                         1/1     Running     0          4m10s
-        rook-ceph-mon-c-7f48b58dfb-4nx2n                         1/1     Running     0          3m30s
-        rook-ceph-operator-77b64588c5-bhfg7                      1/1     Running     0          7m6s
-        rook-ceph-osd-0-6949657cf7-dkfp2                         1/1     Running     0          2m6s
-        rook-ceph-osd-1-5d4b58cf69-kdg82                         1/1     Running     0          2m4s
-        rook-ceph-osd-prepare-controller-0-wcvsn                 0/1     Completed   0          2m27s
-        rook-ceph-osd-prepare-controller-1-98h76                 0/1     Completed   0          2m26s
-        rook-ceph-tools-5778d7f6c-2h8s8                          1/1     Running     0          5m55s
-        rook-discover-xc22t                                      1/1     Running     0          6m2s
-        rook-discover-xndld                                      1/1     Running     0          6m2s
-        storage-init-rook-ceph-provisioner-t868q                 0/1     Completed   0          108s
+          io:
+              client:   1.2 KiB/s rd, 2 op/s rd, 0 op/s wr
 
 
 .. include:: /_includes/bootstrapping-and-deploying-starlingx.rest
@@ -1568,10 +1607,8 @@ Optionally Extend Capacity with Worker Nodes
 
    .. include:: /_includes/72hr-to-license.rest
 
-
 Complete system configuration by reviewing procedures in:
 
 - |index-security-kub-81153c1254c3|
 - |index-sysconf-kub-78f0e1e9ca5a|
 - |index-admintasks-kub-ebc55fefc368|
-
