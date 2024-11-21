@@ -47,12 +47,15 @@ the following parameters/options:
     -   ``bootstrap_address``: List of subclouds and their corresponding
         bootstrap addresses for connectivity.
 
+    -   ``add_docker_prefix``: For more details, see
+        :ref:`installing-a-subcloud-using-redfish-platform-management-service`.
+
         .. code-block:: none
 
             bootstrap_address:
               <subcloud_name1>: <subcloud_bootstrap_address1>
               <subcloud_name2>: <subcloud_bootstrap_address2>
-        
+
         .. note::
 
             The ``bootstrap_address`` key is only necessary for the restore of
