@@ -207,11 +207,11 @@ In this configuration, you can add monitors and |OSDs| on the Simplex node.
         $ system storage-backend-add ceph-rook --deployment controller --confirmed
 
 #.  Add the ``host-fs ceph`` on controller, the ``host-fs ceph`` is configured
-    with 10 GB.
+    with 20 GB.
 
     .. code-block:: none
 
-        $ system host-fs-add controller-0 ceph=10
+        $ system host-fs-add controller-0 ceph=20
 
 #.  To add |OSDs|, get the |UUID| of each disk to feed the
     :command:`host-stor-add` command:
@@ -226,10 +226,10 @@ In this configuration, you can add monitors and |OSDs| on the Simplex node.
         | d7023797-68c9-4b3c-8adb-7fc4980e7c0a | /dev/sda  | 2048    | HDD     | 292.  | 0.0        | Undetermined | VBfb16ffca-2826118 | /dev/disk/by-path/pci-0000:00:0d.0-ata-1.0 |
         |                                      |           |         |         | 968   |            |              | 9                  |                                            |
         |                                      |           |         |         |       |            |              |                    |                                            |
-        | 9bb0cb55-7eba-426e-a1d3-aba002c7eebc | /dev/sdb  | 2064    | HDD     | 9.765 | 0.0        | Undetermined | VB92c5f4e7-c1884d9 | /dev/disk/by-path/pci-0000:00:0d.0-ata-2.0 |
+        | 9bb0cb55-7eba-426e-a1d3-aba002c7eebc | /dev/sdb  | 2064    | HDD     | 9.765 | 9.765      | Undetermined | VB92c5f4e7-c1884d9 | /dev/disk/by-path/pci-0000:00:0d.0-ata-2.0 |
         |                                      |           |         |         |       |            |              | 9                  |                                            |
         |                                      |           |         |         |       |            |              |                    |                                            |
-        | 283359b5-d06f-4e73-a58f-e15f7ea41abd | /dev/sdc  | 2080    | HDD     | 9.765 | 0.0        | Undetermined | VB4390bf35-c0758bd | /dev/disk/by-path/pci-0000:00:0d.0-ata-3.0 |
+        | 283359b5-d06f-4e73-a58f-e15f7ea41abd | /dev/sdc  | 2080    | HDD     | 9.765 | 9.765      | Undetermined | VB4390bf35-c0758bd | /dev/disk/by-path/pci-0000:00:0d.0-ata-3.0 |
         |                                      |           |         |         |       |            |              | 4                  |                                            |
         |                                      |           |         |         |       |            |              |                    |                                            |
         +--------------------------------------+-----------+---------+---------+-------+------------+--------------+--------------------+--------------------------------------------+
@@ -331,18 +331,18 @@ In this configuration, you can add monitors and OSDs on the Duplex node.
 
         $ system storage-backend-add ceph-rook --deployment controller --confirmed
 
-#.  Add the ``controller-fs`` ``ceph-float`` configured with 10 GB.
+#.  Add the ``controller-fs`` ``ceph-float`` configured with 20 GB.
 
     .. code-block:: none
 
-        $ system controllerfs-add ceph-float=<size>
+        $ system controllerfs-add ceph-float=20
 
 #.  Add the ``host-fs ceph`` on each controller, the ``host-fs ceph`` is
-    configured with 10 GB.
+    configured with 20 GB.
 
     .. code-block:: none
 
-        $ system host-fs-add controller-0 ceph=10
+        $ system host-fs-add controller-0 ceph=20
 
 #.  To add |OSDs|, get the |UUID| of each disk to feed the
     :command:`host-stor-add` command.
@@ -357,10 +357,10 @@ In this configuration, you can add monitors and OSDs on the Duplex node.
         | d7023797-68c9-4b3c-8adb-7fc4980e7c0a | /dev/sda  | 2048    | HDD     | 292.  | 0.0        | Undetermined | VBfb16ffca-2826118 | /dev/disk/by-path/pci-0000:00:0d.0-ata-1.0 |
         |                                      |           |         |         | 968   |            |              | 9                  |                                            |
         |                                      |           |         |         |       |            |              |                    |                                            |
-        | 9bb0cb55-7eba-426e-a1d3-aba002c7eebc | /dev/sdb  | 2064    | HDD     | 9.765 | 0.0        | Undetermined | VB92c5f4e7-c1884d9 | /dev/disk/by-path/pci-0000:00:0d.0-ata-2.0 |
+        | 9bb0cb55-7eba-426e-a1d3-aba002c7eebc | /dev/sdb  | 2064    | HDD     | 9.765 | 9.765      | Undetermined | VB92c5f4e7-c1884d9 | /dev/disk/by-path/pci-0000:00:0d.0-ata-2.0 |
         |                                      |           |         |         |       |            |              | 9                  |                                            |
         |                                      |           |         |         |       |            |              |                    |                                            |
-        | 283359b5-d06f-4e73-a58f-e15f7ea41abd | /dev/sdc  | 2080    | HDD     | 9.765 | 0.0        | Undetermined | VB4390bf35-c0758bd | /dev/disk/by-path/pci-0000:00:0d.0-ata-3.0 |
+        | 283359b5-d06f-4e73-a58f-e15f7ea41abd | /dev/sdc  | 2080    | HDD     | 9.765 | 9.765      | Undetermined | VB4390bf35-c0758bd | /dev/disk/by-path/pci-0000:00:0d.0-ata-3.0 |
         |                                      |           |         |         |       |            |              | 4                  |                                            |
         |                                      |           |         |         |       |            |              |                    |                                            |
         +--------------------------------------+-----------+---------+---------+-------+------------+--------------+--------------------+--------------------------------------------+
@@ -373,10 +373,10 @@ In this configuration, you can add monitors and OSDs on the Duplex node.
         | 48c0501e-1144-49b8-8579-00d82a3db14f | /dev/sda  | 2048    | HDD     | 292.  | 0.0        | Undetermined | VB86b2b09b-       | /dev/disk/by-path/pci-0000:00:0d.0-ata-1.0 |
         |                                      |           |         |         | 968   |            |              | 32be8509          |                                            |
         |                                      |           |         |         |       |            |              |                   |                                            |
-        | 1e36945e-e0fb-4a72-9f96-290f9bf57523 | /dev/sdb  | 2064    | HDD     | 9.765 | 0.0        | Undetermined | VBf454c46a-       | /dev/disk/by-path/pci-0000:00:0d.0-ata-2.0 |
+        | 1e36945e-e0fb-4a72-9f96-290f9bf57523 | /dev/sdb  | 2064    | HDD     | 9.765 | 9.765      | Undetermined | VBf454c46a-       | /dev/disk/by-path/pci-0000:00:0d.0-ata-2.0 |
         |                                      |           |         |         |       |            |              | 62d4613b          |                                            |
         |                                      |           |         |         |       |            |              |                   |                                            |
-        | 090c9a7c-67e3-4d92-886c-646ff26418b6 | /dev/sdc  | 2080    | HDD     | 9.765 | 0.0        | Undetermined | VB5d1b89fd-       | /dev/disk/by-path/pci-0000:00:0d.0-ata-3.0 |
+        | 090c9a7c-67e3-4d92-886c-646ff26418b6 | /dev/sdc  | 2080    | HDD     | 9.765 | 9.765      | Undetermined | VB5d1b89fd-       | /dev/disk/by-path/pci-0000:00:0d.0-ata-3.0 |
         |                                      |           |         |         |       |            |              | 3003aa5e          |                                            |
         |                                      |           |         |         |       |            |              |                   |                                            |
         +--------------------------------------+-----------+---------+---------+-------+------------+--------------+-------------------+--------------------------------------------+
@@ -516,10 +516,10 @@ Compute-1 and Compute-2 were chosen to house the cluster |OSDs|.
         | d7023797-68c9-4b3c-8adb-7fc4980e7c0a | /dev/sda  | 2048    | HDD     | 292.  | 0.0        | Undetermined | VBfb16ffca-2826118 | /dev/disk/by-path/pci-0000:00:0d.0-ata-1.0 |
         |                                      |           |         |         | 968   |            |              | 9                  |                                            |
         |                                      |           |         |         |       |            |              |                    |                                            |
-        | 9bb0cb55-7eba-426e-a1d3-aba002c7eebc | /dev/sdb  | 2064    | HDD     | 9.765 | 0.0        | Undetermined | VB92c5f4e7-c1884d9 | /dev/disk/by-path/pci-0000:00:0d.0-ata-2.0 |
+        | 9bb0cb55-7eba-426e-a1d3-aba002c7eebc | /dev/sdb  | 2064    | HDD     | 9.765 | 9.765      | Undetermined | VB92c5f4e7-c1884d9 | /dev/disk/by-path/pci-0000:00:0d.0-ata-2.0 |
         |                                      |           |         |         |       |            |              | 9                  |                                            |
         |                                      |           |         |         |       |            |              |                    |                                            |
-        | 283359b5-d06f-4e73-a58f-e15f7ea41abd | /dev/sdc  | 2080    | HDD     | 9.765 | 0.0        | Undetermined | VB4390bf35-c0758bd | /dev/disk/by-path/pci-0000:00:0d.0-ata-3.0 |
+        | 283359b5-d06f-4e73-a58f-e15f7ea41abd | /dev/sdc  | 2080    | HDD     | 9.765 | 9.765      | Undetermined | VB4390bf35-c0758bd | /dev/disk/by-path/pci-0000:00:0d.0-ata-3.0 |
         |                                      |           |         |         |       |            |              | 4                  |                                            |
         |                                      |           |         |         |       |            |              |                    |                                            |
         +--------------------------------------+-----------+---------+---------+-------+------------+--------------+--------------------+--------------------------------------------+
@@ -532,10 +532,10 @@ Compute-1 and Compute-2 were chosen to house the cluster |OSDs|.
         | 48c0501e-1144-49b8-8579-00d82a3db14f | /dev/sda  | 2048    | HDD     | 292.  | 0.0        | Undetermined | VB86b2b09b-       | /dev/disk/by-path/pci-0000:00:0d.0-ata-1.0 |
         |                                      |           |         |         | 968   |            |              | 32be8509          |                                            |
         |                                      |           |         |         |       |            |              |                   |                                            |
-        | 1e36945e-e0fb-4a72-9f96-290f9bf57523 | /dev/sdb  | 2064    | HDD     | 9.765 | 0.0        | Undetermined | VBf454c46a-       | /dev/disk/by-path/pci-0000:00:0d.0-ata-2.0 |
+        | 1e36945e-e0fb-4a72-9f96-290f9bf57523 | /dev/sdb  | 2064    | HDD     | 9.765 | 9.765      | Undetermined | VBf454c46a-       | /dev/disk/by-path/pci-0000:00:0d.0-ata-2.0 |
         |                                      |           |         |         |       |            |              | 62d4613b          |                                            |
         |                                      |           |         |         |       |            |              |                   |                                            |
-        | 090c9a7c-67e3-4d92-886c-646ff26418b6 | /dev/sdc  | 2080    | HDD     | 9.765 | 0.0        | Undetermined | VB5d1b89fd-       | /dev/disk/by-path/pci-0000:00:0d.0-ata-3.0 |
+        | 090c9a7c-67e3-4d92-886c-646ff26418b6 | /dev/sdc  | 2080    | HDD     | 9.765 | 9.765      | Undetermined | VB5d1b89fd-       | /dev/disk/by-path/pci-0000:00:0d.0-ata-3.0 |
         |                                      |           |         |         |       |            |              | 3003aa5e          |                                            |
         |                                      |           |         |         |       |            |              |                   |                                            |
         +--------------------------------------+-----------+---------+---------+-------+------------+--------------+-------------------+--------------------------------------------+
