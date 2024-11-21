@@ -439,6 +439,10 @@ hosting the application. For more information see:
 Disable PTP Notification v1/v2 API Pods
 ---------------------------------------
 
+When installing and configuring ``ptp-notification-v2``, it is recommended to
+disable the ``ptp-notification-v1`` API pod to reduce configuration complexity
+resulting from running the v1 and v2 API pods at the same time.
+
 .. rubric:: |proc|
 
 #. Set the ``enabled`` flag to False in the Helm override file for either
@@ -465,3 +469,7 @@ Disable PTP Notification v1/v2 API Pods
    .. code-block:: none
 
        ~(keystone_admin)]$ system application-apply ptp-notification
+
+
+
+
