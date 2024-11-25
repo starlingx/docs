@@ -628,11 +628,6 @@ standard configuration.
 
    .. note::
 
-       If it is a system controller, the deployment should not be deleted
-       until the subclouds are up-to-date.
-
-   .. note::
-
        For a major release deployment, after this command is executed, the
        major release software deployment cannot be rolled back.
 
@@ -652,7 +647,14 @@ standard configuration.
     unavailable state, the alarm 900.024 ``Obsolete release in system`` is
     raised.
 
+.. rubric:: |postreq|
+
 #. Delete the old major release.
+
+   .. note::
+
+       If it is a System Controller, the deployment should not be deleted
+       until the subclouds are up-to-date.
 
    In the case of software deployment of a new major release, you should remove
    the old major release to reclaim disk space.

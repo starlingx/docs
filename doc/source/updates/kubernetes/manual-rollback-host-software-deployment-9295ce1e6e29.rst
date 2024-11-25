@@ -112,10 +112,10 @@ delete`.
                Host installation request sent to controller-0.
                Host installation was successful on controller-0
 
-            The host is still running the new software release, however boot
-            parameters have been updated to boot into the previous software
-            release on the next host reboot, which will occur in the next step
-            which unlocks the host.
+           The host is still running the new software release, however boot
+           parameters have been updated to boot into the previous software
+           release on the next host reboot, which will occur in the next step
+           which unlocks the host.
 
         #. Unlock controller-0.
 
