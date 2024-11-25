@@ -1,2 +1,17 @@
 .. note-begin
 .. note-end
+
+.. deployment-manager-chart-begin
+.. deployment-manager-chart-end
+
+.. deployment-manager-optional-begin
+.. deployment-manager-optional-end
+
+.. deployment-manager-version-begin
+.. deployment-manager-version-end
+
+.. deployment-manager-ref-begin
+.. deployment-manager-ref-end
+
+.. deployment-manager-image-begin
+.. deployment-manager-image-end
