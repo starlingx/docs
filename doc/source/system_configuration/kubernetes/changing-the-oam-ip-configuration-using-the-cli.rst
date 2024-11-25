@@ -104,7 +104,7 @@ Modify the pool, in this example ``oam-ipv6``, using the following parameters:
 
 .. note::
     If the system is dual-stack open a ssh session via the other |OAM| network
-    configured before proceding, to not loose the connection.
+    configured before proceeding, to not loose the connection.
 
 .. code-block:: none
 

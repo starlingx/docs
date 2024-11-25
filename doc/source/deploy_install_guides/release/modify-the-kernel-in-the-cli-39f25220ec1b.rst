@@ -66,7 +66,7 @@ The Kernel can be configured during runtime as [ standard <-> lowlatency ].
         +--------------------+--------------+
 
 
-Modify Kernel using the Ansible Bootstarp yaml
+Modify Kernel using the Ansible Bootstrap yaml
 ----------------------------------------------
 
 Add the following line to you ``localhost.yaml`` file that is used to bootstrap

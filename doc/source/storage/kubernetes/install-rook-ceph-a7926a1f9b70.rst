@@ -193,8 +193,8 @@ You can check the pods of the storage cluster running the following command:
     kubectl get pod -n rook-ceph
 
 
-Instalation on Simplex with controller model, 1 monitor, installing manually, services: block and cephfs
---------------------------------------------------------------------------------------------------------
+Installation on Simplex with controller model, 1 monitor, installing manually, services: block and cephfs
+---------------------------------------------------------------------------------------------------------
 
 In this configuration, you can add monitors and |OSDs| on the Simplex node.
 

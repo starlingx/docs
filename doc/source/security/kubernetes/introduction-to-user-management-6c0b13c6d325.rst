@@ -16,7 +16,7 @@ User Types
 
 -  **'sysadmin' Linux User**
 
-   The 'sysadmin' linux user is a special-case user for intial install only.
+   The 'sysadmin' linux user is a special-case user for initial install only.
 
 -  **System Administrators**
 
