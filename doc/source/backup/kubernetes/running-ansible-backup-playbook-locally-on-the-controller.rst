@@ -90,6 +90,9 @@ Following are the ``-e`` command line options:
     When set to true, the backup playbook will also backup the Hashicorp Vault
     application, if the application is applied in the system.
 
+``-e ignore_kube_version_check_for_backup=true``
+    To enable backups with older versions of Kubernetes.
+
 To exclude a directory and all the files in it like ``/var/home*`` you can use
 the optional parameter ``-e "exclude_dirs=/var/home/**,/var/home"``.
 
