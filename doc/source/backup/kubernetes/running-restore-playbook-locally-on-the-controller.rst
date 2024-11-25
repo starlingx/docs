@@ -52,6 +52,17 @@ Below you can find other ``-e`` command line options:
     ``backup_encryption_passphrase`` option is also required. Consider using
     ansible-vault to store and specify passwords.
 
+``-e exclude_sw_deployments={true,false}``
+    Setting this to true causes the restore to skip any restoring of software
+    deployments. By default, this is true for |AIO-SX| and subclouds and false
+    for |AIO-DX| systems (except subclouds). Software deployments can only be
+    restored using ``exclude_sw_deployments=false`` during backup.
+
+``-e verify_base_commit={true,false}``
+    When restoring software deployments, the base commit will be checked to ensure
+    that the restore is being done with the original ISO. Set this to false
+    to ignore the base commit.
+
 .. _running-restore-playbook-locally-on-the-controller-steps-usl-2c3-pmb:
 
 (Optional): You can select one of the following restore modes:
@@ -97,9 +108,10 @@ Below you can find other ``-e`` command line options:
 
     .. note::
 
-        If the backup contains patches, Ansible Restore playbook will apply
-        the patches and prompt you to reboot the system. Then you will need
-        to re-run Ansible Restore playbook.
+        If the backup contains patches and ``exclude_sw_deployments=false`` is
+        used, Ansible Restore playbook will apply the patches and automatically
+        reboot the system if required. Then you will need to re-run Ansible
+        Restore playbook.
 
         The flag ``wipe_ceph_osds=true`` is required for a restore in a new
         hardware. For more details, see :ref:`node-replacement-for-aiominussx-using-optimized-backup-and-restore-6603c650c80d`.
@@ -245,11 +257,6 @@ Below you can find other ``-e`` command line options:
         are reinstalled, if required.
 
 **Legacy**
-
-``-e skip_patching=true``
-    Patching will not be restored from the backup. With this option, you
-    will need to manually restore any patching before running the restore
-    playbook.
 
 ``-e restore_user_images=true``
     Restores the user images created during backup when ``backup_user_images`` was

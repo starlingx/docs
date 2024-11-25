@@ -64,6 +64,14 @@ Following are the ``-e`` command line options:
     When set to true, the backup playbook is allowed to be run on an unhealthy
     system. This is needed in some extreme cases.
 
+``-e exclude_sw_deployments={true,false}``
+    To exclude software deployment data from being included. When set to true,
+    software deployments are not included in the backup. By default, this is
+    true for |AIO-SX| and subclouds and false for |AIO-DX| systems (except subclouds).
+    The backup will always include software deployment
+    metadata.
+
+
 .. warning::
 
     Restoring a backup from an unhealthy system will lead to undefined behavior
@@ -106,11 +114,8 @@ the optional parameter ``-e "exclude_dirs=/var/home/**,/var/home"``.
 
     To exclude multiple files and directories, separate them with a comma.
 
-    Excluding patch data can save a significant amount of storage space,
-    transfer time, and compress/decompress computation.
-
-To exclude patch data from being included in the backup, you can use the parameter:
-``-e exclude_dirs=/opt/patching/**/*``.
+    Excluding software deployment data can save a significant amount of storage
+    space, transfer time, and compress/decompress computation.
 
 .. warning::
 

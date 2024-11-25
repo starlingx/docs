@@ -142,15 +142,15 @@ conditions are in place:
 
     .. note::
 
-        This is mandatory for |AIO-SX| optimized restore deployments. For legacy
-        restore deployments it is only mandatory if either the exclude_patches
-        (backup) or skip_patches_restore (restore) flags are used.
+        Restoring patches is done automatically if ``exclude_sw_deployments=false``
+        is used during backup and restore. By default, ``exclude_sw_deployments``
+        will be true for |AIO-SX| and subclouds and false for |AIO-DX| systems.
 
         It is recommended to restore subclouds only when there is an existing
         backup taken at the same patch level as the system controller.
 
-    For steps on how to install patches using the :command:`sw-patch install-local`
-    command, see :ref:`aio_simplex_install_kubernetes_r7`; ``Install Software on Controller-0``.
+    For steps on how to install patches manually, see
+    :ref:`patch-release-deployment-before-bootstrap-and-commissioning-of-7d0a97144db8`.
 
     After the reboot, you can verify that the updates were applied.
 
@@ -163,8 +163,7 @@ conditions are in place:
     .. note::
 
         On the systems that are not |AIO-SX|, you can skip this step if
-        ``skip_patching=true`` is not used. Patches are automatically
-        reinstalled from the backup by default.
+        ``exclude_sw_deployments=true`` is not used.
 
 #.  Ensure that the backup files are available on the controller. Run both
     Ansible Restore playbooks, restore_platform.yml and restore_user_images.yml.
