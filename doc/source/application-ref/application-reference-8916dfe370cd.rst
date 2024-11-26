@@ -426,7 +426,7 @@ the table to navigate to the applications based on your requirement.
        registry.k8s.io/sig-storage/csi-snapshotter:v6.3.3
 
        registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.10.0
-   * - app-rook-ceph
+   * - rook-ceph
      - rook-ceph-1.13.7
 
        rook-ceph-cluster-1.13.7
