@@ -117,14 +117,14 @@ You can activate the Intel |PMU| plugin with the following command:
 .. code-block:: none
 
     [sysadmin@controller-0 ~(keystone_admin)]$ system helm-override-update power-metrics telegraf power-metrics --set pmu_enabled=true
-  +----------------+-------------------+
-  | Property       | Value             |
-  +----------------+-------------------+
-  | name           | telegraf          |
-  | namespace      | power-metrics     |
-  | user_overrides | pmu_enabled: true |
-  |                |                   |
-  +----------------+-------------------+
+    +----------------+-------------------+
+    | Property       | Value             |
+    +----------------+-------------------+
+    | name           | telegraf          |
+    | namespace      | power-metrics     |
+    | user_overrides | pmu_enabled: true |
+    |                |                   |
+    +----------------+-------------------+
 
 Override Input Plugins
 ----------------------

@@ -23,7 +23,7 @@ types of NIC classes (``pci-sriov``, ``data``, ``pci-passthrough``, and
 
         ~(keystone_admin)]$ system host-lock <hostname>
 
-    #. Wait for the host to be reported as locked.
+    Wait for the host to be reported as locked.
 
 #.  Power down the host manually and make the NIC card replacement.
 

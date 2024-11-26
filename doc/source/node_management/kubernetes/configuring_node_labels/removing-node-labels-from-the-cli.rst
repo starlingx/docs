@@ -29,22 +29,21 @@ to `https://kubernetes.io/docs/concepts/configuration/assign-pod-node/ <https://
 
 .. _removing-node-labels-from-the-cli-steps-s5l-jsy-thb:
 
--   To remove a label from a host, use the :command:`host-label-remove`
-    command.
+To remove a label from a host, use the :command:`host-label-remove` command.
 
-    One or more labels can be removed.
+One or more labels can be removed.
 
-    The command format is:
+The command format is:
 
-    .. code-block:: none
+.. code-block:: none
 
-        system host-label-remove (<hostName> | <hostID>) <key> [<key> ...]
+    system host-label-remove (<hostName> | <hostID>) <key> [<key> ...]
 
-    For example:
+For example:
 
-    .. code-block:: none
+.. code-block:: none
 
-        ~(keystone)admin)$ system host-label-remove worker-0 openstack-compute-node openvswitch sriov
-        Deleted host label openstack-compute-node for host worker-0
-        Deleted host label openvswitch for host worker-0
-        Deleted host label SRIOV for host worker-0
+    ~(keystone)admin)$ system host-label-remove worker-0 openstack-compute-node openvswitch sriov
+    Deleted host label openstack-compute-node for host worker-0
+    Deleted host label openvswitch for host worker-0
+    Deleted host label SRIOV for host worker-0

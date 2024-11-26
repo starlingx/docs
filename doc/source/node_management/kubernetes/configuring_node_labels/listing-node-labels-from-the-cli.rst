@@ -22,25 +22,25 @@ to `https://kubernetes.io/docs/concepts/configuration/assign-pod-node/ <https://
 
 .. _listing-node-labels-from-the-cli-steps-s5l-jsy-thb:
 
--   To list labels currently assigned to a host, use the
-    :command:`host-label-list` command.
+To list labels currently assigned to a host, use the
+:command:`host-label-list` command.
 
-    The command format is:
+The command format is:
 
-    .. code-block:: none
+.. code-block:: none
 
-        system host-label-list (<hostName> | <hostID>)
+    system host-label-list (<hostName> | <hostID>)
 
-    For example:
+For example:
 
-    .. code-block:: none
+.. code-block:: none
 
-        ~(keystone)admin)$ system host-label-list controller-0
-        +--------------+-------------------------+-------------+
-        | hostname     | label key               | label value |
-        +--------------+-------------------------+-------------+
-        | controller-0 | openstack-compute-node  | enabled     |
-        | controller-0 | openstack-control-plane | enabled     |
-        | controller-0 | openvswitch             | enabled     |
-        | controller-0 | SRIOV                   | enabled     |
-        +--------------+-------------------------+-------------+
+    ~(keystone)admin)$ system host-label-list controller-0
+    +--------------+-------------------------+-------------+
+    | hostname     | label key               | label value |
+    +--------------+-------------------------+-------------+
+    | controller-0 | openstack-compute-node  | enabled     |
+    | controller-0 | openstack-control-plane | enabled     |
+    | controller-0 | openvswitch             | enabled     |
+    | controller-0 | SRIOV                   | enabled     |
+    +--------------+-------------------------+-------------+
