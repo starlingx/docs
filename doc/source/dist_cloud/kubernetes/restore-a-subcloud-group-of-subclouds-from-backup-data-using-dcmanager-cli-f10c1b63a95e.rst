@@ -75,7 +75,7 @@ the following parameters/options:
 
 The ``--subcloud/--group`` is a mandatory parameter.
 
-"When ``--registry-images`` option is applied, the entire registry filesystem
+When ``--registry-images`` option is applied, the entire registry filesystem
 which contains both platform and user container images will be restored.
 
 After the subcloud has been re-installed with the desired release version, the
