@@ -108,9 +108,9 @@ conditions are in place:
 
     For more information, see:
 
-    -  `Backup a Subcloud/Group of Subclouds using DCManager CLI <backup-a-subcloud-group-of-subclouds-using-dcmanager-cli-f12020a8fc42>`
+    -  :ref:`backup-a-subcloud-group-of-subclouds-using-dcmanager-cli-f12020a8fc42`
 
-    -  `Restore a Subcloud/Group of Subclouds from Backup Data Using DCManager CLI <restore-a-subcloud-group-of-subclouds-from-backup-data-using-dcmanager-cli-f10c1b63a95e>`
+    -  :ref:`restore-a-subcloud-group-of-subclouds-from-backup-data-using-dcmanager-cli-f10c1b63a95e`
 
 .. rubric:: |proc|
 

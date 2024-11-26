@@ -130,7 +130,7 @@ Below you can find other ``-e`` command line options:
       The ssl_ca certificates are not automatically renewed, you MUST renew
       the soon-to-expire certificates before the backup operation. The expired
       ssl_ca certificates are not restored.
-      For more details, see :ref: `Recommended Backup and Retention Policies<recommended-backup-and-retention-policies>`.
+      For more details, see :ref:`Recommended Backup and Retention Policies<recommended-backup-and-retention-policies>`.
 
     For example:
 
