@@ -29,12 +29,11 @@ configuring the Intel |QAT| device plugin, the Intel |GPU| device plugin and
 the Intel |DSA| device plugin. Installation steps are mentioned in the
 respective device plugin configuration sections below.
 
-.. toctree::
-   :maxdepth: 1
+-  :ref:`qat-device-plugin-configuration-616551306371`
 
-   qat-device-plugin-configuration-616551306371
-   gpu-device-plugin-configuration-615e2f6edfba
-   data-streaming-accelerator-db88a67c930c
+-  :ref:`gpu-device-plugin-configuration-615e2f6edfba`
+
+-  :ref:`data-streaming-accelerator-db88a67c930c`
 
 
 Uninstall Intel Device Plugins Operator Application

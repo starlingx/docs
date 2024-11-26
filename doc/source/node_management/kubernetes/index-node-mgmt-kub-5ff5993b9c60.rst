@@ -411,6 +411,9 @@ Intel Device Plugins Operator Application
    :maxdepth: 2
 
    intel-device-plugins-operator-application-overview-c5de2a6212ae
+   qat-device-plugin-configuration-616551306371
+   gpu-device-plugin-configuration-615e2f6edfba
+   data-streaming-accelerator-db88a67c930c
    
 
 -------------
