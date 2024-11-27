@@ -89,7 +89,7 @@ See |datanet-doc|: :ref:`Add Data Networks using the CLI
       | host_uuid   | 8c28fe10-8849-4597-8a5d-89a97ea8febf |
       | label_key   | sriovdp-vhostnet                     |
       | label_value | enabled                              |
-      +-------------+--------------------------------------+  
+      +-------------+--------------------------------------+
 
 #.  Identify the interfaces to be configured.
 
@@ -162,7 +162,7 @@ See |datanet-doc|: :ref:`Add Data Networks using the CLI
     .. code-block:: none
 
         ~(keystone_admin)$ system host-if-modify -m 1500 -n sriov1 -c pci-sriov -N 16 compute-0 ens787f3
-        +----------------+--------------------------------------+
+        +-----------------+--------------------------------------+
         | Property        | Value                                |
         +-----------------+--------------------------------------+
         | ifname          | sriov1                               |

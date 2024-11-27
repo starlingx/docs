@@ -35,23 +35,23 @@ the system API and thru deployment manager.
 
 System API:
 
-#.  Lock hosts
+#.  Lock hosts.
 
-.. code-block:: none
+    .. code-block:: none
 
-    system host-lock <host>
+        system host-lock <host>
 
-#.  Set cores reserved to platform
+#.  Set cores reserved to platform.
 
-.. code-block:: none
+    .. code-block:: none
 
-    system host-cpu-modify -f platform -p<processor#> <#-of-physical-cores> <host>
+        system host-cpu-modify -f platform -p<processor#> <#-of-physical-cores> <host>
 
-#.  Unlock host
+#.  Unlock host.
 
-.. code-block:: none
+    .. code-block:: none
 
-    system host-unlock <host>
+        system host-unlock <host>
 
 .. only:: partner
 
