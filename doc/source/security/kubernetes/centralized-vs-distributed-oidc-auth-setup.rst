@@ -75,8 +75,8 @@ For a centralized |OIDC| authentication setup, use the following procedure:
     address as the oidc-issuer-url for all clouds.
 
     For example,
-    oidc-issuer-url=https://<central-cloud-floating-ip>:<oidc-auth-apps-dex
-    -service-NodePort>/dex on the subcloud.
+    ``oidc-issuer-url=https://<central-cloud-floating-ip>:<oidc-auth-apps-dex
+    -service-NodePort>/dex`` on the subcloud.
 
     For more information, see:
 
@@ -97,7 +97,7 @@ For a centralized |OIDC| authentication setup, use the following procedure:
 
     .. note::
         For IPv6 deployments, ensure that the IPv6 OAM floating address is,
-        https://\[<central-cloud-floating-ip>\]:30556/dex (that is, in
+        ``https://\[<central-cloud-floating-ip>\]:30556/dex`` (that is, in
         lower case, and wrapped in square brackets).
 
 

@@ -1,6 +1,6 @@
 
 .. xlb1552573425956
-.. _starlingx-rest-api-applications-and-the-web-administration-server:
+.. _starlingx-rest-api-applications-and-the-web-administration-server-deprecated:
 
 =============================================================================
 StarlingX REST API Applications and the Web Administration Server Certificate
@@ -44,8 +44,6 @@ hosts.
 
 For more details, refer to:
 
-.. toctree::
-   :maxdepth: 1
+-   :ref:`enable-https-access-for-starlingx-rest-and-web-server-endpoints`
 
-   enable-https-access-for-starlingx-rest-and-web-server-endpoints
-   install-update-the-starlingx-rest-and-web-server-certificate
+-   :ref:`install-update-the-starlingx-rest-and-web-server-certificate`

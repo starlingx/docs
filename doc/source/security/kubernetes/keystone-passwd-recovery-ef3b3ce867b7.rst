@@ -1,6 +1,6 @@
 
 .. not1578924824783
-.. _password-recovery:
+.. _keystone-passwd-recovery-ef3b3ce867b7:
 
 ==========================
 Keystone Password Recovery

@@ -12,10 +12,5 @@ authorization of users of the Kubernetes API, |CLI|, and Dashboard.
 
 .. _user-authentication-using-windows-active-directory-security-index:
 
-.. toctree::
-   :maxdepth: 1
-
-   sssd-support-5fb6c4b0320b
-
 See :ref:`Overview of LDAP Servers <overview-of-ldap-servers>` for more details.
 

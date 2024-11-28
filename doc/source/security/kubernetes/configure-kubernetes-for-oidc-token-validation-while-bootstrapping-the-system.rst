@@ -49,7 +49,7 @@ Validation after Bootstrapping the System
 
     .. note::
         For IPv6 deployments, ensure that the IPv6 OAM floating address in
-        the **issuer_url** is, https://\[<oam-floating-ip>\]:30556/dex
+        the **issuer_url** is, ``https://\[<oam-floating-ip>\]:30556/dex``
         (that is, in lower case, and wrapped in square brackets).
 
 

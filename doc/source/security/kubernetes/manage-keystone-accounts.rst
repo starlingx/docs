@@ -15,7 +15,7 @@ See:
 <https://docs.openstack.org/keystone/pike/admin/cli-manage-projects-users-and-roles.html>`_
 for details on managing Keystone projects, users, and roles.
 
-:ref:`Password Recovery <password-recovery>` for details on how to change or
+:ref:`keystone-passwd-recovery-ef3b3ce867b7` for details on how to change or
 reset a Keystone user password.
 
 :ref:`System Account Password Rules <starlingx-system-accounts-system-account-password-rules>`

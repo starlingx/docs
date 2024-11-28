@@ -193,5 +193,5 @@ execute Linux commands. See section: :ref:`end-users-local-access-using-ssh-or-k
 
 .. note::
 
-   More setup is required for end user to use remote CLIs/GUIs, see sections
-   :ref:`index-remote-access-2209661be417`.
+   More setup is required for end user to use remote CLIs/GUIs, see section
+   :ref:`remote-access-2209661be417`.

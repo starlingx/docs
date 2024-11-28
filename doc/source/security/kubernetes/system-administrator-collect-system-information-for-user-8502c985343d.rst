@@ -116,4 +116,4 @@ For any user requiring remote access:
 
 -  securely send them the ``stx-remote-access-info.tar`` file.
 
--  have them follow the procedures for setting up remote access. See :ref:`index-remote-access-2209661be417`.
+-  have them follow the procedures for setting up remote access. See :ref:`remote-access-2209661be417`.

@@ -139,7 +139,7 @@ expired certificates and certificates that will expire soon, see
 
 The following sections provide details on managing these certificates:
 
--   :ref:`StarlingX REST API Applications and the Web Administration Server Certificate <starlingx-rest-api-applications-and-the-web-administration-server>`
+-   :ref:`starlingx-rest-api-applications-and-the-web-administration-server-deprecated`
 
 -   :ref:`Kubernetes Certificates <kubernetes-certificates-f4196d7cae9c>`
 

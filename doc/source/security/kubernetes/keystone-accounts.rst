@@ -12,13 +12,3 @@ Registry. |prod|'s Keystone uses the default local SQL Backend.
 
 See :ref:`Keystone Accounts <about-keystone-accounts>` for more details.
 
-.. toctree::
-    :maxdepth: 1
-
-    about-keystone-accounts
-    keystone-account-authentication
-    keystone-account-roles-64098d1abdc1
-    manage-keystone-accounts
-    configure-the-keystone-token-expiration-time
-    password-recovery
-    keystone-security-compliance-configuration-b149adca6a7f

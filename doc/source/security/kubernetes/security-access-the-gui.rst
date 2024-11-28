@@ -47,9 +47,8 @@ from a browser.
 
 For more information, refer to the following:
 
-.. toctree::
-   :maxdepth: 1
+- :ref:`configure-http-and-https-ports-for-horizon-using-the-cli`
 
-   configure-http-and-https-ports-for-horizon-using-the-cli
-   configure-horizon-user-lockout-on-failed-logins
-   install-the-kubernetes-dashboard
+- :ref:`configure-horizon-user-lockout-on-failed-logins`
+
+- :ref:`install-the-kubernetes-dashboard`

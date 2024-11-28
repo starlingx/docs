@@ -44,7 +44,7 @@ you can do so at any time using service parameters.
 
         .. note::
             For IPv6 deployments, ensure that the IPv6 OAM floating address
-            is, https://\[<oam-floating-ip>\]:30556/dex (that is, in lower
+            is, ``https://\[<oam-floating-ip>\]:30556/dex`` (that is, in lower
             case, and wrapped in square brackets).
 
     -   oidc-username-claim=<email>
