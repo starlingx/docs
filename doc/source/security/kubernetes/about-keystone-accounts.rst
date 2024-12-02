@@ -2,9 +2,9 @@
 .. ibp1552572465781
 .. _about-keystone-accounts:
 
-=================
-Keystone Accounts
-=================
+==========================
+Keystone Accounts Overview
+==========================
 
 |prod| uses tenant accounts and user accounts to identify and manage access to
 |prod| resources, and images in the Local Docker Registry.

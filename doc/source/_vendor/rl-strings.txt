@@ -328,7 +328,7 @@
 .. |security-vault-overview| replace:: :ref:`Vault Overview <security-vault-overview>`
 .. |using-container-backed-remote-clis-and-clients| replace:: :ref:`Use Container-backed Remote CLIs and Clients <using-container-backed-remote-clis-and-clients>`
 .. |password-recovery-for-linux-user-accounts| replace:: :ref:`Password Recovery for Linux User Accounts <password-recovery-for-linux-user-accounts>`
-.. |about-keystone-accounts| replace:: :ref:`Keystone Accounts <about-keystone-accounts>`
+.. |about-keystone-accounts| replace:: :ref:`Keystone Accounts Overview <about-keystone-accounts>`
 .. |private-namespace-and-restricted-rbac| replace:: :ref:`Private Namespace and Restricted RBAC <private-namespace-and-restricted-rbac>`
 .. |configure-kubernetes-for-oidc-token-validation-after-bootstrapping-the-system| replace:: :ref:`Configure Kubernetes for OIDC Token Validation after Bootstrapping the System <configure-kubernetes-for-oidc-token-validation-after-bootstrapping-the-system>`
 .. |keystone-account-roles-64098d1abdc1| replace:: :ref:`Keystone Account Roles <keystone-account-roles-64098d1abdc1>`
