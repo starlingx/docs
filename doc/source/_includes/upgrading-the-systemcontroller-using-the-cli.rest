@@ -14,3 +14,9 @@
 .. deploymentmanager-begin
 .. deploymentmanager-end
 
+.. manualupgrade1-begin
+.. manualupgrade1-end
+
+.. manualupgrade2-begin
+.. manualupgrade2-end
+
