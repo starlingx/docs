@@ -6,6 +6,8 @@
 Configuration Using Metadata
 ============================
 
+.. begin-content
+
 Boot configuration user data can be passed to a virtual machine during
 startup.
 
@@ -158,3 +160,4 @@ public OpenStack documentation.
 
     File injection is disabled when using a Ceph backend.
 
+.. end-content

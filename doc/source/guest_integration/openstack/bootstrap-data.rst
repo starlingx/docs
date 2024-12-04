@@ -6,6 +6,8 @@
 Bootstrap Data
 ==============
 
+.. begin-content
+
 You can use one or more mechanisms to pass information to a new |VNF| when it
 is originally launched. The |VNF| can use this information for system
 configuration purposes or to determine running options for the services it
@@ -30,3 +32,4 @@ cloud-init is available online.
 For more information, see `http://docs.openstack.org
 <http://docs.openstack.org>`__.
 
+.. end-content
