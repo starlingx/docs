@@ -6,6 +6,8 @@
 Standard Virtio - Backed with Vhost Support
 ===========================================
 
+.. begin-content
+
 Unmodified guests can use Linux networking and virtio drivers. This provides a
 mechanism to bring existing applications into the production environment
 immediately.
@@ -16,5 +18,4 @@ For virtio interfaces, |prod-os| supports vhost-user transparently by default.
 
    .. include:: /_includes/standard-virtio-backed-with-vhost-support.rest
 
-
-
+.. end-content
