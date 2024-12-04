@@ -20,7 +20,7 @@ O-Cloud (|prod|). For more information see:
    .. note::
       This O-RAN specification on O2 |IMS| support for alarm acknowledgment and
       clearing was defined in **G** Release. See `Welcome to INF O2 documentation <https://docs.o-ran-sc.org/projects/o-ran-sc-pti-o2/en/latest/>`__.
-      This feature is supported in |v_r9| version. Therefore, |v_r8| version
+      This feature is not supported in |v_r8| release, therefore the |v_r8| release
       follows the older specification which does not have this API definition. 
 
 -  `INF O2 Services API <https://docs.o-ran-sc.org/projects/o-ran-sc-pti-o2/en/g-release/oran-o2-api.html>`__.
