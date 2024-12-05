@@ -12,6 +12,8 @@
 Install Kubernetes Platform on Standard with Controller Storage
 ===============================================================
 
+.. begin-content
+
 .. contents:: |minitoc|
    :local:
    :depth: 1
@@ -1018,3 +1020,5 @@ If configuring Rook Ceph Storage Backend, configure the environment
 
           io:
               client:   1.2 KiB/s rd, 2 op/s rd, 0 op/s wr
+
+.. end-content

@@ -11,6 +11,7 @@
 Install Kubernetes Platform on All-in-one Duplex
 ================================================
 
+.. begin-content
 
 .. only:: partner
 
@@ -1612,3 +1613,5 @@ Complete system configuration by reviewing procedures in:
 - |index-security-kub-81153c1254c3|
 - |index-sysconf-kub-78f0e1e9ca5a|
 - |index-admintasks-kub-ebc55fefc368|
+
+.. end-content
