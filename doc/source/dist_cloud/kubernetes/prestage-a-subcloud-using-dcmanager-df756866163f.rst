@@ -94,8 +94,8 @@ There are two types of subcloud prestage:
 
 **Pre-conditions specific to prestage for the deployment of major release**:
 
-.. The total size of prestage images and custom images restored over upgrade
-.. must not exceed docker-distribution capacity.
+The total size of prestage images and custom images restored over upgrade
+must not exceed docker-distribution capacity.
 
 Prestage images must already exist in the configured source(s) prior to
 subcloud prestaging. For example, if the subcloud is configured to download
@@ -136,7 +136,7 @@ The prestage image list must contain:
 If the available docker and docker-distribution storage is ample, prestage
 image list should also contain:
 
-.. - (Optional) Images required for Kubernetes version upgrades post subcloud upgrade.
+- (Optional) Images required for Kubernetes version upgrades post subcloud upgrade.
 
 (Optional) Images required for the update of end users' Helm applications
 post major platform update.
@@ -149,7 +149,8 @@ post major platform update.
 
 .. rubric:: |proc|
 
-#.  To upload the prestage image list, use the following command:
+#.  To upload the prestage image list, use the following command after the
+    system controller has been upgraded:
 
     .. code-block:: none
 
