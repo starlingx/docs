@@ -29,7 +29,7 @@ subcloud, the subcloud installation has these phases:
 
 .. note::
 
-    Remove all removable USB storage devices from subcloud servers before
+    Remove all removable USB storage devices from the subcloud servers before
     starting a Redfish remote subcloud install.
 
 .. rubric:: |prereq|
@@ -37,44 +37,41 @@ subcloud, the subcloud installation has these phases:
 .. _installing-a-subcloud-using-redfish-platform-management-service-ul-g5j-3f3-qjb:
 
 
--   A new system CLI option ``--active`` is added to the
-    :command:`load-import` command to allow the import into the
-    system controller ``/opt/dc-vault/loads``. The purpose of this is to allow
-    Redfish install of subclouds referencing a single full copy of the
-    ``bootimage.iso`` at ``/opt/dc-vault/loads``. (Previously, the full
-    ``bootimage.iso`` was duplicated for each :command:`subcloud add`
-    command).
+-   The :command:`software upload` CLI command, executed in the System Controller region,
+    uploads and stores the ISO to be used to install subclouds in a single
+    location, i.e. internally on the System Controller in ``/opt/dc-vault/software``.
+    You can upload a separate ISO for each major release.
+ 
 
     .. note::
 
         - This is required only once and does not have to be done for every
           subcloud install.
 
-          :command:`dcmanager` recognizes bootimage names ending in ``.iso`` and
-          ``.sig``.
+          :command:`dcmanager` recognizes boot image files ending in ``.iso``
+          and signature files ending in ``.sig``.
 
           For example,
 
           .. parsed-literal::
 
-              ~(keystone_admin)]$ system --os-region-name SystemController load-import --active |installer-image-name|.iso |installer-image-name|.sig
+              ~(keystone_admin)]$ software --os-region-name SystemController upload |installer-image-name|.iso |installer-image-name|.sig
 
-        - The ISO imported via ``load-import --active`` must be at the same
-          patch level as the system controller. This ensures that the subcloud
-          boot image aligns with the patch level of the load to be installed on
-          the subcloud.
+        - The uploaded subcloud ISO for the current release (i.e. the release
+          running on the System Controller), must be at the same patch level as
+          the System Controller. This ensures that the subcloud boot image
+          aligns with the patch level of the load to be installed on the
+          subcloud.
 
-        - There is no support using the option ``--active`` together with
-          ``--local``.
 
     .. warning::
 
-        If the patch level of load-imported ISO does not match the system controller
-        patch level, the subcloud patch state may not align with the system
-        controller patch state.
+        If the patch level of the uploaded subcloud ISO does not match the
+        System Controller patch level, the resulting subcloud patch state may
+        not align with the System Controller patch state.
 
--   Run the :command:`load-import` command on controller-0 to import
-    the new release.
+-   Run the following command on controller-0 to upload the subcloud ISO for the
+    new release.
 
     You can specify either the full file path or relative paths to the ``*.iso``
     bootimage file and to the ``*.sig`` bootimage signature file.
@@ -82,30 +79,18 @@ subcloud, the subcloud installation has these phases:
     .. code-block:: none
 
         $ source /etc/platform/openrc
-        ~(keystone_admin)]$ system load-import [--local] /home/sysadmin/<bootimage>.iso <bootimage>.sig
+        ~(keystone_admin)]$ software --os-region-name SystemController upload <bootimage>.iso <bootimage>.sig
 
-        +--------------------+-----------+
-        | Property           | Value     |
-        +--------------------+-----------+
-        | id                 | 2         |
-        | state              | importing |
-        | software_version   | nn.nn     |
-        | compatible_version | nn.nn     |
-        | required_patches   |           |
-        +--------------------+-----------+
+        This operation will take a while. Please wait.
+        .....
+        Uploaded release nn.nn.n is the same as current release on the controller
+        +----------------------------+--------------+
+        | Uploaded File              | Release      |
+        +----------------------------+--------------+
+        | bootimage.iso              | nn.nn.n      |
+        +----------------------------+--------------+
 
-    The :command:`load-import` must be done on controller-0.
-
-    (Optional) If ``--local`` is specified, the ISO and sig files are
-    uploaded directly from the active controller, where `<local_iso_file_path>`
-    and `<local_sig_file_path>` are paths on the active controller to load
-    ISO files and sig files respectively.
-
-    .. note::
-
-        If ``--local`` is specified, the ISO and sig files are transferred
-        directly from the active controller filesystem to the load directory,
-        if it is not specified, the files are transferred via the API.
+    This command must be done on controller-0.
 
     .. note::
         This will take a few minutes to complete.
@@ -143,13 +128,13 @@ logs.
 4: Outputs JSON of all command responses.
 
 
-**Automatic Serial Console capture (for ``rvmc_debug_level`` > 1)**
+**Automatic Serial Console capture (for rvmc_debug_level > 0)**
 
 When the ``rvmc_debug_level`` is enabled (``rvmc_debug_level`` > 0), the full serial
 console output can be automatically captured, provided the serial console is
 configured in the ``install_type`` install value.
 
-.. note:: Capturing graphical console output is not supported.
+.. note:: Capturing the graphical console output is not supported.
 
 The ``install_type`` in the subcloud install_values YAML file must correspond
 to one of the serial console types:
@@ -158,9 +143,10 @@ to one of the serial console types:
 
 2: AIO, Serial Console
 
-4: AIO Low-latency, Serial Console
+.. note::
+    You can install |v_r8| subclouds with a |this-ver| System Controller. 
+    The |v_r8| subclouds still support menu 4.
 
-**Automatic Serial Console capture (for ``rvmc_debug_level`` > 1)**
 
 Automatic Serial Console capture is based on the global ``CONF.ipmi_capture``
 value and the given ``rvmc_debug_level``. The global ``CONF.ipmi_capture``
@@ -171,7 +157,9 @@ value defaults to 1, which defers the configuration to the per-subcloud
 CONF.ipmi_capture options:
 
 0: globally disabled
+
 1: enabled based on rvmc_debug_level
+
 2: globally enabled
 
 .. rubric:: |proc|
@@ -204,7 +192,7 @@ CONF.ipmi_capture options:
 
     .. note::
 
-        If your controller is on a ZTSystems Triton server that requires a
+        If your controller is on ZTSystems Triton server that requires a
         longer timeout value, you can now use the ``rd.net.timeout.ipv6dad``
         dracut parameter to specify an increased timeout value for dracut to
         wait for the interface to have carrier, and complete IPv6 duplicate
@@ -260,8 +248,6 @@ CONF.ipmi_capture options:
         #1 - Standard Controller, Graphical Console
         #2 - AIO, Serial Console
         #3 - AIO, Graphical Console
-        #4 - AIO Low-latency, Serial Console
-        #5 - AIO Low-latency, Graphical Console
         install_type: 3
 
         # Optional parameters defaults can be modified by uncommenting the option with a modified value.
@@ -448,6 +434,10 @@ CONF.ipmi_capture options:
     .. include:: /_includes/installing-a-subcloud-using-redfish-platform-management-service.rest
        :start-after: begin-subcloud-1
        :end-before: end-subcloud-1
+
+    .. note::
+
+       To modify the kernel using the ansible bootstrap, see :ref:`modify-the-kernel-in-the-cli-39f25220ec1b`
 
 #.  Add the subcloud using dcmanager.
 

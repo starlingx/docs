@@ -121,11 +121,11 @@ subclouds of the previous release.
 To support subcloud install or subcloud restore to either the current (N) or
 previous (N-1) release, ensure that the following prerequisites are met:
 
--   The N load (pre-patched ISO) containing this capability must be imported to
-    the system controller using the ``--active`` option. The ISO imported via
-    ``load-import --active`` should be at the same patch level as the system
-    controller. This requirement ensures that the subcloud boot image is
-    aligned with the patch level of the load to be installed on the subcloud.
+-   The N load (pre-patched ISO) containing this capability must be uploaded to
+    the system controller. The ISO uploaded via :command:`software upload` should
+    be at the same patch level as the system controller. This requirement ensures
+    that the subcloud boot image is aligned with the patch level of the load to
+    be installed on the subcloud.
 
 
     .. note::
