@@ -46,8 +46,6 @@ Before attempting to install |prod|, ensure that you have the following:
                 1 - Standard Controller, Graphical Console
                 2 - AIO, Serial Console
                 3 - AIO, Graphical Console
-                4 - AIO Low-latency, Serial Console
-                5 - AIO Low-latency, Graphical Console
                 NULL - Clear default selection
             -t <menu timeout>:
                 Specify boot menu timeout, in seconds
