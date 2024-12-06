@@ -6,6 +6,8 @@
 Using a VIF Model when Creating Ports
 =====================================
 
+.. begin-content
+
 For any non Virtio |NIC|, you must create a port beforehand using the VIF
 model.
 
@@ -24,3 +26,5 @@ port.html>`__.
 .. only:: partner
 
    .. include:: /_includes/use-a-vif-model-when-creating-ports.rest
+
+.. end-content
