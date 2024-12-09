@@ -94,13 +94,4 @@ the migration procedures.
 
 #.  Re-apply application |prefix|-openstack
 
-------------------
-Guide Step by Step
-------------------
 
-.. toctree::
-   :maxdepth: 1
-
-   ceph_cluster_aio_duplex_migration
-   ceph_cluster_aio_simplex_migration
-   ceph_cluster_migration
