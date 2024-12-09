@@ -40,7 +40,7 @@ activate, complete, and delete the new software deployment.
 .. note::
 
     Software deployment orchestration completes and deletes the new software
-    deployment only when the ``-delete`` option is selected by the user during
+    deployment only when the ``--delete`` option is selected by the user during
     create strategy. In case of a Major Release, if the software deployment is
     deleted, it can no longer be rolled back.
 
@@ -564,7 +564,7 @@ to control and monitor their progress manually.
 
        .. code-block::
 
-           [sysadmin@controller-0 ~(keystone_admin)]$ sw-manager sw-deploy-strategy show --error-details
+           ~(keystone_admin)]$ sw-manager sw-deploy-strategy show --error-details
 
        .. code-block::
 
