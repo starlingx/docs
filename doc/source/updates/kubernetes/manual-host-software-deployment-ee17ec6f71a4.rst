@@ -120,10 +120,12 @@ standard configuration.
           | <new-release>.iso             | <new-release-id>  |
           +-------------------------------+-------------------+
 
-      where `--local`` can be used when running this command in an |SSH| session on
-      the active controller to optimize performance. With this option, the
-      system will read files directly from the local disk rather than
-      transferring files over REST APIs backing the |CLI|.
+      where ``--local`` can be used when running this command in an |SSH|
+      session on the active controller to optimize performance. With this
+      option, the system will read files directly from the local disk rather
+      than transferring files over REST APIs backing the |CLI|. When using the
+      ``--local`` option, the '<new-release>.iso' and the <new-release>.sig
+      arguments MUST be a full path name.
 
       This command may take 5-10 mins depending on the hardware.
 
@@ -273,8 +275,9 @@ standard configuration.
            host to finish rebooting and become enabled. This may take 3-5 mins
            depending on hardware.
 
-     #. Proceed to step :ref:`8 <manual-host-software-deployment-ee17ec6f71a4-step>` (software
-        deploy activate) of the main procedure.
+     #. Proceed to step :ref:`Activate the software deployment
+        <manual-host-software-deployment-ee17ec6f71a4-step>` (software deploy
+        activate) of the main procedure.
 
    - For an |AIO-DX| system or standard system
 
