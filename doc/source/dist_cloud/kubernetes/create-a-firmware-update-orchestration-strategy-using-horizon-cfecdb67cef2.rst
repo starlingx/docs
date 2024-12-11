@@ -82,7 +82,7 @@ You must be in the SystemController region. To change the mode, see
 
 .. rubric:: |result|
 
-Only subclouds in the Managed state and whose patching sync status is
+Only subclouds in the Managed state and whose firmware sync status is
 ``out-of-sync`` are added to the list. To change the firmware upgrade strategy
 settings, you must delete the current strategy and create a new one. You must
 confirm before applying the strategy. If the created strategy is older than 60

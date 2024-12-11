@@ -63,8 +63,9 @@ status.
         | identity_sync_status        | in-sync                    |
         | kubernetes_sync_status      | in-sync                    |
         | kube-rootca_sync_status     | in-sync                    |
-        | load_sync_status            | in-sync                    |
-        | patching_sync_status        | in-sync                    |
+        | load_sync_status            | not-available              |
+        | patching_sync_status        | not-available              |
+        | software_sync_status        | out-of-sync                |
         | platform_sync_status        | in-sync                    |
         +-----------------------------+----------------------------+
 
@@ -85,7 +86,7 @@ status.
         [--subcloud-apply-type \{parallel,serial}]
         [--max-parallel-subclouds MAX_PARALLEL_SUBCLOUDS]
         [--stop-on-failure]
-        [--force] [--group GROUP]
+        [--group GROUP]
         [--subject SUBJECT]
         [--expiry-date EXPIRY_DATE]
         [--cert-file CERT_FILE]
@@ -105,8 +106,6 @@ status.
             Maximum number of parallel subclouds.
         --stop-on-failure
             Do not update any additional subclouds after a failure.
-        --force
-            Disregard subcloud availability status, intended for some upgrade recovery scenarios. Subcloud name can be specified.
         --group GROUP
             Name or ID of subcloud group to update.
         --subject 'C=CA ST=ON L=OTT O=WR OU=STX CN=OTHER'
@@ -115,12 +114,6 @@ status.
             Only applicable if not specifying '--cert-file', this will be the expiry date for the auto-generated rootca certificate; expected format is YYYY-MM-DD.
         --cert-file CERT_FILE
             Path to a certificate to upload.
-
-A subcloud can have its Kubernetes Root |CA| updated by the orchestrator even
-if it is 'in-sync' by using the :command:`--force` command.
-
-The :command:`--force` command can be used to orchestrate all subclouds, or
-used with other arguments to orchestrate just one subcloud or subcloud group.
 
 .. rubric:: |eg|
 
@@ -131,7 +124,7 @@ including those that are in-sync that will expire in one year.
 
     .. code-block::
 
-        ~(keystone_admin)]$ dcmanager kube-rootca-update-strategy create --force --expiry-date YYYY-MM-DD
+        ~(keystone_admin)]$ dcmanager kube-rootca-update-strategy create --expiry-date YYYY-MM-DD
 
         +-----------------------------+----------------------------+
         | Field                       | Value                      |
@@ -142,7 +135,7 @@ including those that are in-sync that will expire in one year.
         | stop on failure             | False                      |
         | state                       | initial                    |
         | created_at                  | 2021-10-26T14:35:50.675988 |
-        | updated_at                  |  None                      |
+        | updated_at                  | None                       |
         +-----------------------------+----------------------------+
 
 #.  Verify that the strategy will orchestrate the subcloud(s).
@@ -151,11 +144,11 @@ including those that are in-sync that will expire in one year.
 
         ~(keystone_admin)]$ dcmanager strategy-step list
 
-        +-----------+-------+---------+---------+------------+-------------+
-        | cloud     | stage | state   | details | started_at | finished_at |
-        +-----------+-------+---------+---------+------------+-------------+
-        | subcloud1 | 2     | initial |         | None       | None        |
-        +-----------+-------+---------+---------+------------+-------------+
+        +-----------+--------+---------+---------+------------+-------------+
+        | cloud     | stage  | state   | details | started_at | finished_at |
+        +-----------+--------+---------+---------+------------+-------------+
+        | subcloud1 | 1      | initial |         | None       | None        |
+        +-----------+--------+---------+---------+------------+-------------+
 
 #.  Apply the strategy.
 
@@ -208,7 +201,7 @@ including those that are in-sync that will expire in one year.
         | subcloud1 | 2     | applying vim kube rootca update strategy | apply phase is 0% complete | 2021-10-26 14:37:46.404736 | None        |
         +-----------+-------+------------------------------------------+----------------------------+----------------------------+-------------+
 
-#.  Wait for the strategy to complete.  If there are failures, the
+#.  Wait for the strategy to complete. If there are failures, the
     :command:`show` command in the previous step indicates where the failure
     occurred.
 

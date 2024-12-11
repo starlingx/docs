@@ -11,6 +11,12 @@ Manual Host Software Deployment
 new patch release or a new major release using a manual procedure of
 step-by-step host-by-host commands.
 
+
+.. note::
+
+    This section is applicable to users that DO NOT use the dcmanager software
+    deploy orchestration strategy to manage upgrades across subclouds.
+
 .. rubric:: |context|
 
 This procedure describes upversioning to either a new patch release (in-service

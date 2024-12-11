@@ -84,6 +84,11 @@ You must be in **SystemController** region. To change the region, see
 
         This option is available when **Strategy Type** is set to "Patch".
 
+    **Delete**
+        Delete the patch from the subclouds.
+
+        This option is available when **Strategy Type** is set to "Patch".
+
 #.  Adjust how nodes are updated on the subclouds.
 
     See :ref:`customizing-the-update-configuration-for-distributed-cloud-update-orchestration`.

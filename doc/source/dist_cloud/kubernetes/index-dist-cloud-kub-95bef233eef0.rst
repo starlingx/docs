@@ -87,7 +87,7 @@ Manage Subcloud Groups
     create-subcloud-groups-using-the-horizon-web-interface-69d357303531
     edit-subcloud-groups-85232c3a7d33
     delete-subcloud-groups-22a7c65e66d7
-    ochestration-strategy-using-subcloud-groups
+    orchestration-strategy-using-subcloud-groups
 
 
 --------------------------------------------------------
@@ -179,10 +179,10 @@ Upgrade Orchestration for Distributed Cloud SubClouds
 .. toctree::
     :maxdepth: 1
 
-    distributed-upgrade-orchestration-process-using-the-cli
+    distributed-software-deploy-orchestration-process-using-the-cli
     create-a-software-deploy-orchestration-using-horizon-9f8c6c2f3706
     apply-the-software-deploy-strategy-using-horizon-d0aab18cc724
-    aborting-the-distributed-upgrade-orchestration
+    abort-the-distributed-software-deploy-orchestration
     configuration-for-specific-subclouds
     robust-error-handling-during-an-orchestrated-upgrade
     failure-prior-to-the-installation-of-n-plus-1-load-on-a-subcloud

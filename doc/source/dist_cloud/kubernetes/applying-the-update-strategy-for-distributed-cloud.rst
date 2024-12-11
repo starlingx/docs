@@ -18,6 +18,8 @@ To use the CLI, see :ref:`update-management-for-distributed-cloud`.
 
 Before you can apply the update strategy to the subclouds:
 
+-   Subcloud should be |prod-ver|/N-1
+
 -   Upload and apply one or more updates to the SystemController / central
     update repository.
 

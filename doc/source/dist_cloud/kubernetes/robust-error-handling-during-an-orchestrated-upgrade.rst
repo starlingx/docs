@@ -29,9 +29,8 @@ If a failure occurs, use the following general steps:
 #.  Address the cause of the failure. For more information, see
     :ref:`failure-during-the-installation-or-data-migration-of-n-plus-1-load-on-a-subcloud`.
 
-#.  Retry the orchestrated upgrade. For more information, see :ref:`Distributed
-    Upgrade Orchestration Process Using the CLI
-    <distributed-upgrade-orchestration-process-using-the-cli>`.
+#.  Retry the orchestrated upgrade. For more information, see
+    :ref:`distributed-software-deploy-orchestration-process-using-the-cli`.
 
 .. note::
     Orchestrated upgrade can be retried for a group of failed subclouds that

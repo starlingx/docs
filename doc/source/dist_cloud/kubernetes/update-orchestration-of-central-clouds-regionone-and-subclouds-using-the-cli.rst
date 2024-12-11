@@ -3,7 +3,7 @@
 .. _update-orchestration-of-central-clouds-regionone-and-subclouds-using-the-cli:
 
 ===============================================
-Update Orchestration of Subclouds Using the CLI
+Update Orchestration of Subclouds using the CLI
 ===============================================
 
 For |prod-dc| update orchestration, you can use the :command:`dcmanager`
@@ -22,9 +22,9 @@ To use the Horizon Web interface instead, see
 
     Before you can use |prod-dc| update orchestration, you must upload and
     apply one or more updates to the SystemController / central update
-    repository, and then update the RegionOne. For more information, see
+    repository, and then update the RegionOne, the subcloud should not support
+    the API software. For more information, see
     :ref:`uploading-and-applying-updates-to-systemcontroller-using-the-cli`.
-
 
 
 .. _update-orchestration-of-central-clouds-regionone-and-subclouds-using-the-cli-section-N10087-N10029-N10001:
@@ -34,8 +34,10 @@ Patch Strategy Settings
 -----------------------
 
 The update strategy for a |prod-dc| system controls how updates are applied to
-the subclouds. The following settings are
-available:
+the subclouds. The following settings are available:
+
+**patch id**
+    The ID of the patch to be applied.
 
 **subcloud apply type**
     parallel or serial — determines whether the subclouds are updated in
@@ -60,14 +62,17 @@ available:
     the patch strategy will only upload the necessary patches to the subclouds,
     without executing the other steps (apply, install, reboot, etc.).
 
+**delete**
+    the patch will be deleted. Could not be used with ``--upload-only``.
 
 .. _update-orchestration-of-central-clouds-regionone-and-subclouds-using-the-cli-ul-blq-nmx-fdb:
 
--   To create a update strategy, use the :command:`patch-strategy create` command.
+-   To create an update strategy, use the :command:`patch-strategy create <patch_id>`
+    command.
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ dcmanager patch-strategy create \
+        ~(keystone_admin)]$ dcmanager patch-strategy create <patch_id> \
         [--subcloud-apply-type <type>] \
         [–-max-parallel-subclouds <i>] \
         [–-stop-on-failure <level>] \
@@ -80,7 +85,7 @@ available:
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ dcmanager patch-strategy create --group 10
+        ~(keystone_admin)]$ dcmanager patch-strategy create <patch_id> --group 10
         +------------------------+----------------------------+
         | Field                  | Value                      |
         +------------------------+----------------------------+
@@ -100,7 +105,7 @@ available:
         subcloud group values are used for subcloud apply type and max parallel
         subclouds parameters.
 
-    To only upload the necessary patches to the subclouds, without executing
+    To only upload the necessary patch to the subclouds, without executing
     the other steps (apply, install, reboot, etc.), use the
     :command:`patch-strategy create --upload-only` command.
 
@@ -130,6 +135,25 @@ available:
         If the ``--upload-only`` option is used, the ``updating patches`` state
         skips directly to the ``complete`` state once the patches are uploaded
         to the subclouds.
+
+    To delete the patch instead of install, use the :command:`patch-strategy create --delete`
+    command.
+
+    .. code-block:: none
+
+         ~(keystone_admin)]$ dcmanager patch-strategy create --delete
+        +------------------------+----------------------------+
+        | Field                  | Value                      |
+        +------------------------+----------------------------+
+        | strategy type          | patch                      |
+        | subcloud apply type    | None                       |
+        | max parallel subclouds | None                       |
+        | stop on failure        | False                      |
+        | upload only            | False                      |
+        | state                  | initial                    |
+        | created_at             | 2023-03-08T13:58:50.130629 |
+        | updated_at             | None                       |
+        +------------------------+----------------------------+
 
 -   To show the settings for the update strategy, use the
     :command:`patch-strategy show` command.
