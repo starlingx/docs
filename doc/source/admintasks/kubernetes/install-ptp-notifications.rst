@@ -188,6 +188,11 @@ For example, follow the steps below:
         ``logging_level: INFO``
             Set the logging level. DEBUG can be used for additional logs.
 
+        ``notification_format: standard``
+            Set the notification output format to standard formatting. The
+            value can be set to "legacy" for compatibility with older client
+            versions.        
+
         ``ptp4lClockClassLockedList``
             Set the list of clock classes that will allow ``ptp-notification``
             to report **Locked**. The clockClass for a monitored ptp4l instance
