@@ -24,6 +24,12 @@ following commands to run the Ansible Restore playbook:
 
     ~(keystone_admin)]$ ansible-playbook /usr/share/ansible/stx-ansible/playbooks/restore_platform.yml -e "initial_backup_dir=<location_of_tarball ansible_become_pass=<admin_password> admin_password=<admin_password backup_filename=<backup_filename> wipe_ceph_osds=<true/false> ssl_ca_certificate_file=<complete path>/<ssl_ca certificates file>"
 
+.. note::
+    If there are any expired ``ssl_ca`` certificates in the backup, the restore
+    (both, legacy and optimized) filters out the expired certificates and
+    restores only the valid ones. 
+
+  
 Below you can find other ``-e`` command line options:
 
 **Common**
@@ -117,19 +123,15 @@ Below you can find other ``-e`` command line options:
         hardware. For more details, see :ref:`node-replacement-for-aiominussx-using-optimized-backup-and-restore-6603c650c80d`.
 
 
--   ``ssl_ca_certificate_file`` defines a single certificate that
-    contains all the ssl_ca certificates that will be installed during the
-    restore. It will replace
-    ``/opt/platform/config/<software-version>/ca-cert.pem``, which is a
-    single file containing all the ssl_ca certificates installed in
-    the host when the backup was done. The certificate assigned to this
-    parameter must follow this same pattern.
+-   ``ssl_ca_certificate_file`` defines a single certificate or a bundle that
+    contains all the ``ssl_ca`` certificates that will be installed during the
+    restore. 
 
     .. note::
 
-      The ssl_ca certificates are not automatically renewed, you MUST renew
+      The ``ssl_ca`` certificates are not automatically renewed, you MUST renew
       the soon-to-expire certificates before the backup operation. The expired
-      ssl_ca certificates are not restored.
+      ``ssl_ca`` certificates are not restored.
       For more details, see :ref:`Recommended Backup and Retention Policies<recommended-backup-and-retention-policies>`.
 
     For example:
@@ -141,6 +143,16 @@ Below you can find other ``-e`` command line options:
         E.g.:
 
         -e "ssl_ca_certificate_file=/home/sysadmin/new_ca-cert.pem"
+
+    .. note::
+
+        In **legacy** restore, when this option is used, it replaces all
+        ``ssl_ca`` certificates in the backup {{
+        with the one specified in ``ssl_ca_certificate_file``.
+
+        In the **optimized** restore, when this option is used, it adds certificates
+        from ``ssl_ca_certificate_file`` to the existing ``ssl_ca`` certificates in
+        the backup” }}.
 
     This parameter depends on ``on_box_data`` value.
 

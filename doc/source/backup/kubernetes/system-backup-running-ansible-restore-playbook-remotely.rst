@@ -142,13 +142,9 @@ In this method you can run Ansible Restore playbook and point to controller-0.
 
             scp: /tmp/.ansible-sysadmin/tmp/ansible-tmp-1687355968.13-696694507261/source: No space left on device
 
-    -   ``ssl_ca_certificate_file`` defines a single certificate that
-        contains all the ssl_ca certificates that will be installed during the
-        restore. It will replace the
-        ``/opt/platform/config/<software-version>/ca-cert.pem``, which is a
-        single certificate containing all the ssl_ca certificates installed in
-        the host when backup was done. So, the certificate assigned to this
-        parameter must follow this same pattern.
+    -   ``ssl_ca_certificate_file`` defines a single certificate or a bundle that
+        contains all the ``ssl_ca`` certificates that will be installed during the
+        restore. 
 
         For example:
 
@@ -159,6 +155,16 @@ In this method you can run Ansible Restore playbook and point to controller-0.
             E.g.:
 
             -e "ssl_ca_certificate_file=/home/sysadmin/new_ca-cert.pem"
+
+        .. note::
+
+            In **legacy** restore, when this option is used, it replaces all
+            ``ssl_ca`` certificates in the backup {{
+            with the one specified in ``ssl_ca_certificate_file``.
+
+            In the **optimized** restore, when this option is used, it adds certificates
+            from ``ssl_ca_certificate_file`` to the existing ``ssl_ca`` certificates in
+            the backup” }}.
 
     .. note::
 
