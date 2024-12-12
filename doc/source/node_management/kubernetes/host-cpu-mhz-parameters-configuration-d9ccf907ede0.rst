@@ -45,6 +45,10 @@ the maximum frequency of their CPU cores:
 
         ~(keystone_admin)] $ system host-update <worker> max_cpu_mhz_configured=max_cpu_mhz_allowed
 
+.. note::
+
+    The configuration of host CPU MHz parameters needs a host lock/unlock.
+
 ----------------------------------
 Configure Parameters using the GUI
 ----------------------------------
