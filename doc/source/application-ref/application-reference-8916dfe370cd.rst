@@ -23,6 +23,14 @@ the table to navigate to the applications based on your requirement.
         :start-after: note-begin
         :end-before: note-end
 
+.. note::
+
+    Applications are automatically updated on patch application and
+    automatically downgraded on patch removal.
+
+    Applications on uploaded status will have their old version excluded and
+    the new version will be uploaded.
+
 .. list-table::
    :header-rows: 1
 
