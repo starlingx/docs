@@ -36,7 +36,7 @@ controller using the rehoming playbook.
 
     The system controllers and subclouds must run the same software versions. For
     rehoming N-1 subclouds to another system controller running N software
-    release, refer to :ref:`deploy-restore-and-manage-subclouds-of-previous-release-5e986615cb4b`.
+    release, refer to :ref:`subclouds-previous-release-management-5e986615cb4b`.
 
 .. note::
 

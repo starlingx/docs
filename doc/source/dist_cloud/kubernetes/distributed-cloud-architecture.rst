@@ -11,7 +11,7 @@ connected to the Central Cloud over L3 networks.
 The Central Cloud has two regions: RegionOne, used to manage the nodes in the
 Central Cloud, and system controller, used to manage the subclouds in the
 |prod-dc| system. You can select RegionOne or system controller regions from the
-Horizon Web interface or by setting the <OS_REGION_NAME> environment variable
+Horizon Web interface or by using the ``--os-region-name <region-name>`` option
 if using the CLI.
 
 **Central Cloud**
@@ -19,28 +19,22 @@ if using the CLI.
     platform of the Central Cloud and the system controller region for managing
     and orchestrating over the subclouds.
 
-    The Central Cloud does not support worker hosts. All worker functions are
-    performed at the subcloud level.
+    **RegionOne**
+        RegionOne is the name of the access mode, or region, for managing the
+        Central Cloud's physical platform.
 
-**RegionOne**
-    RegionOne is the name of the access mode, or region, for managing the
-    Central Cloud's physical platform.
+    **System Controller**
+        The system controller access mode, or region, for managing subclouds is
+        System Controller.
 
-**System Controller**
-    The system controller access mode, or region, for managing subclouds is
-    System Controller.
+        You can use the system controller to add subclouds, synchronize select
+        configuration data across all subclouds and monitor subcloud operations and
+        alarms. You can also access the individual subclouds through the single
+        central Horizon interface at the Central Cloud to perform subcloud-specific
+        operations such as configuring and managing the subclouds' host nodes and
+        containers. System software updates for the subclouds are also centrally
+        managed and applied from the system controller.
 
-    You can use the system controller to add subclouds, synchronize select
-    configuration data across all subclouds and monitor subcloud operations and
-    alarms. You can also access the individual subclouds through the single
-    central Horizon interface at the Central Cloud to perform subcloud-specific
-    operations such as configuring and managing the subclouds' host nodes and
-    containers. System software updates for the subclouds are also centrally
-    managed and applied from the system controller.
-
-    DNS and other select configuration settings are centrally managed at the
-    system controller and pushed to the subclouds in parallel to maintain
-    synchronization across the |prod-dc|.
 
 **Subclouds**
     The subclouds are |prod| instances used to host containerized applications.
@@ -77,8 +71,8 @@ if using the CLI.
 
 **Networks**
     Subclouds are connected to the system controller over L3 Networks. They are
-    connected via the |OAM| Network by either the management network or the admin
-    network.
+    connected via the |OAM| Network and by either the Management Network or the
+    Admin Network.
 
     .. note::
 

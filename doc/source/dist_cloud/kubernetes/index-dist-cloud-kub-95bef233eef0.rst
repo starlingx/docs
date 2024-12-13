@@ -35,14 +35,29 @@ Installation
     installing-and-provisioning-a-subcloud
     installing-a-subcloud-using-redfish-platform-management-service
     installing-a-subcloud-without-redfish-platform-management-service
-    subcloud-deployment-phases-0ce5f6fbf696
+    install-a-subcloud-in-phases-0ce5f6fbf696
     reinstalling-a-subcloud-with-redfish-platform-management-service
     subcloud-deployment-with-local-installation-4982449058d5
     enroll-a-factory-installed-nondc-standalone-system-as-a-s-87b2fbf81be3
 
----------
-Operation
----------
+--------------------------
+Subcloud Groups Management
+--------------------------
+
+.. toctree::
+    :maxdepth: 1
+
+    managing-subcloud-groups
+    create-edit-and-delete-subcloud-groups-using-the-cli
+    create-subcloud-groups-using-the-horizon-web-interface-69d357303531
+    edit-subcloud-groups-85232c3a7d33
+    delete-subcloud-groups-22a7c65e66d7
+    orchestration-strategy-using-subcloud-groups
+
+
+----------
+Operations
+----------
 
 .. toctree::
     :maxdepth: 1
@@ -66,84 +81,36 @@ Operation
     add-a-horizon-keystone-user-to-distributed-cloud-29655b0f0eb9
     update-a-subcloud-network-parameters-b76377641da4
 
---------------------------------------------------------------------
-Prestage Orchestration for Distributed Cloud Subclouds using the CLI
---------------------------------------------------------------------
+-------------------------------
+Subcloud Prestage Orchestration
+-------------------------------
 
 .. toctree::
     :maxdepth: 1
 
-    prestage-subcloud-orchestration-eb516473582f
+    orchestrate-subcloud-prestage-using-the-cli-eb516473582f
+    orchestrate-subcloud-prestage-using-the-horizon-dashboard-bdc02df7a2b2
 
-----------------------
-Manage Subcloud Groups
-----------------------
-
-.. toctree::
-    :maxdepth: 1
-
-    managing-subcloud-groups
-    creating-subcloud-groups
-    create-subcloud-groups-using-the-horizon-web-interface-69d357303531
-    edit-subcloud-groups-85232c3a7d33
-    delete-subcloud-groups-22a7c65e66d7
-    orchestration-strategy-using-subcloud-groups
-
-
---------------------------------------------------------
-Deploy, Restore and Manage Subclouds of Previous Release
---------------------------------------------------------
-
-.. toctree::
-    :maxdepth: 1
-
-    deploy-restore-and-manage-subclouds-of-previous-release-5e986615cb4b
-
--------------------------
-Update (Patch) management
--------------------------
+-----------------------------------------
+Software Release Deployment Orchestration
+-----------------------------------------
 
 .. toctree::
    :maxdepth: 1
 
-   update-management-for-distributed-cloud
-   reviewing-update-status-for-distributed-cloud-using-horizon
-   reviewing-update-status-for-distributed-cloud-using-the-cli
-   uploading-and-applying-updates-to-systemcontroller-using-horizon
-   uploading-and-applying-updates-to-systemcontroller-using-the-cli
+   software-release-deployment-in-distributed-cloud-overview
+   review-software-release-status-for-distributed-cloud-using-the-cli
+   upload-software-releases-using-the-cli-203af02d6457
+   deploy-software-releases-using-the-cli-1ea02eb230e5
+   review-software-release-status-for-distributed-cloud-using-horizon-dashboard
+   upload-software-releases-using-the-horizon-dashboard-67b418278e55
+   deploy-software-releases-using-the-horizon-dashboard-eea2f49efc2c
 
-***************************************************************
-Update orchestration of Central Cloud's RegionOne and subclouds
-***************************************************************
+.. _kubernetes-upversion-orchestration:
 
-.. toctree::
-   :maxdepth: 1
-
-   update-orchestration-of-central-clouds-regionone-and-subclouds
-   creating-an-update-strategy-for-distributed-cloud-update-orchestration
-   customizing-the-update-configuration-for-distributed-cloud-update-orchestration
-   applying-the-update-strategy-for-distributed-cloud
-
-.. toctree::
-   :maxdepth: 1
-
-   update-orchestration-of-central-clouds-regionone-and-subclouds-using-the-cli
-
------------------------------------
-FPGA device image update management
------------------------------------
-
-.. toctree::
-   :maxdepth: 1
-
-   device-image-update-orchestration
-   create-a-firmware-update-orchestration-strategy-using-horizon-cfecdb67cef2
-   apply-the-firmware-update-strategy-using-horizon-e78bf11c7189
-
-
---------------------------------------------------------------------
-Configure Kubernetes Version Upgrade Distributed Cloud Orchestration
---------------------------------------------------------------------
+----------------------------------
+Kubernetes Upversion Orchestration
+----------------------------------
 
 .. toctree::
     :maxdepth: 1
@@ -153,40 +120,23 @@ Configure Kubernetes Version Upgrade Distributed Cloud Orchestration
     create-a-kubernetes-upgrade-orchestration-using-horizon-16742b62ffb2
     apply-a-kubernetes-upgrade-strategy-using-horizon-2bb24c72e947
 
----------------------------------------------------------
-Kubernetes Root CA Update Distributed Cloud Orchestration
----------------------------------------------------------
+---------------------------------------
+Kubernetes Root CA Update Orchestration
+---------------------------------------
 
 .. toctree::
     :maxdepth: 1
 
     orchestration-commands-for-dcmanager-4947f9fb9588
 
-------------------
-Upgrade management
-------------------
+--------------------------------------------------------
+Deploy, Restore and Manage Subclouds of Previous Release
+--------------------------------------------------------
 
 .. toctree::
     :maxdepth: 1
 
-    upgrade-management-overview
-    upgrading-the-systemcontroller-using-the-cli
-
-*****************************************************
-Upgrade Orchestration for Distributed Cloud SubClouds
-*****************************************************
-
-.. toctree::
-    :maxdepth: 1
-
-    distributed-software-deploy-orchestration-process-using-the-cli
-    create-a-software-deploy-orchestration-using-horizon-9f8c6c2f3706
-    apply-the-software-deploy-strategy-using-horizon-d0aab18cc724
-    abort-the-distributed-software-deploy-orchestration
-    configuration-for-specific-subclouds
-    robust-error-handling-during-an-orchestrated-upgrade
-    failure-prior-to-the-installation-of-n-plus-1-load-on-a-subcloud
-    failure-during-the-installation-or-data-migration-of-n-plus-1-load-on-a-subcloud
+    subclouds-previous-release-management-5e986615cb4b
 
 --------------------------------------------------
 Distributed Cloud System Controller GEO Redundancy
@@ -198,9 +148,9 @@ Distributed Cloud System Controller GEO Redundancy
     overview-of-distributed-cloud-geo-redundancy
     configure-distributed-cloud-system-controller-geo-redundancy-e3a31d6bf662
 
------------------------------
-Management Network Parameters
------------------------------
+-------------------------------------------
+Subcloud Management Network Reconfiguration
+-------------------------------------------
 
 .. toctree::
     :maxdepth: 1
@@ -219,3 +169,17 @@ Appendix
     distributed-cloud-ports-reference
     certificate-management-for-admin-rest-api-endpoints
     subcloud-geo-redundancy-error-root-cause-correction-action-43449d658aae
+
+**********
+Deprecated
+**********
+
+FPGA device image update management
+-----------------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   device-image-update-orchestration
+   create-a-firmware-update-orchestration-strategy-using-horizon-cfecdb67cef2
+   apply-the-firmware-update-strategy-using-horizon-e78bf11c7189

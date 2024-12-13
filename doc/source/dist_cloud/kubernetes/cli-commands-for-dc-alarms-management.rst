@@ -75,8 +75,8 @@ You can use the CLI to review alarm summaries for the |prod-dc|.
 
     .. note::
 
-        ``829881a8077d4a1f997efd30611cf0ab`` is the desired subcloud region name
-        and it can be retrieved by using the :command:`dcmanager subcloud show`
+        ``829881a8077d4a1f997efd30611cf0ab`` is the subcloud region name and it
+        can be retrieved by using the :command:`dcmanager subcloud show <subcloud_name/subcloud_id>`
         command. ``192.168.121.2`` is the external_oam_floating_address of the
         subcloud.
 

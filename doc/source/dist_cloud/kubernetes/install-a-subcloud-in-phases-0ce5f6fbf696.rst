@@ -1,8 +1,8 @@
-.. _subcloud-deployment-phases-0ce5f6fbf696:
+.. _install-a-subcloud-in-phases-0ce5f6fbf696:
 
-==========================
-Subcloud Deployment Phases
-==========================
+============================
+Install a Subcloud in Phases
+============================
 
 Subclouds can be deployed using individual phases.
 
@@ -349,7 +349,8 @@ controllers (for example, ``/home/sysadmin/docker-registry-ca-cert.pem``).
 
     .. note::
 
-       To modify the kernel using the ansible bootstrap, see :ref:`modify-the-kernel-in-the-cli-39f25220ec1b`
+       To modify the kernel using the ansible bootstrap, see
+       :ref:`modify-the-kernel-in-the-cli-39f25220ec1b`.
 
 #.  Create the subcloud using :command:`dcmanager`.
 

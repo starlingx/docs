@@ -1,10 +1,10 @@
 
 .. enf1600200276330
-.. _creating-subcloud-groups:
+.. _create-edit-and-delete-subcloud-groups-using-the-cli:
 
-======================
-Create Subcloud Groups
-======================
+=====================================================
+Create, Edit and Delete Subcloud Groups Using the CLI
+=====================================================
 
 All subclouds belong to a subcloud group. When a subcloud is created, it will
 be added to the 'Default' group, unless a different subcloud group has been
@@ -23,7 +23,7 @@ You can use |CLI| commands to add new subcloud groups, list, update or delete
 subcloud groups. The |CLI| commands for managing subcloud groups are:
 
 
-.. _creating-subcloud-groups-ul-fvw-cj4-3jb:
+.. _create-edit-and-delete-subcloud-groups-using-the-cli-ul-fvw-cj4-3jb:
 
 :command:`dcmanager subcloud-group add`:
 Adds a new subcloud group.

@@ -13,7 +13,7 @@ When a subcloud is created it is automatically added to the 'Default' subcloud
 group, unless the group is specified. Subclouds can be associated with a
 particular group when they are created, and that association can be changed to
 a different subcloud group, if required. To create a subcloud group, see,
-:ref:`Creating Subcloud Groups <creating-subcloud-groups>`.
+:ref:`create-edit-and-delete-subcloud-groups-using-the-cli`.
 
 For example, while creating a strategy, if several subclouds can be upgraded or
 updated in parallel, they can be grouped together in a subcloud group that
@@ -40,16 +40,11 @@ or firmware updates, see:
 -   To create an upgrade orchestration strategy use the :command:`dcmanager
     upgrade-strategy create` command.
 
-.. xbooklink For more information see, :ref:`Distributed
-    Upgrade Orchestration Process Using the CLI
-    <distributed-software-deploy-orchestration-process-using-the-cli>`.
+    For more information see,
+    :ref:`deploy-software-releases-using-the-cli-1ea02eb230e5`.
 
 -   To create an update (patch) orchestration strategy use the
     :command:`dcmanager patch-strategy create` command.
-
-.. xbooklink For more information see,
-    :ref:`Creating an Update Strategy for Distributed Cloud Update Orchestration
-    <creating-an-update-strategy-for-distributed-cloud-update-orchestration>`.
 
 -   To create a firmware update orchestration strategy use the
     :command:`dcmanager fw-update-strategy create` command.
@@ -60,6 +55,6 @@ or firmware updates, see:
 
 .. seealso::
 
-    :ref:`creating-subcloud-groups`
+    :ref:`create-edit-and-delete-subcloud-groups-using-the-cli`
 
     :ref:`orchestration-strategy-using-subcloud-groups`

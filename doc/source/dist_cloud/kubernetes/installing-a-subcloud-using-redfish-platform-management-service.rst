@@ -36,6 +36,8 @@ subcloud, the subcloud installation has these phases:
 
 .. _installing-a-subcloud-using-redfish-platform-management-service-ul-g5j-3f3-qjb:
 
+-   Remove all removable USB storage devices from subcloud servers before
+    starting a Redfish remote subcloud install.
 
 -   The :command:`software upload` CLI command, executed in the System Controller region,
     uploads and stores the ISO to be used to install subclouds in a single
@@ -45,8 +47,10 @@ subcloud, the subcloud installation has these phases:
 
     .. note::
 
-        - This is required only once and does not have to be done for every
-          subcloud install.
+        - The uploading of the Major Release or Patched Major Release load into
+          the SystemController's ``/opt/dc-vault/software`` directory is
+          required only once and does not have to be done for every subcloud
+          install.
 
           :command:`dcmanager` recognizes boot image files ending in ``.iso``
           and signature files ending in ``.sig``.
@@ -99,68 +103,6 @@ subcloud, the subcloud installation has these phases:
     files that are referenced in the ``subcloud-bootstrap-values.yaml`` file must exist
     on both controllers (for example, ``/home/sysadmin/docker-registry-ca-cert.pem``).
 
-
-Controlling the RVMC debug level and automatic serial console log capture
-=========================================================================
-
-The optional parameter, ``rvmc_debug_level``, in the subcloud install_values
-YAML file,  controls the generation of debug logs during |RVMC| installation,
-which are then stored in the ansible log files for each subcloud.
-
-**Valid rvmc_debug_levels**
-
-The available ``rvmc_debug_level`` values control the log content as follows.
-
-Note that the log levels increase in verbosity as they increase:
-
-0: Debug logging is disabled (normal log content)
-
-1: Logs operations of each remote install stage, such as RedFish session
-open/close, eject/insert image, power on/off host, and more. If the
-install_type matches a serial console, then the full serial console log output
-is also captured automatically.
-
-2: Logs HTTP request type and URL with corresponding response status.
-
-3: Logs HTTP request headers and payloads, along with Redfish action tracing
-logs.
-
-4: Outputs JSON of all command responses.
-
-
-**Automatic Serial Console capture (for rvmc_debug_level > 0)**
-
-When the ``rvmc_debug_level`` is enabled (``rvmc_debug_level`` > 0), the full serial
-console output can be automatically captured, provided the serial console is
-configured in the ``install_type`` install value.
-
-.. note:: Capturing the graphical console output is not supported.
-
-The ``install_type`` in the subcloud install_values YAML file must correspond
-to one of the serial console types:
-
-0: Standard Controller, Serial Console
-
-2: AIO, Serial Console
-
-.. note::
-    You can install |v_r8| subclouds with a |this-ver| System Controller. 
-    The |v_r8| subclouds still support menu 4.
-
-
-Automatic Serial Console capture is based on the global ``CONF.ipmi_capture``
-value and the given ``rvmc_debug_level``. The global ``CONF.ipmi_capture``
-value defaults to 1, which defers the configuration to the per-subcloud
-``rvmc_debug_level`` install value. The ``CONF.ipmi_capture`` can be set in
-``/etc/dcmanager/dcmanager.conf`` to override this setting for all subclouds.
-
-CONF.ipmi_capture options:
-
-0: globally disabled
-
-1: enabled based on rvmc_debug_level
-
-2: globally enabled
 
 .. rubric:: |proc|
 
@@ -298,6 +240,64 @@ CONF.ipmi_capture options:
         For a new subcloud deployment, use the :command:`dcmanager subcloud
         add` command with the ``subcloud-install-values.yaml`` file containing
         the desired ``persistent_size`` value.
+
+    **Controlling the RVMC debug level and automatic serial console log capture**
+
+    The optional parameter, ``rvmc_debug_level``, in the subcloud install_values
+    YAML file,  controls the generation of debug logs during |RVMC| installation,
+    which are then stored in the ansible log files for each subcloud.
+
+    **Valid rvmc_debug_levels**
+
+    The available ``rvmc_debug_level`` values control the log content as follows.
+
+    Note that the log levels increase in verbosity as they increase:
+
+    0: Debug logging is disabled (normal log content)
+
+    1: Logs operations of each remote install stage, such as RedFish session
+    open/close, eject/insert image, power on/off host, and more. If the
+    install_type matches a serial console, then the full serial console log output
+    is also captured automatically.
+
+    2: Logs HTTP request type and URL with corresponding response status.
+
+    3: Logs HTTP request headers and payloads, along with Redfish action tracing
+    logs.
+
+    4: Outputs JSON of all command responses.
+
+
+    **Automatic Serial Console capture (for ``rvmc_debug_level`` > 1)**
+
+    When the ``rvmc_debug_level`` is enabled (``rvmc_debug_level`` > 0), the full serial
+    console output can be automatically captured, provided the serial console is
+    configured in the ``install_type`` install value.
+
+    .. note:: Capturing graphical console output is not supported.
+
+    The ``install_type`` in the subcloud install_values YAML file must correspond
+    to one of the serial console types:
+
+    0: Standard Controller, Serial Console
+
+    2: AIO, Serial Console
+
+    4: AIO Low-latency, Serial Console
+
+    **Automatic Serial Console capture (for ``rvmc_debug_level`` > 1)**
+
+    Automatic Serial Console capture is based on the global ``CONF.ipmi_capture``
+    value and the given ``rvmc_debug_level``. The global ``CONF.ipmi_capture``
+    value defaults to 1, which defers the configuration to the per-subcloud
+    ``rvmc_debug_level`` install value. The ``CONF.ipmi_capture`` can be set in
+    ``/etc/dcmanager/dcmanager.conf`` to override this setting for all subclouds.
+
+    CONF.ipmi_capture options:
+
+    0: globally disabled
+    1: enabled based on rvmc_debug_level
+    2: globally enabled
 
 #.  At the system controller, create a
     ``/home/sysadmin/subcloud-bootstrap-values.yaml`` overrides file for the
@@ -437,9 +437,10 @@ CONF.ipmi_capture options:
 
     .. note::
 
-       To modify the kernel using the ansible bootstrap, see :ref:`modify-the-kernel-in-the-cli-39f25220ec1b`
+       To modify the kernel using the ansible bootstrap, see
+       :ref:`modify-the-kernel-in-the-cli-39f25220ec1b`.
 
-#.  Add the subcloud using dcmanager.
+#.  Add/Install the subcloud using dcmanager.
 
     When calling the :command:`subcloud add` command, specify the install
     values, bootstrap values and the subcloud's sysadmin password.
@@ -521,7 +522,7 @@ CONF.ipmi_capture options:
 
     .. code-block:: none
 
-        controller-0:/home/sysadmin# tail /var/log/dcmanager/ansible/subcloud_playbook_output.log
+        controller-0:/home/sysadmin# tail -f /var/log/dcmanager/ansible/subcloud_playbook_output.log
         k8s.gcr.io: {password: secret, url: null}
         quay.io: {password: secret, url: null}
         )

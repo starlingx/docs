@@ -11,7 +11,7 @@ be done using the dcmanager CLI. The prestaging reduces the duration of the
 subsequent software update or reinstall in the maintenance window.
 
 For information on prestaging a batch of subclouds, see,
-:ref:`prestage-subcloud-orchestration-eb516473582f`.
+:ref:`orchestrate-subcloud-prestage-using-the-cli-eb516473582f`.
 
 .. rubric:: |context|
 
@@ -20,9 +20,10 @@ The main steps of this task are:
 #.  Ensure prestaging prerequisites are met, see :ref:`prestaging-prereqs`.
 
 #.  Upload the list of container images to prestage. This step is relevant to
-    major release software deployment and must be performed after the system
-    controller has been updated with the new major release. See :ref:`Upload
-    Prestage Image List <prestaging-image-list>`.
+    major release software deployment and patch release and must be performed
+    after the system controller has been updated with the new major release or
+    patch release. See :ref:`Upload Prestage Image List
+    <prestaging-image-list>`.
 
 #.	Use dcmanager commands to prestage the subcloud(s).
 
@@ -38,7 +39,7 @@ Prestaging Requirements
 .. rubric:: |prereq|
 
 Prestaging can be done for a single subcloud or a batch of subclouds via
-orchestration. See :ref:`prestage-subcloud-orchestration-eb516473582f`.
+orchestration. See :ref:`orchestrate-subcloud-prestage-using-the-cli-eb516473582f`.
 
 There are two types of subcloud prestage:
 
@@ -165,9 +166,8 @@ post major platform update.
         |prestage_images   | nn.nn_images.lst|
         +------------------+-----------------+
 
-    Where, the name of the prestage image file can be user defined. However,
-    it is recommended to use the following format `<software_version>_images.lst`,
-    for example, `<21.12_images.lst>`.
+    Where, the name of the prestage image should be in the following format
+    `<software_version>_images.lst`, for example, `<21.12_images.lst>`.
 
 #.  To confirm that the image list has been uploaded, use the following command.
 
@@ -238,6 +238,10 @@ before prestaging.
     | prestage_versions           |                            |
     | prestage_software_version   | 22.12                      |
     +-----------------------------+----------------------------+
+
+.. note::
+
+    ``--release`` nn.nn specifies only the major release version.
 
 .. code-block::
 
