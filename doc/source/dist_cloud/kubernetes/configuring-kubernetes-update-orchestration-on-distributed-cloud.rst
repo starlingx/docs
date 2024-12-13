@@ -87,10 +87,9 @@ controller for access by subclouds. For example:
 
 .. code-block:: none
 
-    ~(keystone_admin)]$ sw-patch --os-region-name SystemController upload PLATFORM.1.patch
-    ~(keystone_admin)]$ sw-patch --os-region-name SystemController upload KUBE.1.patch
-    ~(keystone_admin)]$ sw-patch --os-region-name SystemController upload KUBE.2.patch
-
+    ~(keystone_admin)]$ software --os-region-name SystemController upload PLATFORM.1.patch
+    ~(keystone_admin)]$ software --os-region-name SystemController upload KUBE.1.patch
+    ~(keystone_admin)]$ software --os-region-name SystemController upload KUBE.2.patch
 
 .. rubric:: |proc|
 

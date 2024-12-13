@@ -180,6 +180,8 @@ know about the expiration of SSL CA certificates:
     |          |                                                                                                          | 9062a088-8c71-46c6-b194-6a65908f1080 |          | .917781             |
     +----------+----------------------------------------------------------------------------------------------------------+--------------------------------------+----------+---------------------+
 
+.. Check with security team
+
 The alarm indicates that the certificate has expired. For more information
 about the certificate, run ``sudo show-certs.sh``. The following are the two
 possible resolutions:

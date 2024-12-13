@@ -43,7 +43,7 @@ Executing the dcmanager subcloud redeploy command in the Central Cloud:
 
   .. code-block:: none
 
-      ~(keystone_admin)]$ dcmanager subcloud update subcloud1 --install-values\ install-values.yml --bmc-password <password>
+      ~(keystone_admin)]$ dcmanager subcloud update subcloud1 --install-values install-values.yml --bmc-password <password>
 
   For more information on install-values.yml file, see :ref:`Install a
   Subcloud Using Redfish Platform Management Service

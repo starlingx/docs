@@ -1,15 +1,19 @@
-.. _deploy-restore-and-manage-subclouds-of-previous-release-5e986615cb4b:
+.. _subclouds-previous-release-management-5e986615cb4b:
 
-=========================================================
-Deploy, Restore, and Manage Subclouds of Previous Release
-=========================================================
+===========================================
+Subclouds Previous Major Release Management
+===========================================
 
 .. only:: starlingx
 
-    Starting with |prod| |v_r8| and subsequent releases, you can now install,
-    restore, and manage subclouds of the previous software release. This
-    capability can be used to revert to the previous release when an unforeseen
-    issue is encountered during a subcloud upgrade or deployment.
+    Starting with |prod| |v_r8| and subsequent major releases, you can now
+    install, restore, and manage subclouds of the previous major software
+    release from a SystemController running the current major software release.
+    This capability can be used to revert to the previous release (i.e. major
+    release, or patched major release) when an unforeseen issue is encountered
+    during a subcloud upgrade or deployment, or to continue to manage (e.g.
+    update/patch, rehome, etc.) subclouds of the previous major release that
+    have not yet been upgraded.
 
 .. only:: partner
 
@@ -30,7 +34,8 @@ Deploy, Restore, and Manage Subclouds of Previous Release
 .. rubric:: |context|
 
 This section describes the steps for deploying, restoring, and managing
-subclouds of the previous release.
+subclouds of the previous major release from a SystemController running the
+current major software release.
 
 **Operations Supported for Subclouds of Previous Release**
 
@@ -46,17 +51,25 @@ subclouds of the previous release.
 
 -   Orchestrated subcloud prestage (multiple subclouds)
 
+-   Orchestrated subcloud sw-deploy of major release or patched major release
+    (upgrade) (multiple subclouds)
+
+-   Orchestrated subcloud patch of major release (update/patch) (multiple
+    subclouds)
+
 -   Subcloud rehome
 
 -   Deploy files upload/show
 
 .. note::
 
-    After deployment, subclouds running the previous release can be managed,
+    After deployment, subclouds running the previous major release can be managed,
     unmanaged, audited, updated, upgraded, or deleted in the same way as
     subclouds running the current release.
 
-**Operations with Limited Support for Subclouds of Previous Release**
+    For more details, see :ref:`orchestrated-subcloud-patch-of-major-release`.
+
+**Operations with Limited Support for Subclouds of Previous Major Release**
 
 -   Subcloud Backup
 
@@ -105,13 +118,14 @@ subclouds of the previous release.
     such as, ``Not enough free space in /opt/platform-backup. It has
     2010876KiB. It needs at least 3558912KiB``.
 
+-   Orchestrated subcloud patch of major release (update/patch) (multiple
+    subclouds)
+
 **Operations Not Supported for Subclouds of Previous Release**
 
 -   Orchestrated subcloud kubernetes upgrade
 
 -   Orchestrated subcloud firmware update
-
--   Orchestrated subcloud patching
 
 -   Admin network configuration
 
@@ -121,21 +135,32 @@ subclouds of the previous release.
 To support subcloud install or subcloud restore to either the current (N) or
 previous (N-1) release, ensure that the following prerequisites are met:
 
--   The N load (pre-patched ISO) containing this capability must be uploaded to
-    the system controller. The ISO uploaded via :command:`software upload` should
-    be at the same patch level as the system controller. This requirement ensures
-    that the subcloud boot image is aligned with the patch level of the load to
-    be installed on the subcloud.
+-   The N load (pre-patched ISO) containing this capability must be imported to
+    the system controller using the :command:`software --os-region-name SystemController upload` 
+    command. The ISO imported should be at the same patch level as the system
+    controller. This requirement ensures that the subcloud boot image is
+    aligned with the patch level of the load to be installed on the subcloud.
 
 
     .. note::
 
         Each time a new patch is applied on the system controller, it is
-        necessary to re-import the new pre-patched ISO containing the same
+        necessary to re-upload the new pre-patched ISO containing the same
         patch(es).
 
+-   The only latest uploaded ISO (i.e. GA version of ISO or Patched ISO) for
+    each major release is kept at the DC SystemController.
 
--   The N-1 load (pre-patched ISO) must be imported to the system controller
+    To display latest uploaded ISO for a particular major release, at the DC
+    SystemController run:
+
+    .. code-block:: none
+
+        ~(keystone_admin)]$ software list
+
+.. _n-1-load-uploaded-system-controller:
+
+-   The N-1 load (pre-patched ISO) must be uploaded to the system controller
     using the the following command:
 
     .. code-block:: none
@@ -195,42 +220,45 @@ previous (N-1) release, ensure that the following prerequisites are met:
 Upload Deploy/Prestage files
 ----------------------------
 
-Use the :command:`dcmanager subcloud-deploy upload` command with the
+Use the :command:`dcmanager subcloud deploy upload` command with the
 ``--release`` option to upload deploy or prestage artifacts for a specific
-release version.
+major release version.
 
 .. rubric:: |proc|
 
-#.  To upload deploy files use :command:`dcmanager subcloud-deploy upload`
+#.  To upload deploy files use :command:`dcmanager subcloud deploy upload`
     command with ``--deploy-playbook``, ``--deploy-chart`` and
     ``--deploy-overrides`` options. The following command uploads deploy files
     for |prod| |v_r8|:
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ dcmanager subcloud-deploy upload
+        ~(keystone_admin)]$ dcmanager subcloud deploy upload
         --deploy-playbook <deployment-manager-yaml-file>
         --deploy-chart <deployment-manager-chart-tarball>
         --deploy-overrides <deployment-manager-overrides-subcloud-yaml-file>
         --release <xx.xx>
 
-    Where, <xx.xx> is the |prod| |v_r8| version.
+    Where, <xx.xx> is the |prod| |v_r8| major version.
 
     .. note::
 
-        The deploy files for N-1 release are automatically uploaded when
-        running the :command:`software --os-region-name SystemController upload
-        <bootimage>.iso <bootimage>.sig` command. It is not mandatory to upload deploy
-        files for the N release. If the deploy files are not uploaded, the
-        software will use the default deploy files included in the active load.
+        Run the :command:`software --os-region-name SystemController upload
+        <bootimage>.iso <bootimage>.sig` command to automatically upload deploy
+        files for N-1 release.
 
-#.  To upload prestage images list use :command:`dcmanager subcloud-deploy
+        It is not mandatory to upload deploy files for the N release. If the
+        deploy files are not uploaded, the software will use the default deploy
+        files included in the active load of the SystemController (running the
+        N release).
+
+#.  To upload prestage images list use :command:`dcmanager subcloud deploy
     upload` command with ``--prestage-images`` option. The following command
     uploads the images list for |prod| |v_r6|:
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ dcmanager subcloud-deploy upload --prestage-images <images-list-file> --release <xx.xx>
+        ~(keystone_admin)]$ dcmanager subcloud deploy upload --prestage-images <images-list-file> --release <xx.xx>
 
     Where, <xx.xx> is the |prod| |v_r6| version.
 
@@ -239,20 +267,20 @@ release version.
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ dcmanager subcloud-deploy show
-        --release <previous_or_current_release_number>
+        ~(keystone_admin)]$ dcmanager subcloud deploy show
+        --release <previous_or_current_major_release_number>
 
 .. note::
 
     If the ``--release`` option is not specified, the deploy/images list files
-    are uploaded or shown for the current release.
+    are uploaded or shown for the current major release.
 
 
 Deploy a New Subcloud
 ---------------------
 
 Use the :command:`dcmanager subcloud add` command with the ``--release`` option
-to deploy a subcloud with the specified release version.
+to deploy a subcloud with the specified major release version.
 
 To initiate the deployment of a subcloud running |prod| release |v_r6|, ensure
 that the required |prod| |v_r6| deploy files are uploaded, and that the
@@ -277,12 +305,12 @@ run the following command:
     --sysadmin-password <sysadmin_password>
     --release <xx.xx>
 
-Where, <xx.xx> is the |prod| |v_r6| version.
+Where, <xx.xx> is the |prod| |v_r6| major version.
 
 .. note::
 
     If the ``--release`` option is not specified, the subcloud will be deployed
-    to the current release of the system controller.
+    to the current major release of the system controller.
 
 .. warning::
 
@@ -292,15 +320,22 @@ Where, <xx.xx> is the |prod| |v_r6| version.
     to exclude `software_version` from the subcloud's ``install-values.yaml``
     configuration to prevent potential conflicts.
 
+.. note::
+
+    To deploy a patched ISO, you must have previsouly updated the
+    SystemController with the current ISO for the N-1 major release, see
+    :ref:`prerequisite <n-1-load-uploaded-system-controller>`.
+
+
 Restore a Subcloud
 ------------------
 
 .. note::
 
-    If a subcloud needs to be reverted to the previous release after an upgrade
-    failure, it is recommended to take a backup of the subcloud before the
-    upgrade using the :command:`dcmanager subcloud-backup create` command. For
-    additional information, see
+    If a subcloud needs to be reverted to the previous major release after an
+    upgrade failure, it is recommended to take a backup of the subcloud before
+    the upgrade using the :command:`dcmanager subcloud-backup create` command.
+    For additional information, see
     :ref:`backup-a-subcloud-group-of-subclouds-using-dcmanager-cli-f12020a8fc42`.
 
 .. note::
@@ -308,8 +343,10 @@ Restore a Subcloud
     A subcloud cannot be restored from a backup that was taken before it was
     deleted and redeployed.
 
-To restore a subcloud from a backup of the previous release, ensure that the
-pre-patched ISO has been imported into the DC vault and use the
+To restore a subcloud from a backup of the previous major release, ensure that
+the pre-patched ISO for the previous major release, that aligns with the backup
+being restored, has been uploaded at the SystemController (i.e. see line
+:ref:`prerequisite <n-1-load-uploaded-system-controller>`), and use the
 :command:`dcmanager subcloud-backup restore` command with the ``--release``
 option.
 
@@ -317,7 +354,7 @@ option.
 
     ~(keystone_admin)]$ dcmanager subcloud-backup restore --subcloud <subcloud> --with-install --sysadmin-password <sysadmin_password> --release <xx.xx>
 
-Where, <xx.xx> is the |prod| |v_r6| version.
+Where, <xx.xx> is the |prod| |v_r6| major version.
 
 For additional information about the restore, refer to "Restore a single subcloud"
 section in
@@ -326,8 +363,8 @@ section in
 .. note::
 
     If the ``--release`` option is not specified, the subcloud will be
-    installed to the current release and restored from a backup of the current
-    release.
+    installed to the current major release and restored from a backup of the
+    current release.
 
 .. warning::
 
@@ -338,9 +375,9 @@ section in
 Delete a Subcloud Backup
 ------------------------
 
-To delete a subcloud backup of a particular release, use the
-:command:`dcmanager subcloud-backup delete` command with the release number
-specified. For more information, see
+To delete a subcloud backup of a particular major release, use the
+:command:`dcmanager subcloud-backup delete` command with the major release
+number specified. For more information, see
 :ref:`delete-subcloud-backup-data-using-dcmanager-cli-9cabe48bc4fd`.
 
 
@@ -351,7 +388,7 @@ specified. For more information, see
 
         ~(keystone_admin)]$ dcmanager subcloud-backup delete <xx.xx> --subcloud
 
-    Where, <xx.xx> is the |prod| |v_r8| version.
+    Where, <xx.xx> is the |prod| |v_r8| major version.
 
 
 -   To delete |prod| |v_r6| backup data from local storage, use the following
@@ -361,7 +398,7 @@ specified. For more information, see
 
         ~(keystone_admin)]$ dcmanager subcloud-backup delete <xx.xx> --local-only --subcloud --sysadmin-password <sysadmin_password>
 
-    Where, <xx.xx> is the |prod| |v_r6| version.
+    Where, <xx.xx> is the |prod| |v_r6| major version.
 
 
 Prestage a Subcloud
@@ -399,7 +436,7 @@ or both of the following steps:
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ dcmanager subcloud-deploy upload --prestage-images <nn.nn_images.lst>
+        ~(keystone_admin)]$ dcmanager subcloud deploy upload --prestage-images <nn.nn_images.lst>
 
 
 .. table:: Table 1. Container Images Prestage Behavior for |prod| |v_r8| and higher
@@ -440,7 +477,7 @@ one or both of the following steps:
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ dcmanager subcloud-deploy upload --prestage-images --release <N-1-software-version>  <nn.nn_images.lst>
+        ~(keystone_admin)]$ dcmanager subcloud deploy upload --prestage-images --release <N-1-major-software-version>  <nn.nn_images.lst>
 
 .. table:: Table 2. Container Images Prestage Behavior for |prod| |v_r6|
     :widths: auto
@@ -467,7 +504,7 @@ one or both of the following steps:
 
         ~(keystone_admin)]$ dcmanager subcloud prestage --for-install --sysadmin-password <sysadmin-password> --release <xx.xx> <subcloud-name-or-id>
 
-    Where, <xx.xx> is the |prod| |v_r6| version.
+    Where, <xx.xx> is the |prod| |v_r6| major version.
 
 -   To prestage a group of subclouds use :command:`dcmanager prestage-strategy`
     related commands. The following commands can be used to prestage a group of
@@ -487,7 +524,46 @@ one or both of the following steps:
 
         ~(keystone_admin)]$ dcmanager prestage-strategy apply
 
-    Where, <xx.xx> is the |prod| |v_r8| version.
+    Where, <xx.xx> is the |prod| |v_r8| major version.
+
+.. _orchestrated-subcloud-patch-of-major-release:
+
+Orchestrated subcloud patch of major release
+--------------------------------------------
+
+To update/patch a subcloud of a previous major release, use the legacy patch
+orchestration :command:`dcmanager patch-strategy create` command with the patch
+ID specified.
+
+#.  Prestage the patch first using the ``--upload-only`` parameter.
+
+    .. code-block:: none
+
+        ~(keystone_admin)]$ dcmanager patch-strategy create --upload-only <patch-file>
+
+#.  Create a patch strategy for specific patch, using the following command.
+
+    .. code-block:: none
+
+        ~(keystone_admin)]$ dcmanager patch-strategy create <patch_id>
+
+#.  Apply the patch strategy.
+
+    .. code-block:: none
+
+        ~(keystone_admin)]$ dcmanager patch-strategy apply
+
+#.  Delete a patch strategy for specific patch, using the following command.
+
+    .. code-block:: none
+
+        ~(keystone_admin)]$ dcmanager patch-strategy delete
+
+.. note::
+
+    Upgrading a subcloud from a previous release sometimes requires a patch to
+    enable Software Deploy orchestration.
+
 
 Rehome a Subcloud
 -----------------
