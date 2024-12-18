@@ -89,7 +89,8 @@ In the following example, creating other system administrators consists of:
 
               .. code-block:: none
 
-                $ sudo sed -i '$a\\\*;\*;%Level2SystemAdmin;Al0000-2400;sys_protected,root' /etc/security/group.conf
+                $ sudo sed -i '$ a\*;*;%Level2SystemAdmin;Al0000-2400;sys_protected,root' /etc/security/group.conf
+                
 
          #.   Add restricted kubernetes authorization privileges to the
               ``Level2SystemAdmin`` |LDAP| group members.
@@ -153,7 +154,7 @@ In the following example, creating other system administrators consists of:
 
              .. code-block:: none
 
-                 $ sudo sed -i '$ a\\\*;\*;%Level3SystemAdmin;Al0000-2400;users' /etc/security/group.conf
+                 $ sudo sed -i '$ a\*;*;%Level3SystemAdmin;Al0000-2400;users' /etc/security/group.conf
 
          #.   Add 'reader' Kubernetes authorization privileges to the ``Level3SystemAdmin``
               |LDAP| group members.
