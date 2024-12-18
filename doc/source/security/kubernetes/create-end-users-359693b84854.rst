@@ -132,7 +132,7 @@ In the following example, creating end users consists of:
 
           .. code-block::
 
-               $ sudo sed -i '$ a\\\*;\*;%ABC-EndUsers;Al0000-2400;denyssh' /etc/security/group.conf
+               $ sudo sed -i '$ a\*;*;%ABC-EndUsers;Al0000-2400;denyssh' /etc/security/group.conf
 
      #.   Create a kubernetes namespace for the end user group.
 
