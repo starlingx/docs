@@ -13,10 +13,14 @@ of common administrative tasks.
 
 Common administrative tasks covered in this document include:
 
+.. only:: partner
+
+    .. include:: /_includes/about-the-admin-tutorial.rest
+        :start-after: about-the-admin-tutorial-begin
+        :end-before: about-the-admin-tutorial-end
+
 -   application management
 
 -   local Docker registries
 
 -   Kubernetes CPU resource management
-
-
