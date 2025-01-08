@@ -19,6 +19,8 @@ General Operation
    host_management
    lldp_monitor
    storage_migration_from_ceph_to_rook
+   ceph_cluster_aio_duplex_migration
+   ceph_cluster_migration
    storage_util_display
    tsn
 
