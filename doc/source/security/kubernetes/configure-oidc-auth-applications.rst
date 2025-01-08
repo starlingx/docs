@@ -57,6 +57,79 @@ Configure OIDC Auth Applications
           :command:`system certificate-install -m ssl_ca <certificate_file>`
           command.
 
+      ..  note::
+
+           In the subclouds, the ClusterIssuer 'system-local-ca' is only available
+           after the 'Update system-local-ca or Migrate Platform Certificates
+           to use Cert Manager' is executed. The following procedure is recommended,
+           however, the user can also issue a certificate managed by
+           cert-manager by creating a different ClusterIssuer. See the
+           Limitation / Workaround below for more details. If the following
+           Workaround is used, the certificate created for this ClusterIssuer
+           should be used for the remaining steps (instead of 'system-local-ca').
+
+           **Limitation**: In the subclouds, 'system-local-ca' ClusterIssuer is
+           not available from bootstrap.
+
+           **Workaround**: The default platform ClusterIssuer ('system-local-ca')
+           is only available in the subclouds after 'Update system-local-ca or
+           Migrate Platform Certificates to use Cert Manager' is executed.
+
+           It is recommended to perform the following procedure. The user can
+           create a different ClusterIssuer as required.
+
+           .. code-block::
+
+               # create a cluster issuer, CA certificate secret
+               cat <<EOF > cluster-issuer_22.12.yaml
+               ---
+               apiVersion: cert-manager.io/v1
+               kind: ClusterIssuer
+               metadata:
+                 name: custom-issuer-selfsigning
+               spec:
+                 selfSigned: {}
+               ---
+               apiVersion: cert-manager.io/v1
+               kind: Certificate
+               metadata:
+                 name: custom-local-ca
+                 namespace: cert-manager
+               spec:
+                 subject:
+                   organizationalUnits:
+                     - stx-custom-local-ca
+                 secretName: custom-local-ca
+                 commonName: custom-local-ca
+                 isCA: true
+                 duration: 43800h # 5 year
+                 renewBefore: 720h # 30 days
+                 issuerRef:
+                   name: custom-issuer-selfsigning
+                   kind: ClusterIssuer
+               ---
+               apiVersion: cert-manager.io/v1
+               kind: ClusterIssuer
+               metadata:
+                 name: custom-local-ca
+               spec:
+                 ca:
+                   secretName: custom-local-ca
+               EOF
+
+               $ kubectl apply -f cluster-issuer_22.12.yaml
+
+               # Wait for the resources to be ready. Check:
+               $ kubectl get clusterissuer
+
+               # Get a copy of the CA certificate
+               $ kubectl get secret custom-local-ca -n cert-manager -o=jsonpath='{.data.tls\.crt}' | base64 --decode > custom-local-ca.crt
+
+               # Install this certificate as trusted
+               $ system certificate-install -m ssl_ca custom-local-ca.crt
+
+               # A lock/unlock operation is recommended after installing a new 'ssl_ca' certificate.
+
       Also refer to :ref:`Add a Trusted CA <add-a-trusted-ca>`
       for installing a root |CA|, which includes instruction to `lock/unlock`
       controller nodes when using :command:`system certificate-install`
