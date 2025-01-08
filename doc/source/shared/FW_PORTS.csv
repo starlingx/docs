@@ -1,0 +1,53 @@
+Source,Port,Protocol,Network,Desc,HTTPS,Note
+OAM_COMMON,22,TCP,oam,SSH,,For admin login.
+SYSTEMCONTROLLER,22,TCP,mgmt, ssh,,Patching API
+SUBCLOUD,22,TCP,mgmt or admin, ssh,,For admin login.
+OAM_COMMON,123,UDP,oam,NTP,,
+SYSTEMCONTROLLER,162,UDP,mgmt, snmp trap,,
+SUBCLOUD,162,UDP,mgmt or admin, snmp trap,,
+OAM_COMMON,319,UDP,oam,PTP,,precision time protocol (PTP) port
+OAM_COMMON,320,UDP,oam,PTP,,precision time protocol (PTP) port
+SYSTEMCONTROLLER,389,TCP,mgmt, openLDAP,,LDAP service
+SYSTEMCONTROLLER,636,TCP,mgmt, openLDAP,,
+OAM_COMMON,2222,UDP,oam,SM,,
+OAM_COMMON,2223,UDP,oam,SM,,
+OAM_COMMON,4545,TCP,oam,NFV,,vim-restapi public endpoint.
+SUBCLOUD,4546,TCP,mgmt or admin, stx-nfv,,
+SYSTEMCONTROLLER,4546,TCP,mgmt, stx-nfv,Yes,vim-restapi admin endpoint.
+OAM_COMMON,5000,TCP,oam,Keystone,,
+SYSTEMCONTROLLER,5001,TCP,mgmt, keystone-api,Yes,
+SUBCLOUD,5001,TCP,mgmt or admin, keystone-api,,
+SUBCLOUD,5492,TCP,mgmt or admin, patching-api,Yes,Patching API admin endpoint.
+SYSTEMCONTROLLER,5492,TCP,mgmt, patching-api,Yes,Patching API admin endpoint.
+SYSTEMCONTROLLER,5498,TCP,mgmt, usm-api,Yes,Unified Sofware Management API endpoint
+SUBCLOUD,5498,TCP,mgmt or admin, usm-api,Yes,Unified Software Management API endpoint
+OAM_COMMON,6385,TCP,oam,Sys Inv,,
+SYSTEMCONTROLLER,6386,TCP,mgmt, sysinv-api,Yes,
+SUBCLOUD,6386,TCP,mgmt or admin, sysinv-api,Yes,
+OAM_COMMON,6443,TCP,oam,Kube API server,Yes,
+SYSTEMCONTROLLER,6443,TCP,mgmt, K8s API server,Yes,
+OAM_COMMON,7480,TCP,oam,CEPH parameters,,
+SYSTEM_CONFIG,7480,,,CEPH parameters,,
+OAM_COMMON,7777,TCP,oam,SM API,,sm-api public endpoint.
+OAM_COMMON,8080,TCP,oam,Web access,,
+OAM_DC,8119,TCP,oam,DC Manager Params API,,
+SYSTEMCONTROLLER,8220,TCP,mgmt, dcdbsync-api,Yes,
+SUBCLOUD,8220,TCP,mgmt or admin, dcdbsync-api,Yes,
+OAM_COMMON,9001,TCP,oam,Docker,Yes,
+SUBCLOUD,9001,TCP,mgmt or admin, Docker registry,Yes,
+SYSTEMCONTROLLER,9001,TCP,mgmt, Docker registry,Yes,
+SUBCLOUD,9002,TCP,mgmt or admin, Registry token server,Yes,
+SYSTEMCONTROLLER,9002,TCP,mgmt, Registry token server,Yes,
+OAM_COMMON,9002,TCP,oam,Docker,Yes,
+OAM_COMMON,9311,TCP,oam,Barbican,,
+SUBCLOUD,9312,TCP,mgmt or admin, barbican-api,Yes,
+SYSTEMCONTROLLER,9312,TCP,mgmt, barbican-api,Yes,
+OAM_COMMON,15491,TCP,oam,Patching,,patching-api public endpoint
+OAM_COMMON,15497,TCP,oam,USM,Yes,Unified Software Management API
+OAM_COMMON,18002,TCP,oam,Fault Management,,
+SYSTEMCONTROLLER,18003,TCP,mgmt, stx-fault,Yes,
+SUBCLOUD,18003,TCP,mgmt or admin, stx-fault,Yes,
+OAM_DC,25000,TCP,oam,DC Orchestration Identity params API,,DC Orchestration Identity params API
+OAM_DC,25491,TCP,oam,DC Orchestration params patch API,,corch-patch-api-proxy public endpoint.
+OAM_DC,25497,TCP,oam,DC Orchestration USM params API,,DC Orchestration USM params API
+OAM_DC,26385,TCP,oam,DC Orchestration sys-inv params API,,DC Orchestration params patch API
