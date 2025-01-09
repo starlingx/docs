@@ -250,6 +250,8 @@ the table to navigate to the applications based on your requirement.
      - docker.io/starlingx/stx-metrics-server-sample-app:stx.7.0-v1.0.0
 
        registry.k8s.io/metrics-server/metrics-server:v0.7.1
+
+       registry.k8s.io/autoscaling/addon-resizer:1.8.20
    * - harbor
      - harbor-1.12.4
      - Optional
@@ -269,7 +271,7 @@ the table to navigate to the applications based on your requirement.
 
        docker.io/goharbor/notary-signer-photon:v2.8.0
 
-       docker.io/goharbor/harbor-portalv2.8.0
+       docker.io/goharbor/harbor-portal:v2.8.0
 
        docker.io/goharbor/redis-photon:v2.8.0
 
@@ -390,6 +392,8 @@ the table to navigate to the applications based on your requirement.
        ghcr.io/k8snetworkplumbingwg/sriov-network-device-plugin:v3.5.1
 
        ghcr.io/k8snetworkplumbingwg/sriov-network-device-plugin:v3.6.2
+
+       gcr.io/kubebuilder/kube-rbac-proxy:v0.15.0
    * - istio
      - istio-operator-1.22.1
 
