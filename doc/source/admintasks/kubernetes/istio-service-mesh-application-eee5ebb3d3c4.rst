@@ -141,9 +141,12 @@ management console in a browser.
 
 #.  Get the login token.
 
+    Request a short lived token for a service account by issuing the following
+    command:
+
     .. code-block:: none
 
-        ~(keystone_admin)]$ kubectl get secret -n istio-system $(kubectl get sa kiali -n istio-system -o jsonpath='{.secrets[0].name}') -o jsonpath='{.data.token}' | base64 -d
+        ~(keystone_admin)]$ kubectl -n istio-system create token kiali
 
 #.  Login to Kiali.
 
