@@ -80,9 +80,9 @@ it can create subsequent system administrators and end users.
                metadata:
                   name: Level1SystemAdmin
                subjects:
-                  kind: Group
-                  name: Level1SystemAdmin
-                  apiGroup: rbac.authorization.k8s.io
+                 - kind: Group
+                   name: Level1SystemAdmin
+                   apiGroup: rbac.authorization.k8s.io
                roleRef:
                   kind: ClusterRole
                   name: cluster-admin
@@ -90,7 +90,6 @@ it can create subsequent system administrators and end users.
                EOF
 
                $ kubectl apply -f /home/sysadmin/users/Level1SystemAdmin-clusterrolebinding.yml
-
 
 #.   Create a new local |LDAP| user for the first system administrator.
 
