@@ -10,6 +10,12 @@ multiple system controllers are being consolidated into a single system
 controller, you can add already deployed subclouds to a different system
 controller using the rehoming playbook.
 
+.. only:: partner
+
+    .. include:: /_includes/rehoming-a-subcloud.rest
+       :start-after: rehoming-post-upgrade-begin
+       :end-before: rehoming-post-upgrade-end
+
 .. note::
 
     The rehoming playbook does not work with freshly installed/bootstrapped

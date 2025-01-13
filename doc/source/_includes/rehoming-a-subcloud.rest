@@ -4,3 +4,6 @@
 
 .. rehoming-supportbegin
 .. rehoming-supportend
+
+.. rehoming-post-upgrade-begin
+.. rehoming-post-upgrade-end
