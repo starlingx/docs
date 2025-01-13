@@ -263,8 +263,13 @@ The host configuration files must be specified under
 .. note::
 
     Only ``localhost.yml`` is provided as part of the base configuration. It is
-    a sample placeholder that must be updated. The Deployment Manager
-    configuration and overrides file must be created.
+    a sample placeholder that must be updated.
+
+.. only:: partner
+
+    .. include:: /_includes/enroll-a-factory-installed-nondc-standalone-system.rest
+       :start-after: dmnote-begin
+       :end-before: dmnote-end
 
 **``localhost.yml``**
 
@@ -330,42 +335,17 @@ Example:
     system_local_ca_cert:
     system_local_ca_key
 
-**dm-playbook-overrides.yaml**
+.. only:: partner
 
-.. note::
+    .. include:: /_includes/enroll-a-factory-installed-nondc-standalone-system.rest
+       :start-after: dm-playbook-overrides-begin
+       :end-before: dm-playbook-overrides-end
 
-    This file name needs to be the same as given, otherwise automation services
-    will fail to find the file.
+.. only:: partner
 
-This file is only used to support the installation of Deployment Manager.
-
-.. code-block::
-
-    deployment_config:/home/sysadmin/deployment-config.yaml
-    deployment_manager_overrides:
-    /usr/local/share/applications/overrides/wind-river-cloud-platform-deployment-manager-overrides.yaml
-    deployment_manager_chart:
-    /usr/local/share/applications/helm/wind-river-cloud-platform-deployment-manager-<version>.tgz
-    ansible_become_pass:#sysadminpassword
-
-**deployment-config.yaml**
-
-The ``deployment-config.yaml`` file contains configurations to be applied by
-Deployment Manager to the system during the factory installation. The values in
-``deployment-config.yaml`` can be used in different deployment options,
-however, below are some of the guidelines that must be met:
-
-- Only controller-0 will be provisioned and configured during the
-  factory installation. The other hosts profiles should be removed from
-  ``deployment-config.yaml``.
-
-- Controller-0 should be administratively unlocked before the enrollment process.
-
-- Controller-0 should be reconciled at the end of the factory installation
-  process to be valid for enrollment.
-
-- Storage backends, filesystems, memory, and processors should be specified in
-  the configuration.
+    .. include:: /_includes/enroll-a-factory-installed-nondc-standalone-system.rest
+       :start-after: deployment-config-begin
+       :end-before: deployment-config-end
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 (Optional) Prepare Custom Setup, Checks, and Tests Script
@@ -430,46 +410,11 @@ before proceeding with platform-automation.
 
         exit 0
 
-**Setup stage checks (Post-deployment-unlock)**
+.. only:: partner
 
-The scripts in ``nocloud-factory-install/factory-install/setup/`` are run after
-the host is unlocked by Deployment Manager during the setup stage. For example,
-``nocloud-factory-install/factory-install/setup/10-system-setup`` ensures that
-the host is fully reconciled before proceeding.
-
-.. code-block::
-
-    nocloud-factory-install/factory-install/setup/10-system-setup
-        echo "System Setup -   Start"
-
-        echo "Wait -   host goenabled"
-        until [ -f    /var/run/goenabled ];  do
-            sleep 10
-        done
-        echo "Ready - host goenabled"
-
-        system_mode=$(awk - F=  '/system_mode/ {print $2}' /etc/platform/platform.conf)
-
-        echo "Wait -   system deployment reconciled"
-        while true; do
-            if  [ "$system_mode" =   "duplex" ];  then
-                SYSTEM_RECONCILED=true
-            else
-                SYSTEM_RECONCILED=$(kubectl --kubeconfig=/etc/kubernetes/admin.conf -n    deployment
-            fi
-
-            HOST_RECONCILED=$(kubectl --kubeconfig=/etc/kubernetes/admin.conf -n    deployment get   ho
-
-            if  [ "$SYSTEM_RECONCILED" = true    ] &&  [ "$HOST_RECONCILED" = true ];  then
-                break
-            fi
-            sleep10
-         done
-         echo "Ready - system deployment reconciled"
-
-         echo "System Setup -   Complete"
-
-         exit0
+    .. include:: /_includes/enroll-a-factory-installed-nondc-standalone-system.rest
+       :start-after: setup-stage-checks-begin
+       :end-before: setup-stage-checks-end
 
 **Final checks**
 
@@ -671,39 +616,11 @@ controller and the subcloud via |OAM| network.
     bmc_username: bmc username
     bootstrap_vlan: vlanID for the bootstrap interface
 
-**Bootstrap values**
+.. only:: partner
 
-Bootstrap values are used during the enrollment process to update the required
-configurations for essential services before Deployment Manager can update the
-other configurations.
-
-.. code-block::
-
-    # values to be set to the oam network
-    external_oam_subnet
-    external_oam_gateway_address
-    external_oam_floating_address
-    external_oam_node_0_address
-    external_oam_node_1_address
-
-    # values to be set to  the admin network
-    admin_subnet:
-    admin_start_address:
-    admin_end_address:
-    admin_gateway_address:
-
-    # MGMT network values are only updated on Simplex system without admin network configured.
-    # Cluster networks, pxeboot_subnet values are ignored
-    # system type, system mode, name are ignored
-
-    systemcontroller_gateway_address:
-
-    docker_http_proxy:
-    docker_no_proxy:
-    docker_registries:
-    dns_servers:
-
-    # The other values are ignored
+    .. include:: /_includes/enroll-a-factory-installed-nondc-standalone-system.rest
+       :start-after: bootstrap-values-begin
+       :end-before: bootstrap-values-end
 
 **Deployment configurations**
 
@@ -719,9 +636,11 @@ should be similar to the original deployment.
 
 - Hosts should be administratively unlocked in this configuration.
 
-- Deployment Manager will ignore any network change at this stage. The network
-  reconfiguration should be controlled by the bootstrap values.
+.. only:: partner
 
+    .. include:: /_includes/enroll-a-factory-installed-nondc-standalone-system.rest
+       :start-after: dmconfiguration-begin
+       :end-before: dmconfiguration-end
 
 ***************************
 Perform Subcloud Enrollment
