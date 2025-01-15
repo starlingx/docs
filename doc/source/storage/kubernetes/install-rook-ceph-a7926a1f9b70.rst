@@ -179,7 +179,7 @@ application. Provide a password coded in base64.
 
         $ cat << EOF >> dashboard-override.yaml
         cephClusterSpec:
-        dashboard:
+          dashboard:
             enabled: true
             password: "bXlfZGFzaGJvYXJkX3Bhc3N3ZAo="
         EOF
