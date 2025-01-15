@@ -40,9 +40,9 @@ the following parameters/options:
 ``--restore-values <yaml-file>``
     The yaml file containing the customization parameters.
 
-    -   ``wipe_ceph_osds=false``: To keep the Ceph cluster data intact.
-    -   ``wipe_ceph_osds=true``: To wipe the Ceph cluster entirely.
-    -   ``on_box_data=true``: To indicate that the backup data file is under
+    -   ``wipe_ceph_osds: false``: To keep the Ceph cluster data intact.
+    -   ``wipe_ceph_osds: true``: To wipe the Ceph cluster entirely.
+    -   ``on_box_data: true``: To indicate that the backup data file is under
         /opt/platform-backup directory on the local machine.
     -   ``bootstrap_address``: List of subclouds and their corresponding
         bootstrap addresses for connectivity.
