@@ -269,7 +269,7 @@ the table to navigate to the applications based on your requirement.
 
        docker.io/goharbor/notary-signer-photon:v2.8.0
 
-       docker.io/goharbor/harbor-portalv2.8.0
+       docker.io/goharbor/harbor-portal:v2.8.0
 
        docker.io/goharbor/redis-photon:v2.8.0
 
