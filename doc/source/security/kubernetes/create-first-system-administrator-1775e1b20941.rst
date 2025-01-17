@@ -61,10 +61,10 @@ it can create subsequent system administrators and end users.
           .. code-block::
 
                # Execute this line only once, on each host
-               $ sudo sed -i '1i auth required `pam_group.so <http://pam_group.so>`__ use_first_pass}' /etc/pam.d/common-auth
+               $ sudo sed -i '1i auth required pam_group.so use_first_pass' /etc/pam.d/common-auth
 
                # Execute this line for each LDAP group being mapped to 1 or more local Linux groups, on each host
-               $ sudo sed -i '$ a\\\*;\*;%Level1SystemAdmin;Al0000-2400;sys_protected,root,sudo' /etc/security/group.conf
+               $ sudo sed -i '$ a\*;*;%Level1SystemAdmin;Al0000-2400;sys_protected,root,sudo' /etc/security/group.conf
 
      #.   Add full kubernetes authorization privileges to the ``Level1SystemAdmin``
           |LDAP| group members.
