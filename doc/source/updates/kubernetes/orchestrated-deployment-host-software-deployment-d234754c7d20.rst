@@ -18,6 +18,19 @@ steps across all the hosts in a cluster, based on the configured policies.
     to a new patched major release, that is, all the comments in this section
     that are specific to major release also apply to a patched major release.
 
+.. note::
+
+    During an upgrade from |prod-long| Release |v_r9| to |prod-long| Release
+    |v_r10|, the |FEC| operator stays in a ``CrashLoopBack`` state during
+    reboot, unlock, and restore. Therefore, before the upgrade, remove the
+    ``metrics_timer_config_wa_10212024.sh`` script, otherwise, the |FEC|
+    operator application will stay in the ``CrashLoopBack`` state. To remove the script,
+    use the following command:
+
+    .. code-block::
+
+        ~(keystone_admin)]$ metrics_timer_config_wa_10212024.sh -r
+
 Software deployment Orchestration supports all standalone configurations:
 |AIO-SX|, |AIO-DX| and standard configuration.
 
