@@ -303,6 +303,11 @@ Restore a Subcloud
     additional information, see
     :ref:`backup-a-subcloud-group-of-subclouds-using-dcmanager-cli-f12020a8fc42`.
 
+.. note::
+
+    A subcloud cannot be restored from a backup that was taken before it was
+    deleted and redeployed.
+
 To restore a subcloud from a backup of the previous release, ensure that the
 pre-patched ISO has been imported into the DC vault and use the
 :command:`dcmanager subcloud-backup restore` command with the ``--release``
