@@ -95,8 +95,6 @@ subcloud, the subcloud installation process has two phases:
                         1 - Standard Controller, Graphical Console
                         2 - AIO, Serial Console
                         3 - AIO, Graphical Console
-                        4 - AIO Low-latency, Serial Console
-                        5 - AIO Low-latency, Graphical Console
                         NULL - Clear default selection
              -t <menu timeout>:
                         Specify boot menu timeout, in seconds
@@ -267,6 +265,10 @@ subcloud, the subcloud installation process has two phases:
 
         If you have a reason not to use the Central Cloud's local registry you
         can pull the images from another local private docker registry.
+
+    .. note::
+
+       To modify the kernel using the ansible bootstrap, see :ref:`modify-the-kernel-in-the-cli-39f25220ec1b`
 
 #.  You can use the Central Cloud's local registry to pull images on subclouds.
     The Central Cloud's local registry's HTTPS certificate must have the

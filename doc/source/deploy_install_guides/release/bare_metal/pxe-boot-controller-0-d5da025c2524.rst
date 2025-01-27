@@ -66,8 +66,7 @@ Use a Linux workstation as the |PXE| Boot server.
 .. begin-pxeboot-grub-setup
 
 There is a single install menu |deb-install-step-change| to choose between a
-*Standard*, an *AIO-Controller with the Standard Kernel* installation, and an
-*AIO-Controller with the Low-Latency Kernel* installation. .
+*Standard*, and an *AIO-Controller with the Standard Kernel* installation.
 
 .. _deb-grub-deltas:
 
@@ -151,12 +150,11 @@ Copy ISO contents method
       drwxr-xr-x  7 someuser users       4096 Jun 13 10:33          starlingx-20220612220558_feed
       lrwxrwxrwx  1 someuser users         58 Jun 13 10:35  feed -> starlingx-20220612220558_feed
 
-      .. The 'feed' directory structure should be as follows:
+   The 'feed' directory structure should be as follows:
 
-      .. .. code-block:: none
+   .. code-block:: none
 
       ..    feed
-      ..    ├── bzImage-rt                      ... Lowlatency kernel
       ..    ├── bzImage-std                     ... Standard kernel
       ..    ├── initrd                          ... Installer initramfs image
       ..    ├── kickstart
@@ -174,7 +172,7 @@ Copy ISO contents method
       ..            ├── pxeboot_setup.sh        ... script used to tailor the above samples
       ..            └── README                  ... info file
 
-      .. Note that many files and directories have been omitted for clarity.
+   Note that many files and directories have been omitted for clarity.
 
 #. Set up the PXEboot grub menus.
 
@@ -222,10 +220,6 @@ Copy ISO contents method
 
        aio>graphical        = All-in-one Install - Graphical Console
 
-       aio-lowlat>serial    = All-in-one (lowlatency) Install - Serial Console
-
-       aio-lowlat>graphical = All-in-one (lowlatency) Install - Graphical Console
-
    The ISO also contains the ``pxeboot/samples/pxeboot_setup.sh`` script that
    can be used to automatically setup both the BIOS and |UEFI| grub files for a
    specific install.
@@ -256,8 +250,6 @@ Copy ISO contents method
       2 = Controller Install - Graphical Console
       3 = All-in-one Install - Serial Console       (default)
       4 = All-in-one Install - Graphical Console
-      5 = All-in-one (lowlatency) Install - Serial Console
-      6 = All-in-one (lowlatency) Install - Graphical Console
 
       Example:
 
@@ -267,6 +259,6 @@ Copy ISO contents method
                        -f pxeboot/offset/to/target_feed
                        -u http://###.###.###.###
                        -d /dev/sde
-                       -s 5
+                       -s 4
 
 

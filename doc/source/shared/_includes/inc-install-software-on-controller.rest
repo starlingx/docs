@@ -45,17 +45,11 @@
 
    #. Select the appropriate deployment option for your scenario.
 
-      For All-in-one deployments, choose one of the All-in-One Configurations,
-      either standard kernel or real-time/low-latency kernel.
-
-      **Standard Controller Configuration**
+      **Debian Controller Install**
          For a standard configuration with controller or dedicated storage.
 
-      **All-in-one Controller Configuration**
+      **Debian All-in-one Install**
          For an |AIO| Simplex or Duplex configuration.
-
-      **All-in-one Controller Configuration (Low Latency)**
-         For an AIO Simplex or Duplex configuration with Low Latency Kernel.
 
    #. Choose **Graphical Console** or **Serial Console** depending on your
       terminal access to the console port.
@@ -67,11 +61,6 @@
    Wait for the non-interactive software installation to complete and for
    the server to reboot. This can take 5-10 minutes, depending on the performance
    of the server.
-
-   .. warning::
-
-      When using the low latency kernel, you must use the serial console
-      instead of the graphics console, as it causes RT performance issues.
 
 .. end-install-software-controller-0-aio-virtual
 

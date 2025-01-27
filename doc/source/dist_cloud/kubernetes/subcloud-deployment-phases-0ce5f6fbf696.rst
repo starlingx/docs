@@ -49,67 +49,55 @@ central cloud:
 
 .. rubric:: |prereq|
 
-- A new system CLI option ``--active`` is added to the :command:`load-import`
-  command to allow the import into the system controller
-  ``/opt/dc-vault/loads``. The purpose of this is to allow Redfish install of
-  subclouds referencing a single full copy of the ``bootimage.iso`` at
-  ``/opt/dc-vault/loads``. (Previously, the full ``bootimage.iso`` was
-  duplicated for each :command:`subcloud add` command).
+-   The :command:`software upload` CLI command, executed in the system controller region,
+    uploads and stores the ISO to be used to install subclouds in a single
+    location, i.e. internally on the system controller in ``/opt/dc-vault/software``.
+    You can upload a separate ISO for each major release.
 
   .. note::
 
       This is required only once and does not have to be done for every subcloud install.
 
-      The :command:`dcmanager` command recognizes bootimage names that end with
-      ``.iso`` and ``.sig``. For example:
+      The :command:`dcmanager` command recognizes boot image files ending in
+      ``.iso`` and signature files ending in ``.sig``. For example:
 
       .. code-block:: none
 
-          ~(keystone_admin)]$ system --os-region-name SystemController load-import --active |installer-image-name|.iso |installer-image-name|.sig
+          ~(keystone_admin)]$ software --os-region-name SystemController upload |installer-image-name|.iso |installer-image-name|.sig
 
-      The ISO imported via ``load-import --active`` must be at the same patch
-      level as the system controller. This ensures that the subcloud boot image
-      aligns with the patch level of the load to be installed on the subcloud.
+      The uploaded subcloud ISO must be at the same patch level as the system
+      controller. This ensures that the subcloud boot image aligns with the
+      patch level of the load to be installed on the subcloud.
 
   .. warning::
 
-      If the patch level of load-imported ISO does not match the system
-      controller patch level, the subcloud patch state may not align with the
-      system controller patch state.
+      If the patch level of the uploaded subcloud ISO does not match the system
+      controller patch level, the resulting subcloud patch state may not align
+      with the system controller patch state.
 
-- Run the :command:`load-import` command on controller-0 to import the new
-  release. You can specify either the full file path or relative paths to the
-  ``*.iso`` bootimage file and to the ``*.sig`` bootimage signature file.
+- Run the following command on controller-0 to upload the subcloud ISO for the
+  new release. You can specify either the full file path or relative paths to
+  the ``*.iso`` bootimage file and to the ``*.sig`` bootimage signature file.
 
   .. code-block:: none
 
       $ source /etc/platform/openrc
-      ~(keystone_admin)]$ system load-import [--local] /home/sysadmin/<bootimage>.iso <bootimage>.sig
+      ~(keystone_admin)]$ software --os-region-name SystemController upload <bootimage>.iso <bootimage>.sig
 
-      +--------------------+-----------+
-      | Property           | Value     |
-      +--------------------+-----------+
-      | id                 | 2         |
-      | state              | importing |
-      | software_version   | nn.nn     |
-      | compatible_version | nn.nn     |
-      | required_patches   |           |
-      +--------------------+-----------+
+      This operation will take a while. Please wait.
+      .....
+      Uploaded release nn.nn.n is the same as current release on the controller
+      +----------------------------+--------------+
+      | Uploaded File              | Release      |
+      +----------------------------+--------------+
+      | bootimage.iso              | nn.nn.n      |
+      +----------------------------+--------------+
 
-The :command:`load-import` must be done on controller-0.
-
-(Optional) If ``--local`` is specified, the ISO and sig files are uploaded
-directly from the active controller, where `<local_iso_file_path>` and
-`<local_sig_file_path>` are paths on the active controller to load ISO files
-and sig files, respectively.
+This command must be done on controller-0.
 
 .. note::
 
-    - If ``--local`` is specified, the ISO and sig files are transferred
-      directly from the active controller filesystem to the load directory,
-      otherwise the files are transferred via the API.
-
-    - This may take a few minutes to complete.
+   This may take a few minutes to complete.
 
 In order to deploy subclouds from either controller, all local files that are
 referenced in the ``subcloud-bootstrap-values.yaml`` file must exist on both
@@ -205,8 +193,6 @@ controllers (for example, ``/home/sysadmin/docker-registry-ca-cert.pem``).
         #1 - Standard Controller, Graphical Console
         #2 - AIO, Serial Console
         #3 - AIO, Graphical Console
-        #4 - AIO Low-latency, Serial Console
-        #5 - AIO Low-latency, Graphical Console
         install_type: 3
 
         # Optional parameters defaults can be modified by uncommenting the option with a modified value.
@@ -360,6 +346,10 @@ controllers (for example, ``/home/sysadmin/docker-registry-ca-cert.pem``).
     .. include:: /_includes/installing-a-subcloud-using-redfish-platform-management-service.rest
        :start-after: begin-subcloud-1
        :end-before: end-subcloud-1
+
+    .. note::
+
+       To modify the kernel using the ansible bootstrap, see :ref:`modify-the-kernel-in-the-cli-39f25220ec1b`
 
 #.  Create the subcloud using :command:`dcmanager`.
 
