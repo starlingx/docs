@@ -1,2 +1,5 @@
 .. deploy-begin
 .. deploy-end
+
+.. number-of-cores-begin
+.. number-of-cores-end

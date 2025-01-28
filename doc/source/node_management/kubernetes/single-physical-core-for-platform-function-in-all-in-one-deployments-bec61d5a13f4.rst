@@ -30,8 +30,11 @@ System Engineering Guidelines.
 
     During an upgrade process, the CPU platform configuration will be retained.
 
-The number of cores allocated to the platform function can be changed through
-the system API and thru deployment manager.
+.. only:: partner
+
+    .. include:: /_includes/single-physical-core-for-platform-function-in-all-in-one-deployments-bec61d5a13f4.rest
+       :start-after: number-of-cores-begin
+       :end-before: number-of-cores-end
 
 System API:
 
