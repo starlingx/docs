@@ -54,26 +54,26 @@ central cloud:
     location, i.e. internally on the system controller in ``/opt/dc-vault/software``.
     You can upload a separate ISO for each major release.
 
-  .. note::
+    .. note::
 
-      This is required only once and does not have to be done for every subcloud install.
+        This is required only once and does not have to be done for every subcloud install.
 
-      The :command:`dcmanager` command recognizes boot image files ending in
-      ``.iso`` and signature files ending in ``.sig``. For example:
+        The :command:`dcmanager` command recognizes boot image files ending in
+        ``.iso`` and signature files ending in ``.sig``. For example:
 
-      .. code-block:: none
+        .. code-block:: none
 
-          ~(keystone_admin)]$ software --os-region-name SystemController upload |installer-image-name|.iso |installer-image-name|.sig
+            ~(keystone_admin)]$ software --os-region-name SystemController upload |installer-image-name|.iso |installer-image-name|.sig
 
-      The uploaded subcloud ISO must be at the same patch level as the system
-      controller. This ensures that the subcloud boot image aligns with the
-      patch level of the load to be installed on the subcloud.
+        The uploaded subcloud ISO must be at the same patch level as the system
+        controller. This ensures that the subcloud boot image aligns with the
+        patch level of the load to be installed on the subcloud.
 
-  .. warning::
+    .. warning::
 
-      If the patch level of the uploaded subcloud ISO does not match the system
-      controller patch level, the resulting subcloud patch state may not align
-      with the system controller patch state.
+        If the patch level of the uploaded subcloud ISO does not match the system
+        controller patch level, the resulting subcloud patch state may not align
+        with the system controller patch state.
 
 - Run the following command on controller-0 to upload the subcloud ISO for the
   new release. You can specify either the full file path or relative paths to
