@@ -321,8 +321,8 @@ Example:
 
     # The password for factory install stage, need to be aligned with user-data
     # The admin password will not be updated during the enrollment. However, it
-      will be synchronized with the system controller after managing the subcloud.
-      admin_password:
+    # will be synchronized with the system controller after managing the subcloud.
+    admin_password:
     # password for factory install stage, need to be align with the admin_password
     ansible_become_pass:
     # optional, need to install the same cert with the system controller, otherwise
