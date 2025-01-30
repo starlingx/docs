@@ -171,11 +171,3 @@ APIserver).
 The ``front-proxy`` Root |CA| certificate. front-proxy certificates are
 required only if you run ``kube-proxy`` to support an extension API server.
 
-.. toctree::
-   :maxdepth: 1
-   :hidden:
-
-   kubernetes-root-ca-certificate
-   update-renew-kubernetes-certificates-52b00bd0bdae
-   manual-kubernetes-root-ca-certificate-update-8e9df2cd7fb9
-   kubernetes-root-ca-certificate-update-cloud-orchestration-a627f9d02d6d

@@ -44,8 +44,5 @@ hosts.
 
 For more details, refer to:
 
-.. toctree::
-   :maxdepth: 1
-
-   enable-https-access-for-starlingx-rest-and-web-server-endpoints
-   install-update-the-starlingx-rest-and-web-server-certificate
+* :ref:`enable-https-access-for-starlingx-rest-and-web-server-endpoints`
+* :ref:`install-update-the-starlingx-rest-and-web-server-certificate`

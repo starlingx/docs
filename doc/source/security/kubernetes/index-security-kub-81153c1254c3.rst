@@ -17,10 +17,30 @@ System Accounts
 
    types-of-system-accounts
    overview-of-system-accounts
+   the-sysadmin-account
+   local-ldap-linux-user-accounts
+   create-ldap-linux-accounts
+   create-ldap-linux-groups-4c94045f8ee0
+   delete-ldap-linux-accounts-7de0782fbafd
+   remote-access-for-linux-accounts
+   password-recovery-for-linux-user-accounts
+   estabilish-credentials-for-linux-user-accounts
+   establish-keystone-credentials-from-a-linux-account
+   starlingx-openstack-kubernetes-from-stsadmin-account-login
+   kubernetes-cli-from-local-ldap-linux-account-login
+   manage-local-ldap-39fe3a85a528   
    keystone-accounts
+   about-keystone-accounts
+   keystone-account-authentication
+   keystone-account-roles-64098d1abdc1
+   manage-keystone-accounts
+   configure-the-keystone-token-expiration-time
+   password-recovery
+   keystone-security-compliance-configuration-b149adca6a7f
    remote-windows-active-directory-accounts
    starlingx-system-accounts-system-account-password-rules
-   manage-local-ldap-39fe3a85a528
+
+
 
 *****************
 Access the System
@@ -30,10 +50,25 @@ Access the System
    :maxdepth: 2
 
    configure-local-cli-access
-   remote-access-index
    security-access-the-gui
+   configure-http-and-https-ports-for-horizon-using-the-cli
+   configure-horizon-user-lockout-on-failed-logins
+   install-the-kubernetes-dashboard
    security-rest-api-access
    connect-to-container-registries-through-a-firewall-or-proxy
+
+
+=================
+Remote CLI Access
+=================
+
+.. toctree::
+   :maxdepth: 1
+
+   configure-remote-cli-access
+   security-configure-container-backed-remote-clis-and-clients
+   using-container-backed-remote-clis-and-clients
+   security-install-kubectl-and-helm-clients-directly-on-a-host  
 
 ***************************
 Manage Non-Admin Type Users
@@ -100,6 +135,10 @@ HTTPS Certificate Management
    utility-script-to-display-certificates
    etcd-certificates-c1fc943e4a9c
    kubernetes-certificates-f4196d7cae9c
+   kubernetes-root-ca-certificate
+   update-renew-kubernetes-certificates-52b00bd0bdae
+   manual-kubernetes-root-ca-certificate-update-8e9df2cd7fb9
+   kubernetes-root-ca-certificate-update-cloud-orchestration-a627f9d02d6d
    starlingx-rest-api-applications-and-the-web-admin-server-cert-9196c5794834
    local-ldap-certificates-4e1df1e39341
    configure-rest-api-apps-and-web-admin-server-certs-after-inst-6816457ab95f
@@ -262,6 +301,8 @@ Deprecated Functionality
    :maxdepth: 1
 
    starlingx-rest-api-applications-and-the-web-administration-server-deprecated
+   enable-https-access-for-starlingx-rest-and-web-server-endpoints
+   install-update-the-starlingx-rest-and-web-server-certificate
    security-install-update-the-docker-registry-certificate-deprecated
 
 

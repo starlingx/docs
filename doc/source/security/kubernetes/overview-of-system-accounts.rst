@@ -37,18 +37,15 @@ A brief description of the system accounts available in a |prod| system.
 
 For more information, refer to the following:
 
-.. toctree::
-   :maxdepth: 1
-
-   the-sysadmin-account
-   local-ldap-linux-user-accounts
-   create-ldap-linux-accounts
-   create-ldap-linux-groups-4c94045f8ee0
-   delete-ldap-linux-accounts-7de0782fbafd
-   remote-access-for-linux-accounts
-   password-recovery-for-linux-user-accounts
-   estabilish-credentials-for-linux-user-accounts
-   establish-keystone-credentials-from-a-linux-account
-   starlingx-openstack-kubernetes-from-stsadmin-account-login
-   kubernetes-cli-from-local-ldap-linux-account-login
-   manage-local-ldap-39fe3a85a528
+* :ref:`the-sysadmin-account`
+* :ref:`local-ldap-linux-user-accounts`
+* :ref:`create-ldap-linux-accounts`
+* :ref:`create-ldap-linux-groups-4c94045f8ee0`
+* :ref:`delete-ldap-linux-accounts-7de0782fbafd`
+* :ref:`remote-access-for-linux-accounts`
+* :ref:`password-recovery-for-linux-user-accounts`
+* :ref:`estabilish-credentials-for-linux-user-accounts`
+* :ref:`establish-keystone-credentials-from-a-linux-account`
+* :ref:`starlingx-openstack-kubernetes-from-stsadmin-account-login`
+* :ref:`kubernetes-cli-from-local-ldap-linux-account-login`
+* :ref:`manage-local-ldap-39fe3a85a528`
