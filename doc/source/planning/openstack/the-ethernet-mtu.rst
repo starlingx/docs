@@ -48,7 +48,7 @@ networks:
     <data-network-management-data-networks>`.
 
 In all cases, the default |MTU| size is 1500. The minimum value is 576, and the
-maximum is 9216.
+maximum is 9000.
 
 .. note::
     You cannot change the |MTU| for a cluster-host interface. The default |MTU|
