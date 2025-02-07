@@ -260,10 +260,12 @@ The host configuration files must be specified under
 ``nocloud-factory-install/config dir``. These files will be copied to
 ``/home/sysadmin/`` on the host during setup.
 
-.. note::
+.. only:: starlingx
 
-    Only ``localhost.yml`` is provided as part of the base configuration. It is
-    a sample placeholder that must be updated.
+    .. note::
+
+        Only ``localhost.yml`` is provided as part of the base configuration. It is
+        a sample placeholder that must be updated.
 
 .. only:: partner
 
