@@ -26,7 +26,7 @@ You can use the CLI to attach |VLAN| interfaces to networks.
         +-------------+-----------+-----------+----------+------+----------------+-------------+----------------------------+---------------------------+
         | 0aa20d82-...| sriovvf2  | pci-sriov | vf       | None | []             | [u'sriov0'] | []                         | MTU=1500,max_tx_rate=100  |
         | 0e5f162d-...| mgmt0     | platform  | vlan     | 163  | []             | [u'sriov0'] | []                         | MTU=1500                  |
-        | 14f2ed53-...| sriov0    | pci-sriov | ethernet | None | [u'enp24s0f0'] | []          | [u'sriovnet1', u'oam0',    | MTU=9216                  |
+        | 14f2ed53-...| sriov0    | pci-sriov | ethernet | None | [u'enp24s0f0'] | []          | [u'sriovnet1', u'oam0',    | MTU=9000                  |
         |             |           |           |          |      |                |             | u'sriovnet2', u'sriovvf2', |                           |
         |             |           |           |          |      |                |             | u'sriovvf1', u'mgmt0',     |                           |
         |             |           |           |          |      |                |             | u'pxeboot0']               |                           |
