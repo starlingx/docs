@@ -17,6 +17,11 @@ release deployment is not possible.
    This section also covers the abort and rollback of a new patched major
    release deployment.
 
+.. note::
+
+    Currently, software deployments cannot be rolled back after the :command:`software
+    deploy activate` step.
+
 .. rubric:: |prereq|
 
 You are in the middle of the

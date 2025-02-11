@@ -17,8 +17,12 @@ abort and rollback of the deployment is not possible.
 .. note::
 
     This section also covers the orchestrated abort and rollback of an updated
-    release deployment. Deployment cannot be rolled back after the activation
-    stage. Orchestrated rollback is currently supported only for |AIO-SX|.
+    release deployment.
+
+.. note::
+
+    Currently, software deployments cannot be rolled back after the activation
+    stage. Orchestrated rollback is supported only for |AIO-SX|.
 
 .. rubric:: |prereq|
 
