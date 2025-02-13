@@ -218,7 +218,7 @@ controllers (for example, ``/home/sysadmin/docker-registry-ca-cert.pem``).
         # Configure custom arguments applied at boot within the installed subcloud.
         # Multiple boot arguments can be provided by separating each argument by a
         # single comma. Spaces are not allowed.
-        # Example: extra_boot_params: multi-drivers-switch=cvl-2.54
+        # Example: extra_boot_params: out-of-tree-drivers=none
         # extra_boot_params:
 
     .. _increase-subcloud-platform-backup-size:
