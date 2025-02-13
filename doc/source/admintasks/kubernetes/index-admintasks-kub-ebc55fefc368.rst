@@ -47,6 +47,7 @@ Optimize application performance
    kubernetes-cpu-manager-policies
    isolating-cpu-cores-to-enhance-application-performance
    kubernetes-topology-manager-policies
+   kubernetes-memory-manager-policies-3de9d87855bc
 
 
 --------------
