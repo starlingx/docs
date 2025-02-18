@@ -26,7 +26,7 @@ R10.0 is the current release of StarlingX.
 
 .. reference explicitely on release branch
 
-Use the `R9.0 Installation Guides
+Use the `R10.0 Installation Guides
 <https://docs.starlingx.io/r/stx.10.0/deploy_install_guides/release/index-install-r7-8966076f0e81.html>`__
 to install R10.0.
 
