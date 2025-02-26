@@ -2911,8 +2911,8 @@ supported:
 -  sw-patch commit <patch-id>
 
 Software patching is now manually managed by the ``software`` commands
-described in the :ref: ``<To add the link>`` Manual Deployment - Host Software
-Deployment procedure.
+described in the :ref:``Manual Host Software Deployment <manual-removal-host-software-deployment-24f47e80e518>``
+procedure.
 
 -  software upload <patch file>
 
@@ -2983,7 +2983,8 @@ supported:
 -  system upgrade-abort-complete
 
 Software upgrade is now manually managed by the ``software`` commands described
-in the ``<to add link>`` 'Manual Deployment - Host Software Deployment' procedure.
+in the :ref:`manual-host-software-deployment-ee17ec6f71a4`
+procedure.
 
 -  software upload <patch file>
 
@@ -3042,7 +3043,8 @@ The following commands for managing the orchestration of software patches are
 
 Orchestrated software patching is now managed by the
 ``sw-manager sw-deploy-strategy-create/apply/show/abort/delete`` commands
-described in the ``Orchestrated Deployment - Host Software Deployment`` procedure.
+described in the :ref:`orchestrated-deployment-host-software-deployment-d234754c7d20`
+procedure.
 
 -  sw-manager sw-deploy-strategy create <patch-release-id> ... <options> ...
 
@@ -3077,7 +3079,7 @@ no longer supported.
 
 Orchestrated software upgrade is now managed by the
 ``sw-manager sw-deploy-strategy-create/apply/show/abort/delete`` commands
-described in the ``<To add link>`` 'Orchestrated Deployment - Host Software Deployment'
+described in the :ref:`orchestrated-deployment-host-software-deployment-d234754c7d20`
 procedure.
 
 -  sw-manager sw-deploy-strategy create <<major-release-id> ... <options> ...
@@ -3106,7 +3108,7 @@ You can find details about a release on the specific release page.
      - Status
    * - StarlingX R10.0
      - 2025-02
-     - https://docs.starlingx.io/stx.10.0/releasenotes/index.html
+     - https://docs.starlingx.io/r/stx.10.0/releasenotes/index.html
      - Maintained
    * - StarlingX R9.0
      - 2024-03
