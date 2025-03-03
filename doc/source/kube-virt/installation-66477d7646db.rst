@@ -22,7 +22,7 @@ Complete the following steps to install KubeVirt.
 
    .. code-block:: none
 
-         # system application-upload /usr/local/share/applications/helm/kubevirt-app-1.0-17.tgz
+         # system application-upload /usr/local/share/applications/helm/kubevirt-app-24.09-30.tgz
          # system application-apply kubevirt-app
          # system application-show kubevirt-app
          # system application-list
