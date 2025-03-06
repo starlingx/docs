@@ -6,15 +6,12 @@
 Overview
 ========
 
-The system application-update -n |prefix|-openstack -v <new-app-version>
-command is used for corrective content (bug fixes) -type updates to the
-running containerized openstack application.
+The ``system application-update -n |prefix|-openstack -v <new-app-version>``
+command is used for:
 
-This means that the system application-update -n |prefix|-openstack is **not**
-used for upgrading between OpenStack releases (e.g. Train to Antelope). The
-:command:`system application-update` assumes that there is no data schema
-changes or data migration required in order to update to the new openstack
-container image\(s).
+- up-versioning to a new patch version of the system application that contains corrective content (bug fixes) or
+
+- up-versioning to a new major version of the system application that contains new feature content and possibly a new SLURP release of OpenStack itself (e.g. Antelope to Caracal).
 
 The system application-update -n |prefix|-openstack effectively performs a
 helm upgrade of one or more of the OpenStack Helm chart releases within the

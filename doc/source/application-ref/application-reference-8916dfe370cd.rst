@@ -475,7 +475,7 @@ the table to navigate to the applications based on your requirement.
    * - stx-openstack
      - `starlingx/openstack-armada-app <https://opendev.org/starlingx/openstack-armada-app/src/branch/master/stx-openstack-helm-fluxcd/stx-openstack-helm-fluxcd>`__
      - Optional
-     - OpenStack 2023.1 Antelope
+     - OpenStack 2024.1 Caracal
      - |_os-install-guide|
      - N/A
    * - .. only:: starlingx
