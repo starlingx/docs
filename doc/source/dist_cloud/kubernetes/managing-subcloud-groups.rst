@@ -37,14 +37,11 @@ or firmware updates, see:
 
 .. _managing-subcloud-groups-ul-a3s-nqf-1nb:
 
--   To create an upgrade orchestration strategy use the :command:`dcmanager
-    upgrade-strategy create` command.
+-   To create a software deploy orchestration strategy, use the
+    :command:`dcmanager sw-deploy-strategy create` command.
 
-    For more information see,
+    For more information see
     :ref:`deploy-software-releases-using-the-cli-1ea02eb230e5`.
-
--   To create an update (patch) orchestration strategy use the
-    :command:`dcmanager patch-strategy create` command.
 
 -   To create a firmware update orchestration strategy use the
     :command:`dcmanager fw-update-strategy create` command.
