@@ -842,9 +842,9 @@ Optionally Configure PCI-SRIOV Interfaces
             :end-before: end-config-controller-0-OS-k8s-sriov-sx
 
 
-************************************************************
-Optional - Initialize a Ceph-rook Persistent Storage Backend
-************************************************************
+*******************************************************
+Optional - Initialize a Ceph Persistent Storage Backend
+*******************************************************
 
 A persistent storage backend is required if your application requires
 |PVCs|.
@@ -855,18 +855,20 @@ A persistent storage backend is required if your application requires
 
       The StarlingX OpenStack application **requires** |PVCs|.
 
-.. note::
+.. only:: starlingx or platform
 
-   Each deployment model enforces a different structure for the Rook Ceph
-   cluster and its integration with the platform.
+   There are two options for persistent storage backend: the host-based Ceph
+   solution and the Rook container-based Ceph solution.
 
-There are two options for persistent storage backend: the host-based Ceph
-solution and the Rook container-based Ceph solution.
+   .. note::
 
-.. note::
+      Host-based Ceph will be deprecated and removed in an upcoming release.
+      Adoption of Rook-Ceph is recommended for new deployments.
 
-   Host-based Ceph will be deprecated and removed in an upcoming release.
-   Adoption of Rook-Ceph is recommended for new deployments.
+.. warning::
+
+   Currently |prod-os| does not support rook-ceph. If you plan on using
+   |prod-os|, choose host-based Ceph.
 
 For host-based Ceph:
 
@@ -890,77 +892,84 @@ For host-based Ceph:
       # List OSD storage devices
       ~(keystone_admin)$ system host-stor-list controller-0
 
-For Rook-Ceph:
+.. only:: starlingx or platform
 
-#. Check if the rook-ceph app is uploaded.
+   For Rook-Ceph:
 
-   .. code-block:: none
+   .. note::
 
-      $ source /etc/platform/openrc
-      $ system application-list
-      +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
-      | application              | version   | manifest name                             | manifest file    | status   | progress  |
-      +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
-      | cert-manager             | 24.09-76  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
-      | dell-storage             | 24.09-25  | dell-storage-fluxcd-manifests             | fluxcd-manifests | uploaded | completed |
-      | deployment-manager       | 24.09-13  | deployment-manager-fluxcd-manifests       | fluxcd-manifests | applied  | completed |
-      | nginx-ingress-controller | 24.09-57  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
-      | oidc-auth-apps           | 24.09-53  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
-      | platform-integ-apps      | 24.09-138 | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | uploaded | completed |
-      | rook-ceph                | 24.09-12  | rook-ceph-fluxcd-manifests                | fluxcd-manifests | uploaded | completed |
-      +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+      Each deployment model enforces a different structure for the Rook Ceph
+      cluster and its integration with the platform.
 
-#. Add Storage-Backend with Deployment Model.
+   #. Check if the rook-ceph app is uploaded.
 
-   There are three deployment models: Controller, Dedicated, and Open.
+      .. code-block:: none
 
-   For the simplex and duplex environments you can use the Controller and Open
-   configuration.
+         $ source /etc/platform/openrc
+         $ system application-list
+         +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+         | application              | version   | manifest name                             | manifest file    | status   | progress  |
+         +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+         | cert-manager             | 24.09-76  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
+         | dell-storage             | 24.09-25  | dell-storage-fluxcd-manifests             | fluxcd-manifests | uploaded | completed |
+         | deployment-manager       | 24.09-13  | deployment-manager-fluxcd-manifests       | fluxcd-manifests | applied  | completed |
+         | nginx-ingress-controller | 24.09-57  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
+         | oidc-auth-apps           | 24.09-53  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
+         | platform-integ-apps      | 24.09-138 | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | uploaded | completed |
+         | rook-ceph                | 24.09-12  | rook-ceph-fluxcd-manifests                | fluxcd-manifests | uploaded | completed |
+         +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
 
-   Controller (default)
-      |OSDs| must only be added to host with controller personality set.
+   #. Add Storage-Backend with Deployment Model.
 
-      Replication factor is limited to a maximum of 2.
+      There are three deployment models: Controller, Dedicated, and Open.
 
-   Dedicated
-      |OSDs| must be added only to hosts with the worker personality.
+      For the simplex and duplex environments you can use the Controller and Open
+      configuration.
 
-      The replication factor is limited to a maximum of 3.
+      Controller (default)
+         |OSDs| must only be added to host with controller personality set.
 
-      This model aligns with existing Bare-metal Ceph use of dedicated storage
-      hosts in groups of 2 or 3.
+         Replication factor is limited to a maximum of 2.
 
-   Open
-      |OSDs| can be added to any host without limitations.
+      Dedicated
+         |OSDs| must be added only to hosts with the worker personality.
 
-      Replication factor has no limitations.
+         The replication factor is limited to a maximum of 3.
 
-   Application Strategies for deployment model controller.
+         This model aligns with existing Bare-metal Ceph use of dedicated storage
+         hosts in groups of 2 or 3.
 
-   Simplex
-      |OSDs|: Added to controller nodes.
+      Open
+         |OSDs| can be added to any host without limitations.
 
-      Replication Factor: Default 1, maximum 2.
+         Replication factor has no limitations.
 
-      MON, MGR, MDS: Configured based on the number of hosts where the
-      ``host-fs ceph`` is available.
+      Application Strategies for deployment model controller.
 
-   .. code-block:: none
+      Simplex
+         |OSDs|: Added to controller nodes.
 
-      $ system storage-backend-add ceph-rook --deployment controller --confirmed
-      $ system storage-backend-list
-      +--------------------------------------+-----------------+-----------+----------------------+----------+------------+-------------------------------------------+
-      | uuid                                 | name            | backend   | state                | task     | services   | capabilities                              |
-      +--------------------------------------+-----------------+-----------+----------------------+----------+------------+-------------------------------------------+
-      | a2452e47-4b2b-4a3a-a8f0-fb749d92d9cd | ceph-rook-store | ceph-rook | configuring-with-app | uploaded | block,     | deployment_model: controller replication: |
-      |                                      |                 |           |                      |          | filesystem | 1 min_replication: 1                      |
-      +--------------------------------------+-----------------+-----------+----------------------+----------+------------+-------------------------------------------+
+         Replication Factor: Default 1, maximum 2.
 
-#. Set up a ``host-fs ceph`` filesystem.
+         MON, MGR, MDS: Configured based on the number of hosts where the
+         ``host-fs ceph`` is available.
 
-   .. code-block:: none
+      .. code-block:: none
 
-      $ system host-fs-add controller-0 ceph=20
+         $ system storage-backend-add ceph-rook --deployment controller --confirmed
+         $ system storage-backend-list
+         +--------------------------------------+-----------------+-----------+----------------------+----------+------------+-------------------------------------------+
+         | uuid                                 | name            | backend   | state                | task     | services   | capabilities                              |
+         +--------------------------------------+-----------------+-----------+----------------------+----------+------------+-------------------------------------------+
+         | a2452e47-4b2b-4a3a-a8f0-fb749d92d9cd | ceph-rook-store | ceph-rook | configuring-with-app | uploaded | block,     | deployment_model: controller replication: |
+         |                                      |                 |           |                      |          | filesystem | 1 min_replication: 1                      |
+         +--------------------------------------+-----------------+-----------+----------------------+----------+------------+-------------------------------------------+
+
+   #. Set up a ``host-fs ceph`` filesystem.
+
+      .. code-block:: none
+
+         $ system host-fs-add controller-0 ceph=20
 
    .. incl-config-controller-0-openstack-specific-aio-simplex-end:
 
@@ -980,76 +989,78 @@ Controller-0 will reboot in order to apply configuration changes and come into
 service. This can take 5-10 minutes, depending on the performance of the host
 machine.
 
-For Rook-Ceph:
+.. only:: starlingx or platform
 
-#. List all the disks.
+   For Rook-Ceph:
 
-   .. code-block:: none
+   #. List all the disks.
 
-      $ system host-disk-list controller-0
-      +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
-      | uuid                                 | device_node | device_num | device_type | size_gib | available_gib | rpm          | serial_id           | device_path                                |
-      +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
-      | 17408af3-e211-4e2b-8cf1-d2b6687476d5 | /dev/sda    | 2048       | HDD         | 292.968  | 0.0           | Undetermined | VBba52ec56-f68a9f2d | /dev/disk/by-path/pci-0000:00:0d.0-ata-1.0 |
-      | cee99187-dac4-4a7b-8e58-f2d5bd48dcaf | /dev/sdb    | 2064       | HDD         | 9.765    | 0.0           | Undetermined | VBf96fa322-597194da | /dev/disk/by-path/pci-0000:00:0d.0-ata-2.0 |
-      | 0c6435af-805a-4a62-ad8e-403bf916f5cf | /dev/sdc    | 2080       | HDD         | 9.765    | 9.761         | Undetermined | VBeefed5ad-b4815f0d | /dev/disk/by-path/pci-0000:00:0d.0-ata-3.0 |
-      +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
+      .. code-block:: none
 
-#. Choose empty disks and provide hostname and uuid to finish |OSD|
-   configuration:
+         $ system host-disk-list controller-0
+         +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
+         | uuid                                 | device_node | device_num | device_type | size_gib | available_gib | rpm          | serial_id           | device_path                                |
+         +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
+         | 17408af3-e211-4e2b-8cf1-d2b6687476d5 | /dev/sda    | 2048       | HDD         | 292.968  | 0.0           | Undetermined | VBba52ec56-f68a9f2d | /dev/disk/by-path/pci-0000:00:0d.0-ata-1.0 |
+         | cee99187-dac4-4a7b-8e58-f2d5bd48dcaf | /dev/sdb    | 2064       | HDD         | 9.765    | 0.0           | Undetermined | VBf96fa322-597194da | /dev/disk/by-path/pci-0000:00:0d.0-ata-2.0 |
+         | 0c6435af-805a-4a62-ad8e-403bf916f5cf | /dev/sdc    | 2080       | HDD         | 9.765    | 9.761         | Undetermined | VBeefed5ad-b4815f0d | /dev/disk/by-path/pci-0000:00:0d.0-ata-3.0 |
+         +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
 
-   .. code-block:: none
+   #. Choose empty disks and provide hostname and uuid to finish |OSD|
+      configuration:
 
-      $ system host-stor-add controller-0 osd cee99187-dac4-4a7b-8e58-f2d5bd48dcaf
+      .. code-block:: none
 
-#. Wait for |OSDs| pod to be ready.
+         $ system host-stor-add controller-0 osd cee99187-dac4-4a7b-8e58-f2d5bd48dcaf
 
-   .. code-block:: none
+   #. Wait for |OSDs| pod to be ready.
 
-      $ kubectl get pods -n rook-ceph
-      NAME                                                     READY   STATUS      RESTARTS      AGE
-      ceph-mgr-provision-78xjk                                0/1     Completed   0          4m31s
-      csi-cephfsplugin-572jc                                  2/2     Running     0          5m32s
-      csi-cephfsplugin-provisioner-5467c6c4f-t8x8d            5/5     Running     0          5m28s
-      csi-rbdplugin-2npb6                                     2/2     Running     0          5m32s
-      csi-rbdplugin-provisioner-fd84899c-k8wcw                5/5     Running     0          5m32s
-      rook-ceph-crashcollector-controller-0-589f5f774-d8sjz   1/1     Running     0          3m24s
-      rook-ceph-exporter-controller-0-5fd477bb8-c7nxh         1/1     Running     0          3m21s
-      rook-ceph-mds-kube-cephfs-a-cc647757-6p9j5              2/2     Running     0          3m25s
-      rook-ceph-mds-kube-cephfs-b-5b5845ff59-xprbb            2/2     Running     0          3m19s
-      rook-ceph-mgr-a-746fc4dd54-t8bcw                        2/2     Running     0          4m40s
-      rook-ceph-mon-a-b6c95db97-f5fqq                         2/2     Running     0          4m56s
-      rook-ceph-operator-69b5674578-27bn4                     1/1     Running     0          6m26s
-      rook-ceph-osd-0-7f5cd957b8-ppb99                        2/2     Running     0          3m52s
-      rook-ceph-osd-prepare-controller-0-vzq2d                0/1     Completed   0          4m18s
-      rook-ceph-provision-zcs89                               0/1     Completed   0          101s
-      rook-ceph-tools-7dc9678ccb-v2gps                        1/1     Running     0          6m2s
-      stx-ceph-manager-664f8585d8-wzr4v                       1/1     Running     0          4m31s
+      .. code-block:: none
 
-#. Check ceph cluster health.
+         $ kubectl get pods -n rook-ceph
+         NAME                                                     READY   STATUS      RESTARTS      AGE
+         ceph-mgr-provision-78xjk                                0/1     Completed   0          4m31s
+         csi-cephfsplugin-572jc                                  2/2     Running     0          5m32s
+         csi-cephfsplugin-provisioner-5467c6c4f-t8x8d            5/5     Running     0          5m28s
+         csi-rbdplugin-2npb6                                     2/2     Running     0          5m32s
+         csi-rbdplugin-provisioner-fd84899c-k8wcw                5/5     Running     0          5m32s
+         rook-ceph-crashcollector-controller-0-589f5f774-d8sjz   1/1     Running     0          3m24s
+         rook-ceph-exporter-controller-0-5fd477bb8-c7nxh         1/1     Running     0          3m21s
+         rook-ceph-mds-kube-cephfs-a-cc647757-6p9j5              2/2     Running     0          3m25s
+         rook-ceph-mds-kube-cephfs-b-5b5845ff59-xprbb            2/2     Running     0          3m19s
+         rook-ceph-mgr-a-746fc4dd54-t8bcw                        2/2     Running     0          4m40s
+         rook-ceph-mon-a-b6c95db97-f5fqq                         2/2     Running     0          4m56s
+         rook-ceph-operator-69b5674578-27bn4                     1/1     Running     0          6m26s
+         rook-ceph-osd-0-7f5cd957b8-ppb99                        2/2     Running     0          3m52s
+         rook-ceph-osd-prepare-controller-0-vzq2d                0/1     Completed   0          4m18s
+         rook-ceph-provision-zcs89                               0/1     Completed   0          101s
+         rook-ceph-tools-7dc9678ccb-v2gps                        1/1     Running     0          6m2s
+         stx-ceph-manager-664f8585d8-wzr4v                       1/1     Running     0          4m31s
 
-   .. code-block:: none
+   #. Check ceph cluster health.
 
-      $ ceph -s
-          cluster:
-              id:     75c8f017-e7b8-4120-a9c1-06f38e1d1aa3
-              health: HEALTH_OK
+      .. code-block:: none
 
-          services:
-              mon: 1 daemons, quorum a (age 32m)
-              mgr: a(active, since 30m)
-              mds: 1/1 daemons up, 1 hot standby
-              osd: 1 osds: 1 up (since 30m), 1 in (since 31m)
+         $ ceph -s
+            cluster:
+               id:     75c8f017-e7b8-4120-a9c1-06f38e1d1aa3
+               health: HEALTH_OK
 
-          data:
-              volumes: 1/1 healthy
-              pools:   4 pools, 113 pgs
-              objects: 22 objects, 595 KiB
-              usage:   27 MiB used, 9.7 GiB / 9.8 GiB avail
-              pgs:     113 active+clean
+            services:
+               mon: 1 daemons, quorum a (age 32m)
+               mgr: a(active, since 30m)
+               mds: 1/1 daemons up, 1 hot standby
+               osd: 1 osds: 1 up (since 30m), 1 in (since 31m)
 
-          io:
-              client:   852 B/s rd, 1 op/s rd, 0 op/s wr
+            data:
+               volumes: 1/1 healthy
+               pools:   4 pools, 113 pgs
+               objects: 22 objects, 595 KiB
+               usage:   27 MiB used, 9.7 GiB / 9.8 GiB avail
+               pgs:     113 active+clean
+
+            io:
+               client:   852 B/s rd, 1 op/s rd, 0 op/s wr
 
 
 .. incl-unlock-controller-0-aio-simplex-end:
