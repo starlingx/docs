@@ -758,6 +758,11 @@ host machine.
 If configuring host based Ceph Storage Backend, Add Ceph OSDs to controllers
 ----------------------------------------------------------------------------
 
+.. warning::
+
+   Currently |prod-os| does not support rook-ceph. If you plan on using
+   |prod-os|, choose host-based Ceph.
+
 .. only:: starlingx
 
    .. tabs::
@@ -829,196 +834,205 @@ Complete system configuration by reviewing procedures in:
 - |index-sysconf-kub-78f0e1e9ca5a|
 - |index-admintasks-kub-ebc55fefc368|
 
+.. only:: starlingx or platform
 
-*******************************************************************
-If configuring Rook Ceph Storage Backend, configure the environment
-*******************************************************************
+   *******************************************************************
+   If configuring Rook Ceph Storage Backend, configure the environment
+   *******************************************************************
 
-.. note::
+   .. warning::
 
-   Each deployment model enforces a different structure for the Rook Ceph
-   cluster and its integration with the platform.
+      Currently |prod-os| does not support rook-ceph. If you plan on using
+      |prod-os|, choose host-based Ceph.
 
-#. Check if the rook-ceph app is uploaded.
+   .. note::
 
-   .. code-block:: none
+      Each deployment model enforces a different structure for the Rook Ceph
+      cluster and its integration with the platform.
 
-      $ source /etc/platform/openrc
-      $ system application-list
-      +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
-      | application              | version   | manifest name                             | manifest file    | status   | progress  |
-      +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
-      | cert-manager             | 24.09-76  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
-      | dell-storage             | 24.09-25  | dell-storage-fluxcd-manifests             | fluxcd-manifests | uploaded | completed |
-      | deployment-manager       | 24.09-13  | deployment-manager-fluxcd-manifests       | fluxcd-manifests | applied  | completed |
-      | nginx-ingress-controller | 24.09-57  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
-      | oidc-auth-apps           | 24.09-53  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
-      | platform-integ-apps      | 24.09-138 | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | uploaded | completed |
-      | rook-ceph                | 24.09-12  | rook-ceph-fluxcd-manifests                | fluxcd-manifests | uploaded | completed |
-      +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+   #. Check if the rook-ceph app is uploaded.
 
-#. Add Storage-Backend with Deployment Model.
+      .. code-block:: none
 
-   There are three deployment models: Controller, Dedicated, and Open.
+         $ source /etc/platform/openrc
+         $ system application-list
+         +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+         | application              | version   | manifest name                             | manifest file    | status   | progress  |
+         +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
+         | cert-manager             | 24.09-76  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
+         | dell-storage             | 24.09-25  | dell-storage-fluxcd-manifests             | fluxcd-manifests | uploaded | completed |
+         | deployment-manager       | 24.09-13  | deployment-manager-fluxcd-manifests       | fluxcd-manifests | applied  | completed |
+         | nginx-ingress-controller | 24.09-57  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
+         | oidc-auth-apps           | 24.09-53  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
+         | platform-integ-apps      | 24.09-138 | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | uploaded | completed |
+         | rook-ceph                | 24.09-12  | rook-ceph-fluxcd-manifests                | fluxcd-manifests | uploaded | completed |
+         +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
 
-   For the simplex and duplex environments you can use the Controller and Open
-   configuration.
+   #. Add Storage-Backend with Deployment Model.
 
-   Controller (default)
-      |OSDs| must only be added to host with controller personality set.
+      There are three deployment models: Controller, Dedicated, and Open.
 
-      Replication factor is limited to a maximum of 2.
+      For the simplex and duplex environments you can use the Controller and Open
+      configuration.
 
       This model aligns with the existing Bare-metal Ceph assignement of OSDs
       to controllers.
+      
+      Controller (default)
+         |OSDs| must only be added to host with controller personality set.
 
-   Dedicated
-      |OSDs| must be added only to hosts with the worker personality.
+         Replication factor is limited to a maximum of 2.
 
-      The replication factor is limited to a maximum of 3.
+         This model aligns with the existing Bare-metal Ceph assignement of OSDs
+         to controllers.
 
-      This model aligns with existing Bare-metal Ceph use of dedicated storage
-      hosts in groups of 2 or 3.
+      Dedicated
+         |OSDs| must be added only to hosts with the worker personality.
 
-   Open
-      |OSDs| can be added to any host without limitations.
+         The replication factor is limited to a maximum of 3.
 
-      Replication factor has no limitations.
+         This model aligns with existing Bare-metal Ceph use of dedicated storage
+         hosts in groups of 2 or 3.
 
-   Application Strategies for deployment model controller.
+      Open
+         |OSDs| can be added to any host without limitations.
 
-   Duplex, Duplex+ or Standard
-      |OSDs|: Added to controller nodes.
+         Replication factor has no limitations.
 
-      Replication Factor: Default 1, maximum 'Any'.
+      Application Strategies for deployment model controller.
 
-   .. code-block:: none
+      Duplex, Duplex+ or Standard
+         |OSDs|: Added to controller nodes.
 
-      $ system storage-backend-add ceph-rook --deployment open --confirmed
-      $ system storage-backend-list
-      +--------------------------------------+-----------------+-----------+----------------------+----------+------------------+---------------------------------------------+
-      | uuid                                 | name            | backend   | state                | task     | services         | capabilities                                |
-      +--------------------------------------+-----------------+-----------+----------------------+----------+------------------+---------------------------------------------+
-      | 0dfef1f0-a5a4-4b20-a013-ef76e92bcd42 | ceph-rook-store | ceph-rook | configuring-with-app | uploaded | block,filesystem | deployment_model: open replication: 2       |
-      |                                      |                 |           |                      |          |                  | min_replication: 1                          |
-      +--------------------------------------+-----------------+-----------+----------------------+----------+------------------+---------------------------------------------+
+         Replication Factor: Default 1, maximum 'Any'.
 
-#. Set up a ``host-fs ceph`` filesystem.
+      .. code-block:: none
 
-   .. code-block:: none
+         $ system storage-backend-add ceph-rook --deployment open --confirmed
+         $ system storage-backend-list
+         +--------------------------------------+-----------------+-----------+----------------------+----------+------------------+---------------------------------------------+
+         | uuid                                 | name            | backend   | state                | task     | services         | capabilities                                |
+         +--------------------------------------+-----------------+-----------+----------------------+----------+------------------+---------------------------------------------+
+         | 0dfef1f0-a5a4-4b20-a013-ef76e92bcd42 | ceph-rook-store | ceph-rook | configuring-with-app | uploaded | block,filesystem | deployment_model: open replication: 2       |
+         |                                      |                 |           |                      |          |                  | min_replication: 1                          |
+         +--------------------------------------+-----------------+-----------+----------------------+----------+------------------+---------------------------------------------+
 
-      $ system host-fs-add controller-0 ceph=20
-      $ system host-fs-add controller-1 ceph=20
-      $ system host-fs-add compute-0 ceph=20
+   #. Set up a ``host-fs ceph`` filesystem.
 
-#. List all the disks.
+      .. code-block:: none
 
-   .. code-block:: none
+         $ system host-fs-add controller-0 ceph=20
+         $ system host-fs-add controller-1 ceph=20
+         $ system host-fs-add compute-0 ceph=20
 
-      $ system host-disk-list controller-0
-      +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
-      | uuid                                 | device_node | device_num | device_type | size_gib | available_gib | rpm          | serial_id           | device_path                                |
-      +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
-      | 7f2b9ff5-b6ee-4eaf-a7eb-cecd3ba438fd | /dev/sda    | 2048       | HDD         | 292.968  | 0.0           | Undetermined | VB3e6c5449-c7224b07 | /dev/disk/by-path/pci-0000:00:0d.0-ata-1.0 |
-      | fdaf3f71-a2df-4b40-9e70-335900f953a3 | /dev/sdb    | 2064       | HDD         | 9.765    | 0.0           | Undetermined | VB323207f8-b6b9d531 | /dev/disk/by-path/pci-0000:00:0d.0-ata-2.0 |
-      | ced60373-0dbc-4bc7-9d03-657c1f92164a | /dev/sdc    | 2080       | HDD         | 9.765    | 9.761         | Undetermined | VB49833b9d-a22a2455 | /dev/disk/by-path/pci-0000:00:0d.0-ata-3.0 |
-      +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
-      $ system host-disk-list controller-1
-      +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
-      | uuid                                 | device_node | device_num | device_type | size_gib | available_gib | rpm          | serial_id           | device_path                                |
-      +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
-      | 119533a5-bc66-47e0-a448-f0561871989e | /dev/sda    | 2048       | HDD         | 292.968  | 0.0           | Undetermined | VBb1b06a09-6137c63a | /dev/disk/by-path/pci-0000:00:0d.0-ata-1.0 |
-      | 03cbb10e-fdc1-4d84-a0d8-6e02c22e3251 | /dev/sdb    | 2064       | HDD         | 9.765    | 0.0           | Undetermined | VB5fcf59a9-7c8a531b | /dev/disk/by-path/pci-0000:00:0d.0-ata-2.0 |
-      | 7351013f-8280-4ff3-88bd-76e88f14fa2f | /dev/sdc    | 2080       | HDD         | 9.765    | 9.761         | Undetermined | VB0d1ce946-d0a172c4 | /dev/disk/by-path/pci-0000:00:0d.0-ata-3.0 |
-      +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
-      $ system host-disk-list compute-0
-      +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
-      | uuid                                 | device_node | device_num | device_type | size_gib | available_gib | rpm          | serial_id           | device_path                                |
-      +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
-      | 14245695-46df-43e8-b54b-9fb3c22ac359 | /dev/sda    | 2048       | HDD         | 292.     | 0.0           | Undetermined | VB8ac41a93-82275093 | /dev/disk/by-path/pci-0000:00:0d.0-ata-1.0 |
-      | 765d8dff-e584-4064-9c95-6ea3aa25473c | /dev/sdb    | 2064       | HDD         | 9.765    | 0.0           | Undetermined | VB569d6dab-9ae3e6af | /dev/disk/by-path/pci-0000:00:0d.0-ata-2.0 |
-      | c9b4ed65-da32-4770-b901-60b56fd68c35 | /dev/sdc    | 2080       | HDD         | 9.765    | 9.761         | Undetermined | VBf88762a8-9aa3315c | /dev/disk/by-path/pci-0000:00:0d.0-ata-3.0 |
-      +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
+   #. List all the disks.
 
-#. Choose empty disks and provide hostname and uuid to finish |OSD|
-   configuration:
+      .. code-block:: none
 
-   .. code-block:: none
+         $ system host-disk-list controller-0
+         +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
+         | uuid                                 | device_node | device_num | device_type | size_gib | available_gib | rpm          | serial_id           | device_path                                |
+         +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
+         | 7f2b9ff5-b6ee-4eaf-a7eb-cecd3ba438fd | /dev/sda    | 2048       | HDD         | 292.968  | 0.0           | Undetermined | VB3e6c5449-c7224b07 | /dev/disk/by-path/pci-0000:00:0d.0-ata-1.0 |
+         | fdaf3f71-a2df-4b40-9e70-335900f953a3 | /dev/sdb    | 2064       | HDD         | 9.765    | 0.0           | Undetermined | VB323207f8-b6b9d531 | /dev/disk/by-path/pci-0000:00:0d.0-ata-2.0 |
+         | ced60373-0dbc-4bc7-9d03-657c1f92164a | /dev/sdc    | 2080       | HDD         | 9.765    | 9.761         | Undetermined | VB49833b9d-a22a2455 | /dev/disk/by-path/pci-0000:00:0d.0-ata-3.0 |
+         +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
+         $ system host-disk-list controller-1
+         +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
+         | uuid                                 | device_node | device_num | device_type | size_gib | available_gib | rpm          | serial_id           | device_path                                |
+         +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
+         | 119533a5-bc66-47e0-a448-f0561871989e | /dev/sda    | 2048       | HDD         | 292.968  | 0.0           | Undetermined | VBb1b06a09-6137c63a | /dev/disk/by-path/pci-0000:00:0d.0-ata-1.0 |
+         | 03cbb10e-fdc1-4d84-a0d8-6e02c22e3251 | /dev/sdb    | 2064       | HDD         | 9.765    | 0.0           | Undetermined | VB5fcf59a9-7c8a531b | /dev/disk/by-path/pci-0000:00:0d.0-ata-2.0 |
+         | 7351013f-8280-4ff3-88bd-76e88f14fa2f | /dev/sdc    | 2080       | HDD         | 9.765    | 9.761         | Undetermined | VB0d1ce946-d0a172c4 | /dev/disk/by-path/pci-0000:00:0d.0-ata-3.0 |
+         +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
+         $ system host-disk-list compute-0
+         +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
+         | uuid                                 | device_node | device_num | device_type | size_gib | available_gib | rpm          | serial_id           | device_path                                |
+         +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
+         | 14245695-46df-43e8-b54b-9fb3c22ac359 | /dev/sda    | 2048       | HDD         | 292.     | 0.0           | Undetermined | VB8ac41a93-82275093 | /dev/disk/by-path/pci-0000:00:0d.0-ata-1.0 |
+         | 765d8dff-e584-4064-9c95-6ea3aa25473c | /dev/sdb    | 2064       | HDD         | 9.765    | 0.0           | Undetermined | VB569d6dab-9ae3e6af | /dev/disk/by-path/pci-0000:00:0d.0-ata-2.0 |
+         | c9b4ed65-da32-4770-b901-60b56fd68c35 | /dev/sdc    | 2080       | HDD         | 9.765    | 9.761         | Undetermined | VBf88762a8-9aa3315c | /dev/disk/by-path/pci-0000:00:0d.0-ata-3.0 |
+         +--------------------------------------+-------------+------------+-------------+----------+---------------+--------------+---------------------+--------------------------------------------+
 
-      $ system host-stor-add controller-0 osd fdaf3f71-a2df-4b40-9e70-335900f953a3
-      $ system host-stor-add controller-1 osd 03cbb10e-fdc1-4d84-a0d8-6e02c22e3251
-      $ system host-stor-add compute-0 osd c9b4ed65-da32-4770-b901-60b56fd68c35
-#. Apply the rook-ceph application.
+   #. Choose empty disks and provide hostname and uuid to finish |OSD|
+      configuration:
 
-   .. code-block:: none
+      .. code-block:: none
 
-      $ system application-apply rook-ceph
+         $ system host-stor-add controller-0 osd fdaf3f71-a2df-4b40-9e70-335900f953a3
+         $ system host-stor-add controller-1 osd 03cbb10e-fdc1-4d84-a0d8-6e02c22e3251
+         $ system host-stor-add compute-0 osd c9b4ed65-da32-4770-b901-60b56fd68c35
+   #. Apply the rook-ceph application.
 
-#. Wait for |OSDs| pod to be ready.
+      .. code-block:: none
 
-   .. code-block:: none
+         $ system application-apply rook-ceph
 
-      $ kubectl get pods -n rook-ceph
-      NAME                                                     READY   STATUS      RESTARTS      AGE
-      ceph-mgr-provision-nh6dl                                 0/1     Completed   0                18h
-      csi-cephfsplugin-2nnwf                                   2/2     Running     10 (3h9m ago)    18h
-      csi-cephfsplugin-flbll                                   2/2     Running     14 (3h42m ago)   18h
-      csi-cephfsplugin-provisioner-5467c6c4f-98fxk             5/5     Running     5 (4h7m ago)     18h
-      csi-cephfsplugin-zzskz                                   2/2     Running     17 (168m ago)    18h
-      csi-rbdplugin-42ldl                                      2/2     Running     17 (168m ago)    18h
-      csi-rbdplugin-8xzxz                                      2/2     Running     14 (3h42m ago)   18h
-      csi-rbdplugin-b6dvk                                      2/2     Running     10 (3h9m ago)    18h
-      csi-rbdplugin-provisioner-fd84899c-6795x                 5/5     Running     5 (4h7m ago)     18h
-      rook-ceph-crashcollector-compute-0-59f554f6fc-5s5cz      1/1     Running     0                4m19s
-      rook-ceph-crashcollector-controller-0-589f5f774-b2297    1/1     Running     0                3h2m
-      rook-ceph-crashcollector-controller-1-68d66b9bff-njrhg   1/1     Running     1 (4h7m ago)     18h
-      rook-ceph-exporter-compute-0-569b65cf6c-xhfjk            1/1     Running     0                4m14s
-      rook-ceph-exporter-controller-0-5fd477bb8-rzkqd          1/1     Running     0                3h2m
-      rook-ceph-exporter-controller-1-6f5d8695b9-772rb         1/1     Running     1 (4h7m ago)     18h
-      rook-ceph-mds-kube-cephfs-a-654c56d89d-mdklw             2/2     Running     11 (166m ago)    18h
-      rook-ceph-mds-kube-cephfs-b-6c498f5db4-5hbcj             2/2     Running     2 (166m ago)     3h2m
-      rook-ceph-mgr-a-5d6664f544-rgfpn                         3/3     Running     9 (3h42m ago)    18h
-      rook-ceph-mgr-b-5c4cb984b9-cl4qq                         3/3     Running     0                168m
-      rook-ceph-mgr-c-7d89b6cddb-j9hxp                         3/3     Running     0                3h9m
-      rook-ceph-mon-a-6ffbf95cdf-cvw8r                         2/2     Running     0                3h9m
-      rook-ceph-mon-b-5558b5ddc7-h7nhz                         2/2     Running     2 (4h7m ago)     18h
-      rook-ceph-mon-c-6db9c888cb-mfxfh                         2/2     Running     0                167m
-      rook-ceph-operator-69b5674578-k6k4j                      1/1     Running     0                8m10s
-      rook-ceph-osd-0-dd94574ff-dvrrs                          2/2     Running     2 (4h7m ago)     18h
-      rook-ceph-osd-1-5d7f598f8f-88t2j                         2/2     Running     0                3h9m
-      rook-ceph-osd-2-6776d44476-sqnlj                         2/2     Running     0                4m20s
-      rook-ceph-osd-prepare-compute-0-ls2xw                    0/1     Completed   0                5m16s
-      rook-ceph-osd-prepare-controller-0-jk6bz                 0/1     Completed   0                5m27s
-      rook-ceph-osd-prepare-controller-1-d845s                 0/1     Completed   0                5m21s
-      rook-ceph-provision-vtvc4                                0/1     Completed   0                17h
-      rook-ceph-tools-7dc9678ccb-srnd8                         1/1     Running     1 (4h7m ago)     18h
-      stx-ceph-manager-664f8585d8-csl7p                        1/1     Running     1 (4h7m ago)     18h
+   #. Wait for |OSDs| pod to be ready.
 
-#. Check ceph cluster health.
+      .. code-block:: none
 
-   .. code-block:: none
+         $ kubectl get pods -n rook-ceph
+         NAME                                                     READY   STATUS      RESTARTS      AGE
+         ceph-mgr-provision-nh6dl                                 0/1     Completed   0                18h
+         csi-cephfsplugin-2nnwf                                   2/2     Running     10 (3h9m ago)    18h
+         csi-cephfsplugin-flbll                                   2/2     Running     14 (3h42m ago)   18h
+         csi-cephfsplugin-provisioner-5467c6c4f-98fxk             5/5     Running     5 (4h7m ago)     18h
+         csi-cephfsplugin-zzskz                                   2/2     Running     17 (168m ago)    18h
+         csi-rbdplugin-42ldl                                      2/2     Running     17 (168m ago)    18h
+         csi-rbdplugin-8xzxz                                      2/2     Running     14 (3h42m ago)   18h
+         csi-rbdplugin-b6dvk                                      2/2     Running     10 (3h9m ago)    18h
+         csi-rbdplugin-provisioner-fd84899c-6795x                 5/5     Running     5 (4h7m ago)     18h
+         rook-ceph-crashcollector-compute-0-59f554f6fc-5s5cz      1/1     Running     0                4m19s
+         rook-ceph-crashcollector-controller-0-589f5f774-b2297    1/1     Running     0                3h2m
+         rook-ceph-crashcollector-controller-1-68d66b9bff-njrhg   1/1     Running     1 (4h7m ago)     18h
+         rook-ceph-exporter-compute-0-569b65cf6c-xhfjk            1/1     Running     0                4m14s
+         rook-ceph-exporter-controller-0-5fd477bb8-rzkqd          1/1     Running     0                3h2m
+         rook-ceph-exporter-controller-1-6f5d8695b9-772rb         1/1     Running     1 (4h7m ago)     18h
+         rook-ceph-mds-kube-cephfs-a-654c56d89d-mdklw             2/2     Running     11 (166m ago)    18h
+         rook-ceph-mds-kube-cephfs-b-6c498f5db4-5hbcj             2/2     Running     2 (166m ago)     3h2m
+         rook-ceph-mgr-a-5d6664f544-rgfpn                         3/3     Running     9 (3h42m ago)    18h
+         rook-ceph-mgr-b-5c4cb984b9-cl4qq                         3/3     Running     0                168m
+         rook-ceph-mgr-c-7d89b6cddb-j9hxp                         3/3     Running     0                3h9m
+         rook-ceph-mon-a-6ffbf95cdf-cvw8r                         2/2     Running     0                3h9m
+         rook-ceph-mon-b-5558b5ddc7-h7nhz                         2/2     Running     2 (4h7m ago)     18h
+         rook-ceph-mon-c-6db9c888cb-mfxfh                         2/2     Running     0                167m
+         rook-ceph-operator-69b5674578-k6k4j                      1/1     Running     0                8m10s
+         rook-ceph-osd-0-dd94574ff-dvrrs                          2/2     Running     2 (4h7m ago)     18h
+         rook-ceph-osd-1-5d7f598f8f-88t2j                         2/2     Running     0                3h9m
+         rook-ceph-osd-2-6776d44476-sqnlj                         2/2     Running     0                4m20s
+         rook-ceph-osd-prepare-compute-0-ls2xw                    0/1     Completed   0                5m16s
+         rook-ceph-osd-prepare-controller-0-jk6bz                 0/1     Completed   0                5m27s
+         rook-ceph-osd-prepare-controller-1-d845s                 0/1     Completed   0                5m21s
+         rook-ceph-provision-vtvc4                                0/1     Completed   0                17h
+         rook-ceph-tools-7dc9678ccb-srnd8                         1/1     Running     1 (4h7m ago)     18h
+         stx-ceph-manager-664f8585d8-csl7p                        1/1     Running     1 (4h7m ago)     18h
 
-      $ ceph -s
-          cluster:
-              id:     5b579aca-617f-4f2a-b059-73e7071111dc
-              health: HEALTH_OK
+   #. Check ceph cluster health.
 
-          services:
-              mon: 3 daemons, quorum a,b,c (age 2h)
-              mgr: a(active, since 2h), standbys: c, b
-              mds: 1/1 daemons up, 1 hot standby
-              osd: 3 osds: 3 up (since 82s), 3 in (since 2m)
+      .. code-block:: none
 
-          data:
-              volumes: 1/1 healthy
-              pools:   4 pools, 113 pgs
-              objects: 26 objects, 648 KiB
-              usage:   129 MiB used, 29 GiB / 29 GiB avail
-              pgs:     110 active+clean
-                      2   active+clean+scrubbing+deep
-                      1   active+clean+scrubbing
+         $ ceph -s
+            cluster:
+               id:     5b579aca-617f-4f2a-b059-73e7071111dc
+               health: HEALTH_OK
 
-          io:
-              client:   1.2 KiB/s rd, 2 op/s rd, 0 op/s wr
+            services:
+               mon: 3 daemons, quorum a,b,c (age 2h)
+               mgr: a(active, since 2h), standbys: c, b
+               mds: 1/1 daemons up, 1 hot standby
+               osd: 3 osds: 3 up (since 82s), 3 in (since 2m)
+
+            data:
+               volumes: 1/1 healthy
+               pools:   4 pools, 113 pgs
+               objects: 26 objects, 648 KiB
+               usage:   129 MiB used, 29 GiB / 29 GiB avail
+               pgs:     110 active+clean
+                        2   active+clean+scrubbing+deep
+                        1   active+clean+scrubbing
+
+            io:
+               client:   1.2 KiB/s rd, 2 op/s rd, 0 op/s wr
 
 .. end-content
