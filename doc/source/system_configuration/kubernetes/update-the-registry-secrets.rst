@@ -23,7 +23,7 @@ To update the auth-secrets for the new registries, use the following command:
     secret=`openstack secret list | grep ${registry}-secret | awk '{print $2}'`
     openstack secret delete ${secret}
     openstack secret store -n ${registry}-secret -p "${NEW_USERNAME_PASSWORD}"
-    secret_uuid=`openstack secret list |grep ${registry}-secret | awk '{print $2}' | awk -F/ '{print $6}'`
+    secret_uuid=`openstack secret list |grep -w ${registry}-secret | awk '{print $2}' | awk -F/ '{print $6}'`
     system service-parameter-modify docker  ${registry} auth-secret=${secret_uuid}
     done
 
