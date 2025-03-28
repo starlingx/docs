@@ -10,6 +10,11 @@ Apply Update to the OpenStack Application
 
 .. rubric:: |context|
 
+.. note::
+
+    Ensure that you take an application backup before updating the application
+    in case the update fails. For backup details, see :ref:`back-up-openstack`.
+
 Use the StarlingX Application Package Manager :command:`application-update`
 command to perform an update.
 
@@ -57,8 +62,9 @@ and the following is a positional argument which must come last:
 
 .. note::
 
-    In a |prod-dc| configuration the System Controllers should be
-    upgraded before the subclouds.
+    If the application cannot be updated due to application-update failure,
+    you can restore the application from the backup. For restore details, see
+    :ref:`restore-openstack-from-a-backup`.
 
 .. rubric:: |proc|
 
