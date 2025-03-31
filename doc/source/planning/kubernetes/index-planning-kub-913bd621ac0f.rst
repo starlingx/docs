@@ -138,6 +138,8 @@ Security Features
    security-hardening-firewall-options
    isolate-starlingx-internal-cloud-management-network
 
+.. _installation-and-resource-planning:
+
 **********************************
 Installation and resource planning
 **********************************

@@ -2,11 +2,11 @@
 .. include:: /_stx-related-links/os-data-networks-overview.rln
 
 .. wdq1463583173409
-.. _os-planning-data-networks-overview:
+.. _os-data-networks-overview:
 
-========
-Overview
-========
+==================================
+Virtual or Cloud Networks Overview
+==================================
 
 Data networks are used to model the L2 Networks that nodes' data, pci-sriov and
 pci-passthrough interfaces attach to.
@@ -26,19 +26,17 @@ Data networks are created at the |prod| level.
 .. xbooklink VXLAN Data Networks are specific to |prod-os| application and are described in detail in :ref:`VXLAN Data Networks <vxlan-data-networks>` .
 
 Segmentation ID ranges, for |VLAN| and |VXLAN| data networks, are defined
-through OpenStack Neutron commands, see :ref:`Add Segmentation Ranges Using
-the CLI <adding-segmentation-ranges-using-the-cli>`.
+through OpenStack Neutron commands, see
+:ref:`adding-segmentation-ranges-using-the-cli`.
 
 For details on creating data networks and assigning them to node interfaces,
 see the |datanet-doc| documentation:
 
--   :ref:`Add Data Networks Using the CLI <adding-data-networks-using-the-cli>`
+-   :ref:`adding-data-networks-using-the-cli`
 
--   :ref:`Assign a Data Network to an Interface
-    <assigning-a-data-network-to-an-interface>`
+-   :ref:`assigning-a-data-network-to-an-interface`
 
--   :ref:`Remove a Data Network Using the CLI
-    <removing-a-data-network-using-the-cli>`
+-   :ref:`removing-a-data-network-using-the-cli`
 
 .. only:: partner
 

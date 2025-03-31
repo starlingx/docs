@@ -34,9 +34,7 @@ The following arrangements are possible:
     cluster host networks also implemented on the interface using |VLAN|
     tagging, and additional interfaces for data networks .
 
-For some typical interface scenarios, see :ref:`Managed Kubernetes Cluster
-Hardware Requirements <hardware-requirements>`.
+For some typical interface scenarios, see :ref:`hardware-requirements`.
 
 For more information about configuring |VLAN| interfaces, see |node-doc|:
-:ref:`Configure VLAN Interfaces Using the CLI
-<configuring-vlan-interfaces-using-the-cli>`.
+:ref:`configuring-vlan-interfaces-using-the-cli`.
