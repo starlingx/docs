@@ -869,7 +869,7 @@ If configuring Rook Ceph Storage Backend, configure the environment
 
       Replication factor is limited to a maximum of 2.
 
-      This model aligns with the existing Bare-metal Ceph assignement of OSDs
+      This model aligns with the existing Bare-metal Ceph assignment of OSDs
       to controllers.
 
    Dedicated
