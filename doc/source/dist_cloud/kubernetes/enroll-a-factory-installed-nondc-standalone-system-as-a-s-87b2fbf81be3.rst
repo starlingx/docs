@@ -191,7 +191,6 @@ instance ID.
 
     meta-data
       instance-id:iid-local01
-      local-hostname:controller-0
 
 This file should not be modified.
 
