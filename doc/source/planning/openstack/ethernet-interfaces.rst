@@ -24,10 +24,9 @@ in a |LAG| group.
 
 Ethernet interfaces in a |LAG| group can be attached either to the same L2
 switch, or to multiple switches in a redundant configuration. For more
-information about L2 switch configurations, see :ref:`L2 Access Switches
-<network-planning-l2-access-switches>`. For information about the different
-|LAG| modes, see |node-doc|: :ref:`Link Aggregation Settings
-<link-aggregation-settings>`.
+information about L2 switch configurations, see
+:ref:`network-planning-l2-access-switches`. For information about the different
+|LAG| modes, see |node-doc|: :ref:`link-aggregation-settings`.
 
 .. seealso::
 

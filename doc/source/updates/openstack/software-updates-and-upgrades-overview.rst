@@ -2,9 +2,9 @@
 .. dqn1590002648435
 .. _software-updates-and-upgrades-overview:
 
-========
-Overview
-========
+=========================
+Software Updates Overview
+=========================
 
 The ``system application-update -n |prefix|-openstack -v <new-app-version>``
 command is used for:

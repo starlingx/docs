@@ -2,9 +2,9 @@
 .. zmd1590003300772
 .. _node-management-overview:
 
-========
-Overview
-========
+===================================
+Add OpenStack Compute Node Overview
+===================================
 
 You can add OpenStack compute nodes to an existing |AIO| Duplex system, and use
 labels to identify OpenStack Nodes.
