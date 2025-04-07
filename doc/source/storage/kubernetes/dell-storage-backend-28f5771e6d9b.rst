@@ -19,7 +19,7 @@ Kubernetes for cloud-native stateful applications.
 
 For details about Dell |CSMs|, see `<https://dell.github.io/csm-docs/docs/>`__.
 
-: rubric:: |prereq|
+.. rubric:: |prereq|
 
 - Check if your Dell storage platform is supported. To check, see `<https://dell.github.io/csm-docs/docs/prerequisites/>`__.
 - If using any |CSM|, check if it is supported for your platform. To check, see `<https://dell.github.io/csm-docs/docs/prerequisites/#supported-csm-modules>`__.
