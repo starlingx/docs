@@ -38,7 +38,7 @@ Overview
 Minimum hardware requirements
 -----------------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -52,7 +52,7 @@ Minimum hardware requirements
 
          .. include:: /shared/_includes/physical_host_req.txt
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/prepare-servers-for-installation-91baad307173.rest
       :start-after: begin-min-hw-reqs-std
@@ -69,7 +69,7 @@ Minimum hardware requirements
 Installation Prerequisites
 --------------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -91,7 +91,7 @@ Installation Prerequisites
          <https://mirror.starlingx.cengn.ca/mirror/starlingx/release/latest_release/debian/monolithic/outputs/iso/>`__.
          Alternately, you can get an older release ISO from `here <https://mirror.starlingx.cengn.ca/mirror/starlingx/release/>`__.
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/installation-prereqs.rest
       :start-after: begin-install-prereqs
@@ -103,7 +103,7 @@ Installation Prerequisites
 Prepare Servers for Installation
 --------------------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -156,7 +156,7 @@ Prepare Servers for Installation
             virt-manager GUI is not absolutely required and you can safely
             ignore errors and continue.
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/prepare-servers-for-installation-91baad307173.rest
       :start-after: start-prepare-servers-common
@@ -167,7 +167,7 @@ Prepare Servers for Installation
 Install Software on Controller-0
 --------------------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -206,7 +206,7 @@ Install Software on Controller-0
          the server to reboot. This can take 5-10 minutes depending on the
          performance of the host machine.
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/inc-install-software-on-controller.rest
       :start-after: incl-install-software-controller-0-standard-start
@@ -216,7 +216,7 @@ Install Software on Controller-0
 Bootstrap system on controller-0
 --------------------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -232,7 +232,7 @@ Bootstrap system on controller-0
             :start-after: incl-bootstrap-controller-0-virt-controller-storage-start:
             :end-before: incl-bootstrap-controller-0-virt-controller-storage-end:
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/incl-bootstrap-sys-controller-0-standard.rest
       :start-after: incl-bootstrap-sys-controller-0-standard-start
@@ -243,7 +243,7 @@ Bootstrap system on controller-0
 Configure controller-0
 ----------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -259,7 +259,7 @@ Configure controller-0
             :start-after: incl-config-controller-0-virt-controller-storage-start:
             :end-before: incl-config-controller-0-virt-controller-storage-end:
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/incl-config-controller-0-storage.rest
       :start-after: incl-config-controller-0-storage-start
@@ -277,7 +277,7 @@ Configure controller-0
       These steps are required only if the |prod-os| application
       (|prefix|-openstack) will be installed.
 
-   .. only:: starlingx
+   .. only:: starlingx and html
 
       .. tabs::
 
@@ -312,7 +312,7 @@ Configure controller-0
 
 .. only:: openstack
 
-   .. only:: partner
+   .. only:: partner and (html or latex)
 
       .. include:: /shared/_includes/controller_storage_install_kubernetes.rest
          :start-after: begin-openstack-specific-host-configs-bare-metal
@@ -368,7 +368,7 @@ machine.
 Install software on controller-1 and worker nodes
 -------------------------------------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -474,7 +474,7 @@ Install software on controller-1 and worker nodes
                | 4  | worker-1     | worker      | locked         | disabled    | online       |
                +----+--------------+-------------+----------------+-------------+--------------+
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/controller_storage_install_kubernetes.rest
       :start-after: start-install-sw-on-controller-0-and-workers-standard-with-storage
@@ -486,7 +486,7 @@ Install software on controller-1 and worker nodes
 Configure controller-1
 ----------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -503,7 +503,7 @@ Configure controller-1
             :start-after: incl-config-controller-1-virt-controller-storage-start
             :end-before: incl-config-controller-1-virt-controller-storage-end
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/incl-config-controller-1.rest
       :start-after: incl-config-controller-1-start:
@@ -567,7 +567,7 @@ machine.
 Configure worker nodes
 ----------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -704,7 +704,7 @@ Configure worker nodes
                done
 
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/controller_storage_install_kubernetes.rest
       :start-after: start-config-worker-nodes-std-with-storage-bare-metal
@@ -714,7 +714,7 @@ Configure worker nodes
 Optionally Configure PCI-SRIOV Interfaces
 *****************************************
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -728,7 +728,7 @@ Optionally Configure PCI-SRIOV Interfaces
 
          Not applicable
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/controller_storage_install_kubernetes.rest
       :start-after: start-config-pci-sriov-interfaces-standard-storage
@@ -763,7 +763,7 @@ If configuring host based Ceph Storage Backend, Add Ceph OSDs to controllers
    Currently |prod-os| does not support rook-ceph. If you plan on using
    |prod-os|, choose host-based Ceph.
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -816,7 +816,7 @@ If configuring host based Ceph Storage Backend, Add Ceph OSDs to controllers
                system host-stor-list $HOST
 
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/controller_storage_install_kubernetes.rest
       :start-after: start-add-ceph-osds-to-controllers-std-storage

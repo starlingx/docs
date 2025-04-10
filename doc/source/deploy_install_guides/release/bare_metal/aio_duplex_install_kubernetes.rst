@@ -37,7 +37,7 @@ Overview
 Minimum hardware requirements
 -----------------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -114,7 +114,7 @@ Minimum hardware requirements
                shown in the example above, you must reboot the server to fully
                install the apparmor-profile modules.
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/prepare-servers-for-installation-91baad307173.rest
       :start-after: begin-min-hw-reqs-dx
@@ -124,7 +124,7 @@ Minimum hardware requirements
 Installation Prerequisites
 --------------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -147,7 +147,7 @@ Installation Prerequisites
          Alternately, you can get an older release ISO from `here <https://mirror.starlingx.cengn.ca/mirror/starlingx/release/>`__.
 
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/installation-prereqs.rest
       :start-after: begin-install-prereqs
@@ -157,7 +157,7 @@ Installation Prerequisites
 Prepare Servers for Installation
 --------------------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -224,7 +224,7 @@ Prepare Servers for Installation
                virt-manager GUI is not absolutely required and you can safely
                ignore errors and continue.
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/prepare-servers-for-installation-91baad307173.rest
       :start-after: start-prepare-servers-common
@@ -234,7 +234,7 @@ Prepare Servers for Installation
 Install Software on Controller-0
 --------------------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -273,7 +273,7 @@ Install Software on Controller-0
          the server to reboot. This can take 5-10 minutes, depending on the
          performance of the host machine.
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/inc-install-software-on-controller.rest
       :start-after: incl-install-software-controller-0-aio-start
@@ -298,7 +298,7 @@ Bootstrap system on controller-0
 
 #. Verify and/or configure IP connectivity.
 
-   .. only:: starlingx
+   .. only:: starlingx and html
 
       .. tabs::
 
@@ -321,7 +321,7 @@ Bootstrap system on controller-0
                sudo ip link set up dev enp7s1
                sudo ip route add default via $DEFAULT_OAM_GATEWAY dev enp7s1
 
-   .. only:: partner
+   .. only:: partner and (html or latex)
 
       .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
          :start-after: begin-aio-dx-install-verify-ip-connectivity
@@ -487,7 +487,7 @@ Configure controller-0
 #. Configure the |OAM| interface of controller-0 and specify the
    attached network as "oam".
 
-   .. only:: starlingx
+   .. only:: starlingx and html
 
       .. tabs::
 
@@ -505,7 +505,7 @@ Configure controller-0
                ~(keystone_admin)$ system host-if-modify controller-0 $OAM_IF -c platform
                ~(keystone_admin)$ system interface-network-assign controller-0 $OAM_IF oam
 
-   .. only:: partner
+   .. only:: partner and (html or latex)
 
       .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
          :start-after: begin-config-controller-0-oam-interface-dx
@@ -517,7 +517,7 @@ Configure controller-0
 #. Configure the MGMT interface of controller-0 and specify the attached
    networks of both "mgmt" and "cluster-host".
 
-   .. only:: starlingx
+   .. only:: starlingx and html
 
       .. tabs::
 
@@ -559,7 +559,7 @@ Configure controller-0
                ~(keystone_admin)$ system interface-network-assign controller-0 $MGMT_IF cluster-host
 
 
-   .. only:: partner
+   .. only:: partner and (html or latex)
 
       .. include:: aio_duplex_install_kubernetes.rst
          :start-after: begin-config-controller-0-mgmt-interface
@@ -570,7 +570,7 @@ Configure controller-0
 
 #. Configure |NTP| servers for network time synchronization:
 
-   .. only:: starlingx
+   .. only:: starlingx and html
 
       .. tabs::
 
@@ -593,7 +593,7 @@ Configure controller-0
 
                 ~(keystone_admin)$ system ntp-modify ntpservers=0.pool.ntp.org,1.pool.ntp.org
 
-   .. only:: partner
+   .. only:: partner and (html or latex)
 
       .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
          :start-after: begin-config-controller-0-ntp-interface-dx
@@ -640,7 +640,7 @@ Configure controller-0
       on the |AIO| controller platform cores, additional platform cores may be
       required.
 
-      .. only:: starlingx
+      .. only:: starlingx and html
 
          .. tabs::
 
@@ -658,7 +658,7 @@ Configure controller-0
                platform in this scenario.
 
 
-      .. only:: partner
+      .. only:: partner and (html or latex)
 
          .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
             :start-after: begin-config-controller-0-OS-add-cores-dx
@@ -697,7 +697,7 @@ Configure controller-0
 
    #. **For OpenStack only:** Configure the system setting for the vSwitch.
 
-      .. only:: starlingx
+      .. only:: starlingx and html
 
          .. tabs::
 
@@ -742,7 +742,7 @@ Configure controller-0
                environment OVS-DPDK is not supported, only |OVS| is supported.
                Therefore, simply use the default |OVS| vSwitch here.
 
-      .. only:: partner
+      .. only:: partner and (html or latex)
 
          .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
             :start-after: begin-config-controller-0-OS-vswitch-dx
@@ -754,7 +754,7 @@ Configure controller-0
       based nova-local volume group, which is needed for |prefix|-openstack
       nova ephemeral disks.
 
-      .. only:: starlingx
+      .. only:: starlingx and html
 
          .. tabs::
 
@@ -775,7 +775,7 @@ Configure controller-0
                   ~(keystone_admin)$ system host-fs-add ${NODE} instances=34
 
 
-      .. only:: partner
+      .. only:: partner and (html or latex)
 
          .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
             :start-after: begin-config-controller-0-OS-add-fs-dx
@@ -793,7 +793,7 @@ Configure controller-0
 
       * Configure the data interfaces for controller-0.
 
-        .. only:: starlingx
+        .. only:: starlingx and html
 
            .. tabs::
 
@@ -840,7 +840,7 @@ Configure controller-0
                     ~(keystone_admin)$ system interface-datanetwork-assign ${NODE} ${DATA1IFUUID} ${PHYSNET1}
 
 
-      .. only:: partner
+      .. only:: partner and (html or latex)
 
          .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
             :start-after: begin-config-controller-0-OS-data-interface-dx
@@ -897,7 +897,7 @@ Optionally Configure PCI-SRIOV Interfaces
    * **For Kubernetes Only:** To enable using |SRIOV| network attachments for
      the above interfaces in Kubernetes hosted application containers:
 
-     .. only:: starlingx
+     .. only:: starlingx and html
 
         .. tabs::
 
@@ -915,7 +915,7 @@ Optionally Configure PCI-SRIOV Interfaces
 
                  ~(keystone_admin)$ system host-label-assign controller-0 sriovdp=enabled
 
-     .. only:: partner
+     .. only:: partner and (html or latex)
 
         .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
             :start-after: begin-config-controller-0-OS-k8s-sriov-dx
@@ -1053,7 +1053,7 @@ Install software on controller-1 node
 
 #. Power on the controller-1 server.
 
-   .. only:: starlingx
+   .. only:: starlingx and html
 
       .. tabs::
 
@@ -1079,7 +1079,7 @@ Install software on controller-1 node
 
                $ virsh console duplex-controller-1
 
-   .. only:: partner
+   .. only:: partner and (html or latex)
 
       .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
          :start-after: begin-power-on-controller-1-server-dx
@@ -1130,7 +1130,7 @@ Configure controller-1
 #. Configure the |OAM| interface of controller-1 and specify the attached
    network of "oam".
 
-   .. only:: starlingx
+   .. only:: starlingx and html
 
       .. tabs::
 
@@ -1152,7 +1152,7 @@ Configure controller-1
    To configure a |VLAN| or aggregated ethernet interface, see
    |node-interfaces-index|.
 
-   .. only:: partner
+   .. only:: partner and (html or latex)
 
       .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
          :start-after: begin-config-controller-1-server-oam-dx
@@ -1209,7 +1209,7 @@ Configure controller-1
    #. **For OpenStack only:** Due to the additional openstack services running
       on the |AIO| controller platform cores, additional cores may be required.
 
-      .. only:: starlingx
+      .. only:: starlingx and html
 
          .. tabs::
 
@@ -1225,7 +1225,7 @@ Configure controller-1
                and 2 for |VMs|; there are not additional cores available
                for platform in this scenario.
 
-      .. only:: partner
+      .. only:: partner and (html or latex)
 
          .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
             :start-after: begin-increase-cores-controller-1-dx
@@ -1263,7 +1263,7 @@ Configure controller-1
 
    #. **For OpenStack only:** Configure the host settings for the vSwitch.
 
-      .. only:: starlingx
+      .. only:: starlingx and html
 
          .. tabs::
 
@@ -1278,7 +1278,7 @@ Configure controller-1
                No additional configuration is required for the OVS vswitch in
                virtual environment.
 
-      .. only:: partner
+      .. only:: partner and (html or latex)
 
          .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
             :start-after: begin-config-vswitch-controller-1-dx
@@ -1289,7 +1289,7 @@ Configure controller-1
       based nova-local volume group, which is needed for |prefix|-openstack
       nova ephemeral disks.
 
-      .. only:: starlingx
+      .. only:: starlingx and html
 
          .. tabs::
 
@@ -1309,7 +1309,7 @@ Configure controller-1
                   ~(keystone_admin)$ export NODE=controller-1
                   ~(keystone_admin)$ system host-fs-add ${NODE} instances=34
 
-      .. only:: partner
+      .. only:: partner and (html or latex)
 
          .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
             :start-after: begin-config-fs-controller-1-dx
@@ -1327,7 +1327,7 @@ Configure controller-1
 
       * Configure the data interfaces for controller-1.
 
-        .. only:: starlingx
+        .. only:: starlingx and html
 
            .. tabs::
 
@@ -1367,7 +1367,7 @@ Configure controller-1
                     ~(keystone_admin)$ system interface-datanetwork-assign ${NODE} ${DATA0IFUUID} ${PHYSNET0}
                     ~(keystone_admin)$ system interface-datanetwork-assign ${NODE} ${DATA1IFUUID} ${PHYSNET1}
 
-      .. only:: partner
+      .. only:: partner and (html or latex)
 
          .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
             :start-after: begin-config-data-interfaces-controller-1-dx
@@ -1423,7 +1423,7 @@ Optionally Configure PCI-SRIOV Interfaces
    * **For Kubernetes only:** To enable using |SRIOV| network attachments for
      the above interfaces in Kubernetes hosted application containers:
 
-     .. only:: starlingx
+     .. only:: starlingx and html
 
         .. tabs::
 
@@ -1442,7 +1442,7 @@ Optionally Configure PCI-SRIOV Interfaces
                  ~(keystone_admin)$ system host-label-assign controller-1 sriovdp=enabled
 
 
-   .. only:: partner
+   .. only:: partner and (html or latex)
 
       .. include:: /shared/_includes/aio_duplex_install_kubernetes.rest
          :start-after: begin-config-k8s-sriov-controller-1-dx
