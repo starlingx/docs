@@ -12,7 +12,7 @@ To display the updated URLs, use the following command:
 
     for registry in docker-registry quay-registry elastic-registry gcr-registry k8s-registry icr-registry ghcr-registry registryk8s-registry
     do
-    uuid=`system service-parameter-list |grep $registry | grep url | awk '{print $2}'`
+    uuid=`system service-parameter-list |grep -w $registry | grep url | awk '{print $2}'`
     url_path=`system service-parameter-show $uuid | grep value | awk '{print $4}'`
     echo $registry URL is $url_path
     done
