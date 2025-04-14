@@ -12,7 +12,7 @@ To verify the registries' secret configuration changes, use the following comman
     for registry in docker-registry quay-registry elastic-registry gcr-registry k8s-registry icr-registry ghcr-registry registryk8s-registry
     do
     echo $registry
-    secret_uuid=`openstack secret list |grep ${registry}-secret | awk '{print $2}'`
+    secret_uuid=`openstack secret list |grep -w ${registry}-secret | awk '{print $2}'`
     openstack secret get -d $secret_uuid
     done
 
@@ -103,9 +103,9 @@ registry entries in the service parameter table, use the following command:
     for registry in docker-registry quay-registry elastic-registry gcr-registry k8s-registry icr-registry ghcr-registry
     do
     echo $registry
-    uuid=`system service-parameter-list |grep  $registry | grep auth-secret | awk '{print $2}'`
+    uuid=`system service-parameter-list |grep -w $registry | grep auth-secret | awk '{print $2}'`
     url=`system service-parameter-show ${uuid} | grep value | awk '{print $4}'`
-    secret_uuid=`openstack secret list |grep ${registry}-secret | awk '{print $2}'| awk -F/ '{print $6}'`
+    secret_uuid=`openstack secret list |grep -w ${registry}-secret | awk '{print $2}'| awk -F/ '{print $6}'`
     echo $url $secret_uuid
     if [ "${url}" != "${secret_uuid}" ]; then
     echo "**** ${registry} not correct"
