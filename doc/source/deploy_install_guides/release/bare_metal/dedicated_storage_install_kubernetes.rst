@@ -37,7 +37,7 @@ Overview
 Minimum hardware requirements
 -----------------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -51,7 +51,7 @@ Minimum hardware requirements
 
          .. include:: /shared/_includes/physical_host_req.txt
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/prepare-servers-for-installation-91baad307173.rest
       :start-after: begin-min-hw-reqs-ded
@@ -63,7 +63,7 @@ Minimum hardware requirements
 Installation Prerequisites
 --------------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -87,7 +87,7 @@ Installation Prerequisites
          <https://mirror.starlingx.cengn.ca/mirror/starlingx/release/>`__.
 
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/installation-prereqs.rest
       :start-after: begin-install-prereqs
@@ -99,7 +99,7 @@ Installation Prerequisites
 Prepare Servers for Installation
 --------------------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -155,7 +155,7 @@ Prepare Servers for Installation
             ignore errors and continue.
 
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/prepare-servers-for-installation-91baad307173.rest
       :start-after: start-prepare-servers-common
@@ -165,7 +165,7 @@ Prepare Servers for Installation
 Install Software on Controller-0
 --------------------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -204,7 +204,7 @@ Install Software on Controller-0
          the server to reboot. This can take 5-10 minutes depending on the
          performance of the host machine.
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/inc-install-software-on-controller.rest
       :start-after: incl-install-software-controller-0-standard-start
@@ -214,7 +214,7 @@ Install Software on Controller-0
 Bootstrap system on controller-0
 --------------------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -230,7 +230,7 @@ Bootstrap system on controller-0
             :start-after: incl-bootstrap-controller-0-virt-controller-storage-start:
             :end-before: incl-bootstrap-controller-0-virt-controller-storage-end:
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/incl-bootstrap-sys-controller-0-standard.rest
       :start-after: incl-bootstrap-sys-controller-0-standard-start
@@ -240,7 +240,7 @@ Bootstrap system on controller-0
 Configure controller-0
 ----------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -257,7 +257,7 @@ Configure controller-0
             :end-before: incl-config-controller-0-virt-controller-storage-end:
 
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/incl-config-controller-0-storage.rest 
       :start-after: incl-config-controller-0-storage-start
@@ -287,7 +287,7 @@ machine.
 Install software on controller-1, storage nodes, and worker nodes
 -----------------------------------------------------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -432,7 +432,7 @@ Install software on controller-1, storage nodes, and worker nodes
                | 6  | worker-1     | worker      | locked         | disabled    | online       |
                +----+--------------+-------------+----------------+-------------+--------------+
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/dedicated_storage_install_kubernetes.rest
       :start-after: begin-install-sw-cont-1-stor-and-wkr-nodes
@@ -442,7 +442,7 @@ Install software on controller-1, storage nodes, and worker nodes
 Configure controller-1
 ----------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -458,7 +458,7 @@ Configure controller-1
             :start-after: incl-config-controller-1-virt-controller-storage-start
             :end-before: incl-config-controller-1-virt-controller-storage-end
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/incl-config-controller-1.rest
       :start-after: incl-config-controller-1-start:
@@ -468,7 +468,7 @@ Configure controller-1
 Unlock controller-1
 -------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -484,7 +484,7 @@ Unlock controller-1
             :start-after: incl-unlock-controller-1-virt-controller-storage-start:
             :end-before: incl-unlock-controller-1-virt-controller-storage-end:
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: controller_storage_install_kubernetes.rst
       :start-after: incl-unlock-controller-1-start:
@@ -496,7 +496,7 @@ Unlock controller-1
 Configure storage nodes
 -----------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -551,7 +551,7 @@ Configure storage nodes
          
                system host-stor-list $HOST
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/dedicated_storage_install_kubernetes.rest
       :start-after: begin-dedicated-config-storage-nodes
@@ -577,7 +577,7 @@ host machine.
 Configure worker nodes
 ----------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -684,7 +684,7 @@ Configure worker nodes
                done
 
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/dedicated_storage_install_kubernetes.rest
       :start-after: begin-dedicated-stor-config-workers
@@ -694,7 +694,7 @@ Configure worker nodes
 Optionally Configure PCI-SRIOV Interfaces
 *****************************************
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -708,7 +708,7 @@ Optionally Configure PCI-SRIOV Interfaces
 
          Not applicable.
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/dedicated_storage_install_kubernetes.rest
       :start-after: begin-dedicated-conf-pci-sriov-interfaces
@@ -718,7 +718,7 @@ Optionally Configure PCI-SRIOV Interfaces
 Unlock worker nodes
 -------------------
 
-.. only:: starlingx
+.. only:: starlingx and html
 
    .. tabs::
 
@@ -734,7 +734,7 @@ Unlock worker nodes
             :start-after: incl-unlock-compute-nodes-virt-controller-storage-start:
             :end-before: incl-unlock-compute-nodes-virt-controller-storage-end:
 
-.. only:: partner
+.. only:: partner and (html or latex)
 
    .. include:: /shared/_includes/dedicated_storage_install_kubernetes.rest
       :start-after: begin-dedicated-unlock-workers
