@@ -12,19 +12,19 @@ configuration adjustments to ensure optimal performance. Rook introduces
 additional management overhead compared to a traditional bare-metal Ceph setup
 and needs more infrastructure resources.
 
-Consequently, increasing the number of platform cores will improve I/O performance for
-|OSD|, monitor and |MDS| pods.
-
-Increasing the number of |OSDs| in the cluster can also improve performance, reducing
-the load on individual disks and enhancing throughput.
-
-When we talk about memory, it's important to emphasize that Ceph's default for
-the |OSD| is 4GB, and we do not recommend decreasing it below 4GB. However, the
-system could work with only 2GB.
+For more information on Ceph hardware recommendation, see the documentation at
+`Hardware Recommendations
+<https://docs.ceph.com/en/reef/start/hardware-recommendations>`__.
 
 Another factor to consider is the size of the data blocks. Reading and writing
 small block files can degrade Ceph's performance, especially during
 high-frequency operations.
+
+.. only:: partner
+
+    .. include:: /_includes/performance-configurations-rook-ceph-9e719a652b02.rest
+        :start-after: details-cpu-memory-start
+        :end-before: details-cpu-memory-end
 
 Pod resource limit tuning
 -------------------------
@@ -69,6 +69,7 @@ Finally, apply the Rook-Ceph application:
 
     ~(keystone_admin)$ system application-apply rook-ceph
 
+.. _bluestore-tunable-parameters:
 
 Bluestore tunable parameters
 ----------------------------

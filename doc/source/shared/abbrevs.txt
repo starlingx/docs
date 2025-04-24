@@ -37,6 +37,7 @@
 .. |CRs| replace:: :abbr:`CRs (Custom Resources)`
 .. |CRD| replace:: :abbr:`CRD (Custom Resource Definition)`
 .. |CRDs| replace:: :abbr:`CRDs (Custom Resource Definitions)`
+.. |CRUSH| replace:: :abbr:`CRUSH (Controlled Replication Under Scalable Hashing)`
 .. |CSI| replace:: :abbr:`CSI (Container Storage Interface)`
 .. |CSIs| replace:: :abbr:`CSIs (Container Storage Interfaces)`
 .. |CSK| replace:: :abbr:`CSK (Code Signing Key)`
@@ -113,6 +114,7 @@
 .. |MAC| replace:: :abbr:`MAC (Media Access Control)`
 .. |MDS| replace:: :abbr:`MDS (MetaData Server for cephfs)`
 .. |MEC| replace:: :abbr:`MEC (Multi-access Edge Computing)`
+.. |MGR| replace:: :abbr:`MGR (Ceph Manager)`
 .. |MLD| replace:: :abbr:`MLD (Multicast Listener Discovery)`
 .. |ML| replace:: :abbr:`ML (Machine Learning)`
 .. |MNFA| replace:: :abbr:`MNFA (Multi-Node Failure Avoidance)`
@@ -175,6 +177,7 @@
 .. |PW| replace:: :abbr:`PW (Per Worker)`
 .. |QAT| replace:: :abbr:`QAT (QuickAssist Technology)`
 .. |QoS| replace:: :abbr:`QoS (Quality of Service)`
+.. |RADOS| replace:: :abbr:`RADOS (Reliable Autonomous Distributed Object Store)`
 .. |RAID| replace:: :abbr:`RAID (Redundant Array of Inexpensive Disks)`
 .. |RAN| replace:: :abbr:`RAN (Radio Access Network)`
 .. |RAPL| replace:: :abbr:`RAPL (Running Average Power Limit)`
