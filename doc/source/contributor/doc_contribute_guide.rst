@@ -799,52 +799,52 @@ illustrates the standard way to achieve this:
 
    .. only:: starlingx and html
 
-   .. tabs::
-
-      .. group-tab:: Bare Metal
-
-         .. begin-install-prereqs-bm
-
-         .. include:: /shared/_includes/installation-prereqs.rest
-            :start-after: begin-install-prereqs
-            :end-before: end-install-prereqs
-
-         .. end-install-prereqs-bm
-
-      .. group-tab:: Virtual
-
-         .. begin-install-prereqs-virt
-
-         Several pre-requisites must be completed prior to starting the |prod|
-         installation.
-
-         Before attempting to install |prod|, ensure that you have the the
-         |prod| host installer ISO image file.
-
-         Get the latest |prod| ISO from the `StarlingX mirror
-         <https://mirror.starlingx.cengn.ca/mirror/starlingx/release/latest_release/debian/monolithic/outputs/iso/>`__.
-         Alternately, you can get an older release ISO from `here <https://mirror.starlingx.cengn.ca/mirror/starlingx/release/>`__.
-
-         .. end-install-prereqs-virt
-
-
-   .. only:: partner and (html or latex)
-
-      **********
-      Bare Metal
-      **********
+      .. tabs::
    
-      .. include:: /deploy_install_guides/release/bare_metal/aio_duplex_install_kubernetes.rst
-         :start-after: begin-install-prereqs-bm
-         :end-before: end-install-prereqs-bm
-
-      *******
-      Virtual
-      *******
-
-      .. include:: /deploy_install_guides/release/bare_metal/aio_duplex_install_kubernetes.rst
-         :start-after: begin-install-prereqs-virt
-         :end-before: end-install-prereqs-virt
+         .. group-tab:: Bare Metal
+   
+            .. begin-install-prereqs-bm
+   
+            .. include:: /shared/_includes/installation-prereqs.rest
+               :start-after: begin-install-prereqs
+               :end-before: end-install-prereqs
+   
+            .. end-install-prereqs-bm
+   
+         .. group-tab:: Virtual
+   
+            .. begin-install-prereqs-virt
+   
+            Several pre-requisites must be completed prior to starting the |prod|
+            installation.
+   
+            Before attempting to install |prod|, ensure that you have the the
+            |prod| host installer ISO image file.
+   
+            Get the latest |prod| ISO from the `StarlingX mirror
+            <https://mirror.starlingx.cengn.ca/mirror/starlingx/release/latest_release/debian/monolithic/outputs/iso/>`__.
+            Alternately, you can get an older release ISO from `here <https://mirror.starlingx.cengn.ca/mirror/starlingx/release/>`__.
+   
+            .. end-install-prereqs-virt
+   
+   
+      .. only:: partner and (html or latex)
+   
+         **********
+         Bare Metal
+         **********
+      
+         .. include:: /deploy_install_guides/release/bare_metal/aio_duplex_install_kubernetes.rst
+            :start-after: begin-install-prereqs-bm
+            :end-before: end-install-prereqs-bm
+   
+         *******
+         Virtual
+         *******
+   
+         .. include:: /deploy_install_guides/release/bare_metal/aio_duplex_install_kubernetes.rst
+            :start-after: begin-install-prereqs-virt
+            :end-before: end-install-prereqs-virt
 
 In this example, the tabbed content is conditionalized to only appear in
 StarlingX HTML output (``.. only:: starlingx and html``).
