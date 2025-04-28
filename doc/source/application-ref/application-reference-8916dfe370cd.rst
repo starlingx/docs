@@ -518,25 +518,25 @@ the table to navigate to the applications based on your requirement.
      - .. only:: partner
 
           .. include:: /_includes/application-reference-8916dfe370cd.rest
-            :start-after: deployment-manager-chart-begin
-            :end-before: deployment-manager-chart-end
+            :start-after: deployment-manager-chart2-begin
+            :end-before: deployment-manager-chart2-end
      - .. only:: partner
 
           .. include:: /_includes/application-reference-8916dfe370cd.rest
-            :start-after: deployment-manager-optional-begin
-            :end-before: deployment-manager-optional-end
+            :start-after: deployment-manager-optional2-begin
+            :end-before: deployment-manager-optional2-end
      - .. only:: partner
 
           .. include:: /_includes/application-reference-8916dfe370cd.rest
-            :start-after: deployment-manager-version-begin
-            :end-before: deployment-manager-version-end
+            :start-after: deployment-manager-version2-begin
+            :end-before: deployment-manager-version2-end
      - .. only:: partner
 
           .. include:: /_includes/application-reference-8916dfe370cd.rest
-            :start-after: deployment-manager-ref-begin
-            :end-before: deployment-manager-ref-end
+            :start-after: deployment-manager-ref2-begin
+            :end-before: deployment-manager-ref2-end
      - .. only:: partner
 
           .. include:: /_includes/application-reference-8916dfe370cd.rest
-            :start-after: deployment-manager-image-begin
-            :end-before: deployment-manager-image-end
+            :start-after: deployment-manager-image2-begin
+            :end-before: deployment-manager-image2-end

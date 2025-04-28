@@ -15,3 +15,19 @@
 
 .. deployment-manager-image-begin
 .. deployment-manager-image-end
+
+
+.. deployment-manager-chart2-begin
+.. deployment-manager-chart2-end
+
+.. deployment-manager-optional2-begin
+.. deployment-manager-optional2-end
+
+.. deployment-manager-version2-begin
+.. deployment-manager-version2-end
+
+.. deployment-manager-ref2-begin
+.. deployment-manager-ref2-end
+
+.. deployment-manager-image2-begin
+.. deployment-manager-image2-end
