@@ -14,6 +14,12 @@ supports certificate management with external |CAs|.
 http-01 challenges from |CAs|, at bootstrap time, so that cert-manager
 services are available for hosted containerized applications by default.
 
+.. warning::
+
+    Removing the cert-manager causes problems and potentially brings the system
+    to an unrecoverable state. Removal deletes all certificates and related logs,
+    requiring the system to be reimaged.
+
 For more information on the cert-manager project, see
 `http://cert-manager.io <http://cert-manager.io>`__.
 
