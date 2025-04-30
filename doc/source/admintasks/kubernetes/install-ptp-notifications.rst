@@ -467,7 +467,7 @@ resulting from running the v1 and v2 API pods at the same time.
 
    .. code-block:: none
 
-       ~(keystone_admin)]$ system helm-override-update ptp-notification ptp-notification notification --values notification-override-2212.yaml
+       ~(keystone_admin)]$ system helm-override-update ptp-notification ptp-notification notification --values notification-override.yaml
 
 #. Apply ``ptp-notification``.
 
@@ -475,6 +475,48 @@ resulting from running the v1 and v2 API pods at the same time.
 
        ~(keystone_admin)]$ system application-apply ptp-notification
 
+-----------------------------------
+Change default rabbitmq credentials
+-----------------------------------
 
+PTP Notification deploys two separate rabbitmq instances with a default username and password.
+These values can be changed using the Helm overrides below:
+
+.. rubric:: |proc|
+
+#. Remove the application if it is currently installed
+
+   .. code-block:: none
+
+       ~(keystone_admin)]$ system application-remove ptp-notification
+
+#. Create an override file with these entries:
+
+    .. code-block:: none
+
+        cat <<EOF>> /home/sysadmin/notification-rabbitmq.yaml
+        registration:
+            endpoint:
+                port: 5672
+                user: <new username>
+                pass: <new password>
+        notification:
+            endpoint:
+                port: 5672
+                user: <new username>
+                pass: <new password>
+        EOF
+
+#. Apply the Helm overrides
+
+   .. code-block:: none
+
+       ~(keystone_admin)]$ system helm-override-update ptp-notification ptp-notification notification --values notification-rabbitmq.yaml
+
+#. Apply ``ptp-notification``.
+
+   .. code-block:: none
+
+       ~(keystone_admin)]$ system application-apply ptp-notification
 
 
