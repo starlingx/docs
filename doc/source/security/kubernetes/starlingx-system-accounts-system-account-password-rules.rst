@@ -54,11 +54,7 @@ LDAP, sysadmin, and other Linux accounts):
         other users, including sudo to root, to change other account's password.
 
 -   After five consecutive incorrect password attempts, the user is locked
-    out for 5 minutes.
-
-    .. note::
-
-        This rule does not apply to the root user.
+    out for 15 minutes.
 
 For more details on Linux Accounts password rules see:
 :ref:`linux-accounts-password-3dcad436dce4`.
