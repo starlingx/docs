@@ -16,7 +16,6 @@
 .. deployment-manager-image-begin
 .. deployment-manager-image-end
 
-
 .. deployment-manager-chart2-begin
 .. deployment-manager-chart2-end
 
@@ -31,3 +30,6 @@
 
 .. deployment-manager-image2-begin
 .. deployment-manager-image2-end
+
+.. nginx-version-begin
+.. nginx-version-end

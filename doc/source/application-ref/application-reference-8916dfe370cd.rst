@@ -229,15 +229,34 @@ the table to navigate to the applications based on your requirement.
      - :ref:`node-interface-metrics-exporter-application-d98b2707c7e9`
      - registry.k8s.io/starlingx/metrics-exporter-api:v1.0.2
    * - nginx-ingress-controller
-     - ingress-nginx-4.11.1
+
+     - .. only:: partner
+
+          .. include:: /_includes/application-reference-8916dfe370cd.rest
+            :start-after: nginx-version-begin
+            :end-before: nginx-version-end
+
+       .. only:: starlingx
+
+          ingress-nginx-4.12.1
 
        secret-observer-0.1.1
-     - Optional
-     - v1.11.1
+
+     - Mandatory
+
+     - .. only:: partner
+
+          .. include:: /_includes/application-reference-8916dfe370cd.rest
+            :start-after: nginx-version-begin
+            :end-before: nginx-version-end
+
+       .. only:: starlingx
+
+          v1.12.1
      - :ref:`the-cert-manager-bootstrap-process`
      - registry.k8s.io/defaultbackend-amd64:1.5
 
-       registry.k8s.io/ingress-nginx/controller:v1.11.1
+       registry.k8s.io/ingress-nginx/controller:v1.12.1
 
        registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.1
 
@@ -334,7 +353,7 @@ the table to navigate to the applications based on your requirement.
        quay.io/silicom/tsyncd:2.1.3.6
    * - cert-manager
      - cert-manager-v1.15.3
-     - Optional
+     - Mandatory
      - v1.15.3
      - :ref:`the-cert-manager-bootstrap-process`
      - quay.io/jetstack/cert-manager-controller v1.15.3
@@ -540,3 +559,5 @@ the table to navigate to the applications based on your requirement.
           .. include:: /_includes/application-reference-8916dfe370cd.rest
             :start-after: deployment-manager-image2-begin
             :end-before: deployment-manager-image2-end
+
+

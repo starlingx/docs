@@ -80,7 +80,7 @@ The following platform component versions have been updated in |prod| 10.0.
 
 -  nginx-ingress-controller
 
-   -  ingress-nginx 4.11.1
+   -  ingress-nginx 4.12.1
 
    -  secret-observer 0.1.1
 

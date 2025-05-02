@@ -74,11 +74,23 @@ web pages:
 
 .. _the-cert-manager-bootstrap-process-ul-d4j-khv-nlb:
 
--   ``nginx-ingress-controller``
+.. only:: partner
 
-    `https://github.com/kubernetes/ingress-nginx/blob/helm-chart-4.11.1/charts/ingress-nginx/values.yaml <https://github.com/kubernetes/ingress-nginx/blob/helm-chart-4.11.1/charts/ingress-nginx/values.yaml>`__
+    -   ``nginx-ingress-controller``
 
--   ``cert-manager``
+        `https://github.com/kubernetes/ingress-nginx/blob/helm-chart-4.11.5/charts/ingress-nginx/values.yaml <https://github.com/kubernetes/ingress-nginx/blob/helm-chart-4.11.5/charts/ingress-nginx/values.yaml>`__
 
-    `https://github.com/cert-manager/cert-manager/blob/v1.15.3/deploy/charts/cert-manager/values.yaml <https://github.com/cert-manager/cert-manager/blob/v1.15.3/deploy/charts/cert-manager/values.yaml>`__
+    -   ``cert-manager``
+
+        `https://github.com/cert-manager/cert-manager/blob/v1.15.3/deploy/charts/cert-manager/values.yaml <https://github.com/cert-manager/cert-manager/blob/v1.15.3/deploy/charts/cert-manager/values.yaml>`__
+
+.. only:: starlingx
+
+    -   ``nginx-ingress-controller``
+
+        `https://github.com/kubernetes/ingress-nginx/blob/helm-chart-4.12.1/charts/ingress-nginx/values.yaml <https://github.com/kubernetes/ingress-nginx/blob/helm-chart-4.12.1/charts/ingress-nginx/values.yaml>`__
+
+    -   ``cert-manager``
+
+        `https://github.com/cert-manager/cert-manager/blob/v1.15.3/deploy/charts/cert-manager/values.yaml <https://github.com/cert-manager/cert-manager/blob/v1.15.3/deploy/charts/cert-manager/values.yaml>`__
 
