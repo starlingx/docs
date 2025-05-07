@@ -18,7 +18,7 @@ services are available for hosted containerized applications by default.
 
     Removing the cert-manager causes problems and potentially brings the system
     to an unrecoverable state. Removal deletes all certificates and related logs,
-    requiring the system to be reimaged.
+    requiring the system to be reinstalled.
 
 For more information on the cert-manager project, see
 `http://cert-manager.io <http://cert-manager.io>`__.
