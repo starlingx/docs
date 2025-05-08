@@ -45,6 +45,14 @@ For more information, see :ref:`Provision SR-IOV Interfaces using the CLI
        |AIO-SX| hosts do not need to be locked to provision an |SRIOV| interface and
        assign it to a data network.
 
+    .. note::
+       When a host is locked, newly created |SRIOV| |VF| or modifications to
+       existing VFs are not applied on the system, only the database is
+       updated. As a result, any network using newly created VFs (PODs)
+       will not be operational until the host is unlocked and the changes are
+       applied. However, existing VFs will continue to work with the
+       current configuration even with pending modifications.
+
 #.  Identify the parent |SRIOV| interface to be configured.
 
     For example:
