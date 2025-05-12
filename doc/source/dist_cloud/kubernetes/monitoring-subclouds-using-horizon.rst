@@ -37,10 +37,11 @@ subclouds from the System Controller.
 
     .. image:: figures/cloud-overview-summary.png
 
-    .. caution::
+    .. note::
 
         If you delete a subcloud, then you must reinstall it before you can
-        re-add it.
+        re-add it. In the scenario where a multinode subcloud is deleted and
+        re-added, all the hosts should be powered off before the reinstall.
 
     The **Host Details** menu selection for a subcloud switches to the Horizon
     Web interface for that subcloud. To switch back to the System Controller,
