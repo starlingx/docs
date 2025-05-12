@@ -121,3 +121,16 @@ from the console ports of the hosts; no |SSH| access is allowed.
 .. seealso::
 
     :ref:`Create LDAP Linux Accounts <create-ldap-linux-accounts>`
+
+---------------------------------------------------------
+Configure Restricted Sudo Capability for Local LDAP Users
+---------------------------------------------------------
+
+You can grant restricted sudo capability to the local |LDAP| users by assigning
+them to the sys_admin group. This can be configured using the |PAM| configuration method.
+
+Add ``sudo;*;*;Al0000-2400;sys_admin`` to ``/etc/security/group.conf``.
+
+Ensure that the pam_group module is enabled in the |PAM| stack (example: by
+modifying ``/etc/pam.d/sudo``) with ``auth required pam_group.so``.
+
