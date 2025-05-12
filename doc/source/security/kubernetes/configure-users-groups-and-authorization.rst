@@ -13,9 +13,12 @@ option, **testuser** user is directly bound to a role; in the second option,
 permissions.
 
 .. note::
-   For bigger environments, like a |DC| with many subclouds, or to minimize
-   Kubernetes custom cluster configurations, use the second option, where
-   permissions are granted through Kubernetes groups.
+
+    For larger environments, like a |DC| with many subclouds, or to minimize
+    Kubernetes custom cluster configurations, use the second option, where
+    permissions are granted through Kubernetes groups. Apply the kubernetes
+    |RBAC| policy to the central cloud and to each subcloud where kubernetes
+    permissions are required.
 
 .. _configure-users-groups-and-authorization-option-1-b2f-ck4-dlb:
 

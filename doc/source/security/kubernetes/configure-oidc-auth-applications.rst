@@ -56,11 +56,11 @@ Configure OIDC Auth Applications
           bootstrap phase of system installation, by specifying ``ssl_ca_cert:
           <certificate_file>`` in the ansible bootstrap overrides
           ``localhost.yml`` file, or by using the
-          :command:`system ca-certificate-install <certificate_file>` command.
+          :command:`system ca-certificate-install` command.
 
       Also refer to :ref:`Add a Trusted CA <add-a-trusted-ca>`
       for installing a root |CA|, which includes instruction to `lock/unlock`
-      controller nodes when using :command:`system certificate-install`
+      controller nodes when using :command:`system ca-certificate-install`
       command.
 
       .. important::
@@ -235,12 +235,12 @@ Configure OIDC Auth Applications
           |CA|, you must ensure the system trusts the |CA| by specifying it
           either during the bootstrap phase of system installation, by
           specifying ``ssl_ca_cert: dex-ca.pem`` in the ansible bootstrap
-          overrides ``localhost.yml`` file, or by using the :command:`system
-          certificate-install -m ssl_ca dex-ca.pem` command.
+          overrides ``localhost.yml`` file, or by using the
+          :command:`system ca-certificate-install dex-ca.pem` command.
 
           Also refer to :ref:`Add a Trusted CA <add-a-trusted-ca>`
           for installing a root |CA|, which includes instruction to `lock/unlock`
-          controller nodes when using :command:`system certificate-install`
+          controller nodes when using :command:`system ca-certificate-install`
           command.
 
       -   Create the secret, ``local-dex.tls``, with the certificate and key,
@@ -310,7 +310,7 @@ Configure OIDC Auth Applications
 
     For the complete list of dex helm chart values supported, see `Dex Helm
     Chart Values
-    <https://github.com/dexidp/helm-charts/blob/dex-0.15.3/charts/dex/values.yaml>`__.
+    <https://github.com/dexidp/helm-charts/blob/dex-0.18.0/charts/dex/values.yaml>`__.
     For the complete list of parameters of the dex |LDAP| connector
     configuration, see `Authentication Through LDAP
     <https://dexidp.io/docs/connectors/ldap/>`__.

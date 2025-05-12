@@ -21,6 +21,11 @@ Configure Kubernetes Local Client Access
 Use the procedure below to configure Kubernetes access for a user logged in to
 the active controller either through SSH or by using the system console.
 
+.. note::
+
+    If the user ssh/console access is to be authenticated using an External
+    |WAD| or |LDAP| server, refer also to :ref:`sssd-support-5fb6c4b0320b`.
+
 .. rubric:: |proc|
 
 #.  Execute the commands below to create the Kubernetes configuration file for

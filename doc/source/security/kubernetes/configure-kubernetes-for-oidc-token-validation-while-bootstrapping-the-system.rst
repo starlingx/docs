@@ -52,10 +52,6 @@ Validation after Bootstrapping the System
         the **issuer_url** is, ``https://\[<oam-floating-ip>\]:30556/dex``
         (that is, in lower case, and wrapped in square brackets).
 
-
-.. rubric:: |result|
-
 For more information on |OIDC| Authentication for subclouds, see
 :ref:`Centralized vs Distributed OIDC Authentication Setup
 <centralized-vs-distributed-oidc-auth-setup>`.
-
