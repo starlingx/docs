@@ -209,19 +209,21 @@ the table to navigate to the applications based on your requirement.
      - :ref:`auditd-support-339a51d8ce16`
      - docker.io/starlingx/stx-audit:stx.10.0-v1.0.5
    * - oidc-auth-apps
-     - oidc-auth-secret-observer secret-observer-0.1.6 1.0
+     - dex-0.20.0
 
-       oidc-dex dex-0.18.0+STX.4 2.40.0
+       secret-observer-0.1.7
 
-       oidc-oidc-client oidc-client-0.1.22 1.0
+       oidc-client-0.1.23
      - Optional
-     - helm-charts/dex: 0.18.0
+     - dex v2.41.1
+
+       dex helm chart 0.20.0
      - :ref:`configure-oidc-auth-applications`
-     - ghcr.io/dexidp/dex:v2.40.0
+     - ghcr.io/dexidp/dex:v2.41.1
 
-       docker.io/curlimages/curl:8.8.0
+       docker.io/curlimages/curl:8.11.1
 
-       docker.io/starlingx/stx-oidc-client:stx.9.0-v1.0.7
+       docker.io/starlingx/stx-oidc-client:stx.11.0-v1.0.8
    * - node-interface-metrics-exporter
      - node-interface-metrics-exporter-0.1.3
      - Optional
@@ -247,12 +249,13 @@ the table to navigate to the applications based on your requirement.
      - .. only:: partner
 
           .. include:: /_includes/application-reference-8916dfe370cd.rest
-            :start-after: nginx-version-begin
-            :end-before: nginx-version-end
+            :start-after: secret-observer-begin
+            :end-before: secret-observer-end
 
        .. only:: starlingx
 
           v1.12.1
+
      - :ref:`the-cert-manager-bootstrap-process`
      - registry.k8s.io/defaultbackend-amd64:1.5
 
@@ -559,5 +562,4 @@ the table to navigate to the applications based on your requirement.
           .. include:: /_includes/application-reference-8916dfe370cd.rest
             :start-after: deployment-manager-image2-begin
             :end-before: deployment-manager-image2-end
-
 

@@ -136,11 +136,11 @@ The following platform component versions have been updated in |prod| 10.0.
 
 -  oidc-auth-apps
 
-   -  oidc-auth-secret-observer secret-observer 0.1.6 1.0
+   -  oidc-auth-secret-observer secret-observer 0.1.7 1.0
 
-   -  oidc-dex dex-0.18.0+STX.4 2.40.0
+   -  oidc-dex dex-0.20.0 2.41.1
 
-   -  oidc-oidc-client oidc-client 0.1.22 1.0
+   -  oidc-oidc-client oidc-client 0.1.23 1.0
 
 -  platform-integ-apps
 
