@@ -145,9 +145,16 @@ application-specific namespaces to access the **cephfs-provisioner**
           metadata_pool_name: kube-cephfs-metadata
           name: cephfs
           replication: 2
+          min_replication: 1
           userId: ceph-pool-kube-cephfs-data
           userSecretName: ceph-pool-kube-cephfs-data
         EOF
+
+    .. note::
+
+        The ``min_replication`` and ``replication`` parameters must be configured
+        according to your deployment configuration. The incorrect parameter values
+        will cause Ceph to report a HEALTH_WARN status.
 
 #.  Apply the overrides file to the chart.
 
@@ -174,6 +181,7 @@ application-specific namespaces to access the **cephfs-provisioner**
         |                |   metadata_pool_name: kube-cephfs-metadata   |
         |                |   name: cephfs                               |
         |                |   replication: 2                             |
+        |                |   min_replication: 1                         |
         |                |   userId: ceph-pool-kube-cephfs-data         |
         |                |   userSecretName: ceph-pool-kube-cephfs-data |
         +----------------+----------------------------------------------+

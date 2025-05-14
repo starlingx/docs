@@ -68,6 +68,7 @@ utilized by a specific namespace.
           name: general
           pool_name: kube-rbd
           replication: 1
+          min_replication: 1
           userId: ceph-pool-kube-rbd
           userSecretName: ceph-pool-kube-rbd
         - additionalNamespaces: [ new-sc-app ]
@@ -76,9 +77,16 @@ utilized by a specific namespace.
           name: special-storage-class
           pool_name: new-sc-app-pool
           replication: 1
+          min_replication: 1
           userId: ceph-pool-new-sc-app
           userSecretName: ceph-pool-new-sc-app
         EOF
+
+    .. note::
+
+        The ``min_replication`` and ``replication`` parameters must be configured
+        accordingly to your deployment configuration. The incorrect parameter values
+        will cause Ceph to report a HEALTH_WARN status.
 
 #.  Apply the overrides file to the chart.
 
@@ -102,6 +110,7 @@ utilized by a specific namespace.
         |                |   name: general                         |
         |                |   pool_name: kube-rbd                   |
         |                |   replication: 1                        |
+        |                |   min_replication: 1                    |
         |                |   userId: ceph-pool-kube-rbd            |
         |                |   userSecretName: ceph-pool-kube-rbd    |
         |                | - additionalNamespaces:                 |
@@ -111,6 +120,7 @@ utilized by a specific namespace.
         |                |   name: special-storage-class           |
         |                |   pool_name: new-sc-app-pool            |
         |                |   replication: 1                        |
+        |                |   min_replication: 1                    |
         |                |   userId: ceph-pool-new-sc-app          |
         |                |   userSecretName: ceph-pool-new-sc-app  |
         +----------------+-----------------------------------------+
