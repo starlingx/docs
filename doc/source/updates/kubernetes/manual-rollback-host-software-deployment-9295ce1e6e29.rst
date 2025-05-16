@@ -330,7 +330,7 @@ delete`.
 
               ..  code-block::
 
-                   ~(keystone_admin)]$ software deploy host controller-0
+                   ~(keystone_admin)]$ software deploy host-rollback controller-0
                    Host installation request sent to controller-0.
                    Host installation was successful on controller-0.
 
@@ -398,7 +398,7 @@ delete`.
 
               .. code-block::
 
-                  ~(keystone_admin)]$ software deploy host controller-1
+                  ~(keystone_admin)]$ software deploy host-rollback controller-1
                   Host installation request sent to controller-1.
                   Host installation was successful on controller-1.
 
