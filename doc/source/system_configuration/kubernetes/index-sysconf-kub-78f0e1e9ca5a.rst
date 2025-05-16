@@ -215,3 +215,12 @@ Customize Crash Dump Manager
    :maxdepth: 1
 
    customize-crashdumpmanager-46e0d32891a0
+
+-----------------------------------
+Disable SCTP Autoload in the Kernel
+-----------------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   disable-sctp-autoload-in-the-kernel-e16de9f1204f
