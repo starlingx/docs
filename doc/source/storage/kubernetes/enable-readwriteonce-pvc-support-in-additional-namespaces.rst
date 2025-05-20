@@ -123,17 +123,24 @@ application-specific namespaces to access the |RBD| provisioner's **general stor
 
     .. code-block:: none
 
-		~(keystone_admin)]$ cat <<EOF > ~/update-namespaces.yaml
+        ~(keystone_admin)]$ cat <<EOF > ~/update-namespaces.yaml
         storageClasses:
-		- additionalNamespaces: [default, kube-public, new-app, new-app2, new-app3]
-		  chunk_size: 64
-		  crush_rule_name: storage_tier_ruleset
-		  name: general
-		  pool_name: kube-rbd
-		  replication: 2
-		  userId: ceph-pool-kube-rbd
-		  userSecretName: ceph-pool-kube-rbd
-		EOF
+        - additionalNamespaces: [default, kube-public, new-app, new-app2, new-app3]
+          chunk_size: 64
+          crush_rule_name: storage_tier_ruleset
+          name: general
+          pool_name: kube-rbd
+          replication: 2
+          min_replication: 1
+          userId: ceph-pool-kube-rbd
+          userSecretName: ceph-pool-kube-rbd
+        EOF
+
+    .. note::
+
+        The ``min_replication`` and ``replication`` parameters must be configured
+        according to your deployment configuration. The incorrect parameter values
+        will cause Ceph to report a HEALTH_WARN status.
 
 #.  Apply the overrides file to the chart.
 
@@ -157,6 +164,7 @@ application-specific namespaces to access the |RBD| provisioner's **general stor
         |                |   name: general                         |
         |                |   pool_name: kube-rbd                   |
         |                |   replication: 2                        |
+        |                |   min_replication: 1                    |
         |                |   userId: ceph-pool-kube-rbd            |
         |                |   userSecretName: ceph-pool-kube-rbd    |
         +----------------+-----------------------------------------+
