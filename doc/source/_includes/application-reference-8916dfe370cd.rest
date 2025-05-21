@@ -33,3 +33,6 @@
 
 .. nginx-version-begin
 .. nginx-version-end
+
+.. secret-observer-begin
+.. secret-observer-end
