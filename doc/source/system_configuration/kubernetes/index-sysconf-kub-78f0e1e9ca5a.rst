@@ -224,3 +224,12 @@ Disable SCTP Autoload in the Kernel
    :maxdepth: 1
 
    disable-sctp-autoload-in-the-kernel-e16de9f1204f
+
+----------------------
+Configure stall daemon
+----------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   configure-stall-daemon-b38ece463e88
