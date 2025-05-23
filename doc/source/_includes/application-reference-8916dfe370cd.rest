@@ -34,5 +34,8 @@
 .. nginx-version-begin
 .. nginx-version-end
 
+.. ptp-version-begin
+.. ptp-version-end
+
 .. secret-observer-begin
 .. secret-observer-end
