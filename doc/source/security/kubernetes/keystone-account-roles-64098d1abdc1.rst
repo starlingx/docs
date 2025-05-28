@@ -4,8 +4,8 @@
 Keystone Account Roles
 ======================
 
-In |prod|, 3 different keystone roles are supported: ``admin``, ``member``
-and ``reader``.
+In |prod|, 4 different keystone roles are supported: ``admin``, ``reader``,
+``configurator``, and ``operator``.
 
 Users with an ``admin`` role in the ``admin`` project can execute any action in the system.
 
@@ -54,9 +54,14 @@ project verification, so a user in a project different from ``admin`` may execut
 them. Examples: :command:`alarm-list`, :command:`alarm-show`, :command:`alarm-summary`,
 :command:`event-list`, :command:`event-show` and :command:`event-suppress-list`.
 
-Currently, the ``member`` role is equivalent to ``reader`` role, but this may change
-in the future, allowing a user with ``member`` role to execute some actions that
-change the system configuration.
+The ``configurator`` role is the same as ``admin`` role, however it cannot add/remove
+users/groups (Keystone commands), cannot add/remove system secrets (Barbican
+commands) nor add/remove trusted |CAs| (system ca-certificate-install/uninstall
+commands).
+
+The ``operator`` role has read-only access to everything, however can execute operational
+commands on hosts (example: lock/unlock, resets, power off/on) and can execute
+operational commands on subclouds (example: manage/unmanage, backup management).
 
 The following sections describe how to create users with specific keystone
 roles in |prod|.

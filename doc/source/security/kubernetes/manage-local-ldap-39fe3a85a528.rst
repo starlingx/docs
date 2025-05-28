@@ -140,10 +140,15 @@ Extra-vars parameter options:
         Set the Keystone role of the user to be created as ``admin``.
         This role has permissions to execute all |prod| CLI commands.
 
-    ``member``
-        Set the Keystone role of the user to be created as ``member``.
-        This role is for future use, currently it has the same permissions as
-        Keystone ``reader`` role.
+    ``configurator``
+        Set the Keystone role of the user to be created as ``configurator``. For
+        this user role permission, see
+        :ref:`introduction-to-user-management-6c0b13c6d325`.
+
+    ``operator``
+        Set the Keystone role of the user to be created as ``operator``. For
+        this user role permission, see
+        :ref:`introduction-to-user-management-6c0b13c6d325`.
 
     ``reader``
         Set the Keystone role of the user to be created as ``reader``.
