@@ -281,3 +281,13 @@ an example, for **Cephfs** and **RBD**:
 
             # Apply the application
             system application-apply rook-ceph
+
+Disable Helm Chart
+------------------
+
+.. important::
+
+    Do not disable any of the Rook Ceph Helm charts using :command:`system helm-chart-attribute-modify`
+    as this may result in a broken installation.
+
+
