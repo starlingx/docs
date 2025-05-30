@@ -179,9 +179,17 @@ the table to navigate to the applications based on your requirement.
 
        gcr.io/kubebuilder/kube-rbac-proxy:v0.15.0
    * - ptp-notification
-     - ptp-notification-2.0.55
+     - .. only:: partner
+
+          .. include:: /_includes/application-reference-8916dfe370cd.rest
+            :start-after: ptp-version-begin
+            :end-before: ptp-version-end
+
+       .. only:: starlingx
+
+          ptp-notification-2.0.68
      -
-     - v2.0.55
+     - N/A
      - :ref:`install-ptp-notifications`
      - docker.io/rabbitmq:3.13.4-management
 
