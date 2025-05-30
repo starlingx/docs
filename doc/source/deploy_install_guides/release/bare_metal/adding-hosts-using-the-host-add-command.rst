@@ -132,17 +132,19 @@ scripting an initial setup.
         on the serial console port.
 
     **<bm_type>**
-        is the board management controller type. Use bmc.
+        is the |BMC| type. Use bmc.
 
     **<bm_ip>**
-        is the board management controller IP address (used for external
+        is the |BMC| IP address (used for external
         access to board management controllers over the |OAM| network)
 
     **<bm_username>**
-        is the username for board management controller access
+        is the username for |BMC| access. It should have
+        a maximum of 16 characters and no whitespace. 
 
     **<bm_password>**
-        is the password for board management controller access
+        is the password for |BMC| access. It should have
+        a maximum of 20 characters and no whitespace. 
 
     For example:
 
