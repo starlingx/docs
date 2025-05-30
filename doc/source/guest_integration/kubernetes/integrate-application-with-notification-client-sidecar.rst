@@ -72,6 +72,13 @@ configured to make API calls to the notificationclient-base container.
     with ``ptp-notification`` v1 API, change the image from ``starlingx/notificationclient-base:stx.9.0-v2.1.1``
     to ``starlingx/notificationclient-base:stx.5.0-v1.0.4``.
 
+.. note::
+
+    If the rabbitmq username and password values were modified as per "Change
+    default rabbitmq credentials", then the values for REGISTRATION_USER,
+    REGISTRATION_PASS, NOTIFICATIONSERVICE_USER and NOTIFICATIONSERVICE_PASS below
+    need to be changed to match when integrating with ``ptp-notification``.
+
 .. parsed-literal::
 
     apiVersion: apps/v1
