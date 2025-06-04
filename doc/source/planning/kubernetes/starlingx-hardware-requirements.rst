@@ -10,7 +10,8 @@ System Hardware Requirements
 ============================
 
 |prod| has been tested to work with specific hardware configurations. For
-more information, see `Self Validated and Certified Hosts <https://www.windriver.com/studio/operator/self-validated-and-certified-hosts>`__.
+more information, see `Certified and
+Self-Validated Technologies <https://www.windriver.com/certified>`__.
 
 .. contents:: |minitoc|
    :local:
