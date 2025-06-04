@@ -342,3 +342,26 @@ See :ref:`Using Container-backed Remote CLIs and Clients
 
     :ref:`Install Kubectl and Helm Clients Directly on a Host
     <security-install-kubectl-and-helm-clients-directly-on-a-host>`
+
+CLI Confirmation Support in Remote Client
+-----------------------------------------
+
+To control CLI Confirmations prompt on a remote client, export or unset the
+``CLI_CONFIRMATIONS`` environment variable after completing the initial
+remote client setup.
+
+To enable CLI Confirmations, run the following commands:
+
+.. code-block::
+
+    export FORCE_SHELL=true    # Prerequisite for next command
+    export CLI_CONFIRMATIONS=enabled
+
+To disable CLI Confirmations, run the following commands:
+
+.. code-block::
+
+    unset CLI_CONFIRMATIONS
+
+For details on CLI confirmation feature, see
+:ref:`confirmation-support-8f0f2784db15`.

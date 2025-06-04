@@ -138,3 +138,8 @@ For example:
     % helm repo list
     % helm search repo
     % helm install wordpress bitnami/wordpress
+
+CLI Confirmation Support
+------------------------
+
+For information on CLI confirmation support, see :ref:`confirmation-support-8f0f2784db15`.
