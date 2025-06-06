@@ -11,6 +11,12 @@ To assign a dedicated |VLAN| segment ID you must first enable the Neutron
 
 .. rubric:: |proc|
 
+#.  Access |prod| CLIs and |prod| sysadmin credentials.
+
+    .. code-block:: none
+
+        ~(keystone_admin)]$ source /etc/platform/openrc
+
 #.  Create a Helm overrides file to customize your Neutron configuration.
 
     The file must load the **segments** plugin. For example:
@@ -77,6 +83,12 @@ To assign a dedicated |VLAN| segment ID you must first enable the Neutron
 
 #.  You can now assign the |VLAN| network type to a datanetwork.
 
+    #.  Access |prod-os| CLIs and |prod-os| admin credentials.
+
+        .. code-block:: none
+
+            ~(keystone_admin)]$ source /var/opt/openstack/admin-openrc
+
     #.  Identify the name of the data network to assign.
 
         List the available data networks and identify one to use in the heat
@@ -125,9 +137,14 @@ To assign a dedicated |VLAN| segment ID you must first enable the Neutron
 
     #.  Apply the template.
 
+        .. note::
+
+            The template yaml must be placed in ``/var/opt/openstack``
+            directory.
+
         .. code-block:: none
 
-            ~(keystone_admin)]$ OS_AUTH_URL=http://keystone.openstack.svc.cluster.local/v3
+            ~(keystone_admin)]$ source /var/opt/openstack/admin-openrc
             ~(keystone_admin)]$ openstack stack create -t my_heat_template.yml --wait test1-st
             2020-10-16 21:20:34Z [test1-st]: CREATE_IN_PROGRESS Stack CREATE started
             2020-10-16 21:20:34Z [test1-st.external01]: CREATE_IN_PROGRESS state changed
