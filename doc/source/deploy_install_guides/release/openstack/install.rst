@@ -67,6 +67,39 @@ Install application manifest and helm-charts
      the current state of the underlying StarlingX Kubernetes platform and the
      recommended StarlingX configuration of OpenStack services.
 
+   By default, |prefix|-openstack is configured to support Rook-Ceph
+   deployments. For host-based Ceph deployments, the following script needs to
+   be executed to override the ``ceph-config-helper`` image used by
+   |prefix|-openstack helm charts:
+
+   .. code-block:: none
+
+      NAMESPACE=openstack
+      APP_NAME=|prefix|-openstack
+      DOCKER_REGISTRY_URL=<your docker registry url> # e.g., myprivateregistry.abc.com:9001/docker.io
+      HOST_CEPH_IMAGE=${DOCKER_REGISTRY_URL}/openstackhelm/ceph-config-helper:ubuntu_bionic-20201223
+      OVERRIDE_CHARTS=(
+         "cinder" "cinder"
+         "glance"
+         "libvirt"
+         "nova" "nova"
+      )
+
+      OVERRIDE_IMAGES=(
+         "cinder_backup_storage_init" "cinder_storage_init"  # Cinder images
+         "glance_storage_init"                               # Glance image
+         "ceph_config_helper"                                # libvirt image 
+         "nova_service_cleaner" "nova_storage_init"          # Nova images
+      )
+
+      for ((i=0; i<${#OVERRIDE_CHARTS[@]}; i++)); do
+         CHART=${OVERRIDE_CHARTS[$i]}
+         IMAGE=${OVERRIDE_IMAGES[$i]}
+         echo "Overriding ${IMAGE} image of ${CHART} chart"
+         system helm-override-update ${APP_NAME} ${CHART} ${NAMESPACE} \
+            --reuse-values --set images.tags.${IMAGE}=${HOST_CEPH_IMAGE}
+      done 
+
 #. Apply the |prefix|-openstack application in order to bring |prod-os| into
    service. If your environment is preconfigured with a proxy server, then make
    sure HTTPS proxy is set before applying |prefix|-openstack.
