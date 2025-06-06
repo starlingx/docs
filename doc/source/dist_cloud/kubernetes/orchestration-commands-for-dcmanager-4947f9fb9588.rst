@@ -6,8 +6,9 @@ Kubernetes Root CA Certificate Update for Distributed Cloud Orchestration
 
 .. warning::
 
-    During the Kubernetes Root |CA| update, ``deployments``, ``daemonsets``, and
-    ``statefulsets`` present in the cluster are rolling restarted. This impacts
+    During the Kubernetes Root |CA| update, ``deployments``, ``daemonsets``,
+    and ``statefulsets`` present in the cluster are rolling restarted.  If
+    updateStrategy is OnDelete, then its pods are deleted. This impacts
     services provided by the application. It is highly recommended to schedule
     a Kubernetes Root |CA| update during planned maintenance windows.
 
