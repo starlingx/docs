@@ -649,8 +649,11 @@ Perform Subcloud Enrollment
 
 .. rubric:: |prereq|
 
-The software ISO and signature need to be uploaded before the subcloud enrollment.
-This operation can be found in the subcloud installation.
+- The software ISO and signature files need to be uploaded on the System Controller before the subcloud
+  enrollment.
+
+- Power on the factory-installed server, and wait for the controller-0 to be
+  enabled and alarm-free.
 
 Perform subcloud enrollment using the following command:
 
