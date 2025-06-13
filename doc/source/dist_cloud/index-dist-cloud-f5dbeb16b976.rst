@@ -4,6 +4,10 @@
 Distributed Cloud
 =================
 
+----------
+Kubernetes
+----------
+
 .. kub-begin
 
 |prod-long| |prod-dc| configuration supports an edge computing solution
@@ -16,3 +20,12 @@ distributed network of |prod| systems.
     :maxdepth: 2
 
     kubernetes/index-dist-cloud-kub-95bef233eef0
+
+---------
+OpenStack
+---------
+
+.. toctree::
+    :maxdepth: 2
+
+    openstack/index-dist-cloud-os-de96e874838e
