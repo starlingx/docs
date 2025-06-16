@@ -46,9 +46,7 @@ Configure the internal Ceph storage for the O2 application persistent storage,
 see |stor-doc|: :ref:`Configure the Internal Ceph Storage Backend
 <configure-the-internal-ceph-storage-backend>`.
 
-Enable |PVC| support in ``oran-o2`` namespace, see |stor-doc|: :ref:`Enable
-ReadWriteOnce PVC Support in Additional Namespaces
-<enable-readwriteonce-pvc-support-in-additional-namespaces>`.
+Enable |PVC| support in ``oran-o2`` namespace, see |stor-doc|.
 
 .. rubric:: |proc|
 

@@ -173,52 +173,6 @@ with read/write type access to a single private namespace
     these images for pods by adding the secret above as an ImagePullSecret
     in the pod spec.
 
-#.  If the user requires the ability to create persistentVolumeClaims in his
-    namespace, then execute the following commands to enable the rbd-provisioner
-    in the user's namespace.
-
-
-    #.  Create an RBD namespaces configuration file.
-
-        .. code-block:: none
-
-            % cat <<EOF > rbd-namespaces.yaml
-            storageClasses:
-            - additionalNamespaces: [default, kube-public, billing-dept-ns]
-              chunk_size: 64
-              crush_rule_name: storage_tier_ruleset
-              name: general
-              pool_name: kube-rbdkube-system
-              replication: 1
-              userId: ceph-pool-kube-rbd
-              userSecretName: ceph-pool-kube-rbd
-            EOF
-
-    #.  Update the helm overrides.
-
-        .. code-block:: none
-
-            ~(keystone_admin)$ system helm-override-update --reuse-values --values rbd-namespaces.yaml \
-            platform-integ-apps rbd-provisioner kube-system
-
-    #.  Apply the application.
-
-        .. code-block:: none
-
-            ~(keystone_admin)$ system application-apply platform-integ-apps
-
-    #.  Monitor the system for the application-apply to finish
-
-        .. code-block:: none
-
-            ~(keystone_admin)$ system application-list
-
-    #.  Apply the secret to the new rbd-provisioner namespace.
-
-        .. code-block:: none
-
-            ~(keystone_admin)$ kubectl get secret ceph-pool-kube-rbd -n default -o yaml | grep -v '^\s*namespace:\s' | kubectl apply -n <namespace> -f -
-
 
 #.  If this user requires the ability to use helm, do the following.
 
