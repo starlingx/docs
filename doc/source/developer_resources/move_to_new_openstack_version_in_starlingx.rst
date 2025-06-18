@@ -207,6 +207,8 @@ Here are some tips for testing and debugging your upgrade:
 #. Use `system application management <sys_app_management>`_ commands to manage
    the application. For example:
 
+   .. include:: /_includes/limitation-to-remove-openstack-when-running-vm-089ff8668643.rest
+
    .. parsed-literal::
 
           system application-upload -n |prefix|-openstack |prefix|-openstack-1.0-16.tgz

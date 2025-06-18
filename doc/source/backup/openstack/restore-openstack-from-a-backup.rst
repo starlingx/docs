@@ -25,6 +25,8 @@ You can restore |prod-os| from a backup with or without Ceph.
 
         Images and volumes will remain in Ceph.
 
+    .. include:: /_includes/limitation-to-remove-openstack-when-running-vm-089ff8668643.rest
+
     .. parsed-literal::
 
         ~(keystone_admin)$ system application-remove |prefix|-openstack

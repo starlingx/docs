@@ -1,0 +1,10 @@
+
+.. note::
+
+   To remove the OpenStack application, first you need to remove all OpenStack
+   resources (including VMs) and then remove the OpenStack.
+
+   If the application fails to re-apply due to VMs orphaned from the previous remove,
+   check :ref:`uninstall_delete-r7` for more details.
+
+

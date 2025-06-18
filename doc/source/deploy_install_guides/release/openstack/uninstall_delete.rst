@@ -24,6 +24,25 @@ includes:
 -   Removing all volumes, volume backups, volume snapshots
 -   Removing all Glance images
 
+.. note::
+
+      When OpenStack is removed (``system application-remove stx-openstack``) while a
+      guest Virtual Machine (OpenStack VM) is still running in one of the compute
+      nodes, further application re-applies (``system application-apply stx-openstack``)
+      may fail.
+
+      If the application fails to re-apply due to VMs orphaned from the previous
+      application, before re-applying the OpenStack application, it is necessary to ``ssh``
+      into the specific compute node that is presenting the issue (same node
+      where the OpenStack VM was left behind) and manually delete the remaining
+      OpenStack VM using the ``virsh`` CLI. For example:
+
+      .. code-block:: none
+
+            $ ssh compute-2
+            $ sudo virsh list --all # Identify and copy the name of the remaining OpenStack VM
+            $ sudo virsh undefine <instance-name> # Remove the VM
+
 -----------------------------
 Bring down OpenStack services
 -----------------------------
