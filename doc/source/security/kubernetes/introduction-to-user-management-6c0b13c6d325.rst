@@ -65,8 +65,8 @@ User Types
          |prod| physical hosts.
 
          -  |SSH| access provides access to local Linux services (for example,
-            hardware status,metrics) for the purposes of monitoring Linux 
-            resources (for example, interfaces) of end users' containerized 
+            hardware status,metrics) for the purposes of monitoring Linux
+            resources (for example, interfaces) of end users' containerized
             applications hosted by |prod|.
 
 User Account Types
@@ -107,12 +107,33 @@ User Account Types
       Keystone user accounts for each of your system administrators, with only
       the required privileges.
 
-   -  There are two static keystone roles for |prod| services:
+   -  There are four static keystone roles for |prod| services:
 
-      -  'admin' - can run all commands.
+      -  ``admin`` - can run all commands.
 
-      -  'reader' - has read-only access to |prod| services. The reader cannot
-         perform changes to the system, but can read/show/list any data.
+      -  ``configurator`` - is the same as admin, however it cannot add/remove
+         users/groups (Keystone commands), add/remove system secrets
+         (Barbican commands) nor add/remove trusted |CAs| (system
+         ca-certificate-install/uninstall commands).
+
+      -  ``operator`` - has read-only access to everything, however it can execute
+         operational commands on hosts (example: lock/unlock, resets, power
+         off/on) and can execute operational commands on subclouds (example:
+         manage/unmanage, backup management).
+
+      -  ``reader`` - has read-only access to everything.
+
+     For any user role other than ``admin``, access to Keystone, Barbican apis
+     is denied. However, the following commands are allowed where only that user
+     information is shown in the output:
+
+     - openstack project list
+
+     - openstack user show <user>
+
+     - openstack token issue
+
+     - openstack project show
 
 -  **LDAP User Accounts**
 
@@ -134,7 +155,7 @@ User Account Types
       -  For both, the Local |LDAP| scenario and the remote |LDAP| scenario, a
          |LDAP| user (or members of a |LDAP| group), can be assigned linux
          privileges via a group/role-binding to a local |prod| linux group,
-         specifically one or more of the following groups: 
+         specifically one or more of the following groups:
 
          -  **sudo group** - provides sudo all capabilities.
 
@@ -147,7 +168,7 @@ User Account Types
          -  **root group** - provides read access to log files.
 
          The Local |LDAP| scenario and the remote |LDAP| scenario, a |LDAP| user
-         can also be assigned to Kubernetes privileges through a Kubernetes 
+         can also be assigned to Kubernetes privileges through a Kubernetes
          ClusterRoleBinding/RoleBinding to either an existing Kubernetes
          ClusterRole/Role or a new customer configured Kubernetes ClusterRole/Role.
 
