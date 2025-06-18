@@ -18,3 +18,8 @@ second-stage boot loader and the kernel.
 |prod|'s public key, for programming in the hardware's Secure Boot database,
 can be found in the |prod| ISO.
 
+.. note::
+
+    Users installing |prod| |v_r10| must keep the old certificate in the BIOS and users must
+    add the new certificate before upgrading to the N+2 release.
+

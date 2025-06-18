@@ -17,6 +17,7 @@ UEFI Secure Boot
 
    overview-of-uefi-secure-boot
    use-uefi-secure-boot
+   add-certificate-to-uefi-secure-boot-database-a474c0b1acfc
 
 *******************
 Firewall Management
