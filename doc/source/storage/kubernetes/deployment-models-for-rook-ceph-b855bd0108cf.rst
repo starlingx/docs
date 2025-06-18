@@ -56,7 +56,7 @@ Simplex Controller Model:
 
 Simplex Open Model:
     Default: 1
-    Max: Any
+    Max: 5
 
 Duplex Controller Model:
     Default: 2
@@ -64,7 +64,7 @@ Duplex Controller Model:
 
 Duplex Open Model:
     Default: 2
-    Max: Any
+    Max: 5
 
 Duplex+ or Standard Controller Model:
     Default: 2
@@ -76,7 +76,7 @@ Duplex+ or Standard Dedicated Model:
 
 Duplex+ or Standard Open Model:
     Default: 2
-    Max: Any
+    Max: 5
 
 Minimum Replication Factor
 **************************
@@ -134,7 +134,7 @@ Duplex:
 Duplex+ or Standard:
     Min: 1
     Recommended: 3
-    Max: Any
+    Max: 5
 
 Floating Monitor (only in Duplex)
 *********************************
