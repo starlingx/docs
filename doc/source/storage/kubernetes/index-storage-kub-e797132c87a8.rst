@@ -163,8 +163,6 @@ RBD Provisioner
    default-behavior-of-the-rbd-provisioner
    storage-configuration-create-readwriteonce-persistent-volume-claims
    storage-configuration-mount-readwriteonce-persistent-volumes-in-containers
-   enable-readwriteonce-pvc-support-in-additional-namespaces
-   enable-rbd-readwriteonly-additional-storage-classes
    install-additional-rbd-provisioners
    create-rbd-volume-snapshot-class-0318eed94b92
 
@@ -178,7 +176,6 @@ Ceph File System Provisioner
    default-behavior-of-the-cephfs-provisioner
    create-readwritemany-persistent-volume-claims
    mount-readwritemany-persistent-volumes-in-containers
-   enable-readwritemany-pvc-support-in-additional-namespaces
    create-cephfs-volume-snapshot-class-92f4ad13d166
 
 ************************************

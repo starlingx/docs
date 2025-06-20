@@ -131,10 +131,7 @@ Volume Snapshot for the |RBD| provisioner.
         |                    |   create: true                                       |
         |                    |   provisionerSecret: ceph-pool-kube-rbd              |
         |                    | storageClasses:                                      |
-        |                    | - additionalNamespaces:                              |
-        |                    |   - default                                          |
-        |                    |   - kube-public                                      |
-        |                    |   chunk_size: 64                                     |
+        |                    | - chunk_size: 64                                     |
         |                    |   clusterID: c10448eb-6dee-4992-a93c-a1c628b9165e    |
         |                    |   controllerExpandSecret: ceph-pool-kube-rbd         |
         |                    |   crush_rule_name: storage_tier_ruleset              |

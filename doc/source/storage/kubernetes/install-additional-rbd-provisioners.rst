@@ -50,10 +50,7 @@ This procedure uses standard Helm mechanisms to install a second
           monitors:
         ${MON_LIST}
         storageClasses:
-        - additionalNamespaces:
-          - default
-          - kube-public
-          chunk_size: 64
+        - chunk_size: 64
           clusterID: ${CLUSTER_ID}
           crush_rule_name: storage_tier_ruleset
           name: 2nd-provisioner
