@@ -14,6 +14,8 @@
 Application Reference
 =====================
 
+.. to be reviewed
+
 Below is a list of Applications that are supported in |prod|. Use the links in
 the table to navigate to the applications based on your requirement.
 
@@ -407,7 +409,7 @@ the table to navigate to the applications based on your requirement.
    * - sriov-fec-operator
      - sriov-fec-operator-1.0.5
      - Optional
-     - v2.9.0
+     - v2.11.1
      - :ref:`configure-sriov-fec-operator-to-enable-hw-accelerators-for-hosted-vran-containarized-workloads`
      - docker.io/starlingx/sriov-fec-daemon:stx.10.0-v2.9.0
 
