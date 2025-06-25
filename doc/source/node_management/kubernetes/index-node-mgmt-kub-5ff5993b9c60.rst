@@ -180,6 +180,15 @@ Configure VLAN interfaces
    node_interfaces/configuring-vlan-interfaces-using-horizon
    node_interfaces/configuring-vlan-interfaces-using-the-cli
 
+************************************
+Configure Platform Network Bandwidth
+************************************
+
+.. toctree::
+   :maxdepth: 1
+
+   node_interfaces/configuring-platform-network-bandwidth-using-cli-5425dde3ff23
+
 ***************************
 PCI-SRIOV interface support
 ***************************
@@ -414,7 +423,7 @@ Intel Device Plugins Operator Application
    qat-device-plugin-configuration-616551306371
    gpu-device-plugin-configuration-615e2f6edfba
    data-streaming-accelerator-db88a67c930c
-   
+
 
 -------------
 Provision BMC
