@@ -386,15 +386,14 @@ conditions are in place:
 
    #.  Delete completely and reapply all the applications that have
        persistent volumes (OpenStack or custom apps). For example for
-       OpenStack, run the following commands
+       OpenStack, see:
 
-       .. parsed-literal::
+       -  :ref:`Restore OpenStack from a Backup <restore-openstack-from-a-backup>`
 
-            $ system application-remove |prefix|-openstack
-            $ system application-delete |prefix|-openstack
-            $ system application-upload |prefix|-openstack-20.12-0.tgz
-            $ system application-apply |prefix|-openstack
+       -  :ref:`OpenStack application backup and restore <backup_restore-ul-ohv-x3k-qmb>`.
 
+
+        
 #. If Hashicorp Vault data was also backed up, it can be restored using the
    vault_restore playbook. For more information on Hashicorp Vault restore
    see:

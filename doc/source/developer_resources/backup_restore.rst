@@ -427,6 +427,8 @@ Steps:
         ``system restore-complete`` command. Type 750.006 alarms will disappear
         one at a time, as the applications are being auto-applied.
 
+.. _backup_restore-ul-ohv-x3k-qmb:
+
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 OpenStack application backup and restore
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -435,8 +437,19 @@ In this procedure, only the OpenStack application will be restored.
 
 Steps:
 
-#.  Backup: Run the backup.yml playbook, whose output is a platform backup
-    tarball. Move the backup tarball outside of the cluster for safekeeping.
+#.  Based on the Ceph deployment, the |prefix|-openstack backup can be performed using one of the following commands:
+
+    For Ceph (host based) storage backend:
+
+    .. code-block:: none
+
+      $ ansible-playbook /usr/share/ansible/stx-ansible/playbooks/backup.yml -e "ansible_become_pass=<sysadmin password> admin_password=<sysadmin password> openstack_app_name=|prefix|-openstack skip_os_dbs=['Database','information_schema','performance_schema','mysql','horizon','panko','gnocchi','sys']"
+
+    For Rook Ceph storage backend:
+
+    .. code-block:: none
+
+      $ ansible-playbook /usr/share/ansible/stx-ansible/playbooks/backup.yml -e "ansible_become_pass=<sysadmin password> admin_password=<sysadmin password> openstack_app_name=|prefix|-openstack skip_os_dbs=['Database','information_schema','performance_schema','mysql','horizon','panko','gnocchi','sys'] rook_enabled=true"
 
     .. note::
 

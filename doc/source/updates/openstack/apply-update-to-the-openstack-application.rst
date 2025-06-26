@@ -8,12 +8,12 @@ Apply Update to the OpenStack Application
 
 |prod-os| is managed using the StarlingX Application Package Manager.
 
-.. rubric:: |context|
+.. rubric:: |prereq|
 
-.. note::
-
-    Ensure that you take an application backup before updating the application
-    in case the update fails. For backup details, see :ref:`back-up-openstack`.
+When the process of updating to the |prefix|-openstack new version fails, the
+previous version is recovered automatically. However, it is recommended
+that you take an application backup before updating the application
+in case the update fails. For backup details, see :ref:`back-up-openstack`.
 
 Use the StarlingX Application Package Manager :command:`application-update`
 command to perform an update.
@@ -97,8 +97,24 @@ and the following is a positional argument which must come last:
 
         ~(keystone_admin)$ system application-update |prefix|-openstack-21.07-0.tgz
 
+    .. note::
+
+        When the process of updating to the |prefix|-openstack new version fails, the
+        previous version will be recovered automatically. Wait until the recovery
+        process is complete. You can follow the recovery status using the
+        `system application-show |prefix|-openstack` command.
+
 #.  Monitor the status of the application-apply operation until it has
     completed successfully.
+
+    .. note::
+
+        Sometimes the status of the update operation is reported as ``completed``
+        by the `systeml application-show <app>` command, but the operation is
+        still running. Therefore, the update process must also be monitored using
+        the `kubectl get helmreleases -n openstack` command. The update operation
+        is considered complete when all the helm releases displayed by
+        `kubectl get helmrelease -n openstack` command show `READY=True`.
 
     .. parsed-literal::
 

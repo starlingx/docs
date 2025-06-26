@@ -18,6 +18,21 @@ The backup playbook will produce a OpenStack backup tarball in addition to the
 platform tarball. This can be used to perform |prod-os| restores independently
 of restoring the underlying platform.
 
+Based on the Ceph deployment, the |prefix|-openstack backup can be performed using
+one of the following commands:
+
+-   Host Ceph deployments:
+
+    .. code-block:: none
+
+        $ ansible-playbook /usr/share/ansible/stx-ansible/playbooks/backup.yml -e "ansible_become_pass=<sysadmin password> admin_password=<sysadmin password> openstack_app_name=|prefix|-openstack skip_os_dbs=['Database','information_schema','performance_schema','mysql','horizon','panko','gnocchi','sys']"
+
+-   Rook Ceph deployments:
+
+    .. code-block:: none
+
+        $ ansible-playbook /usr/share/ansible/stx-ansible/playbooks/backup.yml -e "ansible_become_pass=<sysadmin password> admin_password=<sysadmin password> openstack_app_name=|prefix|-openstack skip_os_dbs=['Database','information_schema','performance_schema','mysql','horizon','panko','gnocchi','sys'] rook_enabled=true"
+
 .. note::
 
     Data stored in Ceph such as Glance images, Cinder volumes or volume backups
@@ -47,7 +62,6 @@ of restoring the underlying platform.
 
     To see the the Cinder volumes, use the :command:`openstack volume-list`
     command.
-
 
     After export, copy the data off-box for safekeeping.
 
