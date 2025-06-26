@@ -448,6 +448,8 @@ Steps:
     a.  Delete the old OpenStack application and upload the application again.
         (Note that images and volumes will remain in Ceph.)
 
+        .. include:: /_includes/limitation-to-remove-openstack-when-running-vm-089ff8668643.rest
+
         .. parsed-literal::
 
             system application-remove |prefix|-openstack
