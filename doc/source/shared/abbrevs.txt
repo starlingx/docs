@@ -25,6 +25,7 @@
 .. |CA| replace:: :abbr:`CA (Certificate Authority)`
 .. |CAs| replace:: :abbr:`CAs (Certificate Authorities)`
 .. |CDI| replace:: :abbr:`CDI (Containerized Data Importer)`
+.. |CIS| replace:: :abbr:`CIS (Center for Internet Security)`
 .. |CLI| replace:: :abbr:`CLI (Command Line Interface)`
 .. |CLIs| replace:: :abbr:`CLIs (Command Line Interfaces)`
 .. |CNAB| replace:: :abbr:`CNAB (Cloud Native Application Bundle)`

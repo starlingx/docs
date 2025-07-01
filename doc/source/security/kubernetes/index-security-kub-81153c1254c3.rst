@@ -400,3 +400,14 @@ Appendix: Locally creating certificates
 
    create-certificates-locally-using-openssl
    create-certificates-locally-using-cert-manager-on-the-controller
+
+******************************************
+Appendix: Configurations for CIS benchmark
+******************************************
+
+.. toctree::
+   :maxdepth: 1
+
+   configuring-system-to-cis-benchmark-for-hosts-standards-bc2c3f582895
+   configuring-system-to-cis-benchmark-for-containers-standards-3df0c174ffe2
+   
