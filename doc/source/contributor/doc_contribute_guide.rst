@@ -218,7 +218,7 @@ and implemented specs.
 ------------------
 Document structure
 ------------------
-   
+
 .. begin-document-structure
 
 .. _index-rules:
@@ -226,10 +226,10 @@ Document structure
 ***********
 Index rules
 ***********
-   
+
 Each document consists of one main Sphinx index file, with two optional ones
 for each of Kubernetes and OpenStack content, if applicable.
-   
+
 The index file contains one or more *toctrees*, which define the manifest and
 structure of topics to be included in the document. The index file must be at
 the root of the document's folder structure. If your document contains a mix of
@@ -268,7 +268,7 @@ the two subindexes:
    =========
    OpenStack
    =========
-   
+
    .. toctree::
 
       openstack/index-1b466179efc3
@@ -280,62 +280,74 @@ random strings ``768a6e9aaeff`` and ``1b466179efc3`` were added by
 :command:`tox -e newfile` and will differ in your usage.)
 
 .. important::
-   
+
    Additional indexes, either at the root of the document or in subfolders, are
    not allowed.
-   
+
+   The following images provide examples of correct and incorrect layouts.
+
+   .. figure:: figures/index-structure-ok-2.png
+
+      **Correct Kubernetes/OpenStack layout**
+
+
+   .. figure:: figures/index-structure-wrong.png
+
+      **Incorrect Kubernetes/OpenStack layout**
+
+
    Use section headings in the index file to define document structure. For
    example:
-   
-.. code-block::
 
-   .. _contribute:
-   
-   ==================
-   Contributor Guides
-   ==================
-   
-   Welcome to the StarlingX community! We are glad you are here.
-   
-   If you are new to the project, take a moment to review the
-   `StarlingX wiki <https://wiki.openstack.org/wiki/StarlingX>`_.
-   
-   ---------------------------
-   Contribute to documentation
-   ---------------------------
-   
-   .. toctree::
-      :maxdepth: 1
-   
-      doc_contribute_guide
-      api_contribute_guide
-      release_note_contribute_guide
-      blog_contribute_guide
-      website_contribute_guide
-   
+   .. code-block::
 
-   
-   ------------------
-   Contribute to code
-   ------------------
-   
-   StarlingX follows the `OpenStack developer contribution guidelines
-   <https://docs.openstack.org/infra/manual/developers.html>`_. Additional
-   StarlingX-specific resources are listed below.
-   
-   .. toctree::
-      :maxdepth: 1
-   
-      development_process
-      /developer_resources/code-submission-guide
-      /developer_resources/debug_issues
-   
-   --------------------
-   Additional resources
-   --------------------
-   
-   * `StarlingX wiki <https://wiki.openstack.org/wiki/StarlingX>`_
-   * :doc:`/developer_resources/index`   
+      .. _contribute:
+
+      ==================
+      Contributor Guides
+      ==================
+
+      Welcome to the StarlingX community! We are glad you are here.
+
+      If you are new to the project, take a moment to review the
+      `StarlingX wiki <https://wiki.openstack.org/wiki/StarlingX>`_.
+
+      ---------------------------
+      Contribute to documentation
+      ---------------------------
+
+      .. toctree::
+         :maxdepth: 1
+
+         doc_contribute_guide
+         api_contribute_guide
+         release_note_contribute_guide
+         blog_contribute_guide
+         website_contribute_guide
+
+
+
+      ------------------
+      Contribute to code
+      ------------------
+
+      StarlingX follows the `OpenStack developer contribution guidelines
+      <https://docs.openstack.org/infra/manual/developers.html>`_. Additional
+      StarlingX-specific resources are listed below.
+
+      .. toctree::
+         :maxdepth: 1
+
+         development_process
+         /developer_resources/code-submission-guide
+         /developer_resources/debug_issues
+
+      --------------------
+      Additional resources
+      --------------------
+
+      * `StarlingX wiki <https://wiki.openstack.org/wiki/StarlingX>`_
+      * :doc:`/developer_resources/index`
 
 .. end-document-structure
 
@@ -773,6 +785,77 @@ Try it out for yourself here:
 
       Windows tab content - tab set 3
 
+***********************************
+Considerations for alternate builds
+***********************************
+
+It is important to make allowances for builds of StarlingX documentation in
+contexts that may not support tabs, such as by other parties or for print
+output. To support such environments, the use of tabs must be conditionalized
+and the related content repeated for non tab scenarios. The following sample
+illustrates the standard way to achieve this:
+
+.. code-block::
+
+   .. only:: starlingx and html
+
+      .. tabs::
+   
+         .. group-tab:: Bare Metal
+   
+            .. begin-install-prereqs-bm
+   
+            .. include:: /shared/_includes/installation-prereqs.rest
+               :start-after: begin-install-prereqs
+               :end-before: end-install-prereqs
+   
+            .. end-install-prereqs-bm
+   
+         .. group-tab:: Virtual
+   
+            .. begin-install-prereqs-virt
+   
+            Several pre-requisites must be completed prior to starting the |prod|
+            installation.
+   
+            Before attempting to install |prod|, ensure that you have the the
+            |prod| host installer ISO image file.
+   
+            Get the latest |prod| ISO from the `StarlingX mirror
+            <https://mirror.starlingx.cengn.ca/mirror/starlingx/release/latest_release/debian/monolithic/outputs/iso/>`__.
+            Alternately, you can get an older release ISO from `here <https://mirror.starlingx.cengn.ca/mirror/starlingx/release/>`__.
+   
+            .. end-install-prereqs-virt
+   
+   
+      .. only:: partner and (html or latex)
+   
+         **********
+         Bare Metal
+         **********
+      
+         .. include:: /deploy_install_guides/release/bare_metal/aio_duplex_install_kubernetes.rst
+            :start-after: begin-install-prereqs-bm
+            :end-before: end-install-prereqs-bm
+   
+         *******
+         Virtual
+         *******
+   
+         .. include:: /deploy_install_guides/release/bare_metal/aio_duplex_install_kubernetes.rst
+            :start-after: begin-install-prereqs-virt
+            :end-before: end-install-prereqs-virt
+
+In this example, the tabbed content is conditionalized to only appear in
+StarlingX HTML output (``.. only:: starlingx and html``).
+   
+The ``.. begin-install-prereqs-bm``, ``.. end-install-prereqs-bm``,  ``..
+begin-install-prereqs-virt`` and ``.. end-install-prereqs-virt`` comments allow
+the contents of the ``Bare Netal`` and ``Virtual`` tabs to be included
+conditionally in other builds that do not support tabs. In this example the
+content is conditionalized in the ``.. only:: partner and (html or latex)``
+block.
+
 .. end-using-tabbed-content
 
 ------------------------
@@ -1171,9 +1254,9 @@ Results in:
 
 2. Red
 
-1. Blue
+3. Blue
 
-2. Green
+4. Green
 
 To avoid this, use substitute .. pre\ |html-comment|-include:: for ``.. include::``
 
@@ -1651,7 +1734,7 @@ When using external references, be sure to prefix the URL with either
    When providing an example of a URL format, treat the example as code by
    either placing it in a ``.. code-block::`` or in double backticks, for
    example:
-   
+
    .. code-block::
 
       ``https://<fqdn>/<path>``
@@ -1912,18 +1995,6 @@ To do so:
 
 #. On a working branch, open the file :file:`doc/source/conf.py`.
 
-#. If you are updating on a new branch, change the configuration assignment
-   ``starlingxdocs_plus_this_version`` to the name of the new branch.
-
-   For example:
-
-   .. code-block::
-
-      starlingxdocs_plus_this_version="Version 9.0"
-
-   Otherwise, confirm that the value is correct for the branch you are
-   updating.
-
 #. Locate the configuration assignment ``starlingxdocs_plus_other_versions``.
 
    This assignment takes a *key,value* pair for each branch other than the
@@ -1946,7 +2017,7 @@ To do so:
 
    .. code-block::
 
-      starlingxdocs_plus_other_versions = [("Version 6.0","r/stx.6.0"),("Version 7.0","r/stx.7.0"),("Version 8.0","r/stx.8.0"),("Latest","")]
+      starlingxdocs_plus_other_versions = [("Version 6.0","r/stx.6.0"),("Version 7.0","r/stx.7.0"),("Version 8.0","r/stx.8.0"),("Version 9.0","r/stx.9.0")]
 
    .. note::
 
@@ -1956,9 +2027,9 @@ To do so:
       ``master`` documentation is at the base URL ``docs.startlingx.io``, this
       means that the value must be an empty string, as show above.
 
-*********************
-Adding the promte job
-*********************
+**********************
+Adding the promote job
+**********************
 
 A ``promote`` job must be created for merged reviews on a new release branch to
 be published to docs.starlingx.io.
