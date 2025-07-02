@@ -71,6 +71,7 @@
 .. |DTLS| replace:: :abbr:`DTLS (Datagram Transport Layer Security)`
 .. |DVR| replace:: :abbr:`DVR (Distributed Virtual Router)`
 .. |DWQ| replace:: abbr:`DWQ (Dedicated Work Queue)`
+.. |EFI| replace:: :abbr:`EFI (Extensible Firmware Interface)`
 .. |ECK| replace:: :abbr:`ECK (Elastic Cloud on Kubernetes)`
 .. |EMS| replace:: :abbr:`EMS (Element Management System)`
 .. |ECDSA| replace:: :abbr:`ECDSA (Elliptic Curve Digital Signature Algorithm)`
@@ -102,6 +103,7 @@
 .. |IRQ| replace:: :abbr:`IRQ (Interrupt Request)`
 .. |ISA| replace:: :abbr:`ISA (Instruction Set Architecture)`
 .. |JVM| replace:: :abbr:`JVM (Java Virtual Machine)`
+.. |KEK| replace:: :abbr:`KEK (Key Exchange Key)`
 .. |KVM| replace:: :abbr:`KVM (Kernel-based Virtual Machine)`
 .. |LACP| replace:: :abbr:`LACP (Link Aggregation Control Protocol)`
 .. |LAG| replace:: :abbr:`LAG (Link Aggregation)`
