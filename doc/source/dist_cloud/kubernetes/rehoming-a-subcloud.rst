@@ -12,6 +12,14 @@ controller using the rehoming playbook.
 
 .. note::
 
+    Before performing rehoming, inspect the "From" Central Cloud as well as the
+    "To" Central Cloud active controllers for ssl_ca certificate expiration.
+    If there are soon-to-expire ssl_ca certificates in either Central Cloud system, they
+    need to be updated. This will prevent triggering 500.200 alarms
+    after rehoming in the rehomed subclouds.
+
+.. note::
+
     The rehoming playbook does not work with freshly installed/bootstrapped
     subclouds.
 
