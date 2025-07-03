@@ -385,15 +385,16 @@ conditions are in place:
             $ system application-apply platform-integ-apps
 
    #.  Delete completely and reapply all the applications that have
-       persistent volumes (OpenStack or custom apps). For example for
-       OpenStack, see:
+       persistent volumes (OpenStack or custom apps). 
 
-       -  :ref:`Restore OpenStack from a Backup <restore-openstack-from-a-backup>`
+       .. only:: starlingx
 
-       -  :ref:`OpenStack application backup and restore <backup_restore-ul-ohv-x3k-qmb>`.
+            For example for OpenStack, see:
 
+            -  :ref:`Restore OpenStack from a Backup <restore-openstack-from-a-backup>`
 
-        
+            -  :ref:`OpenStack application backup and restore <backup_restore-ul-ohv-x3k-qmb>`.
+    
 #. If Hashicorp Vault data was also backed up, it can be restored using the
    vault_restore playbook. For more information on Hashicorp Vault restore
    see:
