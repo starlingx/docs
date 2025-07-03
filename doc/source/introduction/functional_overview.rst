@@ -17,7 +17,7 @@ Where:
 .. _functional_overview-ul-izt-blh-s3b:
 
 **Hardened Linux**
-    Linux 5.10 Yocto-based kernel ( https://www.yoctoproject.org/ ) 
+    Linux 5.10 Yocto-based kernel ( https://www.yoctoproject.org/ )
 
     The Yocto Project Kernel:
 
@@ -86,7 +86,7 @@ Where:
 
     -   Local Docker Registry
 
-    -   Helm / Tiller – Kubernetes Package Manager, and
+    -   Helm – Kubernetes Package Manager, and
 
     -   FluxCD
 
