@@ -1,0 +1,5 @@
+For example for OpenStack, see:
+
+-  :ref:`Restore OpenStack from a Backup <restore-openstack-from-a-backup>`
+
+-  :ref:`OpenStack application backup and restore <backup_restore-ul-ohv-x3k-qmb>`.

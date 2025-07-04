@@ -389,12 +389,8 @@ conditions are in place:
 
        .. only:: starlingx
 
-            For example for OpenStack, see:
-
-            -  :ref:`Restore OpenStack from a Backup <restore-openstack-from-a-backup>`
-
-            -  :ref:`OpenStack application backup and restore <backup_restore-ul-ohv-x3k-qmb>`.
-    
+          .. include:: /_includes/for-example-for-openstack-b92b8bdaf16d.rest
+   
 #. If Hashicorp Vault data was also backed up, it can be restored using the
    vault_restore playbook. For more information on Hashicorp Vault restore
    see:
