@@ -32,5 +32,4 @@ Standard with Ironic
   Ironic service, which allows application workloads to run on bare metal servers.
 
 |prod-dc|
-  An upcoming feature for StarlingX that will allow one controller to control a
-  number of remote nodes.
+  This feature allows one controller to control a number of remote nodes.
