@@ -59,10 +59,6 @@
    #. Choose **Graphical Console** or **Serial Console** depending on your
       terminal access to the console port.
 
-   Wait for non-interactive install of software to complete and server to
-   reboot. This can take 5-10 minutes, depending on the performance of the
-   server.
-
    Wait for the non-interactive software installation to complete and for
    the server to reboot. This can take 5-10 minutes, depending on the performance
    of the server.
