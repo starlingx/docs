@@ -1,9 +1,9 @@
 
 .. _migrate-an-aiosx-subcloud-to-an-aiodx-subcloud:
 
----------------------------------------
+=======================================
 Migrate an AIO-SX to an AIO-DX Subcloud
----------------------------------------
+=======================================
 
 .. rubric:: |context|
 
@@ -18,9 +18,9 @@ A distributed cloud system is setup with at least a system controller and an
 Both the management network and cluster-host network need to be configured and
 cannot be on the loopback interface.
 
-======================================
+--------------------------------------
 Reconfigure the Cluster-Host Interface
-======================================
+--------------------------------------
 
 If the cluster-host interface is on the loopback interface, use the following
 procedure to reconfigure the cluster-host interface on to a physical interface.
@@ -66,9 +66,9 @@ Manually Migrate a Subcloud from AIO-SX to AIO-DX.
 
 .. Updates required for -High Security Vulnerability Document Updates
 
-================================================================
+----------------------------------------------------------------
 Use Ansible Playbook to Migrate a Subcloud from AIO-SX to AIO-DX
-================================================================
+----------------------------------------------------------------
 
 Use the following procedure to migrate a subcloud from |AIO-SX| to |AIO-DX|
 using the ansible playbook.
@@ -153,9 +153,9 @@ using the ansible playbook.
 
 .. _manually-migrate-a-subcloud-from-AIO-SX-to-AIO-DX:
 
-=================================================
+-------------------------------------------------
 Manually Migrate a Subcloud from AIO-SX to AIO-DX
-=================================================
+-------------------------------------------------
 
 As an alternative to using the Ansible playbook, use the following procedure
 to manually migrate a subcloud from |AIO-SX| to |AIO-DX|. Perform the following
@@ -169,15 +169,19 @@ commands on the |AIO-SX| subcloud.
 
         ~(keystone_admin)$ system host-lock controller-0
 
-    .. note::
+    Run the following command on an |AIO-SX| system before changing to |AIO-DX|:
 
-        Run the following command on an |AIO-SX| system before changing to |AIO-DX|, as this
-        does not apply to |AIO-DX| systems.
+    For Ceph installation:
 
     .. code-block:: none
 
         ~(keystone_admin)$ system storage-backend-modify ceph-store replication=2
 
+    For Rook Container-based Ceph installation:
+
+    .. code-block:: none
+
+        ~(keystone_admin)$ system storage-backend-modify ceph-rook-store replication=2
 
 #.  Change the system mode to 'duplex'.
 
@@ -265,4 +269,103 @@ commands on the |AIO-SX| subcloud.
     For instructions on installing and configuring controller-1 in an
     |AIO-DX| setup to continue with the migration, see |inst-doc|.
 
+**************************************
+Additional Steps for Ceph Installation
+**************************************
+
+It is necessary to add |OSDs| for controller-1. Both controllers must have the
+same number of |OSDs| (and also the same disk specs) to work properly. When you
+migrate an AIO-SX subcloud to an AIO-DX subcloud with Ceph installations,
+follow the additional steps below:
+
+#. List host’s disks and identify disks you want to use for Ceph |OSDs|. Ensure
+   that you note the |UUIDs|.
+
+   .. code-block:: none
+
+       ~(keystone_admin)$ system host-disk-list controller-1
+
+#. Add disk as an |OSD| storage.
+
+   .. code-block:: none
+
+       ~(keystone_admin)$ system host-stor-add controller-1 osd <disk-uuid>
+
+#. List |OSD| storage devices.
+
+   .. code-block:: none
+
+       ~(keystone_admin)$ system host-stor-list controller-1
+
+***********************************************************
+Additional Steps for Rook Container-based Ceph Installation
+***********************************************************
+
+When you migrate an |AIO-SX| subcloud to an |AIO-DX| subcloud with Rook
+container-based Ceph installations, follow the additional steps below:
+
+After configuring controller-1:
+
+#. Add a new Ceph monitor on controller-1.
+
+   .. code-block:: none
+
+       ~(keystone_admin)$ system host-fs-add controller-1 ceph=<size>
+
+#. Add an |OSD| on controller-1.
+
+   #. List host’s disks and identify disks you want to use for Ceph |OSDs|.
+      Ensure you note the |UUIDs|.
+
+      .. code-block:: none
+
+          ~(keystone_admin)$ system host-disk-list controller-1
+
+   #. Add disk as an |OSD| storage.
+
+      .. code-block:: none
+
+          ~(keystone_admin)$ system host-stor-add controller-1 osd <disk-uuid>
+
+   #. List |OSD| storage devices.
+
+      .. code-block:: none
+
+          ~(keystone_admin)$ system host-stor-list controller-1
+
+After unlocking controller-1:
+
+#. Wait until Ceph has two active monitors. To verify, run :command:`ceph -s`
+   and ensure that the output shows `mon: 2 daemons, quorum a,b`. This confirms
+   that both the local monitors are active.
+
+   .. code-block:: none
+
+       ~(keystone_admin)$ ceph -s
+        cluster:
+          id:     c55813c6-4ce5-470b-b9f5-e3c1fa0c35b1
+          health: HEALTH_WARN
+                  insufficient standby MDS daemons available
+
+        services:
+          mon: 2 daemons, quorum a,b (age 2m)
+          mgr: a(active, since 114s), standbys: b
+          mds: 1/1 daemons up
+          osd: 4 osds: 4 up (since 46s), 4 in (since 65s)
+
+#. Add the floating monitor.
+
+   .. code-block:: none
+
+       ~(keystone_admin)$ system host-lock controller-1
+       ~(keystone_admin)$ system controllerfs-add ceph-float=<size>
+       ~(keystone_admin)$ system host-unlock controller-1
+
+   Wait for the controller to reset and come back up to an operational state.
+
+#. Re-apply the rook-ceph application.
+
+   .. code-block:: none
+
+       ~(keystone_admin)$ system application-apply rook-ceph
 
