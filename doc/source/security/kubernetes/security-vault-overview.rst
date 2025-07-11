@@ -50,3 +50,7 @@ There are two methods for using Vault secrets with hosted applications:
     * `Vault REST API reference <https://developer.hashicorp.com/vault/api-docs/v1.9.x>`_
 
     * `Vault Helm chart overrides <https://github.com/hashicorp/vault-helm/blob/v0.19.0/values.yaml>`_
+
+    * `Vault with integrated storage reference architecture - Hardware considerations <https://developer.hashicorp.com/vault/tutorials/day-one-raft/raft-reference-architecture#hardware-considerations>`_
+
+    * `Vault on Kubernetes deployment guide - Pod resource limits <https://developer.hashicorp.com/vault/tutorials/kubernetes/kubernetes-raft-deployment-guide#pod-resource-limits>`_
