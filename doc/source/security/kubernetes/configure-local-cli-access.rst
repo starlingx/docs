@@ -139,7 +139,7 @@ For example:
     % helm search repo
     % helm install wordpress bitnami/wordpress
 
-CLI Confirmation Support
-------------------------
+.. CLI Confirmation Support
+.. ------------------------
 
-For information on CLI confirmation support, see :ref:`confirmation-support-8f0f2784db15`.
+.. For information on CLI confirmation support, see :ref:`confirmation-support-8f0f2784db15`.
