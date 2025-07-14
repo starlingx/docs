@@ -11,4 +11,4 @@ Reference for the StarlingX project command line interface (CLI).
    fm
    sw-manager
    system
-   confirmation-support-8f0f2784db15
+   /shared/_rst/confirmation-support-8f0f2784db15
