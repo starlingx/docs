@@ -78,8 +78,8 @@ Use the following steps to install the |NFD| application:
 .. rubric:: |result|
 
 - A worker pod is created for each node in the kubernetes cluster. These worker
-  pods gather information about node features periodically and updates the
-  labels associated with the nodes.
+  pods gather information about node features periodically (default is 1 hour)
+  and updates the labels associated with the nodes.
 
 - Additionally, there is one master pod that gathers all the updated data from
   worker pods and reports it for efficient feature management and a garbage
