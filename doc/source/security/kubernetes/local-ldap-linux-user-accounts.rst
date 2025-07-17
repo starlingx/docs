@@ -127,7 +127,8 @@ Configure Restricted Sudo Capability for Local LDAP Users
 ---------------------------------------------------------
 
 You can grant restricted sudo capability to the local |LDAP| users by assigning
-them to the sys_admin group. This can be configured using the |PAM| configuration method.
+them to the sys_admin group. This can be configured using only the |PAM|
+configuration method.
 
 Add ``sudo;*;*;Al0000-2400;sys_admin`` to ``/etc/security/group.conf``.
 
