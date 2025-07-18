@@ -92,7 +92,7 @@ Kubernetes
 	* Calico Container Networking
 	* Persistent Volume Claims backed by Ceph
 	* Local Docker Registry
-	* Helm/Tiller – Kubernetes Package Manager
+	* Helm – Kubernetes Package Manager
 	* FluxCD
 
 ----------------------------
