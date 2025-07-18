@@ -123,17 +123,17 @@ User Account Types
 
       -  ``reader`` - has read-only access to everything.
 
-     For any user role other than ``admin``, access to Keystone, Barbican apis
-     is denied. However, the following commands are allowed where only that user
-     information is shown in the output:
+      For any user role other than ``admin``, access to Keystone, Barbican apis
+      is denied. However, the following commands are allowed where only that user
+      information is shown in the output:
 
-     - openstack project list
+      - openstack project list
 
-     - openstack user show <user>
+      - openstack user show <user>
 
-     - openstack token issue
+      - openstack token issue
 
-     - openstack project show
+      - openstack project show
 
 -  **LDAP User Accounts**
 

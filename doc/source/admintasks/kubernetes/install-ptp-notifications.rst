@@ -492,7 +492,7 @@ These values can be changed using the Helm overrides below:
 
 #. Create an override file with these entries:
 
-    .. code-block:: none
+   .. code-block:: none
 
         cat <<EOF>> /home/sysadmin/notification-rabbitmq.yaml
         registration:
