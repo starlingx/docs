@@ -363,5 +363,5 @@ To disable CLI Confirmations, run the following commands:
 
     unset CLI_CONFIRMATIONS
 
-..  For details on CLI confirmation feature, see
-..  :ref:`confirmation-support-8f0f2784db15`.
+For details on CLI confirmation feature, see
+:ref:`confirmation-support-8f0f2784db15`.
