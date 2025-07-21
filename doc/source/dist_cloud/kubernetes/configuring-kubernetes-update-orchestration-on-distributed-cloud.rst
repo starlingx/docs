@@ -105,7 +105,7 @@ controller for access by subclouds. For example:
 
     .. code-block:: none
 
-        ~(keystone_admin)$ dcmanager kube-upgrade-strategy create
+        ~(keystone_admin)$ dcmanager kube-upgrade-strategy create --to-version <version>
         +------------------------+----------------------------+
         | Field                  | Value                      |
         +------------------------+----------------------------+
