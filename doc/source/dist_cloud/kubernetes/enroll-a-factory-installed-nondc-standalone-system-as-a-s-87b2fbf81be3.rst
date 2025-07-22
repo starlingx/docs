@@ -109,10 +109,12 @@ Prepare cloud-init Configuration
 Before performing the initial configuration in factory, the following
 requirements must be met:
 
-- Only controller-0 is provisioned by the factory installation process.
+- Only controller-0 is provisioned by the factory installation process. The
+  other nodes, such as controller-1, compute-0, storage-0 must be added after
+  the enrollment is complete.
 
-- Management network update is only allowed on Simplex system. On other system
-  types, admin network should be configured during factory installation.
+- Management network update is ignored during the enrollment. On other system
+  types, admin network should be configured during factory installation if needed.
 
 - The subcloud platform networks should be configured with the expected IP
   family (IPv4 or IPv6) because the IP family of a subcloud cannot be updated.
@@ -612,6 +614,7 @@ controller and the subcloud via |OAM| network.
 .. code-block::
 
     bootstrap_address: the bootstrap address to be opened for ansible-playbook
+                       this address should be the updated OAM floating address
     bootstrap_interface: the interface to assign with the bootstrap address
     bmc_address: bmc address
     bmc_username: bmc username
@@ -649,8 +652,11 @@ Perform Subcloud Enrollment
 
 .. rubric:: |prereq|
 
-The software ISO and signature need to be uploaded before the subcloud enrollment.
-This operation can be found in the subcloud installation.
+- The software ISO and signature files need to be uploaded on the System
+  Controller before the subcloud enrollment.
+
+- Power on the factory-installed server and wait for controller-0 to be
+  enabled and alarm-free.
 
 Perform subcloud enrollment using the following command:
 
@@ -658,7 +664,17 @@ Perform subcloud enrollment using the following command:
 
     ~(keystone_admin)]$ dcmanager subcloud add --enroll --bootstrap-address <> --bootstrap-values <> --deployment-config <> --install-values <> --sysadmin-password <> --bmc-password <>
 
-If the subcloud enrollment fails, retry the enrollment process using the following command:
+.. note::
+
+    The ``--enroll`` option is used to enroll the factory installed system as a
+    subcloud. ``--bootstrap-address`` is the |OAM| floating address of the
+    subcloud, and ``--bootstrap-values``, ``--deployment-config``, and
+    ``--install-values`` are the values prepared in the previous section.
+
+If the subcloud enrollment fails, retry the enrollment process using the
+following command. If there are 250.001 config out-of-date alarms
+that need to be cleared, lock and unlock the host to clear the alarms before
+retrying.
 
 .. code-block::
 
