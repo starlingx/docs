@@ -39,6 +39,12 @@ Intel |DSA| supports two kinds of work queues:
     For example: **Socket Configuration** > **IIO Configuration** > **IOAT
     Configuration** > **Sck0 IOAT Config** > **DSA**
 
+    Some machines also require disabling the limit of CPU Physical Address, for
+    example: **Processor Settings** > **CPU Physical Address Limit** (mark as
+    disabled).
+
+    Consult the BIOS/Machine vendor for other related options.
+
 -   IDXD Driver
 
     IDXD driver initialization can be checked using the :command:`dmesg`
