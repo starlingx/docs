@@ -37,12 +37,6 @@ environment configurations to prevent an automatic reinstall.
 
     #.  Remove |OSDs|.
 
-        #.  Lock the host.
-
-            .. code-block:: none
-
-                ~(keystone_admin)$ system host-lock <hostname>
-
         #.  List all |OSDs| to get the uuid of each |OSD|.
 
             .. code-block:: none
@@ -55,11 +49,6 @@ environment configurations to prevent an automatic reinstall.
 
                 ~(keystone_admin)$ system host-stor-delete <uuid>
 
-        #.  Unlock the host.
-
-            .. code-block:: none
-
-                ~(keystone_admin)$ system host-unlock <hostname>
 
     #.  (|AIO-DX| Only) Remove ``controllerfs``.
 

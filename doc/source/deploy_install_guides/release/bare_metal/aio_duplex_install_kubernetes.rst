@@ -972,6 +972,8 @@ For Rook-Ceph:
    Each deployment model enforces a different structure for the Rook Ceph
    cluster and its integration with the platform.
 
+   For more details see :ref:`install-rook-ceph-a7926a1f9b70`.
+
 #. Add Storage-Backend with Deployment Model.
 
    .. code-block:: none
