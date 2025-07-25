@@ -36,7 +36,7 @@ immediately in the event of a persistent loss of maintenance heartbeat.
         | c3a9... | platform | maintenance   | heartbeat_degrade_threshold | 6     |
         | 9089... | platform | maintenance   | heartbeat_failure_action    | fail  |
         | 8df8... | platform | maintenance   | heartbeat_failure_threshold | 10    |
-        | 16b5... | platform | maintenance   | heartbeat_period            | 100   |
+        | 16b5... | platform | maintenance   | heartbeat_period            | 1000  |
         | 4712... | platform | maintenance   | mnfa_threshold              | 2     |
         | 4ba7... | platform | maintenance   | mnfa_timeout                | 0     |
         +---------+----------+---------------+-----------------------------+-------+
