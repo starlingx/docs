@@ -194,8 +194,8 @@ resources are available to migrate any running instances.
 
 In the |prod-dc| system, if the system controller |OAM| address is changed
 (the network itself or the floating address), subclouds need to update the
-address pool ``system-controller-oam-subnet`` so that the registry.central domain
-points to the new value. Run the following command on all subclouds:
+address pool ``system-controller-oam-subnet`` to match the configuration of
+the system controller. Run the following command on all subclouds:
 
 .. code-block::
 
@@ -205,7 +205,18 @@ points to the new value. Run the following command on all subclouds:
                           --ranges [new system-controller OAM network address range] \
                           --floating-address [new system-controller OAM floating address]
 
-Adjust the necessary parameters based on the altered values in the system controller.
+Additionally, the ``registry.central`` domain needs to be updated to point to
+the new system controller |OAM| address. To modify the host record, run the
+following command on each subcloud:
+
+.. code-block::
+
+    ~(keystone_admin)]$ system service-parameter-modify dns host-record registry.central=registry.central,[new system-controller OAM floating address]
+
+To apply the changes, run the :command:`system service-parameter-apply dns`
+command. This ensures proper communication between the subclouds and the system
+controller, and guarantees that services dependent on the |OAM| network operate
+correctly.
 
 (Optional) If you are running Docker proxy on your system, you need to
 change the **no_proxy** service parameter using the CLI to append the new
