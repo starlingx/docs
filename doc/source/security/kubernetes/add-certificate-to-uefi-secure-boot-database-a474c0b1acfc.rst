@@ -166,3 +166,16 @@ the server(s).
    - ``all_online_subclouds``: Will query :command:`dcmanager subcloud list`
      and retrieve a list of online subclouds to target.
 
+Playbook Running Multiple Subclouds
+-----------------------------------
+
+This playbook takes about 1 minute per subcloud when it is run serially from a
+System Controller. To optimize the run time, it is recommended to use the ``-f
+(--forks)`` option, which allows Ansible to process multiple subclouds in
+parallel.
+
+A fork count of 40 is recommended. This runs up to 40 subclouds concurrently,
+with each batch completing in about 1 minute, depending on the system
+performance and network conditions.
+
+
