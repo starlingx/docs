@@ -66,7 +66,13 @@ and clients for a non-admin user.
 #.  Copy the remote client tarball file from |dnload-loc| to the remote
     workstation, and extract its content.
 
-    -   The tarball is available from the |prod| area on |dnload-loc|.
+    .. only:: starlingx
+
+        -   The tarball is available at `<https://mirror.starlingx.windriver.com/mirror/starlingx/release/latest_release/debian/monolithic/outputs/remote-cli/>`__.
+
+    .. only:: partner
+
+        -   The tarball is available from the |prod| area on |dnload-loc|.
 
     -   You can extract the tarball contents anywhere on your client system.
 
@@ -97,16 +103,65 @@ and clients for a non-admin user.
         --> Central Cloud Regions --> RegionOne` and download the **Openstack
         RC file**.
 
-#.  If HTTPS has been enabled for the |prod| RESTAPI Endpoints on the target
-    |prod| system, add the following line to the bottom of ``admin-openrc.sh``:
+    .. _configurecertificate:
+
+#.  Configure the verifying |CA| certificate for the remote_cli |TLS| connection.
+
+    In a running system, export the |CA| certificate using the following command:
 
     .. code-block:: none
 
+        sysadmin@controller-0:~$ kubectl get secret system-local-ca -n cert-manager -o=jsonpath='{.data.ca\.crt}' | base64 --decode > system-local-ca.crt
+        # Do not copy this over. It is just an example
+        sysadmin@controller-0:~$ cat system-local-ca.crt
+        -----BEGIN CERTIFICATE-----
+        MIIFDjCCAvagAwIBAgIUKOZEZ/F0khUrRlRX6hdvsPUsfVkwDQYJKoZIhvcNAQEL
+        BQAwFDESMBAGA1UEAwwJc3Rhcmxpbmd4MB4XDTI1MDYyNTExMzE0MFoXDTM1MDYy
+        MzExMzE0MFowFDESMBAGA1UEAwwJc3Rhcmxpbmd4MIICIjANBgkqhkiG9w0BAQEF
+        AAOCAg8AMIICCgKCAgEAwcmbAym7NCDKQCrWcK0dNEnv851QUZhA9QCIcmgXw2pG
+        EvU3JiEo0I1iZON2chH72cu1DTR8kkkUEjdbraKSB5ZfzrffKrA/enrbjs3eIgcz
+        dHg3d5DM7SfX0+Q/o49XysWEvpmDBpMjo2J3rUQw6o6S4/K4LJKGGVN1cs1tdRa0
+        BWjixegy9KgJFHdD75ruMv+ljQWnh8qbdieZJhmJa+Z9v5k61EDqtqihaxy5VTu+
+        gi2KZORCFUUhO1zr+heYZUt4qmBDr/MV0UBhUE22Y7k+/to1RFWEtNIAE8+/rQ57
+        xUNI3q6UNrebcfgEASv1NlIalbodjmBt8fUQm6FZv/BUr4O8l4iAqKXbthYHTSmk
+        F2W/GxN1vHyPGAvPX7R+3Tti5G5Ei6+m972knrpLO3dNXYAW9pGBWH4/UNmtc5xQ
+        GmdhK5U4GxvR8Av3LLFvoMWtgffKTstLSyscVzSNGwWIkT3SPLH4V9d3geIJXMtC
+        KXI+mL9IvIvEUuUDDlvSRG4AiF7J3CNBFqhtCQm5bYLx7x+57lsZ9ThQCynxYU1w
+        EpNxpAboXpF+NWXqTdqyT2wELLkxwVoJwB0SQBIMP4C88rAKOWV2ztAw8pVq3l+V
+        r+IGq0CI2Qgwwas7LHE+e/3GXPHmx/4ViIyR4oIiFpq+tUZh9KeplJRQQb4hReUC
+        AwEAAaNYMFYwFAYDVR0RBA0wC4IJc3Rhcmxpbmd4MAsGA1UdDwQEAwICpDASBgNV
+        HRMBAf8ECDAGAQH/AgEBMB0GA1UdDgQWBBSZ/duD7h3lQGhdo8Eg9XE9UxzYyzAN
+        BgkqhkiG9w0BAQsFAAOCAgEAlT+lomt//0ykqJ1fqDv8NMdnG0wOD82bQJ2zOxNB
+        gz26+7yYOEAWXVF7YORH3tW9Oeqs/mCirH2vnBGOev9j5ZhyenM37lN6TkF57Ziz
+        p5u7apaMaHsasOVGHX7BL7OYJe9cSKyFtBZiyo3mldCrApblktC+4zMHluIjKaZP
+        Z5okojzUoweTQj99h36XwKRVxG/5RwNdPjWateX3aTjQK2Nw7L0Qm8zafvhXOwyB
+        uPhu2N1BFSTXFLTykbOBFKku6hOkWM3NeJPOEmRYBwSC58cKHZkFNlksJkh6cJH1
+        tdOhb84xxocBXLPoqazxBcFB3BckVAwc8/jOWa39UG7lHCp9cTErf4CWgJ47NUJ+
+        eO1uY565ixVLmBtSOsmvkNAKOeJPLe9RZ0zfEJ2GW4ReBNpwirp0v4IY8fb0ZTp/
+        wYpAZcwVbHgCIrKwL7+AqDi3WoZ2F7WnG9nanXBHGjQEGmJJTDtckJPJAlrsBpf1
+        NfKu+uzW6CbQ2PVOThiOAxatPP7Vql/q0mYPfdrfF2LGDzNUavm0u1w9mf1VJpJC
+        aK7GVfT67yUF+r0pdOj3XbDTjqLewIQJsC4wB6h9tGt4vQGjrwnGW8rpm9FxzTzy
+        CmogyvYdTbN3RbnFOtu/V/z5K3uuoiNb42f5IvvnZv3T1Cl/e5H7ReulZqumeSu1
+        HD0=
+        -----END CERTIFICATE-----
+
+    .. note::
+
+        Contact your |prod| administrator if you do not have access to a
+        running system.
+
+    You can then manually copy this output to a new file in the working
+    directory in the remote machine and save it as ``system-local-ca.crt`` or use
+    the ``scp`` command to copy the file over.
+
+    Then, add the following line to the bottom of ``admin-openrc.sh``:
+
+    .. code-block::
+
         export OS_CACERT=<path_to_ca>
 
-    where ``<path_to_ca>`` is the absolute path of the |CA| certificate that
-    signed the |prod| REST APIs Endpoint Certificate provided by your |prod|
-    administrator.
+    Where  ``<path_to_ca>`` is the absolute path of the |CA| certificate. For
+    example: ``instance /home/path/system-local-ca.crt``.
 
 #.  Create an empty user-kubeconfig file on the remote workstation. The
     contents will be set later.
@@ -218,32 +273,21 @@ and clients for a non-admin user.
         in the shell to set up required environment variables and aliases
         before any remote |CLI| commands can be run.
 
-#.  Copy the file ``remote_client_platform.sh`` to ``$HOME/remote_cli_wd``
+#.  Copy the file ``remote_client_platform.sh`` to ``$HOME/remote_cli_wd``.
 
-#.  Update the contents in the admin-kubeconfig file using the
+#.  Update the content in the admin-kubeconfig file using the
     :command:`kubectl` command from the container. Use the |OAM| IP address
-    and the Kubernetes |CA| certificate (named ``k8s-ca.crt`` in the commands
-    below) got from the |prod| administrator. In the example below, the user is
-    called "user1", you should change this to your username. If the |OAM| IP is
-    IPv6, use the IP enclosed in brackets (example: "[fd00::a14:803]").
+    and ``system-local-ca.crt`` from :ref:`step 3 <configurecertificate>`. In
+    the example below, the user is called ``user1``. You can change it to your
+    user name.  If the |OAM| IP is IPv6, use the IP enclosed in brackets
+    (example: ``[fd00::a14:803]``).
 
     .. code-block:: none
 
         $ cd $HOME/remote_cli_wd
         $ source remote_client_platform.sh
         $ kubectl config set-cluster wrcpcluster --server=https://<OAM_IP>:6443
-        $ kubectl config set clusters.wrcpcluster.certificate-authority-data $(base64 -w0 k8s-ca.crt)
-        $ kubectl config set-context user1@wrcpcluster --cluster=wrcpcluster --user user1
-        $ kubectl config use-context user1@wrcpcluster
-
-    If you don't have the Kubernetes |CA| certificate, execute the following
-    commands instead.
-
-    .. code-block:: none
-
-        $ cd $HOME/remote_cli_wd
-        $ source remote_client_platform.sh
-        $ kubectl config set-cluster wrcpcluster --server=https://<OAM_IP>:6443 --insecure-skip-tls-verify
+        $ kubectl config set clusters.wrcpcluster.certificate-authority-data $(base64 -w0 system-local-ca.crt)
         $ kubectl config set-context user1@wrcpcluster --cluster=wrcpcluster --user user1
         $ kubectl config use-context user1@wrcpcluster
 
