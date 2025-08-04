@@ -86,6 +86,13 @@ across the subclouds to be successful.
 
         ~(keystone_admin)]$ software --os-region-name SystemController upload <bootimage.iso> <bootimage.sig>
 
+.. note::
+
+    If the target patch release to be deployed on the subcloud is not the
+    latest patch release already deployed on the System Controller, the
+    subcloud will need to be prestaged again before deploying any subsequent
+    releases.
+
 .. rubric:: |proc|
 
 #.  Review software sync status of the subclouds.

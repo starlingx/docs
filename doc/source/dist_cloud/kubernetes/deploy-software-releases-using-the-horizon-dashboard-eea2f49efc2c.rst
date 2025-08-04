@@ -102,6 +102,13 @@ across the subclouds to be successful.
 
 -   The subclouds' software sync status must be out of sync.
 
+.. note::
+
+    If the target patch release to be deployed on the subcloud is not the
+    latest patch release already deployed on the System Controller, the
+    subcloud will need to be prestaged again before deploying any subsequent
+    releases.
+
 .. rubric:: |proc|
 
 #.  Select the SystemController region.
