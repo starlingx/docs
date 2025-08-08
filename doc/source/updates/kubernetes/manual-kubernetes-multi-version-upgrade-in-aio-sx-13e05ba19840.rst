@@ -42,6 +42,11 @@ system. This feature is not supported in the system which is not |AIO-SX|.
     :ref:`upgrade-the-netapp-trident-software-c5ec64d213d3` to upgrade Trident
     to 25.02.1 before upgrading Kubernetes to version 1.32.
 
+.. note::
+
+    The sysadmin and admin passwords must be set to the same value prior to
+    starting an upgrade from |prod-long| Release |v_r9| to |prod| Release |v_r10|.
+
 .. rubric:: |proc|
 
 #.  List the available Kubernetes versions, for example:

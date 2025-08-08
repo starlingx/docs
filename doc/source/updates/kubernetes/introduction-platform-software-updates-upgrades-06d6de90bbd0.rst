@@ -10,11 +10,6 @@ Introduction
 |prod| software management enables you to upversion your |prod| software to a
 new Patch Release or a new Major Release.
 
-.. warning::
-
-    The sysadmin and admin passwords must be set to the same value prior to
-    starting an upgrade from |prod-long| Release |v_r9| to |prod| Release |v_r10|.
-
 **Major Releases** (versioned as 'X.Y.0', for example, starlingx-10.0.0)
 
 -  deliver new and enhanced feature content
@@ -80,7 +75,16 @@ active software deployment is supported.  The deployment of a Release can be
 aborted and rolled back at any step of the deployment process, as long as the
 active deployment has not been both completed and deleted.
 
+The default rollback procedure for both Patch Release and Major Release
+rollbacks for all deployment configurations, involves reverting changes to
+individual files across the main logical volumes during the deployment. For
+Major Release rollbacks, on |AIO-SX| configurations only, an |LVM| snapshot
+option can be used to take a snapshot of the main logical volumes at the start
+of deployment, such that in case of a rollback, the |LVM| snapshots can be
+restored in order to speed up the overall rollback procedure.
+
 For a Patch Release only, a **removal or un-deployment of a release** is
 supported. One or more Patch Releases can be removed/un-deployed by deploying a
 previous Patch Release.
+
 

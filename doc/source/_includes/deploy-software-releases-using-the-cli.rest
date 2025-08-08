@@ -1,0 +1,11 @@
+.. sw-deploy-strategy-create-begin
+
+.. sw-deploy-strategy-create-end
+
+.. sw-deploy-strategy-apply-begin
+
+.. sw-deploy-strategy-apply-end
+
+.. sw-deploy-strategy-delete-begin
+
+.. sw-deploy-strategy-delete-end

@@ -59,6 +59,11 @@ and upgrade various systems.
     to upgrade the Trident drivers to 25.02.1 before upgrading Kubernetes to
     version 1.32.
 
+.. note::
+
+    The sysadmin and admin passwords must be set to the same value prior to
+    starting an upgrade from |prod-long| Release |v_r9| to |prod| Release |v_r10|.
+
 .. rubric:: |proc|
 
 #.  Upload, apply and install the platform update.
