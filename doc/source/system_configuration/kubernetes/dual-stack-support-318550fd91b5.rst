@@ -152,6 +152,56 @@ primary addresses but will not acquire a secondary address until they are
 restarted. The same happens from a dual-stack to single-stack configuration,
 previously existing pods will retain their secondary address until restart.
 
+ingress-nginx Dual-stack Support
+================================
+
+``ingress-nginx`` supports dual-stack networking, provided that the Kubernetes
+cluster is configured for as dual-stack before applying ``ingress-nginx``.
+Runtime modifications to the cluster's networking configuration (e.g., such as
+enabling or disabling dual-stack) requires manual redeployment of ``ingress-nginx``
+to reflect these changes.
+
+To ensure ``ingress-nginx`` operates correctly, execute the following commands:
+
+#.  Force the application of a patch to ensure the container is recreated:
+
+    .. code-block::
+
+        kubectl patch svc ic-nginx-ingress-ingress-nginx-controller \
+        -n kube-system \
+        --type=merge \
+        -p '{
+            "spec": {
+            "ipFamilies": [ ],
+            "ipFamilyPolicy": "PreferDualStack"
+            }
+        }'
+
+#.  Reapply the application:
+
+    .. code-block::
+
+        ~(keystone_admin)]$ system application-apply nginx-ingress-controller
+
+    This command prompts ``ingress-nginx`` to re-acquire IP addresses according to
+    the new configuration.
+
+    To verify that the new configuration has been successfully applied, run the
+    ``kubectl`` command. This should display all configured IP families in the cluster
+    along with their associated addresses.
+
+    .. code-block::
+
+        ~(keystone_admin)]$ kubectl -n kube-system describe service/ic-nginx-ingress-ingress-nginx-controller | grep "IP"
+        +-------------------+------------------------------+
+        | Type:             | ClusterIP                    | 
+        +-------------------+------------------------------+
+        | IP Family Policy: | PreferDualStack              | 
+        | IP Families:      | IPv4,IPv6                    | 
+        | IP:               | 10.101.96.186                | 
+        | IPs:              | 10.101.96.186,aefd:207::f55b | 
+        +-------------------+------------------------------+
+
 Runtime Configuration
 =====================
 
