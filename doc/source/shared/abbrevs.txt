@@ -195,6 +195,8 @@
 .. |RST| replace:: :abbr:`rST (reStructuredText)`
 .. |RVMC| replace:: :abbr:`RVMC (Redfish Virtual Media Controller)`
 .. |RWX| replace:: :abbr:`RWX (Read Write Many)`
+.. |SA| replace:: :abbr:`SA (Security Association)`
+.. |SAs| replace:: :abbr:`SAs (Security Associations)`
 .. |SAN| replace:: :abbr:`SAN (Subject Alternative Name)`
 .. |SANs| replace:: :abbr:`SANs (Subject Alternative Names)`
 .. |SAS| replace:: :abbr:`SAS (Serial Attached SCSI)`
