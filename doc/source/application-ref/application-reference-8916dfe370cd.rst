@@ -11,13 +11,36 @@
 .. _application-reference-8916dfe370cd:
 
 =====================
-Application Reference
+Platform Applications
 =====================
 
 .. to be reviewed
 
-Below is a list of Applications that are supported in |prod|. Use the links in
-the table to navigate to the applications based on your requirement.
+The |prod| platform includes containerized applications that are
+deployed and managed within its Kubernetes-based infrastructure. |prod|
+applications are categorized into two types:
+
+* **Mandatory applications** - installed automatically to support core system
+  functions.
+
+* **Optional applications** - can be added later to expand or customize the
+  platform.
+    
+The **Application Reference** table below lists the applications supported in
+|prod|. The table also indicates which applications are mandatory and which
+are optional. Use the links in the table to access detailed descriptions,
+along with instructions for uploading, configuring, and applying
+each application.
+
+|prod| provides a set of commands for managing the lifecycle of these
+containerized Platform Applications. For more information, see :ref:`application-management-commands`.
+
+Relationships between applications can also be defined to ensure that dependencies
+are handled in the correct sequence during deployment. For more information on
+managing these dependencies, see the `StarlingX Wiki
+<https://wiki.openstack.org/wiki/StarlingX/Containers/Applications/AppIntegration#metadata.yaml>`_.
+
+
 
 .. only:: partner
 
@@ -27,11 +50,14 @@ the table to navigate to the applications based on your requirement.
 
 .. note::
 
-    Applications are automatically updated on patch application and
-    automatically downgraded on patch removal.
+    Platform Applications are automatically updated when a newer version is
+    delivered through a Patch Release or Major Release upgrade. Downgrades also
+    occur automatically when patches are removed. For uploaded  applications,
+    manual updates require deleting the existing version before uploading a new
+    one.
 
-    Applications on uploaded status will have their old version excluded and
-    the new version will be uploaded.
+   
+
 
 .. list-table::
    :header-rows: 1
@@ -572,4 +598,3 @@ the table to navigate to the applications based on your requirement.
           .. include:: /_includes/application-reference-8916dfe370cd.rest
             :start-after: deployment-manager-image2-begin
             :end-before: deployment-manager-image2-end
-

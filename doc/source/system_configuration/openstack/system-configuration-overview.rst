@@ -9,8 +9,7 @@ Overview of Configuring StarlingX OpenStack
 
 |prod-os| is installed and managed as a system application.
 
-See |prod| System Configuration: :ref:`Application Management
-<system-config-helm-package-manager>`, for a description of the application
+See |prod| System Configuration: :ref:`kubernetes-user-tutorials-helm-package-manager`
 lifecycle commands for managing a system application.
 
 System Applications are a set of one or more interdependent Application Helm
