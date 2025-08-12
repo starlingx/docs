@@ -185,13 +185,13 @@ the table to navigate to the applications based on your requirement.
      - :ref:`install-ptp-notifications`
      - docker.io/rabbitmq:3.13.4-management
 
-       docker.io/starlingx/locationservice-base:stx.10.0-v2.2.3
+       docker.io/starlingx/locationservice-base:stx.11.0-v2.2.5
 
-       docker.io/starlingx/notificationclient-base:stx.10.0-v2.2.3
+       docker.io/starlingx/notificationclient-base:stx.11.0-v2.3.2
 
-       docker.io/starlingx/notificationservice-base-v2:stx.10.0-v2.2.4
+       docker.io/starlingx/notificationservice-base-v2:stx.11.0-v2.3.3
 
-       docker.io/starlingx/notificationservice-base:stx.10.0-v2.2.4
+       docker.io/starlingx/notificationservice-base:stx.11.0-v2.2.7
    * - snmp
      - snmp-1.0.3
      - Optional
@@ -211,17 +211,17 @@ the table to navigate to the applications based on your requirement.
    * - oidc-auth-apps
      - oidc-auth-secret-observer secret-observer-0.1.6 1.0
 
-       oidc-dex dex-0.18.0+STX.4 2.40.0
+       oidc-dex dex-0.18.0+STX.4 2.41.1
 
        oidc-oidc-client oidc-client-0.1.22 1.0
      - Optional
      - helm-charts/dex: 0.18.0
      - :ref:`configure-oidc-auth-applications`
-     - ghcr.io/dexidp/dex:v2.40.0
+     - ghcr.io/dexidp/dex:v2.41.1
 
-       docker.io/curlimages/curl:8.8.0
+       docker.io/curlimages/curl:8.11.1
 
-       docker.io/starlingx/stx-oidc-client:stx.9.0-v1.0.7
+       docker.io/starlingx/stx-oidc-client:stx.11.0-v1.0.8
    * - node-interface-metrics-exporter
      - node-interface-metrics-exporter-0.1.3
      - Optional
@@ -237,11 +237,11 @@ the table to navigate to the applications based on your requirement.
      - :ref:`the-cert-manager-bootstrap-process`
      - registry.k8s.io/defaultbackend-amd64:1.5
 
-       registry.k8s.io/ingress-nginx/controller:v1.11.1
+       registry.k8s.io/ingress-nginx/controller:v1.11.5
 
        registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.1
 
-       registry.k8s.io/ingress-nginx/opentelemetry:v20230721-3e2062ee5
+       registry.k8s.io/ingress-nginx/opentelemetry-1.25.3
    * - metrics-server
      - metrics-server-3.12.1
      - Optional
@@ -379,19 +379,17 @@ the table to navigate to the applications based on your requirement.
      - Optional
      - v2.9.0
      - :ref:`configure-sriov-fec-operator-to-enable-hw-accelerators-for-hosted-vran-containarized-workloads`
-     - docker.io/starlingx/sriov-fec-daemon:stx.10.0-v2.9.0
+     - docker.io/starlingx/sriov-fec-daemon:stx.11.0-v2.11.1
 
-       docker.io/starlingx/sriov-fec-labeler:stx.10.0-v2.9.0
+       docker.io/starlingx/sriov-fec-labeler:stx.11.0-v2.11.1
 
-       docker.io/starlingx/sriov-fec-operator:stx.10.0-v2.9.0
+       docker.io/starlingx/sriov-fec-operator:stx.11.0-v2.11.1
 
        ghcr.io/k8snetworkplumbingwg/sriov-cni:v2.6.3
 
        ghcr.io/k8snetworkplumbingwg/sriov-cni:v2.8.1
 
-       ghcr.io/k8snetworkplumbingwg/sriov-network-device-plugin:v3.5.1
-
-       ghcr.io/k8snetworkplumbingwg/sriov-network-device-plugin:v3.6.2
+       ghcr.io/k8snetworkplumbingwg/sriov-network-device-plugin:v3.7.0
 
        gcr.io/kubebuilder/kube-rbac-proxy:v0.15.0
    * - istio
