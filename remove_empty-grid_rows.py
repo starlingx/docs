@@ -59,7 +59,7 @@ def remove_empty_table_rows(filepath):
 
 if __name__ == '__main__':
     if len(sys.argv) != 2:
-        print("Usage: python remove_empty-grid_rows.py path/to/file.rst")
+        print("Usage: python remove_empty_rst_table_rows.py path/to/file.rst")
         sys.exit(1)
 
     filepath = sys.argv[1]
