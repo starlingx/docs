@@ -15,27 +15,28 @@ This procedure should be performed on your system that has a web browser.
 
 -  A system with a web browser.
 
--  You need to have the ``stx-remote-access.tar`` file from your system administrator,
-   containing system information related to your |prod| system.
+-  You need to have the |prefix|-remote-access.tar file from your system
+   administrator, containing system information related to your |prod| system.
 
 .. rubric:: |proc|
 
 #. Update your web browser to 'trust' the |prod| |CA| certificate.
 
-   #.   Extract the files from the ``stx-remote-access-info.tar`` file
+   #.   Extract the files from the |prefix|-remote-access-info.tar file
         from your |prod| system administrator.
 
-        .. code-block::
+        .. parsed-literal::
 
            $ cd ~
-           $ tar xvf ./stx-remote-access-info.tar
+           $ tar xvf ./|prefix|-remote-access-info.tar
 
            # The StarlingX CA Certificate is here:
-           $ ls ./stx-remote-access-info/stx.ca.crt
+           $ ls ./|prefix|-remote-access-info/|prefix|.ca.crt
 
 
-   #.   Follow your web browser's instructions to add '~/stx-remote-access-info/stx.ca.crt'
-        to the list of trusted CAs for your browser.
+   #.   Follow your web browser's instructions to add
+        ~/|prefix|-remote-access-info/stx.ca.crt to the list of trusted |CAs| for
+        your browser.
 
 #. Open your web browser at address ``https://<OAM-Floating-IP-Address>:8443``
 

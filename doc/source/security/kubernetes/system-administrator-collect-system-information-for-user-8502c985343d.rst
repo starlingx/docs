@@ -105,15 +105,15 @@ The following data needs to be collected:
 #.   Package up the following files for a remote user to use when
      setting up his remote access on his system.
 
-     .. code-block::
+     .. parsed-literal::
 
         $ cd ~
-        $ tar cvf stx-remote-access-info.tar ./stx-remote-access-info
+        $ tar cvf |prefix|-remote-access-info.tar ./stx-remote-access-info
 
 .. rubric:: |postreq|
 
 For any user requiring remote access:
 
--  securely send them the ``stx-remote-access-info.tar`` file.
+-  securely send them the |prefix|-remote-access-info.tar file.
 
 -  have them follow the procedures for setting up remote access. See :ref:`remote-access-2209661be417`.
