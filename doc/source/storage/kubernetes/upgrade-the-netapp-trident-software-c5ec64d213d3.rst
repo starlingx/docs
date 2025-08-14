@@ -6,9 +6,9 @@ Upgrade the NetApp Trident Software
 
 .. rubric:: |context|
 
-|prod| |prod-ver| contains the installer for Trident 24.02, but installations
+|prod| |prod-ver| contains the installer for Trident 25.02.1, but installations
 that have been upgraded from the previous |prod| version and were configured
-to use a NetApp backend will still be running Trident 22.07 after the upgrade
+to use a NetApp backend will still be running Trident 24.02.0 after the upgrade
 to |prod| |prod-ver|.
 
 .. code-block:: none
@@ -17,7 +17,7 @@ to |prod| |prod-ver|.
     +----------------+----------------+
     | SERVER VERSION | CLIENT VERSION |
     +----------------+----------------+
-    | 22.07          | 24.02          |
+    | 24.02.0        | 25.02.1        |
     +----------------+----------------+
 
 .. note::
@@ -32,9 +32,10 @@ to |prod| |prod-ver|.
 
 .. rubric:: |proc|
 
-Before upgrading Kubernetes to version |kube-ver|, the running version of Trident
-must be updated to 24.02. This will not disrupt any containers that are already
-running, but will cause a brief outage to the NetApp Trident control plane.
+Before upgrading Kubernetes to version |kube-ver|, the running version of
+Trident must be updated to 25.02.1. This will not disrupt any containers that
+are already running, but will cause a brief outage to the NetApp Trident
+control plane.
 
 The steps are as follows:
 
@@ -58,5 +59,5 @@ The steps are as follows:
         +----------------+----------------+
         | SERVER VERSION | CLIENT VERSION |
         +----------------+----------------+
-        | 22.07          | 24.02          |
+        | 25.02.1        | 25.02.1        |
         +----------------+----------------+

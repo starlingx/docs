@@ -70,8 +70,8 @@ For example:
 
 -   Hosts that need to be upgraded must be in the **unlocked-enabled** state.
 
--   If you are using NetApp Trident, ensure that your NetApp version is
-    compatible with Trident 24.02 before upgrading Kubernetes to version
+-   If you are using NetApp Trident, ensure that your NetApp backend version is
+    compatible with Trident 25.02.1 before upgrading Kubernetes to version
     |kube-ver| and after updating |prod| to version |prod-ver|. For more
     information, see :ref:`upgrade-the-netapp-trident-software-c5ec64d213d3`.
 
