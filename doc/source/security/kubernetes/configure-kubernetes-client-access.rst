@@ -120,33 +120,21 @@ Kubernetes Remote Client Access using the Host Directly
         % sudo apt-get update
         % sudo apt-get install -y kubectl
 
-#.  Optional: Contact your system administrator for the |prod| Kubernetes
-    cluster's public root |CA| certificate. Copy this certificate to your system
-    as ``k8s-ca.crt``. This step is strongly recommended, but it still possible
-    to connect to the Kubernetes cluster without this certificate.
+#.  Contact your system administrator for the |prod| system-local-ca |CA|
+    certificate. Copy this certificate to your system as ``stx-ca.crt``.
 
 #.  Create an empty Kubernetes configuration file (the default path is
-    ``~/.kube/config``). Execute the commands below to update this file. Use the
-    |OAM| IP address and the Kubernetes |CA| certificate acquired in the
+    ``~/.kube/config``). Run the commands below to update this file. Use the
+    |OAM| IP address and the system-local-ca |CA| certificate acquired in the
     previous step. If the |OAM| IP is IPv6, use the IP enclosed in brackets
-    (example: "[fd00::a14:803]"). In the example below, the user is
-    "admin-user", change it to the name of user you want to authenticate.
+    (example: ``[fd00::a14:803]``). In the example below, the user is
+    ``admin-user``. Change it to the name of user you want to authenticate.
 
     .. code-block:: none
 
         $ MYUSER="admin-user"
         $ kubectl config set-cluster wrcpcluster --server=https://<OAM_IP>:6443
-        $ kubectl config set clusters.wrcpcluster.certificate-authority-data $(base64 -w0 k8s-ca.crt)
-        $ kubectl config set-context ${MYUSER}@wrcpcluster --cluster=wrcpcluster --user ${MYUSER}
-        $ kubectl config use-context ${MYUSER}@wrcpcluster
-
-    If you don't have the Kubernetes |CA| certificate, execute the following
-    commands instead.
-
-    .. code-block:: none
-
-        $ MYUSER="admin-user"
-        $ kubectl config set-cluster wrcpcluster --server=https://<OAM_IP>:6443 --insecure-skip-tls-verify
+        $ kubectl config set clusters.wrcpcluster.certificate-authority-data $(base64 -w0 stx-ca.crt)
         $ kubectl config set-context ${MYUSER}@wrcpcluster --cluster=wrcpcluster --user ${MYUSER}
         $ kubectl config use-context ${MYUSER}@wrcpcluster
 

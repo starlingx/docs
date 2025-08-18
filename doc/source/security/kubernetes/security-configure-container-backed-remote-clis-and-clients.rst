@@ -129,15 +129,6 @@ CLIs and Clients for an admin user with cluster-admin clusterrole.
             ~(keystone_admin)]$ kubectl get secret system-local-ca -n cert-manager -o=jsonpath='{.data.ca\.crt}' | base64 --decode > /home/sysadmin/stx.ca.crt
             ~(keystone_admin)]$ scp /home/sysadmin/stx.ca.crt <remote_workstation_user>@<remote_workstation_IP>:~/stx.ca.crt
 
-    #.  Optional: copy the Kubernetes |CA| certificate
-        ``/etc/kubernetes/pki/ca.crt`` from the active controller to the remote
-        workstation. This step is strongly recommended, but it still possible
-        to connect to the Kubernetes cluster without this certificate.
-
-        .. code-block:: none
-
-            ~(keystone_admin)]$ scp /etc/kubernetes/pki/ca.crt <remote_workstation_user>@<remote_workstation_IP>:~/k8s-ca.crt
-
 #.  In the remote workstation, do the actions listed below.
 
     #.  Create a working directory that will be mounted by the container
@@ -294,27 +285,16 @@ CLIs and Clients for an admin user with cluster-admin clusterrole.
 
     #.  Update the contents in the admin-kubeconfig file using the
         :command:`kubectl` command from the container. Use the |OAM| IP address
-        and the Kubernetes |CA| certificate acquired in the steps above. If the
-        |OAM| IP is IPv6, use the IP enclosed in brackets (example:
-        "[fd00::a14:803]").
+        and the |prod| system-local-ca certificate acquired in the steps above.
+        If the |OAM| IP is IPv6, use the IP enclosed in brackets (example:
+        ``[fd00::a14:803]``).
 
         .. code-block:: none
 
             $ cd $HOME/remote_cli_wd
             $ source remote_client_platform.sh
             $ kubectl config set-cluster wrcpcluster --server=https://<OAM_IP>:6443
-            $ kubectl config set clusters.wrcpcluster.certificate-authority-data $(base64 -w0 k8s-ca.crt)
-            $ kubectl config set-context ${MYUSER}@wrcpcluster --cluster=wrcpcluster --user ${MYUSER}
-            $ kubectl config use-context ${MYUSER}@wrcpcluster
-
-        If you don't have the Kubernetes |CA| certificate, execute the following
-        commands instead.
-
-        .. code-block:: none
-
-            $ cd $HOME/remote_cli_wd
-            $ source remote_client_platform.sh
-            $ kubectl config set-cluster wrcpcluster --server=https://<OAM_IP>:6443 --insecure-skip-tls-verify
+            $ kubectl config set clusters.wrcpcluster.certificate-authority-data $(base64 -w0 ~/stx.ca.crt)
             $ kubectl config set-context ${MYUSER}@wrcpcluster --cluster=wrcpcluster --user ${MYUSER}
             $ kubectl config use-context ${MYUSER}@wrcpcluster
 
