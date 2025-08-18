@@ -38,10 +38,6 @@ trusted |CA| list.
     <create-certificates-locally-using-openssl>` on how to generate server
     certificates from the Root |CA| certificate.
 
-    Pay attention to the notes about the certificate’s |SAN| on section
-    :ref:`Install/Update the StarlingX Rest and Web Server Certificate
-    <install-update-the-starlingx-rest-and-web-server-certificate>`.
-
     Optionally, set the subject fields uniquely for systemController and each of
     the subclouds.
 

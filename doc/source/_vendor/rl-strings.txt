@@ -240,7 +240,6 @@
 .. |openstack-login-protection| replace:: :ref:`Login Protection <openstack-login-protection>`
 .. |index-security-84d0d8aa401b| replace:: :ref:`Security <index-security-84d0d8aa401b>`
 .. |pod-security-admission-controller-8e9e6994100f| replace:: :ref:`Pod Security Admission Controller <pod-security-admission-controller-8e9e6994100f>`
-.. |install-update-the-starlingx-rest-and-web-server-certificate| replace:: :ref:`Install/Update the StarlingX Rest and Web Server Certificate <install-update-the-starlingx-rest-and-web-server-certificate>`
 .. .. |pod-security-policies| replace:: :ref:`Pod Security Policies <pod-security-policies>`
 .. |remove-portieris| replace:: :ref:`Remove Portieris <remove-portieris>`
 .. |delete-ldap-linux-accounts-7de0782fbafd| replace:: :ref:`Delete LDAP Linux Accounts <delete-ldap-linux-accounts-7de0782fbafd>`
