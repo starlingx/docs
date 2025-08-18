@@ -44,6 +44,4 @@ hosts.
 
 For more details, refer to:
 
--   :ref:`enable-https-access-for-starlingx-rest-and-web-server-endpoints`
-
--   :ref:`install-update-the-starlingx-rest-and-web-server-certificate`
+:ref:`enable-https-access-for-starlingx-rest-and-web-server-endpoints`

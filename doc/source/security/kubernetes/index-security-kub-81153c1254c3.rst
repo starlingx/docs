@@ -388,7 +388,6 @@ Deprecated Functionality
 
    starlingx-rest-api-applications-and-the-web-administration-server-deprecated
    enable-https-access-for-starlingx-rest-and-web-server-endpoints
-   install-update-the-starlingx-rest-and-web-server-certificate
 
 
 ***************************************
