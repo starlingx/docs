@@ -16,7 +16,7 @@ This procedure should be performed on your Linux-based system.
 
 -  You need to have a Linux-based system with python installed.
 
--  You need to have the ``stx-remote-access.tar`` file from your system administrator,
+-  You need to have the |prefix|-remote-access.tar file from your system administrator,
    containing system information related to your |prod| system.
 
 .. rubric:: |proc|
@@ -45,27 +45,27 @@ This procedure should be performed on your Linux-based system.
         $ sudo pip install mechanize
 
 #.   Extract the |prod| system information from the
-     ``stx-remote-access-info.tar`` file from your |prod| system administrator.
+     |prefix|-remote-access-info.tar file from your |prod| system administrator.
 
-     .. code-block::
+     .. parsed-literal::
 
         # Files from your StarlingX System Administrator
-        $ ls ~/stx-remote-access-info.tar
+        $ ls ~/|prefix|-remote-access-info.tar
 
-        $ tar xvf ~/stx-remote-access-info.tar
+        $ tar xvf ~/|prefix|-remote-access-info.tar
 
 #.   Update the ``KUBECONFIG`` file.
 
-     .. code-block::
+     .. parsed-literal::
 
          $ mkdir ~/.kube
-         $ cp ~/stx-remote-access-info/kubeconfig ~/.kube/config
+         $ cp ~/|prefix|-remote-access-info/kubeconfig ~/.kube/config
          $ vi ~/.kube/config
             // and change YOURUSERNAMEHERE to your StarlingX LDAP Username, everywhere in file
 
-         # Add ~/stx-remote-access-info/stx.ca.crt to the list of Trusted CA 
+         # Add ~/|prefix|-remote-access-info/stx.ca.crt to the list of Trusted CA 
          #       e.g. commands shown for ubuntu below
-         $ sudo cp ~/stx-remote-access-info/stx.ca.crt /usr/local/share/ca-certificates
+         $ sudo cp ~/|prefix|-remote-access-info/stx.ca.crt /usr/local/share/ca-certificates
          $ sudo update-ca-certificates
 
          # Authenticate with OIDC/LDAP on StarlingX ... and token will be put in ~/.kube/config

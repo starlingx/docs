@@ -18,8 +18,8 @@ This procedure should be performed on your Linux-based system.
 -  You need to have a Linux-based system with python installed and either with
    Docker installed or 'sudo' capability to install Docker.
 
--  You need to have the ``stx-remote-access.tar`` file from your system administrator,
-   containing system information related to your |prod| system.
+-  You need to have the |prefix|-remote-access.tar file from your system
+   administrator, containing system information related to your |prod| system.
 
 .. rubric:: |proc|
 
@@ -52,42 +52,42 @@ This procedure should be performed on your Linux-based system.
 
 #.   Download and extract the |prod| remote CLI tar file from the |prod| site.
 
-     .. code-block::
+     .. parsed-literal::
 
         $ cd ~
         $ wget https://mirror.starlingx.cengn.ca/mirror/starlingx/master/debian/monolithic/latest_build/outputs/remote-cli/stx-remote-cli-1.0.tgz
-        $ tar xvf stx-remote-cli-1.0.tgz
+        $ tar xvf |prefix|-remote-cli-1.0.tgz
 
-#.   Extract the |prod| system information from the ``stx-remote-access-info.tar``
+#.   Extract the |prod| system information from the |prefix|-remote-access-info.tar
      file from your |prod| system administrator.
 
-     .. code-block::
+     .. parsed-literal::
 
         # Files from your StarlingX System Administrator
-        $ ls ~/stx-remote-access-info.tar
+        $ ls ~/|prefix|-remote-access-info.tar
 
         $ cd ~/remote_cli
-        $ tar xvf ~/stx-remote-access-info.tar
+        $ tar xvf ~/|prefix|-remote-access-info.tar
 
 #.   Update the ``starlingxrc`` file.
 
-     .. code-block::
+     .. parsed-literal::
 
-         $ vi ~/remote_cli/stx-remote-access-info/starlingxrc
+         $ vi ~/remote_cli/|prefix|-remote-access-info/starlingxrc
             // and change YOURUSERNAMEHERE to your StarlingX LDAP Username, everywhere in file
 
 #.   Update the ``KUBECONFIG`` file.
 
-     .. code-block::
+     .. parsed-literal::
 
-         $ vi ~/remote_cli/stx-remote-access-info/kubeconfig
+         $ vi ~/remote_cli/|prefix|-remote-access-info/kubeconfig
             // and change YOURUSERNAMEHERE to your StarlingX LDAP Username, everywhere in file
 
 #.   Configure the containerized remote CLI clients.
 
-     .. code-block::
+     .. parsed-literal::
 
-        $ ./configure_client.sh -t platform -r ${HOME}/remote_cli/stx-remote-access-info/starlingxrc -k ${HOME}/remote_cli/stx-remote-access-info/kubeconfig -w ${HOME}/remote_cli -p docker.io/starlingx/stx-platformclients:stx.9.0-v1.5.13
+        $ ./configure_client.sh -t platform -r ${HOME}/remote_cli/|prefix|-remote-access-info/starlingxrc -k ${HOME}/remote_cli/|prefix|-remote-access-info/kubeconfig -w ${HOME}/remote_cli -p docker.io/starlingx/stx-platformclients:stx.9.0-v1.5.13
 
 .. rubric:: |postreq|
 
