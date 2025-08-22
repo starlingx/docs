@@ -124,9 +124,9 @@ it can create subsequent system administrators and end users.
         $ USERNAME="joefulladmin"
         $ USERPASSWORD="<password>"
         $ PROJECTNAME="admin"
-        $ PROJECTID=`openstack project list | grep ${PROJECTNAME} | awk '{print $2}'\`
+        $ PROJECTID=$(openstack project list | grep "${PROJECTNAME}" | awk '{print $2}')
         $ openstack user create --password "${USERPASSWORD}" --project ${PROJECTID} "${USERNAME}"
-        $ openstack role add --project ${PROJECTNAME} --user ${USERNAME}_member_
+        $ openstack role add --project ${PROJECTNAME} --user ${USERNAME} member
 
      #.   Add full |prod| authorization privileges to the first system
           administrator's keystone user account.
