@@ -407,6 +407,13 @@ apiserver_cert_sans
 StarlingX automatically updates this parameter to include IP records for the OAM
 floating IP and both OAM unit IP addresses.
 
+.. note::
+
+    The overrides ``k8s_root_ca_cert``, ``k8s_root_ca_key``, and
+    ``apiserver_cert_sans`` are planned to be discontinued in future releases.
+    External connections to kube-apiserver go through a proxy which uses the
+    REST API/GUI certificate, issued by the Platform Issuer (system-local-ca).
+
 ----------------------------------------------------
 OpenID Connect authentication for Kubernetes cluster
 ----------------------------------------------------
