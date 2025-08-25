@@ -35,11 +35,10 @@ each application.
 |prod| provides a set of commands for managing the lifecycle of these
 containerized Platform Applications. For more information, see :ref:`application-management-commands`.
 
-Relationships between applications can also be defined to ensure that dependencies
-are handled in the correct sequence during deployment. For more information on
-managing these dependencies, see the `StarlingX Wiki
-<https://wiki.openstack.org/wiki/StarlingX/Containers/Applications/AppIntegration#metadata.yaml>`_.
-
+Some applications depend on others, requiring system applications to be
+uploaded and applied in a specific order. For more information on these
+dependencies, refer to the individual application entries in the table below,
+which include links to detailed documentation for each application.
 
 
 .. only:: partner
@@ -55,7 +54,6 @@ managing these dependencies, see the `StarlingX Wiki
     occur automatically when patches are removed. For uploaded  applications,
     manual updates require deleting the existing version before uploading a new
     one.
-
    
 
 
