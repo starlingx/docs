@@ -13,8 +13,10 @@ Istio provides traffic management, observability as well as security as a
 Kubernetes service mesh. For more information, see `https://istio.io/
 <https://istio.io/>`__.
 
-|prod| includes istio-operator container to manage the life cycle management
-of the Istio components.
+|prod| leverages Helm tools to install the desired Istio charts. 
+
+Istio Base chart is installed as a prerequisite for enabling cluster-wide
+|CRDs|.
 
 The following Istio components are enabled when applying the Istio system
 application:
