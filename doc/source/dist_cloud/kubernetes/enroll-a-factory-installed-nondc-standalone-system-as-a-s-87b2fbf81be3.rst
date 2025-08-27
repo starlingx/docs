@@ -50,6 +50,13 @@ The following requirements must be met for factory installation of a system:
 Factory Installation of a System
 --------------------------------
 
+.. note::
+
+    If you need to enable and configure |UEFI| Secure Boot for the server(s)
+    being factory installed, ensure that you use the |prod| |UEFI| Secure Boot
+    certificate ``/CERTS/TiBoot.crt``, from the ISO of the release being
+    factory installed.
+
 *******************************
 Factory Installation Automation
 *******************************
