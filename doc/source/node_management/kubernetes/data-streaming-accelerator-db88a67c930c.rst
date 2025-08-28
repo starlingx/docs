@@ -137,7 +137,7 @@ The plugin can be tested by deploying a pod using the |VRAN| tools image
         spec:
           containers:
           - name: dsa-accel-config-demo
-            image: docker.io/starlingx/stx-debian-tools-dev:stx.10.0-v1.0.0 
+            image: docker.io/starlingx/stx-debian-tools-dev:stx.10.0-v1.0.0
             imagePullPolicy: "Always"
             workingDir: "/usr/libexec/accel-config/test/"
             command:
@@ -165,7 +165,7 @@ Review the job's log:
 
 .. code-block:: none
 
-    $ kubectl logs dsa-accel-config-demo | tail 
+    $ kubectl logs dsa-accel-config-demo | tail
     [ info] Checking Src & Dst buffers
     [ info] compsts: 1
     [ info] Checking All Tags
@@ -237,130 +237,243 @@ This can be verified by checking the Events of the pod:
     Warning FailedScheduling 2m26s default-scheduler 0/1 nodes are available: 1 Insufficient dsa.intel.com/wq-user-dedicated, 1 Insufficient dsa.intel.com/wq-user-shared.
 
 
-Customize the configuration
+Customize the Configuration
 ---------------------------
 
 The default configuration uses shared queues for controller-0 node and
 dedicated queues for the remaining nodes. Node specific configuration can be
 passed by defining the config name with ``dsa-<node-name>.conf``.
 
-The default ``DSA`` device configuration is as follow:
+The default ``DSA`` device configuration is as follows:
 
 .. code-block:: yaml
 
-    $ cat << 'EOF' > dsa-override.yml
-    overrideConfig:
-      dsa.conf: |
-        [
-          {
-            "dev":"dsaX",
-            "read_buffer_limit":0,
-            "groups":[
-              {
-                "dev":"groupX.0",
-                "read_buffers_reserved":0,
-                "use_read_buffer_limit":0,
-                "read_buffers_allowed":8,
-                "grouped_workqueues":[
-                  {
-                    "dev":"wqX.0",
-                    "mode":"dedicated",
-                    "size":16,
-                    "group_id":0,
-                    "priority":10,
-                    "block_on_fault":1,
-                    "type":"user",
-                    "name":"appX0",
-                    "threshold":15
-                  }
-                ],
-                "grouped_engines":[
-                  {
-                    "dev":"engineX.0",
-                    "group_id":0
-                  },
-                ]
-              },
-              {
-                "dev":"groupX.1",
-                "read_buffers_reserved":0,
-                "use_read_buffer_limit":0,
-                "read_buffers_allowed":8,
-                "grouped_workqueues":[
-                  {
-                    "dev":"wqX.1",
-                    "mode":"dedicated",
-                    "size":16,
-                    "group_id":1,
-                    "priority":10,
-                    "block_on_fault":1,
-                    "type":"user",
-                    "name":"appX1",
-                    "threshold":15
-                  }
-                ],
-                "grouped_engines":[
-                  {
-                    "dev":"engineX.1",
-                    "group_id":1
-                  },
-                ]
-              },
-              {
-                "dev":"groupX.2",
-                "read_buffers_reserved":0,
-                "use_read_buffer_limit":0,
-                "read_buffers_allowed":8,
-                "grouped_workqueues":[
-                  {
-                    "dev":"wqX.2",
-                    "mode":"dedicated",
-                    "size":16,
-                    "group_id":2,
-                    "priority":10,
-                    "block_on_fault":1,
-                    "type":"user",
-                    "name":"appX2",
-                    "threshold":15
-                  }
-                ],
-                "grouped_engines":[
-                  {
-                    "dev":"engineX.2",
-                    "group_id":2
-                  },
-                ]
-              },
-              {
-                "dev":"groupX.3",
-                "read_buffers_reserved":0,
-                "use_read_buffer_limit":0,
-                "read_buffers_allowed":8,
-                "grouped_workqueues":[
-                  {
-                    "dev":"wqX.3",
-                    "mode":"dedicated",
-                    "size":16,
-                    "group_id":3,
-                    "priority":10,
-                    "block_on_fault":1,
-                    "type":"user",
-                    "name":"appX3",
-                    "threshold":15
-                  }
-                ],
-                "grouped_engines":[
-                  {
-                    "dev":"engineX.3",
-                    "group_id":3
-                  },
-                ]
-              },
-            ]
-          }
-        ]
-    EOF
-
+    dsa.conf: |
+      [
+        {
+          "dev":"dsaX",
+          "read_buffer_limit":0,
+          "groups":[
+            {
+              "dev":"groupX.0",
+              "read_buffers_reserved":0,
+              "use_read_buffer_limit":0,
+              "read_buffers_allowed":8,
+              "grouped_workqueues":[
+                {
+                  "dev":"wqX.0",
+                  "mode":"dedicated",
+                  "size":16,
+                  "group_id":0,
+                  "priority":10,
+                  "block_on_fault":1,
+                  "type":"user",
+                  "name":"dpdk_appX0",
+                  "driver_name":"user",
+                  "threshold":15
+                }
+              ],
+              "grouped_engines":[
+                {
+                  "dev":"engineX.0",
+                  "group_id":0
+                },
+              ]
+            },
+            {
+              "dev":"groupX.1",
+              "read_buffers_reserved":0,
+              "use_read_buffer_limit":0,
+              "read_buffers_allowed":8,
+              "grouped_workqueues":[
+                {
+                  "dev":"wqX.1",
+                  "mode":"dedicated",
+                  "size":16,
+                  "group_id":1,
+                  "priority":10,
+                  "block_on_fault":1,
+                  "type":"user",
+                  "name":"dpdk_appX1",
+                  "driver_name":"user",
+                  "threshold":15
+                }
+              ],
+              "grouped_engines":[
+                {
+                  "dev":"engineX.1",
+                  "group_id":1
+                },
+              ]
+            },
+            {
+              "dev":"groupX.2",
+              "read_buffers_reserved":0,
+              "use_read_buffer_limit":0,
+              "read_buffers_allowed":8,
+              "grouped_workqueues":[
+                {
+                  "dev":"wqX.2",
+                  "mode":"dedicated",
+                  "size":16,
+                  "group_id":2,
+                  "priority":10,
+                  "block_on_fault":1,
+                  "type":"user",
+                  "name":"dpdk_appX2",
+                  "driver_name":"user",
+                  "threshold":15
+                }
+              ],
+              "grouped_engines":[
+                {
+                  "dev":"engineX.2",
+                  "group_id":2
+                },
+              ]
+            },
+            {
+              "dev":"groupX.3",
+              "read_buffers_reserved":0,
+              "use_read_buffer_limit":0,
+              "read_buffers_allowed":8,
+              "grouped_workqueues":[
+                {
+                  "dev":"wqX.3",
+                  "mode":"dedicated",
+                  "size":16,
+                  "group_id":3,
+                  "priority":10,
+                  "block_on_fault":1,
+                  "type":"user",
+                  "name":"dpdk_appX3",
+                  "driver_name":"user",
+                  "threshold":15
+                }
+              ],
+              "grouped_engines":[
+                {
+                  "dev":"engineX.3",
+                  "group_id":3
+                },
+              ]
+            },
+          ]
+        }
+      ]
+    dsa-controller-0.conf: |
+      [
+        {
+          "dev":"dsaX",
+          "read_buffer_limit":0,
+          "groups":[
+            {
+              "dev":"groupX.0",
+              "read_buffers_reserved":0,
+              "use_read_buffer_limit":0,
+              "read_buffers_allowed":8,
+              "grouped_workqueues":[
+                {
+                  "dev":"wqX.0",
+                  "mode":"shared",
+                  "size":16,
+                  "group_id":0,
+                  "priority":10,
+                  "block_on_fault":1,
+                  "type":"user",
+                  "name":"dpdk_appX0",
+                  "driver_name":"user",
+                  "threshold":15
+                }
+              ],
+              "grouped_engines":[
+                {
+                  "dev":"engineX.0",
+                  "group_id":0
+                },
+              ]
+            },
+            {
+              "dev":"groupX.1",
+              "read_buffers_reserved":0,
+              "use_read_buffer_limit":0,
+              "read_buffers_allowed":8,
+              "grouped_workqueues":[
+                {
+                  "dev":"wqX.1",
+                  "mode":"shared",
+                  "size":16,
+                  "group_id":1,
+                  "priority":10,
+                  "block_on_fault":1,
+                  "type":"user",
+                  "name":"dpdk_appX1",
+                  "driver_name":"user",
+                  "threshold":15
+                }
+              ],
+              "grouped_engines":[
+                {
+                  "dev":"engineX.1",
+                  "group_id":1
+                },
+              ]
+            },
+            {
+              "dev":"groupX.2",
+              "read_buffers_reserved":0,
+              "use_read_buffer_limit":0,
+              "read_buffers_allowed":8,
+              "grouped_workqueues":[
+                {
+                  "dev":"wqX.2",
+                  "mode":"shared",
+                  "size":16,
+                  "group_id":2,
+                  "priority":10,
+                  "block_on_fault":1,
+                  "type":"user",
+                  "name":"dpdk_appX2",
+                  "driver_name":"user",
+                  "threshold":15
+                }
+              ],
+              "grouped_engines":[
+                {
+                  "dev":"engineX.2",
+                  "group_id":2
+                },
+              ]
+            },
+            {
+              "dev":"groupX.3",
+              "read_buffers_reserved":0,
+              "use_read_buffer_limit":0,
+              "read_buffers_allowed":8,
+              "grouped_workqueues":[
+                {
+                  "dev":"wqX.3",
+                  "mode":"shared",
+                  "size":16,
+                  "group_id":3,
+                  "priority":10,
+                  "block_on_fault":1,
+                  "type":"user",
+                  "name":"dpdk_appX3",
+                  "driver_name":"user",
+                  "threshold":15
+                }
+              ],
+              "grouped_engines":[
+                {
+                  "dev":"engineX.3",
+                  "group_id":3
+                },
+              ]
+            },
+          ]
+        }
+      ]
 
 The |DSA| device configuration can be customized via application overrides.
 
@@ -390,7 +503,8 @@ For example, the following config uses dedicated queues for all nodes:
                     "priority":10,
                     "block_on_fault":1,
                     "type":"user",
-                    "name":"appX0",
+                    "name":"dpdk_appX0",
+                    "driver_name":"user",
                     "threshold":15
                   }
                 ],
@@ -415,7 +529,8 @@ For example, the following config uses dedicated queues for all nodes:
                     "priority":10,
                     "block_on_fault":1,
                     "type":"user",
-                    "name":"appX1",
+                    "name":"dpdk_appX1",
+                    "driver_name":"user",
                     "threshold":15
                   }
                 ],
@@ -440,7 +555,8 @@ For example, the following config uses dedicated queues for all nodes:
                     "priority":10,
                     "block_on_fault":1,
                     "type":"user",
-                    "name":"appX2",
+                    "name":"dpdk_appX2",
+                    "driver_name":"user",
                     "threshold":15
                   }
                 ],
@@ -465,7 +581,8 @@ For example, the following config uses dedicated queues for all nodes:
                     "priority":10,
                     "block_on_fault":1,
                     "type":"user",
-                    "name":"appX3",
+                    "name":"dpdk_appX3",
+                    "driver_name":"user",
                     "threshold":15
                   }
                 ],
