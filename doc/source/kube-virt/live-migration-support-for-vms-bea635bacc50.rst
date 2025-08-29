@@ -14,10 +14,52 @@ compute node while the guest workload continues to run and remain accessible.
 Enable the Live Migration Support
 ---------------------------------
 
-Live migration is enabled by default in recent versions of KubeVirt. Versions
-prior to v0.56 must be enabled in the feature gates. The feature gates field in
-the KubeVirt Custom Resource must be expanded by adding the live migration to
-it.
+Live migration is enabled by default in recent versions of KubeVirt. 
+
+.. For versions prior to v0.56, it must be enabled through feature gates. To activate a feature-gated capability, see the section below.
+
+.. This feature gate section was originally part of the Interfaces and Networks documentation, where it focused on MacVTAP. With MacVTAP no longer supported, the section has been moved here for relevance, but is now being removed.
+
+.. How to Activate a Feature Gate
+.. ------------------------------
+
+.. Feature gates allow you to enable or disable specific KubeVirt capabilities.
+
+.. .. code-block:: none
+
+    .. cat << END > enable-feature-gate.yaml
+    ---
+    apiVersion: kubevirt.io/v1
+    kind: KubeVirt
+    metadata:
+      name: kubevirt
+      namespace: kubevirt
+    spec:
+      configuration:
+        developerConfiguration:
+          featureGates:
+            - LiveMigration
+    END
+
+    kubectl apply -f enable-feature-gate.yaml
+
+    .. Make sure to add all existing feature gates in overrides file.
+
+.. Alternatively, the existing kubevirt custom resources can be altered:
+
+.. .. code-block:: none
+
+    .. kubectl edit kubevirt kubevirt -n kubevirt
+       ...
+        spec:
+          configuration:
+            developerConfiguration:
+              featureGates:
+                - DataVolumes
+                - LiveMigration
+
+.. The names of the feature gates are case sensitive.
+
 
 Limitation for live migrations:
 
