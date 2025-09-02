@@ -30,7 +30,7 @@
 
 .. Common version numbers
 
-.. |kube-ver| replace:: 1.23.1
+.. |kube-ver| replace:: 1.29.2
 
 
 .. File-level minitoc label. Used with .. contents:: directive, as in
