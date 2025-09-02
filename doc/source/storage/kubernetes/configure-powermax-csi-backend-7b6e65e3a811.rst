@@ -33,19 +33,23 @@ Enable CSI PowerMax Chart
 
     .. code-block:: none
 
-        (keystone_admin)$ system helm-chart-attribute-modify --enabled false dell-storage <chart_name> dell-storage
+        ~(keystone_admin)$ system helm-chart-attribute-modify --enabled false dell-storage <chart_name> dell-storage
 
 #. Enable the chart.
 
    .. code-block:: none
 
-       (keystone_admin)$  system helm-chart-attribute-modify --enabled true dell-storage csi-powermax dell-storage
+       ~(keystone_admin)$  system helm-chart-attribute-modify --enabled true dell-storage csi-powermax dell-storage
 
 #. Create overrides to configure the storage connection.
 
    .. code-block:: none
 
-       :name: powermaxOverrides.yaml
+       ~(keystone_admin)$ cat << EOF > /home/sysadmin/powermaxOverrides.yaml
+       csm:
+         replication: true
+         authorization: true
+
        secret:
          username: <USERNAME>
          password: <PASSWORD>
@@ -66,6 +70,10 @@ Enable CSI PowerMax Chart
              password: <PASSWORD>
              skipCertificateValidation: true
 
+       proxyAuthzTokens:
+         access:
+         refresh:
+
        storageClasses:
        - name: "sc-0"
          SRP: "TEST"
@@ -73,18 +81,19 @@ Enable CSI PowerMax Chart
          ApplicationPrefix: "prefix1"
          HostLimitName: "1000"
          DynamicDistribution: "Optimized
+       EOF
 
 #. Apply overrides.
 
    .. code-block:: none
 
-       (keystone_admin)$ system helm-override-update dell-storage csi-powermax dell-storage --values=powermaxOverrides.yaml
+       ~(keystone_admin)$ system helm-override-update dell-storage csi-powermax dell-storage --values=/home/sysadmin/powermaxOverrides.yaml
 
 #. Apply the chart.
 
    .. code-block:: none
 
-       (keystone_admin)$ system application-apply dell-storage
+       ~(keystone_admin)$ system application-apply dell-storage
 
 ------------------------
 UserOverrides Parameters
@@ -104,7 +113,7 @@ General Parameters
     +----------------------------------------+----------------------------------------------------------------------------------------------------------------------------------+----------+------------------------------+
     | csm.authorization                      | Enables/disables |CSM| authorization and sidecar container.                                                                      | No       | false                        |
     +----------------------------------------+----------------------------------------------------------------------------------------------------------------------------------+----------+------------------------------+
-    | app.starlingx.io/component             | Core affinity.                                                                                                                   | No       | platform                     |
+    | labels.isApplication                   | If set to true it can run with application core affinity, otherwise it runs as platform.                                         | No       | false                        |
     +----------------------------------------+----------------------------------------------------------------------------------------------------------------------------------+----------+------------------------------+
     | replication.replicationPrefix          | Change replication prefix.                                                                                                       | No       | replication.storage.dell.com |
     +----------------------------------------+----------------------------------------------------------------------------------------------------------------------------------+----------+------------------------------+

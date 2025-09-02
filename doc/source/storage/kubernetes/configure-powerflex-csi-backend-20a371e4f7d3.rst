@@ -44,56 +44,52 @@ Enable CSI PowerFlex Chart
 
    .. code-block:: none
 
-       (keystone_admin)$  system helm-chart-attribute-modify --enabled true dell-storage csi-powerflex dell-storage
+       ~(keystone_admin)$  system helm-chart-attribute-modify --enabled true dell-storage csi-powerflex dell-storage
 
 #. Create overrides to configure the storage connection.
 
    .. code-block:: none
 
-       :name: powerflexOverrides.yaml
-       app.starlingx.io/component: platform
+        ~(keystone_admin)$ cat << EOF > /home/sysadmin/powerflexOverrides.yaml
+        csm:
+          resiliency: true
 
-       storageClasses:
-       - name: csi-powerflex-nfs
-         arrayId: <ARRAY_ID>
-         nasServer: nas_2
-         provisioner: csi-vxflexos.dellemc.com
-         fstype: nfs
-         path: /target
-         reclaimPolicy: Delete
-         allowVolumeExpansion: true
-         volumeBindingMode: Immediate
-         mountOptions: ["hard"]
-         hostIoSize: 8192
-         tieringPolicy: 0
-         isDataReductionEnabled: "false"
-         thinProvisioned: "true"
-         storagePool: pool_2
-         protocol: NFS
+        interfaceNames:
+          controller-0: enp0s9
 
-       secret:
-         arrays:
-         - arrayId: <ARRAYID>
-           username: <USERNAME>
-           password: <PASSWORD>
-           systemID: <SYSTEM_ID>
-           allSystemNames: "pflex-1"
-           endpoint: https://<POWERFLEX_ADDRESS>/api/rest
-           isDefault: true
-           skipCertificateValidation: true
-           nasName: nas_2
+        storageClasses:
+        - name: csi-powerflex-nfs
+          arrayId: <ARRAY_ID>
+          nasServer: nas_1
+          fstype: nfs
+          storagepool: pool_1
+          systemID: <SYSTEM_ID>
+
+        secret:
+          mdm: "10.0.0.1,10.0.0.2"
+          arrays:
+          - arrayId: <ARRAYID>
+            username: <USERNAME>
+            password: <PASSWORD>
+            systemID: <SYSTEM_ID>
+            allSystemNames: "pflex-1"
+            endpoint: https://<POWERFLEX_ADDRESS>/api/rest
+            isDefault: true
+            skipCertificateValidation: true
+            nasName: nas_1
+        EOF
 
 #. Apply overrides using the following command:
 
    .. code-block::
 
-       (keystone_admin)$ system helm-override-update dell-storage csi-powerflex dell-storage --values=powerflexOverrides.yaml
+       ~(keystone_admin)$ system helm-override-update dell-storage csi-powerflex dell-storage --values=/home/sysadmin/powerflexOverrides.yaml
 
 #. Apply the chart using the following command:
 
    .. code-block::
 
-       (keystone_admin)$ system application-apply dell-storage
+       ~(keystone_admin)$ system application-apply dell-storage
 
 ------------------------
 UserOverrides Parameters
@@ -106,17 +102,19 @@ General Parameters
 .. table::
     :widths: auto
 
-    +------------------------------------+-----------------------------------------------------------+----------+----------+
-    | Parameter                          | Description                                               | Required | Default  |
-    +====================================+===========================================================+==========+==========+
-    | csm.replication                    | Enables/disables replication sidecar container.           | No       | false    |
-    +------------------------------------+-----------------------------------------------------------+----------+----------+
-    | csm.resiliency                     | Enables/disables dell-csi-replicator sidecar container.   | No       | false    |
-    +------------------------------------+-----------------------------------------------------------+----------+----------+
-    | app.starlingx.io/component         | Core affinity.                                            | No       | platform |
-    +------------------------------------+-----------------------------------------------------------+----------+----------+
-    | controller.snapshot.deletionPolicy | Specifies what happens when VolumeSnapshot is deleted.    | No       | Delete   |
-    +------------------------------------+-----------------------------------------------------------+----------+----------+
+    +------------------------------------+-----------------------------------------------------------------------------------------------+----------+------------------+
+    | Parameter                          | Description                                                                                   | Required | Default          |
+    +====================================+===============================================================================================+==========+==================+
+    | csm.replication                    | Enables/Disables dell-csi-replicator sidecar container.                                       | No       | false            |
+    +------------------------------------+-----------------------------------------------------------------------------------------------+----------+------------------+
+    | csm.resiliency                     | Enables/Disables podmon sidecar container.                                                    | No       | false            |
+    +------------------------------------+-----------------------------------------------------------------------------------------------+----------+------------------+
+    | labels.isApplication               | If set to true is can run with application core affinity, otherwise it runs as platform.      | No       | platform         |
+    +------------------------------------+-----------------------------------------------------------------------------------------------+----------+------------------+
+    | controller.snapshot.deletionPolicy | Specifies what happens when VolumeSnapshot is deleted.                                        | No       | Delete           |
+    +------------------------------------+-----------------------------------------------------------------------------------------------+----------+------------------+
+    | interfaceNames.<node-name>         | Node name and port name for each data network. Make sure the interfaces can reach the MDMs.   | Yes      | Not Applicable   |
+    +------------------------------------+-----------------------------------------------------------------------------------------------+----------+------------------+
 
 *************************
 StorageClasses Parameters
@@ -209,7 +207,9 @@ Secret Parameters
     +--------------------------------------------+-----------------------------------------------------------------------------------------+----------+----------------+
     | secret.arrays[0].skipCertificateValidation | Indicates if client-side validation of server's certificate can be skipped.             | No       | true           |
     +--------------------------------------------+-----------------------------------------------------------------------------------------+----------+----------------+
-    | secret.arrays[0].AllSystemNames            | Previous names used in secret of Powerflex system.                                      | Yes      | Not Applicable |
+    | secret.arrays[0].allSystemNames            | Previous names used in secret of Powerflex system.                                      | Yes      | Not Applicable |
     +--------------------------------------------+-----------------------------------------------------------------------------------------+----------+----------------+
     | secret.arrays[0].nasName                   | What |NAS| should be used for |NFS| volumes. Required for |NFS| protocol.               | No       | Not Applicable |
+    +--------------------------------------------+-----------------------------------------------------------------------------------------+----------+----------------+
+    | secret.mdm                                 | MDM IPv4 addresses or hostnames, separated by comma.	                                   | Yes      | Not Applicable |
     +--------------------------------------------+-----------------------------------------------------------------------------------------+----------+----------------+

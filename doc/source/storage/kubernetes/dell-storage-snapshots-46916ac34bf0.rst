@@ -24,7 +24,7 @@ Volume Snapshot for the Dell |CSI| provisioner.
 
 .. note::
 
-    The Dell-storage |CSIs| charts already create default snapshotclasses. You
+    The dell-storage |CSIs| charts already create default snapshotclasses. You
     can list them by using the following command:
 
     .. code-block:: none
@@ -35,7 +35,7 @@ Volume Snapshot for the Dell |CSI| provisioner.
 
 |CSI|-Powerstore is used in this example.
 
-#. Check if the Dell-storage application is successfully applied.
+#. Check if the dell-storage application is successfully applied.
 
    .. code-block:: none
 
@@ -50,7 +50,7 @@ Volume Snapshot for the Dell |CSI| provisioner.
 
    .. code-block:: none
 
-       ~(keystone_admin)$ kubectl get -n dell-storage pvc
+       ~(keystone_admin)$ kubectl -n dell-storage get pvc
        NAME    STATUS   VOLUME                          CAPACITY   ACCESS MODES   STORAGECLASS         AGE
        pvol0   Bound    csi-powerstore-vol-0fca78f7dd   8Gi        RWO            csi-powerstore-nfs   5m
 
@@ -62,7 +62,7 @@ Volume Snapshot for the Dell |CSI| provisioner.
        NAME                           DRIVER                       DELETIONPOLICY   AGE
        csi-powerstore-snapshot        csi-powerstore.dellemc.com   Delete           5m
 
-#. Create the |PVC| snapshot file and apply it.
+#. Create the |PVC| snapshot file.
 
    .. code-block:: none
 
@@ -70,16 +70,20 @@ Volume Snapshot for the Dell |CSI| provisioner.
        apiVersion: snapshot.storage.k8s.io/v1
        kind: VolumeSnapshot
        metadata:
-       name: csi-powerstore-pvc-snapshot
-       namespace: dell-storage
+         name: csi-powerstore-pvc-snapshot
+         namespace: dell-storage
        spec:
-       volumeSnapshotClassName: csi-powerstore-snapshot
-       source:
+         volumeSnapshotClassName: csi-powerstore-snapshot
+         source:
           persistentVolumeClaimName: pvol0
        EOF
 
-       ~(keystone_admin)$ kubectl apply -f ~/powerstore-volume-snapshot.yaml
-       volumesnapshot.snapshot.storage.k8s.io/csi-powerstore-pvc-snapshot created
+#. Apply the |PVC| snapshot file.
+
+   .. code-block:: none
+
+        ~(keystone_admin)$ kubectl apply -f ~/powerstore-volume-snapshot.yaml
+        volumesnapshot.snapshot.storage.k8s.io/csi-powerstore-pvc-snapshot created
 
 #. Confirm that the |PVC| snapshot file was created successfully.
 

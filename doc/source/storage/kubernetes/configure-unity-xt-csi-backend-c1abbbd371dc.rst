@@ -31,24 +31,23 @@ Enable CSI Unity Chart
 
     .. code-block::
 
-        (keystone_admin)$ system helm-chart-attribute-modify --enabled false dell-storage <chart_name> dell-storage
+        ~(keystone_admin)$ system helm-chart-attribute-modify --enabled false dell-storage <chart_name> dell-storage
 
 #. Enable the chart.
 
    .. code-block:: none
 
-       (keystone_admin)$  system helm-chart-attribute-modify --enabled true dell-storage csi-unity dell-storage
+       ~(keystone_admin)$  system helm-chart-attribute-modify --enabled true dell-storage csi-unity dell-storage
 
 #. Create overrides to configure the storage connection.
 
    .. code-block:: none
 
-       :name: unityOverrides.yaml
-
+       ~(keystone_admin)$ cat << EOF > /home/sysadmin/unityOverrides.yaml
         csm:
-          resiliency: false
-        app.starlingx.io/component: platform
-
+          resiliency: true
+        labels:
+          isApplication: false
         storageClasses:
         - name: unity-virt2307pjxdbt-nfs
           arrayId: <ARRAY_ID>
@@ -79,18 +78,19 @@ Enable CSI Unity Chart
             endpoint: https://<UNITY_ADDRESS>
             isDefault: true
             skipCertificateValidation: true
+        EOF
 
 #. Apply overrides.
 
    .. code-block:: none
 
-       (keystone_admin)$ system helm-override-update dell-storage csi-unity dell-storage --values=unityOverrides.yaml
+       ~(keystone_admin)$ system helm-override-update dell-storage csi-unity dell-storage --values=/home/sysadmin/unityOverrides.yaml
 
 #. Apply the chart.
 
    .. code-block:: none
 
-       (keystone_admin)$ system application-apply dell-storage
+       ~(keystone_admin)$ system application-apply dell-storage
 
 ------------------------
 UserOverrides Parameters
@@ -103,13 +103,13 @@ General Parameters
 .. table::
     :widths: auto
 
-    +----------------------------+--------------------------------------------+----------+----------+
-    | Parameter                  | Description                                | Required | Default  |
-    +============================+============================================+==========+==========+
-    | csm.resiliency             | Enables/disables podmon sidecar container. | No       | false    |
-    +----------------------------+--------------------------------------------+----------+----------+
-    | app.starlingx.io/component | Core Affinity.                             | No       | platform |
-    +----------------------------+--------------------------------------------+----------+----------+
+    +----------------------------+------------------------------------------------------------------------------------------+----------+----------+
+    | Parameter                  | Description                                                                              | Required | Default  |
+    +============================+==========================================================================================+==========+==========+
+    | csm.resiliency             | Enables/disables podmon sidecar container.                                               | No       | false    |
+    +----------------------------+------------------------------------------------------------------------------------------+----------+----------+
+    | labels.isApplication       | If set to true it can run with application core affinity, otherwise it runs as platform. | No       | false    |
+    +----------------------------+------------------------------------------------------------------------------------------+----------+----------+
 
 
 *************************

@@ -36,7 +36,7 @@ commonly used in the |org| community and in this documentation.
        functions either active/active or active/standby.
 
    |CSM| Observability
-     An OpenTelemetry agent that collects array-level metrics for Dell storage.
+     An OpenTelemetry agent that collects array-level metrics for Dell Storage.
 
    |CRUSH|
     The |CRUSH| algorithm computes storage locations in order to determine how
