@@ -119,16 +119,6 @@ Switch Intel Driver Versions
 
    intel-driver-version-c6e3fa384ff7
 
-----------------------
-Application Management
-----------------------
-
-.. toctree::
-   :maxdepth: 2
-
-   system-config-helm-package-manager
-   system-configuration-starlingx-application-package-manager
-   application-commands-and-helm-overrides
 
 ----------------------------------------
 Direct vs Switch-Based AIO Configuration
