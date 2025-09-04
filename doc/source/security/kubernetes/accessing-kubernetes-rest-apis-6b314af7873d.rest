@@ -1,0 +1,13 @@
+.. WARNING: Add no lines of text between the label immediately following
+.. and the title.
+
+.. _accessing-kubernetes-rest-apis-6b314af7873d:
+
+---------------------------
+Access Kubernetes REST APIs
+---------------------------
+
+Access the Kubernetes REST API with the URL preﬁx of ``https://<oam-ﬂoating-ip-address>:6443``
+and using the API syntax described at `The Kubernetes API
+<https://kubernetes.io/docs/concepts/overview/kubernetes-api/>`__.
+ 

@@ -1,0 +1,122 @@
+
+.. eof1552681926485
+.. _local-ldap-linux-user-accounts:
+
+Local LDAP Linux User Accounts
+------------------------------
+
+|LDAP| users are required for SSH access to local |prod| Ansible playbooks and
+scripts , as well as for interacting with Kubernetes services via the Kubernetes
+|CLI| tools. The local |LDAP| setup offers a dedicated |prod| solution for
+managing these user accounts and access controls.
+
+You can create local |LDAP| accounts using the |prod| |LDAP| service.
+
+.. note::
+
+    For security reasons, it is recommended that ONLY the highest level admin
+    users be granted SSH access to the |prod| nodes. Standard admin users and
+    non-admin users should exclusively utilize remote |CLI| tools or web-based
+    GUIs for system interaction.
+
+Local |LDAP| accounts are centrally managed on the active controller;  all
+hosts in the cloud/cluster use the Local |LDAP| server on the active controller
+for |SSH| and console authentication. And all subclouds in a Distributed Cloud
+system, use the Local |LDAP| server on the active controller of the Central
+Cloud for |SSH| and console authentication.
+
+Local |LDAP| user accounts share the following set of attributes:
+
+
+.. _local-ldap-linux-user-accounts-ul-d4q-g5c-5p:
+
+-   The initial password is the name of the account.
+
+-   The initial password must be changed immediately upon first login.
+
+-   For complete details on password rules, see :ref:`System Account
+    Password Rules <starlingx-system-accounts-system-account-password-rules>`.
+
+-   |SSH| and local console sessions are logged out automatically after about 15 minutes of
+    inactivity.
+
+-   After each unsuccessful login attempt, a 3 second delay is imposed before
+    allowing another attempt. After five consecutive unsuccessful login attempts,
+    further attempts are blocked for about five minutes. On further attempts
+    within 5 minutes, the system will display a message such as:
+
+    ``Account locked due to 6 failed logins``
+
+    .. note::
+
+        This delay is 3 seconds.
+
+        You are alerted on the 6th and subsequent attempts:
+
+        ``Account locked due to 6 failed logins``
+
+        and an error message is displayed on subsequent attempts.
+
+        When you login to the console you are alerted on the 6th, and subsequent
+        attempts:
+
+        ``The account is locked due to 5 failed logins (2 minutes left to unlock)``
+
+        When you login remotely using SSH, you are allowed up to 3 attempts to
+        enter a valid password within a single session. If all 3 attempts fail,
+        the system will display the error message: ``Permission denied (publickey,password)``.
+        You can continue to retry the login by starting a new login session. After
+        a total of 5 consecutive failed attempts a user will be locked out and
+        the error will be: ``Permission denied (publickey,password)``.
+
+        This lockout event is recorded in the ``/var/log/auth.log`` file with
+        the following entry: ``Consecutive login failures for user <user name>
+        account temporarily locked``.
+
+        When the password lockout duration of 5 mins has passed, the failed attempts
+        will be reset and failed attempts re-counted.
+
+-   All authentication attempts are recorded in the file /var/log/auth.log
+    of the target host.
+
+-   Home directories and passwords are backed up and restored by the system
+    backup utilities. Home directories are not automatically synced and are
+    local to that host.
+
+
+.. _local-ldap-linux-user-accounts-section-kts-bvh-ynb:
+
+Default Local LDAP User Accounts
+********************************
+
+The following Local |LDAP| user accounts are available by default on newly
+deployed hosts, regardless of the host personality:
+
+**operator**
+    A cloud administrative account, comparable to the default **admin**
+    account used in the web management interface.
+
+    This user account has access to all native Linux commands not requiring
+    root or sudo privileges, and it's shell is preconfigured to have
+    administrative access to StarlingX commands.
+
+**admin**
+    A host administrative account. It has access to all native Linux
+    commands and is included in the sudoers list.
+
+For increased security, the **admin** and **operator** accounts are only usable
+from the console ports of the hosts; no |SSH| access is allowed.
+
+
+.. _local-ldap-linux-user-accounts-ul-h22-ql4-tz:
+
+-   These accounts serve as system access redundancies in the event that |SSH|
+    access is unavailable. In the event of any issues with connectivity, user
+    lockout, or **sysadmin** passwords being forgotten or not getting propagated
+    properly, the presence of these accounts can be essential in gaining access
+    to the deployment and rectifying things. This is why these accounts are
+    restricted to the console port only, as a form of “manual over-ride.”
+
+.. seealso::
+
+    :ref:`Create Local LDAP Linux Accounts<create-ldap-linux-accounts>`

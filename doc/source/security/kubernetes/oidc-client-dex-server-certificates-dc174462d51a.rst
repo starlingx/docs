@@ -16,7 +16,7 @@ of tokens.
 
     For details on installing, configuring, and using oidc-auth-apps,
     refer to :ref:`User Authentication Using Windows Active Directory
-    <user-authentication-using-windows-active-directory-security-index>`.
+    <remote-windows-active-directory-accounts>`.
 
     This section is specifically about |OIDC| certificates management.
 

@@ -118,7 +118,3 @@ Make the K8S Root |CA| certificate available to any remote server wanting to
 connect remotely to the |prod|'s Kubernetes API, e.g. through ``kubectl`` or
 Helm. This Kubernetes Root CA certificate should be configured as a trusted
 |CA| on the remote server.
-
-See the step :ref:`2.b
-<security-install-kubectl-and-helm-clients-directly-on-a-host>` in
-*Install Kubectl and Helm Clients Directly on a Host*.

@@ -1,0 +1,40 @@
+.. WARNING: Add no lines of text between the label immediately following
+.. and the title.
+
+.. _ldap-accounts-ee6004b525ea:
+
+LDAP Accounts
+=============
+
+.. contents:: |minitoc|
+   :local:
+   :depth: 2
+
+.. _local-ldap-accounts-998a4c4c7657:
+
+-------------------
+Local LDAP Accounts
+-------------------
+
+.. include:: local-ldap-linux-user-accounts.rest
+
+.. include:: create-ldap-linux-accounts.rest
+
+.. include:: create-ldap-linux-groups-4c94045f8ee0.rest
+
+.. include:: delete-ldap-linux-accounts-7de0782fbafd.rest
+
+.. include:: password-recovery-for-linux-user-accounts.rest
+
+.. include:: local-ldap-user-password-expiry-mechanism-eba5d34abbd4.rest
+
+
+.. _remote-windows-active-directory-accounts:   
+
+----------------------------------------
+Remote Windows Active Directory accounts
+----------------------------------------
+
+User accounts in the remote Windows Active Directory are managed directly by its
+corresponding server. For detailed instructions on managing users and groups, refer
+to the appropriate external documentation for the remote Windows Active Directory.

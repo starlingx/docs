@@ -24,9 +24,7 @@ access <index-usertasks-kub-1291759aa985>`.
 For more information on Helm, see the documentation at `https://helm.sh/docs/
 <https://helm.sh/docs/>`__.
 
-For more information on how to configure and use Helm both locally and
-remotely, see :ref:`Configure Local CLI Access <configure-local-cli-access>`,
-and :ref:`Configure Remote CLI Access <configure-remote-cli-access>`.
+For more information on how to configure and use Helm, see :ref:`Configure Local CLI Access <configure-local-cli-access_kub>`.
 
 ---------------
 Deploy via Helm

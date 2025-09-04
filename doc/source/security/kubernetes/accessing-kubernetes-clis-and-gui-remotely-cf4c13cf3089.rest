@@ -1,0 +1,11 @@
+.. WARNING: Add no lines of text between the label immediately following
+.. and the title.
+
+.. _accessing-kubernetes-clis-and-gui-remotely-cf4c13cf3089:
+
+---------------------------------------
+Access Kubernetes CLIs and GUI Remotely
+---------------------------------------
+
+For details on how to setup and use remote access to |prod| CLIs and GUI, see 
+:ref:`remote-access-2209661be417`. 
