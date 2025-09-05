@@ -54,10 +54,10 @@ and upgrade various systems.
 
 -   If you are using NetApp Trident in |prod| |prod-ver| and have upgraded from
     the |prod| previous version, ensure that your NetApp backend version is
-    compatible with Trident 24.02 and follow the steps in :ref:`Upgrade the
+    compatible with Trident 25.02.1 and follow the steps in :ref:`Upgrade the
     NetApp Trident Software <upgrade-the-netapp-trident-software-c5ec64d213d3>`
-    to upgrade the Trident drivers to 24.02 before upgrading Kubernetes to
-    version 1.29.
+    to upgrade the Trident drivers to 25.02.1 before upgrading Kubernetes to
+    version 1.32.
 
 .. rubric:: |proc|
 
