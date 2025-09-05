@@ -4,17 +4,18 @@
 Configure REST API Applications and Web Administration Server certificate
 =========================================================================
 
-|prod| provides support for secure HTTPS external connections used for |prod|
-REST API application endpoints (Keystone, Barbican and |prod|) and the |prod|
-web administration server.
+|prod| provides support for secure HTTPS external connections to the REST API
+endpoints for services (see
+`https://docs.starlingx.io/api-ref/index.html <https://docs.starlingx.io/api-ref/index.html>`__), the |prod| Web
+administration server, and the Kubernetes API server.
 
-During installation, the Platform Issuer (``system-local-ca``) will
-automatically issue a certificate used to secure access to the |prod| REST API
-and to the Web Server GUI. This allows the system to have HTTPS access enabled
-from the bootstrap to the services. This certificate will be stored in a K8s
-|TLS| secret in namespace ``deployment``, named
-``system-restapi-gui-certificate``. It will be managed by cert-manager, renewed
-upon expiration and the required services restarted automatically.
+During installation, the Platform Issuer (``system-local-ca``) automatically
+issues a certificate to secure access to the REST API endpoints. This allows
+the system to have HTTPS access enabled already from the services start up.
+This certificate is stored in a Kubernetes |TLS| secret in the namespace
+``deployment``, named ``system-restapi-gui-certificate``. The certificate is
+renewed automatically by cert-manager upon expiration and the required services
+are automatically reconfigured by the platform.
 
 After bootstrap, this certificate's fields can be updated using the procedure
 :ref:`migrate-platform-certificates-to-use-cert-manager-c0b1727e4e5d`. The
