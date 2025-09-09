@@ -2,15 +2,17 @@
 .. htb1590431033292
 .. _the-kubernetes-update-orchestration-process:
 
-=======================================================
-Kubernetes Version Upgrade Cloud Orchestration Overview
-=======================================================
+===============================================
+Kubernetes Upgrade Cloud Orchestration Overview
+===============================================
 
-For an orchestrated Kubernetes version upgrade you need to first create a
+.. Adding this file to the review. Please review this section, as the content may need to be updated to reflect recent changes that support multi-node upgrades in a single orchestration.
+
+For an orchestrated Kubernetes upgrade you need to first create a
 *Kubernetes Upgrade Orchestration Strategy*, or plan for the automated
 Kubernetes version upgrade procedure.
 
-You can customize the Kubernetes version upgrade orchestration by specifying
+You can customize the Kubernetes upgrade orchestration by specifying
 the following parameters:
 
 
@@ -39,9 +41,9 @@ You must use the :command:`sw-manager`` CLI tool to create, and then apply the
 upgrade strategy. A created strategy can be monitored with the **show** command.
 
 Kubernetes version upgrade orchestration automatically iterates through all
-*unlocked-enabled* hosts on the system looking for hosts with the worker
-function that need Kubernetes version upgrades and then proceeds to upgrade them
-on the strategy :command:`apply` action.
+*unlocked-enabled* hosts on the system looking for hosts that need Kubernetes
+version upgrades and then proceeds to upgrade them on the strategy
+:command:`apply` action.
 
 .. note::
     Controllers (including |AIO| controllers) are upgraded before worker-only
@@ -53,19 +55,17 @@ either apply the entire strategy automatically, or manually apply individual
 stages to control and monitor the Kubernetes version upgrade progress one stage
 at a time.
 
-When the Kubernetes version upgrade strategy is applied, if the system is
-All-in-one, the controllers are upgraded first, one after the other with a
-swact in between, followed by the remaining worker hosts according to the
-selected worker apply concurrency (**serial** or **parallel**) method.
+When the Kubernetes version upgrade strategy is applied, the controllers are
+upgraded first, one after the other with a swact in between, followed by the
+remaining worker hosts according to the selected worker apply concurrency
+(**serial** or **parallel**) method.
 
 By default, strategies upgrade the worker hosts serially unless the **parallel**
 worker apply type option is specified, which configures the Kubernetes version
 upgrade process for worker hosts to be in parallel (up to a maximum parallel
 number). This reduces the overall Kubernetes version upgrade installation time.
 
-The upgrade takes place in two phases.  The first phase upgrades the patches
-(controllers, storage and then workers), and the second  phase upgrades
-Kubernetes based on those patches (controllers, then hosts).
+The upgrade takes place in the following sequence:
 
 .. _htb1590431033292-ol-a1b-v5s-tlb:
 
@@ -75,11 +75,13 @@ Kubernetes based on those patches (controllers, then hosts).
 
 #.  Download Kubernetes Images.
 
-#.  Upgrade the first Control Plane.
-
 #.  Upgrade Kubernetes networking.
 
-#.  Upgrade the second control plane (on duplex environments only).
+#.  Upgrade Kubernetes storage.
+
+#.  Upgrade the first Control Plane.
+
+#.  Upgrade the second control plane (on multi-node environments).
 
 #.  Patch the hosts.
 
@@ -94,11 +96,11 @@ Kubernetes based on those patches (controllers, then hosts).
 
     #.  Swact if the host is the active controller.
 
-    #.  Lock the host.
+    #.  Lock the host, or cordon the host, in the case of AIO-SX.
 
     #.  Upgrade kubelet.
 
-    #.  Unlock the host.
+    #.  Unlock the host, or uncordon the host, in the case of AIO-SX.
 
     #.  Restore |VMs| (if applicable).
 

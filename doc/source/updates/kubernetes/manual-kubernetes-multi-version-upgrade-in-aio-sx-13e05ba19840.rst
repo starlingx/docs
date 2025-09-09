@@ -1,21 +1,11 @@
 .. _manual-kubernetes-multi-version-upgrade-in-aio-sx-13e05ba19840:
 
-=================================================
-Manual Kubernetes Multi-Version Upgrade in AIO-SX
-=================================================
+===================================
+Manual Kubernetes Upgrade in AIO-SX
+===================================
 
 You can upgrade the Kubernetes version on a running system from one supported
 version to another.
-
-|AIO-SX| now supports multi-version Kubernetes upgrades. In this model,
-Kubernetes is upgraded by two or more versions after disabling applications and
-then applications are enabled again. This is faster than upgrading Kubernetes
-one version at a time. Also, the upgrade can be aborted and reverted to the
-original version. This feature is supported only for |AIO-SX|.
-
-|AIO-SX| supports the Kubernetes multi-version upgrade. Thus, Kubernetes can be
-upgraded from the lowest version to the highest version available in the
-system. This feature is not supported in the system which is not |AIO-SX|.
 
 .. note::
 
@@ -25,7 +15,31 @@ system. This feature is not supported in the system which is not |AIO-SX|.
     always start with the same Kubernetes version as the highest version from
     the release you are upgrading from.
 
+    Kubernetes upgrades previously required sequential version updates, one at
+    a time. The upgrade system now checks for Kubernetes version skew, allowing
+    kubelet components to run up to three minor versions behind the control
+    plane. This enables multi-version upgrades in a single cycle, eliminating
+    the need to upgrade kubelet through each intermediate version. The system
+    marks all valid versions as available, simplifying version selection and
+    reducing the number of upgrades steps. 
+
+.. rubric:: |context|
+
+To complete this task, you will apply the following updates (patches)
+and upgrade various systems.
+
+**Platform update**
+    The platform update contains metadata for the new Kubernetes version and the
+    Kubernetes networking pods templates for the new Kubernetes version.
+
+**Kubernetes Component Packages**
+   Each supported Kubernetes version is packaged separately and includes the
+   corresponding versions of kubeadm, kubelet, and kubectl binaries. The system
+   uses Debian packages to manage Kubernetes components.
+
 .. rubric:: |prereq|
+
+.. _manual-kubernetes-components-upgrade-ul-jbr-vcn-ylb:
 
 -   The system must be clear of alarms.
 
@@ -49,54 +63,9 @@ system. This feature is not supported in the system which is not |AIO-SX|.
 
 .. rubric:: |proc|
 
-#.  List the available Kubernetes versions, for example:
+#.  Upload, apply and install the platform update.
 
-    On a fresh install of |prod| |prod-ver|, the following output appears:
-
-    .. code-block:: none
-
-        ~(keystone_admin)]$ system kube-version-list
-        +---------+--------+-------------+
-        | Version | Target | State       |
-        +---------+--------+-------------+
-        | v1.21.8 | False  | unavailable |
-        | v1.22.5 | False  | unavailable |
-        | v1.23.1 | False  | unavailable |
-        | v1.24.4 | True   | active      |
-        +---------+--------+-------------+
-
-    If |prod| was upgraded to |prod-ver|, the following output appears:
-
-    .. code-block:: none
-
-        ~(keystone_admin)]$ system kube-version-list
-        +---------+--------+-------------+
-        | Version | Target | State       |
-        +---------+--------+-------------+
-        | v1.21.8 | True   | active      |
-        | v1.22.5 | False  | available   |
-        | v1.23.1 | False  | available   |
-        | v1.24.4 | False  | available   |
-        +---------+--------+-------------+
-
-    The following meanings apply to the output shown:
-
-    **Target**
-
-    Target is either true or false. Target will be true only for the active
-    Kubernetes version.
-
-    **State**
-
-    State can be one of the following:
-
-    *active*: The version is running everywhere.
-
-    *partial*: The version is running somewhere.
-
-    *available*: The version can be upgraded.
-
-    *unavailable*: The version is not available for upgrading.
+    For more details, see the section :ref:`Updates and Upgrade section <index-updates-e3b970bb69ce>`.
 
 #.  Confirm that the system is healthy.
 
@@ -122,7 +91,56 @@ system. This feature is not supported in the system which is not |AIO-SX|.
             All kubernetes applications are in a valid state: [OK]
             Active controller is controller-0: [OK]
 
-#.  Start the Kubernetes multi-version upgrade.
+#.  List the available Kubernetes versions, for example:
+
+    On a fresh install of |prod| |prod-ver|, the following output appears:
+
+    .. code-block:: none
+
+        ~(keystone_admin)]$ system kube-version-list
+        +---------+--------+-------------+
+        | Version | Target | State       |
+        +---------+--------+-------------+
+        | v1.29.2 | False  | unavailable |
+        | v1.30.6 | False  | unavailable |
+        | v1.31.5 | False  | unavailable |
+        | v1.32.2 | True   | active      |
+        +---------+--------+-------------+
+
+    If |prod| was upgraded to |prod-ver|, the following output appears:
+
+    .. code-block:: none
+
+        ~(keystone_admin)]$ system kube-version-list
+        +---------+--------+-------------+
+        | Version | Target | State       |
+        +---------+--------+-------------+
+        | v1.29.2 | True   | active      |
+        | v1.30.6 | False  | available   |
+        | v1.31.5 | False  | available   |
+        | v1.32.2 | False  | available   |
+        +---------+--------+-------------+
+
+    The following meanings apply to the output shown:
+
+    **Target**
+
+    Target is either true or false. Target will be true only for the active
+    Kubernetes version.
+
+    **State**
+
+    State can be one of the following:
+
+    *active*: The version is running everywhere.
+
+    *partial*: The version is running somewhere.
+
+    *available*: The version can be upgraded.
+
+    *unavailable*: The version is not available for upgrading.
+
+#.  Start the Kubernetes upgrade.
 
     Specify the desired target version available to upgrade.
 
@@ -130,16 +148,19 @@ system. This feature is not supported in the system which is not |AIO-SX|.
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ system kube-upgrade-start v1.24.4
+        ~(keystone_admin)]$ system kube-upgrade-start v1.32.2
         +--------------+--------------------------------------+
         | Property     | Value                                |
         +--------------+--------------------------------------+
-        | from_version | v1.21.8                              |
-        | to_version   | v1.24.4                              |
+        | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
+        | from_version | v1.29.2                              |
+        | to_version   | v1.32.2                              |
         | state        | upgrade-started                      |
+        | created_at   | 2025-08-24T02:33:47.049826+00:00     |
+        | updated_at   | None                                 |
         +--------------+--------------------------------------+
 
-    The upgrade process checks the applied/available updates, the upgrade
+    The upgrade process checks the *applied*/*available* updates, the upgrade
     path, the system health, the installed applications compatibility, and
     validates that the system is ready for an upgrade.
 
@@ -158,11 +179,11 @@ system. This feature is not supported in the system which is not |AIO-SX|.
         +--------------+--------------------------------------+
         | Property     | Value                                |
         +--------------+--------------------------------------+
-        | uuid         | 065e683a-13a3-4229-b3c7-701f90216a3d |
-        | from_version | v1.21.8                              |
-        | to_version   | v1.24.4                              |
+        | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
+        | from_version | v1.29.2                              |
+        | to_version   | v1.32.2                              |
         | state        | downloading-images                   |
-        | created_at   | 2023-08-24T02:33:47.049826+00:00     |
+        | created_at   | 2025-08-24T02:33:47.049826+00:00     |
         | updated_at   | None                                 |
         +--------------+--------------------------------------+
 
@@ -174,19 +195,36 @@ system. This feature is not supported in the system which is not |AIO-SX|.
         +--------------+--------------------------------------+
         | Property     | Value                                |
         +--------------+--------------------------------------+
-        | uuid         | 065e683a-13a3-4229-b3c7-701f90216a3d |
-        | from_version | v1.21.8                              |
-        | to_version   | v1.24.4                              |
+        | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
+        | from_version | v1.29.2                              |
+        | to_version   | v1.32.2                              |
         | state        | downloaded-images                    |
-        | created_at   | 2023-08-24T02:33:47.049826+00:00     |
-        | updated_at   | 2023-08-24T02:38:16.374677+00:00     |
+        | created_at   | 2025-08-24T02:33:47.049826+00:00     |
+        | updated_at   | 2025-08-24T02:38:16.374677+00:00     |
         +--------------+--------------------------------------+
 
-#.  Update all applications that have the ``timing: pre`` metadata setting.
+#.  Update all applications that require updating before performing the
+    Kubernetes version upgrade. This will update all applications that have the
+    ``timing: pre`` metadata setting.
 
     .. code-block:: none
 
         ~(keystone_admin)]$ system kube-pre-application-update
+        +--------------+--------------------------------------+
+        | Property     | Value                                |
+        +--------------+--------------------------------------+
+        | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
+        | from_version | v1.29.2                              |
+        | to_version   | v1.32.2                              |
+        | state        | pre-updating-apps                    |
+        | created_at   | 2025-03-26T18:44:46.854319+00:00     |
+        | updated_at   | 2025-03-26T18:51:29.486448+00:00     |
+        +--------------+--------------------------------------+
+    
+    .. note::
+
+       The state will change to ``pre-updated-apps`` when the app update has
+       completed.
 
 #.  Upgrade Kubernetes networking, for example:
 
@@ -199,11 +237,11 @@ system. This feature is not supported in the system which is not |AIO-SX|.
         | Property     | Value                                |
         +--------------+--------------------------------------+
         | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
-        | from_version | v1.21.8                              |
-        | to_version   | v1.24.4                              |
+        | from_version | v1.29.2                              |
+        | to_version   | v1.32.2                              |
         | state        | upgrading-networking                 |
-        | created_at   | 2023-08-24T02:33:47.049826+00:00     |
-        | updated_at   | 2023-08-24T02:38:16.374677+00:00     |
+        | created_at   | 2025-08-24T02:33:47.049826+00:00     |
+        | updated_at   | 2025-08-24T02:38:16.374677+00:00     |
         +--------------+--------------------------------------+
 
     The state **upgraded-networking** will be entered when the networking
@@ -215,17 +253,50 @@ system. This feature is not supported in the system which is not |AIO-SX|.
         +--------------+--------------------------------------+
         | Property     | Value                                |
         +--------------+--------------------------------------+
-        | uuid         | 065e683a-13a3-4229-b3c7-701f90216a3d |
-        | from_version | v1.21.8                              |
-        | to_version   | v1.24.4                              |
+        | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
+        | from_version | v1.29.2                              |
+        | to_version   | v1.32.2                              |
         | state        | upgraded-networking                  |
-        | created_at   | 2023-08-24T02:33:47.049826+00:00     |
-        | updated_at   | 2023-08-24T02:42:40.543522+00:00     |
+        | created_at   | 2025-08-24T02:33:47.049826+00:00     |
+        | updated_at   | 2025-08-24T02:42:40.543522+00:00     |
         +--------------+--------------------------------------+
 
-#.  |optional| Cordon
+#. Update the Kubernetes storage components to align with the target version.
+   This ensures compatibility and stability for persistent volumes and
+   storage-related services throughout the upgrade process.
 
-    The :command:`kube-host-cordon` command will evict the regular pods from
+   .. code-block:: none
+
+       ~(keystone_admin)]$ system kube-upgrade-storage
+        +--------------+--------------------------------------+
+        | Property     | Value                                |
+        +--------------+--------------------------------------+
+        | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
+        | from_version | v1.29.2                              |
+        | to_version   | v1.32.2                              |
+        | state        | upgrading-storage                    |
+        | created_at   | 2025-08-24T02:33:47.049826+00:00     |
+        | updated_at   | 2025-08-24T02:42:40.543522+00:00     |
+        +--------------+--------------------------------------+
+
+   The state **upgraded-storage** will be entered when the storage upgrade has
+   completed.
+
+   .. code-block:: none
+
+        ~(keystone_admin)]$ system kube-upgrade-show
+        +--------------+--------------------------------------+
+        | Property     | Value                                |
+        +--------------+--------------------------------------+
+        | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
+        | from_version | v1.29.2                              |
+        | to_version   | v1.32.2                              |
+        | state        | upgraded-storage                     |
+        | created_at   | 2025-08-24T02:33:47.049826+00:00     |
+        | updated_at   | 2025-08-24T02:42:40.543522+00:00     |
+        +--------------+--------------------------------------+
+
+#.  Run the :command:`kube-host-cordon` command to evict the regular pods from
     the host. This command will prevent the application from running on
     intermediate versions.
 
@@ -239,12 +310,12 @@ system. This feature is not supported in the system which is not |AIO-SX|.
         +--------------+--------------------------------------+
         | Property     | Value                                |
         +--------------+--------------------------------------+
-        | uuid         | 065e683a-13a3-4229-b3c7-701f90216a3d |
-        | from_version | v1.21.8                              |
-        | to_version   | v1.24.4                              |
+        | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
+        | from_version | v1.29.2                              |
+        | to_version   | v1.32.2                              |
         | state        | cordon-started                       |
-        | created_at   | 2023-08-24T02:45:32.257231+00:00     |
-        | updated_at   | 2023-08-24T02:45:32.257231+00:00     |
+        | created_at   | 2025-08-24T02:45:32.257231+00:00     |
+        | updated_at   | 2025-08-24T02:45:32.257231+00:00     |
         +--------------+--------------------------------------+
 
     .. code-block:: none
@@ -253,16 +324,18 @@ system. This feature is not supported in the system which is not |AIO-SX|.
         +--------------+--------------------------------------+
         | Property     | Value                                |
         +--------------+--------------------------------------+
-        | uuid         | 065e683a-13a3-4229-b3c7-701f90216a3d |
-        | from_version | v1.21.8                              |
-        | to_version   | v1.24.4                              |
+        | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
+        | from_version | v1.29.2                              |
+        | to_version   | v1.32.2                              |
         | state        | cordon-complete                      |
-        | created_at   | 2023-08-24T02:45:32.257231+00:00     |
-        | updated_at   | 2023-08-24T11:47:56.178266+00:00     |
+        | created_at   | 2025-08-24T02:45:32.257231+00:00     |
+        | updated_at   | 2025-08-24T11:47:56.178266+00:00     |
         +--------------+--------------------------------------+
 
     The state **cordon-complete** will be entered when the host cordon has
     completed.
+
+    .. note:: Repeat the following upgrade steps for each Kubernetes version (up to three minor versions) until you reach the target version or hit the version skew policy limit.
 
 #.  Upgrade the control plane on controller-0.
 
@@ -274,13 +347,13 @@ system. This feature is not supported in the system which is not |AIO-SX|.
         +-----------------------+-------------------------+
         | Property              | Value                   |
         +-----------------------+-------------------------+
-        | control_plane_version | v1.21.8                 |
+        | control_plane_version | v1.29.2                 |
         | hostname              | controller-0            |
         | id                    | 1                       |
-        | kubelet_version       | v1.21.8                 |
+        | kubelet_version       | v1.29.2                 |
         | personality           | controller              |
         | status                | upgrading-control-plane |
-        | target_version        | v1.24.4                 |
+        | target_version        | v1.32.2                 |
         +-----------------------+-------------------------+
 
     Check if the control plane version upgrade status is changed to *None*.
@@ -293,7 +366,7 @@ system. This feature is not supported in the system which is not |AIO-SX|.
         +----+---------------+------------+----------------+-----------------------+-----------------+--------------+
         | id | hostname      | personality| target_version | control_plane_version | kubelet_version | status       |
         +----+---------------+------------+----------------+-----------------------+-----------------+--------------+
-        | 1  | controller-0  | controller | v1.22.5        | v1.22.5               | v1.21.8         | None         |
+        | 1  | controller-0  | controller | v1.30.6        | v1.30.6               | v1.29.2         | None         |
         +----+---------------+---+--------+----------------+-----------------------+-----------------+--------------+
 
 #.  Upgrade kubelet on controller-0.
@@ -306,13 +379,13 @@ system. This feature is not supported in the system which is not |AIO-SX|.
         +-----------------------+-------------------------+
         | Property              | Value                   |
         +-----------------------+-------------------------+
-        | control_plane_version | v1.22.5                 |
+        | control_plane_version | v1.30.6                 |
         | hostname              | controller-0            |
         | id                    | 1                       |
-        | kubelet_version       | v1.21.8                 |
+        | kubelet_version       | v1.29.2                 |
         | personality           | controller              |
         | status                | upgrading-kubelet       |
-        | target_version        | v1.22.5                 |
+        | target_version        | v1.30.6                 |
         +-----------------------+-------------------------+
 
     Check the status of the kubelet upgrade.
@@ -323,22 +396,15 @@ system. This feature is not supported in the system which is not |AIO-SX|.
         +----+---------------+------------+----------------+-----------------------+-----------------+------------------+
         | id | hostname      | personality| target_version | control_plane_version | kubelet_version | status           |
         +----+---------------+------------+----------------+-----------------------+-----------------+------------------+
-        | 1  | controller-0  | controller | v1.22.5        | v1.22.5               | v1.22.5         | upgraded-kubelet |
+        | 1  | controller-0  | controller | v1.30.6        | v1.30.6               | v1.30.6         | upgraded-kubelet |
         +----+---------------+---+--------+----------------+-----------------------+-----------------+------------------+
 
     The status **upgraded-kubelet** will be entered when the kubelet upgrade
     has completed.
 
-    Repeat steps :ref:`Upgrade control plane <upgrade_control_plane>` and
-    :ref:`Upgrade Kubelet <upgrade_kubelet>` to reach the target Kubernetes
-    version. For example, in this case, repeat steps
-    :ref:`Upgrade control plane <upgrade_control_plane>` and
-    :ref:`Upgrade Kubelet <upgrade_kubelet>` twice for the remaining versions
-    v1.23.1 and v1.24.4.
+    Repeat the upgrade steps from :ref:`Upgrade control plane <upgrade_control_plane>` for each version in the sequence until you reach the target Kubernetes version. This approach keeps the upgrade within the Kubernetes version skew policy, which supports up to three minor version upgrades at a time.
 
 #. |optional| Run the ``uncordon`` subcommand.
-
-   Skip this step if you did not perform step :ref:`Upgrade Kubernetes Networking <upgrade_kubernetes_networking>`.
 
    The :command:`kube-host-uncordon` command will allow the regular pods on the
    host again.
@@ -349,28 +415,28 @@ system. This feature is not supported in the system which is not |AIO-SX|.
        +--------------+--------------------------------------+
        | Property     | Value                                |
        +--------------+--------------------------------------+
-       | uuid         | 065e683a-13a3-4229-b3c7-701f90216a3d |
-       | from_version | v1.21.8                              |
-       | to_version   | v1.24.4                              |
+       | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
+       | from_version | v1.29.2                              |
+       | to_version   | v1.32.2                              |
        | state        | uncordon-started                     |
-       | created_at   | 2023-08-24T11:56:56.178266+00:00     |
-       | updated_at   | 2023-08-24T11:56:56.178266+00:00     |
+       | created_at   | 2025-08-24T11:56:56.178266+00:00     |
+       | updated_at   | 2025-08-24T11:56:56.178266+00:00     |
        +--------------+--------------------------------------+
 
        ~(keystone_admin)]$ system kube-upgrade-show
        +--------------+--------------------------------------+
        | Property     | Value                                |
        +--------------+--------------------------------------+
-       | uuid         | 065e683a-13a3-4229-b3c7-701f90216a3d |
-       | from_version | v1.21.8                              |
-       | to_version   | v1.24.4                              |
+       | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
+       | from_version | v1.29.2                              |
+       | to_version   | v1.32.2                              |
        | state        | uncordon-complete                    |
-       | created_at   | 2023-08-24T11:56:56.178266+00:00     |
-       | updated_at   | 2023-08-24T11:58:35.136866+00:00     |
+       | created_at   | 2025-08-24T11:56:56.178266+00:00     |
+       | updated_at   | 2025-08-24T11:58:35.136866+00:00     |
        +--------------+--------------------------------------+
 
-    The state **uncordon-complete** will be entered when the host uncordon has
-    completed.
+   The state **uncordon-complete** will be entered when the host uncordon has
+   completed.
 
 #.  Complete the Kubernetes upgrade.
 
@@ -380,22 +446,24 @@ system. This feature is not supported in the system which is not |AIO-SX|.
         +--------------+--------------------------------------+
         | Property     | Value                                |
         +--------------+--------------------------------------+
-        | uuid         | 065e683a-13a3-4229-b3c7-701f90216a3d |
-        | from_version | v1.21.8                              |
-        | to_version   | v1.24.4                              |
+        | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
+        | from_version | v1.29.2                              |
+        | to_version   | v1.32.2                              |
         | state        | upgrade-complete                     |
-        | created_at   | 2023-08-24T02:33:47.049826+00:00     |
-        | updated_at   | 2023-08-24T02:55:18.122620+00:00     |
+        | created_at   | 2025-08-24T02:33:47.049826+00:00     |
+        | updated_at   | 2025-08-24T02:55:18.122620+00:00     |
         +--------------+--------------------------------------+
 
-#.  |Optional| Update all applications that have the ``timing: post`` metadata
-    setting.
+#.  |Optional| Update all applications that require updating after the K8S
+    Version Upgrade. This step will update all applications that have the
+    ``timing: post`` metadata setting.
 
     .. code-block:: none
 
         ~(keystone_admin)]$ system kube-post-application-update
 
-#.  Remove the alarm 900.007 (Kubernetes upgrade in progress) if it is still
+#.  Delete the temporary resources associated with a Kubernetes upgrade
+    procedure. This step also help clear Alarm 900.007 if it is still
     running after the upgrade.
 
     .. code-block:: none
@@ -415,12 +483,12 @@ the following command:
     +--------------+--------------------------------------+
     | Property     | Value                                |
     +--------------+--------------------------------------+
-    | uuid         | 065e683a-13a3-4229-b3c7-701f90216a3d |
-    | from_version | v1.21.8                              |
-    | to_version   | v1.22.4                              |
+    | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
+    | from_version | v1.29.2                              |
+    | to_version   | v1.32.2                              |
     | state        | upgrade-aborting                     |
-    | created_at   | 2023-06-26T18:44:46.854319+00:00     |
-    | updated_at   | 2023-08-24T02:55:18.122620+00:00     |
+    | created_at   | 2025-06-26T18:44:46.854319+00:00     |
+    | updated_at   | 2025-08-24T02:55:18.122620+00:00     |
     +--------------+--------------------------------------+
 
 To check the status of the abort operation, run the following command:
@@ -431,12 +499,12 @@ To check the status of the abort operation, run the following command:
     +--------------+--------------------------------------+
     | Property     | Value                                |
     +--------------+--------------------------------------+
-    | uuid         | 065e683a-13a3-4229-b3c7-701f90216a3d |
-    | from_version | v1.21.8                              |
-    | to_version   | v1.24.4                              |
+    | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
+    | from_version | v1.29.2                              |
+    | to_version   | v1.32.2                              |
     | state        | upgrade-aborted                      |
-    | created_at   | 2023-08-24T07:10:02.578787+00:00     |
-    | updated_at   | 2023-08-24T07:24:00.429794+00:00     |
+    | created_at   | 2025-08-24T07:10:02.578787+00:00     |
+    | updated_at   | 2025-08-24T07:24:00.429794+00:00     |
     +--------------+--------------------------------------+
 
 .. note::

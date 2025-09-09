@@ -1,12 +1,20 @@
 .. _configuring-kubernetes-multi-version-upgrade-orchestration-aio-b0b59a346466:
 
-=========================================================================
-Configure Kubernetes Multi-Version Upgrade Cloud Orchestration for AIO-SX
-=========================================================================
+============================================
+Kubernetes Upgrade using Cloud Orchestration
+============================================
 
-You can configure Kubernetes multi-version upgrade orchestration strategy using
-the :command:`sw-manager` command. This feature is enabled from
-|prod| |k8s-multi-ver-orch-strategy-release| and is supported only for the |AIO-SX| system.
+You can upgrade multiple nodes in a single orchestration. The section below
+outlines the upgrade steps for |AIO-SX| and multi-nodes.
+
+.. note::
+
+    Automated abort and rollback are not supported for multi-node Kubernetes
+    upgrades. These capabilities are only available on |AIO-SX| platforms.
+
+To perform an orchestrated Kubernetes version upgrade, you must first create a
+Kubernetes Upgrade Orchestration Strategy. You can configure this strategy
+using the :command:`sw-manager` command.
 
 .. note::
 
@@ -53,7 +61,7 @@ For example:
 
 .. code-block:: none
 
-    ~(keystone_admin)$ sw-manager kube-upgrade-strategy –help
+    ~(keystone_admin)$ sw-manager kube-upgrade-strategy -help
     usage: sw-manager kube-upgrade-strategy [-h]  ...
     optional arguments:
       -h, --help  show this help message and exit
@@ -78,7 +86,7 @@ For example:
 .. note::
 
     The sysadmin and admin passwords must be set to the same value prior to
-    starting an upgrade from |prod-long| Release |v_r9| to |prod| Release |v_r10|.
+    starting an upgrade from |prod-long| Release |v_r10| to |prod| Release |v_master|.
 
 .. only:: partner
 
@@ -94,10 +102,10 @@ For example:
        +-----------------+--------+-------------+
        | Version         | Target | State       |
        +-----------------+--------+-------------+
-       | v1.21.8         | True   | active      |
-       | v1.22.5         | False  | available   |
-       | v1.23.1         | False  | available   |
-       | v1.24.4         | False  | available   |
+       | v1.29.2         | True   | active      |
+       | v1.30.6         | False  | available   |
+       | v1.31.5         | False  | available   |
+       | v1.32.2         | False  | available   |
        +-----------------+--------+-------------+
 
 #.  Confirm that the system is healthy.
@@ -134,7 +142,7 @@ For example:
 
 #.  Create the strategy.
 
-    The Kubernetes multi-version upgrade orchestration strategy :command:`create`
+    The Kubernetes upgrade orchestration strategy :command:`create`
     command creates a series of stages with steps that apply the Kubernetes
     version upgrade.
 
@@ -143,7 +151,7 @@ For example:
 
     .. code-block:: none
 
-        ~(keystone_admin)$ sw-manager kube-upgrade-strategy create --to-version v1.24.4
+        ~(keystone_admin)$ sw-manager kube-upgrade-strategy create --to-version v1.32.2
         Strategy Kubernetes Upgrade Strategy:
           strategy-uuid:                          f03f5944-ee79-4047-8d2e-68bfa6775210
           controller-apply-type:                  serial
@@ -159,7 +167,7 @@ For example:
     where:
 
     ``--to-version``
-       The version of Kubernetes to upgrade to, for example, ``v1.24.4``.
+       The version of Kubernetes to upgrade to, for example, ``v1.32.2``.
        This argument is required.
 
     ``--controller-apply-type`` and ``--storage-apply-type``
@@ -212,15 +220,14 @@ For example:
 
        ~(keystone_admin)]$ sw-manager kube-upgrade-strategy create --help
        usage:sw-manager kube-upgrade-strategy  [-h]
-                                                --to-version <kubernetesVersion>
-                                                [--controller-apply-type {ignore}]
-                                                [--storage-apply-type {ignore}]
-                                                [--worker-apply-type
-                                                {serial,parallel,ignore}]
+                                                [--controller-apply-type {serial,ignore}] 
+                                                [--storage-apply-type {serial,ignore}]
+                                                [--worker-apply-type {serial,parallel,ignore}]
+                                                [--instance-action {stop-start,migrate}]
+                                                [--alarm-restrictions {strict,relaxed}]
                                                 [--max-parallel-worker-hosts
                                                 {2,3,4,5,6,7,8,9,10}]
-                                                [--instance-action {migrate,stop-start}]
-                                                [--alarm-restrictions {strict,relaxed}]
+                                                --to-version TO_VERSION
 
        optional arguments:
          -h, --help            show this help message and exit
@@ -230,13 +237,13 @@ For example:
                             defaults to serial
          --worker-apply-type {serial,parallel,ignore}
                             defaults to serial
-         --max-parallel-worker-hosts {2,3,4,5,6,7,8,9,10}
-                            maximum worker hosts to update in parallel
-         --instance-action {migrate,stop-start}
+         --instance-action {stop-start,migrate}
                             defaults to stop-start
          --alarm-restrictions {strict,relaxed}
                             defaults to strict
-
+         --max-parallel-worker-hosts {2,3,4,5,6,7,8,9,10}
+                            maximum worker hosts to update in parallel
+         --to-version TO_VERSION <The kubernetes version>
 
 #.  |optional| Display the strategy in summary, if required. The Kubernetes
     upgrade strategy :command:`show` command displays the strategy in a summary.
@@ -252,31 +259,54 @@ For example:
           default-instance-action:                stop-start
           alarm-restrictions:                     strict
           current-phase:                          build
+          current-stage:                          kube-upgrade-query
+          current-step:                           query-kube-host-upgrade
           current-phase-completion:               100%
           state:                                  ready-to-apply
           build-result:                           success
-          build-reason:
 
     The :command:`show` strategy subcommand displays a summary of the current
     state of the strategy. A complete view of the strategy can be shown using
     the ``--details`` option.
 
     The strategy steps and stages are displayed using the ``--details`` option.
+    For example, see the following output of show command using the
+    ``--details`` for the AIO-DX:
+
+    .. code-block:: none
+
+        ~(keystone_admin)$ sw-manager kube-upgrade-strategy show --details | grep -e stage-name
+        stage-name: kube-upgrade-query
+        stage-name: kube-upgrade-start
+        stage-name: kube-upgrade-download-images
+        stage-name: kube-pre-application-update
+        stage-name: kube-upgrade-networking
+        stage-name: kube-upgrade-storage
+        stage-name: kube-upgrade-first-control-plane v1.30.6
+        stage-name: kube-upgrade-second-control-plane v1.30.6
+        stage-name: kube-upgrade-first-control-plane v1.31.5
+        stage-name: kube-upgrade-second-control-plane v1.31.5
+        stage-name: kube-upgrade-first-control-plane v1.32.2
+        stage-name: kube-upgrade-second-control-plane v1.32.2
+        stage-name: kube-upgrade-kubelet v1.32.2
+        stage-name: kube-upgrade-kubelet v1.32.2
+        stage-name: kube-upgrade-complete
+        stage-name: kube-post-application-update
+        stage-name: kube-upgrade-cleanup
 
 #.  Apply the strategy.
 
-    Kubernetes multi-version upgrade orchestration strategy :command:`apply` command
+    Kubernetes upgrade orchestration strategy :command:`apply` command
     runs the strategy stages and steps consecutively until the Kubernetes
     upgrade on all the hosts in the strategy is completed.
 
 
-    -   Use the ``-stage-id`` option to specify a specific stage to apply one
-        at a time.
+    -  Use the ``-stage-id`` option to specify a specific stage to apply one at a time.
 
-        .. note::
+       .. note::
 
-            When applying a single stage, only the next stage will be applied.
-            You cannot skip stages.
+           When applying a single stage, only the next stage will be applied.
+           You cannot skip stages.
 
     .. code-block:: none
 
@@ -302,12 +332,12 @@ For example:
         +--------------+--------------------------------------+
         | Property     | Value                                |
         +--------------+--------------------------------------+
-        | uuid         | 1272e9cc-1a15-4a53-bb5a-d47494729068 |
-        | from_version | v1.21.8                              |
-        | to_version   | v1.24.4                              |
+        | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
+        | from_version | v1.29.2                              |
+        | to_version   | v1.32.2                              |
         | state        | downloading-images                   |
-        | created_at   | 2023-09-25T18:32:10.820488+00:00     |
-        | updated_at   | 2023-09-25T18:32:10.885709+00:00     |
+        | created_at   | 2025-09-25T18:32:10.820488+00:00     |
+        | updated_at   | 2025-09-25T18:32:10.885709+00:00     |
         +--------------+--------------------------------------+
 
     You will see the ``state`` property transition through values, such as
@@ -315,7 +345,9 @@ For example:
     and ``upgraded-first-master``.
 
 #.  |optional| Abort the strategy, if required. This is only used to stop and
-    abort the entire strategy.
+    abort the entire strategy. 
+    
+    .. note:: This step is only applicable to AIO-SX.
 
     The Kubernetes version upgrade strategy :command:`abort` command can be
     used to abort the Kubernetes version upgrade strategy after the current
@@ -329,30 +361,30 @@ For example:
        +--------------+--------------------------------------+
        | Property     | Value                                |
        +--------------+--------------------------------------+
-       | uuid         | 1272e9cc-1a15-4a53-bb5a-d47494729068 |
-       | from_version | v1.21.8                              |
-       | to_version   | v1.24.4                              |
+       | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
+       | from_version | v1.29.2                              |
+       | to_version   | v1.32.2                              |
        | state        | upgrade-complete                     |
-       | created_at   | 2023-09-25T18:52:10.885709+00:00     |
-       | updated_at   | 2023-09-25T18:52:11.673259+00:00     |
+       | created_at   | 2025-09-25T18:52:10.885709+00:00     |
+       | updated_at   | 2025-09-25T18:52:11.673259+00:00     |
        +--------------+--------------------------------------+
 
        ~(keystone_admin)$ system kube-version-list
        +-----------------+--------+-------------+
        | Version         | Target | State       |
        +-----------------+--------+-------------+
-       | v1.21.8         | False  | unavailable |
-       | v1.22.5         | False  | unavailable |
-       | v1.23.1         | False  | unavailable |
-       | v1.24.4         | True   | active      |
+       | v1.29.2         | False  | unavailable |
+       | v1.30.6         | False  | unavailable |
+       | v1.31.5         | False  | unavailable |
+       | v1.32.2         | True   | active      |
        +-----------------+--------+-------------+
 
 #.  Delete the strategy.
 
     .. note::
 
-        After the Kubernetes multi-version upgrade orchestration strategy has been
-        applied (or aborted), it must be deleted before another Kubernetes
+        After the Kubernetes upgrade orchestration strategy has been
+        applied, it must be deleted before another Kubernetes
         version upgrade strategy can be created. If a Kubernetes version
         upgrade strategy application fails, you must address the issue that
         caused the failure, then delete and re-create the strategy before
@@ -362,3 +394,8 @@ For example:
 
         ~(keystone_admin)$ sw-manager kube-upgrade-strategy delete
         Strategy deleted.
+        
+          
+
+
+

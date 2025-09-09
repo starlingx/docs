@@ -2,9 +2,9 @@
 .. bfd1591638638205
 .. _manual-kubernetes-components-upgrade:
 
-=================================
-Manual Kubernetes Version Upgrade
-=================================
+=======================================
+Manual Kubernetes Upgrade in Multi-Node
+=======================================
 
 You can upgrade the Kubernetes version on a running system from one supported
 version to another.
@@ -17,24 +17,27 @@ version to another.
     always start with the same Kubernetes version as the highest version from
     the release you are upgrading from.
 
-    Kubernetes upgrades must be done sequentially without skipping any
-    release(s).
+    Kubernetes upgrades previously required sequential version updates, one at
+    a time. The upgrade system now checks for Kubernetes version skew, allowing
+    kubelet components to run up to three minor versions behind the control
+    plane. This enables multi-version upgrades in a single cycle, eliminating
+    the need to upgrade kubelet through each intermediate version. The system
+    marks all valid versions as available, simplifying version selection and
+    reducing the number of upgrades steps. 
 
 .. rubric:: |context|
 
-To complete this task, you will apply the following three updates (patches)
+To complete this task, you will apply the following updates (patches)
 and upgrade various systems.
 
 **Platform update**
     The platform update contains metadata for the new Kubernetes version and the
     Kubernetes networking pods templates for the new Kubernetes version.
 
-**Kubeadm update**
-    The kubeadm update upgrades the kubeadm RPM to the new Kubernetes version.
-
-**Kubelet and Kubectl update**
-    This Kubernetes update upgrades kubelet and kubectl RPMs to the new
-    Kubernetes version.
+**Kubernetes Component Packages**
+   Each supported Kubernetes version is packaged separately and includes the
+   corresponding versions of kubeadm, kubelet, and kubectl binaries. The system
+   uses Debian packages to manage Kubernetes components.
 
 .. rubric:: |prereq|
 
@@ -71,6 +74,27 @@ and upgrade various systems.
     Use the standard :command:`sw-patch`, :command:`upload`, :command:`apply`
     and :command:`install` commands to perform these operations.
 
+#.  Confirm that the system is healthy.
+
+    Check the current system health status, resolve any alarms and other issues
+    reported by the :command:`system health-query-kube-upgrade` command then
+    recheck the system health status to confirm that all **System Health**
+    fields are set to *OK*.
+
+    .. code-block:: none
+
+        ~(keystone_admin)]$ system health-query-kube-upgrade
+            System Health:
+            All hosts are provisioned: [OK]
+            All hosts are unlocked/enabled: [OK]
+            All hosts have current configurations: [OK]
+            All hosts are patch current: [OK]
+            Ceph Storage Healthy: [OK]
+            No alarms: [OK]
+            All kubernetes nodes are ready: [OK]
+            All kubernetes control plane pods are ready: [OK]
+            All kubernetes applications are in a valid state: [OK]
+
 #.  List the available Kubernetes versions.
 
     On a fresh install of |prod| |prod-ver|, the following output appears, for
@@ -82,12 +106,10 @@ and upgrade various systems.
         +---------+--------+-------------+
         | version | target | state       |
         +---------+--------+-------------+
-        | v1.24.4 | False  | unavailable |
-        | v1.25.3 | False  | unavailable |
-        | v1.26.1 | False  | unavailable |
-        | v1.27.5 | False  | unavailable |
-        | v1.28.4 | False  | unavailable |
-        | v1.29.2 | True   | active      |
+        | v1.29.2 | False  | unavailable |
+        | v1.30.6 | False  | unavailable |
+        | v1.31.5 | False  | unavailable |
+        | v1.32.2 | True   | active      |
         +---------+--------+-------------+
 
     If |prod| was upgraded to |prod-ver|, the following appears:
@@ -98,14 +120,12 @@ and upgrade various systems.
         +---------+--------+-------------+
         | version | target | state       |
         +---------+--------+-------------+
-        | v1.24.4 | True   | active      |
-        | v1.25.3 | False  | available   |
-        | v1.26.1 | False  | unavailable |
-        | v1.27.5 | False  | unavailable |
-        | v1.28.4 | False  | unavailable |
-        | v1.29.2 | False  | unavailable |
+        | v1.29.2 | True   | active      |
+        | v1.30.6 | False  | available   |
+        | v1.31.5 | False  | available   |
+        | v1.32.2 | False  | available   |
         +---------+--------+-------------+
-
+   
     The following meanings apply to the output shown:
 
     **Target**
@@ -129,43 +149,18 @@ and upgrade various systems.
             downgrade or it requires an intermediate upgrade first. Kubernetes
             can be only upgraded one version at a time.
 
-#.  Confirm that the system is healthy.
-
-    Check the current system health status, resolve any alarms and other issues
-    reported by the :command:`system health-query-kube-upgrade` command then
-    recheck the system health status to confirm that all **System Health**
-    fields are set to *OK*.
-
-    .. code-block:: none
-
-        ~(keystone_admin)]$ system health-query-kube-upgrade
-            System Health:
-            All hosts are provisioned: [OK]
-            All hosts are unlocked/enabled: [OK]
-            All hosts have current configurations: [OK]
-            All hosts are patch current: [OK]
-            Ceph Storage Healthy: [OK]
-            No alarms: [OK]
-            All kubernetes nodes are ready: [OK]
-            All kubernetes control plane pods are ready: [OK]
-            Required patches are applied: [OK]
-            License valid for upgrade: [OK]
-            No instances running on controller-1: [OK]
-            All kubernetes applications are in a valid state: [OK]
-            Active controller is controller-0: [OK]
-
 #.  Start the Kubernetes upgrade.
 
     For example:
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ system kube-upgrade-start v1.25.3
+        ~(keystone_admin)]$ system kube-upgrade-start v1.32.2
         +--------------+--------------------------------------+
         | Property     | Value                                |
         +--------------+--------------------------------------+
-        | from_version | v1.24.4                              |
-        | to_version   | v1.25.3                              |
+        | from_version | v1.29.2                              |
+        | to_version   | v1.32.2                              |
         | state        | upgrade-started                      |
         +--------------+--------------------------------------+
 
@@ -189,8 +184,8 @@ and upgrade various systems.
         | Property     | Value                                |
         +--------------+--------------------------------------+
         | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
-        | from_version | v1.24.4                              |
-        | to_version   | v1.25.3                              |
+        | from_version | v1.29.2                              |
+        | to_version   | v1.32.2                              |
         | state        | downloading-images                   |
         | created_at   | 2025-03-26T18:44:46.854319+00:00     |
         | updated_at   | None                                 |
@@ -205,18 +200,35 @@ and upgrade various systems.
         | Property     | Value                                |
         +--------------+--------------------------------------+
         | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
-        | from_version | v1.24.4                              |
-        | to_version   | v1.25.3                              |
+        | from_version | v1.29.2                              |
+        | to_version   | v1.32.2                              |
         | state        | downloaded-images                    |
         | created_at   | 2025-03-26T18:44:46.854319+00:00     |
         | updated_at   | 2025-03-26T18:51:29.486448+00:00     |
         +--------------+--------------------------------------+
 
-#.  Update all applications that have the ``timing: pre`` metadata setting.
+#.  Update all applications that require updating before performing the
+    Kubernetes version upgrade. This will update all applications that have the
+    ``timing: pre`` metadata setting.
 
     .. code-block:: none
 
         ~(keystone_admin)]$ system kube-pre-application-update
+        +--------------+--------------------------------------+
+        | Property     | Value                                |
+        +--------------+--------------------------------------+
+        | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
+        | from_version | v1.29.2                              |
+        | to_version   | v1.32.2                              |
+        | state        | pre-updating-apps                    |
+        | created_at   | 2025-03-26T18:44:46.854319+00:00     |
+        | updated_at   | 2025-03-26T18:51:29.486448+00:00     |
+        +--------------+--------------------------------------+
+    
+    .. note::
+
+       The state will change to ``pre-updated-apps`` when the app update has
+       completed.
 
 #.  Upgrade Kubernetes networking, for example:
 
@@ -227,8 +239,8 @@ and upgrade various systems.
         | Property     | Value                                |
         +--------------+--------------------------------------+
         | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
-        | from_version | v1.24.4                              |
-        | to_version   | v1.25.3                              |
+        | from_version | v1.29.2                              |
+        | to_version   | v1.32.2                              |
         | state        | upgrading-networking                 |
         | created_at   | 2025-03-26T18:44:46.854319+00:00     |
         | updated_at   | 2025-03-26T18:51:29.486448+00:00     |
@@ -246,8 +258,8 @@ and upgrade various systems.
         | Property     | Value                                |
         +--------------+--------------------------------------+
         | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
-        | from_version | v1.24.4                              |
-        | to_version   | v1.25.3                              |
+        | from_version | v1.29.2                              |
+        | to_version   | v1.32.2                              |
         | state        | upgrading-storage                    |
         | created_at   | 2025-03-13T18:44:46.854319+00:00     |
         | updated_at   | 2025-03-13T18:51:29.486448+00:00     |
@@ -256,7 +268,9 @@ and upgrade various systems.
     The state ``upgraded-storage`` will be entered when the storage upgrade has
     completed.
 
-#.  Upgrade the control plane on the first controller, for example:
+    .. note:: Repeat the following upgrade steps for each Kubernetes version (up to three minor versions) until you reach the target version or hit the version skew policy limit.
+
+#.  Upgrade the control plane on the first controller (controller-1), for example:
 
     .. code-block:: none
 
@@ -264,21 +278,19 @@ and upgrade various systems.
         +-----------------------+-------------------------+
         | Property              | Value                   |
         +-----------------------+-------------------------+
-        | control_plane_version | v1.24.4                 |
+        | control_plane_version | v1.29.2                 |
         | hostname              | controller-1            |
         | id                    | 2                       |
-        | kubelet_version       | v1.24.4                 |
+        | kubelet_version       | v1.29.2                 |
         | personality           | controller              |
         | status                | upgrading-control-plane |
-        | target_version        | v1.25.3                 |
+        | target_version        | v1.32.2                 |
         +-----------------------+-------------------------+
-
-    You can upgrade either controller first.
 
     The state ``upgraded-first-master`` will be entered when the first control
     plane upgrade has completed.
 
-#.  Upgrade the control plane on the second controller, for example:
+#.  Upgrade the control plane on the second controller (controller-0), for example:
 
     .. code-block:: none
 
@@ -286,17 +298,20 @@ and upgrade various systems.
         +-----------------------+-------------------------+
         | Property              | Value                   |
         +-----------------------+-------------------------+
-        | control_plane_version | v1.24.4                 |
+        | control_plane_version | v1.29.2                 |
         | hostname              | controller-0            |
         | id                    | 1                       |
-        | kubelet_version       | v1.24.4                 |
+        | kubelet_version       | v1.29.2                 |
         | personality           | controller              |
         | status                | upgrading-control-plane |
-        | target_version        | v1.25.3                 |
+        | target_version        | v1.32.2                 |
         +-----------------------+-------------------------+
 
     The state ``upgraded-second-master`` will be entered when the upgrade has
     completed.
+
+    .. note:: The upgrade order of control plane nodes (Controller 0 and Controller 1) is not critical; either node can be upgraded first. However, both must be upgraded to the target version before proceeding with the next version.
+
 
 #.  Show the Kubernetes upgrade status for all hosts, for example:
 
@@ -306,13 +321,13 @@ and upgrade various systems.
         +----+--------------+-------------+----------------+-----------------------+-----------------+--------+
         | id | hostname     | personality | target_version | control_plane_version | kubelet_version | status |
         +----+--------------+-------------+----------------+-----------------------+-----------------+--------+
-        | 1  | controller-0 | controller  | v1.25.3        | v1.25.3               | v1.24.4         | None   |
-        | 2  | controller-1 | controller  | v1.25.3        | v1.25.3               | v1.24.4         | None   |
-        | 3  | worker-0     | worker      | v1.24.4        | N/A                   | v1.24.4         | None   |
-        | 4  | worker-1     | worker      | v1.24.4        | N/A                   | v1.24.4         | None   |
+        | 1  | controller-0 | controller  | v1.32.2        | v1.32.2               | v1.29.2         | None   |
+        | 2  | controller-1 | controller  | v1.32.2        | v1.32.2               | v1.29.2         | None   |
+        | 3  | worker-0     | worker      | v1.29.2        | N/A                   | v1.29.2         | None   |
+        | 4  | worker-1     | worker      | v1.29.2        | N/A                   | v1.29.2         | None   |
         +----+--------------+-------------+----------------+-----------------------+-----------------+--------+
 
-    The control planes of both controllers are now upgraded to v1.25.3.
+    The control planes of both controllers are now upgraded to v1.32.2.
 
 #.  Upgrade kubelet on both controllers.
 
@@ -323,17 +338,13 @@ and upgrade various systems.
 
     For each controller, do the following.
 
-    #.  For non |AIO-SX| systems, lock the controller.
+    #.  Lock the controller.
 
         For example:
 
         .. code-block:: none
 
             ~(keystone_admin)]$ system host-lock controller-1
-
-        .. warning::
-            For All-In-One Simplex systems, the controller must **not** be
-            locked.
 
     #.  Apply the upgrade.
 
@@ -345,22 +356,64 @@ and upgrade various systems.
             +-----------------------+-------------------+
             | Property              | Value             |
             +-----------------------+-------------------+
-            | control_plane_version | v1.25.3           |
+            | control_plane_version | v1.32.2           |
             | hostname              | controller-1      |
             | id                    | 2                 |
-            | kubelet_version       | v1.24.4           |
+            | kubelet_version       | v1.29.2           |
             | personality           | controller        |
             | status                | upgrading-kubelet |
-            | target_version        | v1.25.3           |
+            | target_version        | v1.32.2           |
             +-----------------------+-------------------+
 
-    #.  For non |AIO-SX| systems, unlock the controller.
+    #.  Confirm the kubelet upgrade status before proceeding.
+
+        For example:
+
+        .. code-block:: none
+
+            ~(keystone_admin)]$ system kube-host-upgrade-list
+            +----+--------------+-------------+----------------+-----------------------+-----------------+--------------------+
+            | id | hostname     | personality | target_version | control_plane_version | kubelet_version | status             |
+            +----+--------------+-------------+----------------+-----------------------+-----------------+--------------------+
+            | 1  | controller-0 | controller  | v1.32.2        | v1.32.2               | v1.29.2         | None               |
+            | 2  | controller-1 | controller  | v1.32.2        | v1.32.2               | v1.29.2         | upgraded-kubelet   |
+            | 3  | worker-0     | worker      | v1.29.2        | N/A                   | v1.29.2         | None               |
+            | 4  | worker-1     | worker      | v1.29.2        | N/A                   | v1.29.2         | None               |
+            +----+--------------+-------------+----------------+-----------------------+-----------------+--------------------+
+
+    #.  Unlock the controller.
 
         For example:
 
         .. code-block:: none
 
             ~(keystone_admin)]$ system host-unlock controller-1
+
+    #.  Switch the active controller.
+
+        .. code-block:: none
+
+            ~(keystone_admin)]$ swact
+
+    #.  Lock the controller-0.
+
+        .. code-block:: none
+
+            ~(keystone_admin)]$ system host-lock controller-0
+
+    #.  Apply the upgrade.
+
+        .. code-block:: none
+
+            ~(keystone_admin)]$ system kube-host-upgrade controller-0 kubelet
+
+    #. Unlock the controller-0.
+
+       For example:
+
+       .. code-block:: none
+
+           ~(keystone_admin)]$ system host-unlock controller-0 
 
 #.  Show the Kubernetes upgrade status.
 
@@ -371,19 +424,18 @@ and upgrade various systems.
         | Property     | Value                                |
         +--------------+--------------------------------------+
         | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
-        | from_version | v1.24.4                              |
-        | to_version   | v1.25.3                              |
+        | from_version | v1.29.2                              |
+        | to_version   | v1.32.2                              |
         | state        | upgrading-kubelets                   |
         | created_at   | 2025-03-26T18:44:46.854319+00:00     |
         | updated_at   | 2025-03-26T19:41:57.936617+00:00     |
         +--------------+--------------------------------------+
 
-#.  Upgrade kubelet on all worker hosts.
+#.  Upgrade the kubelet on each worker node by repeating the following steps
+    for each worker host in the system:
 
     Multiple worker hosts can be upgraded simultaneously provided there is
     sufficient capacity remaining on other worker hosts.
-
-    For each worker host, do the following:
 
     #.  Lock the host.
 
@@ -403,13 +455,13 @@ and upgrade various systems.
             +-----------------------+-------------------+
             | Property              | Value             |
             +-----------------------+-------------------+
-            | control_plane_version | v1.25.3           |
+            | control_plane_version | v1.32.2           |
             | hostname              | worker-1          |
             | id                    | 3                 |
-            | kubelet_version       | v1.24.4           |
+            | kubelet_version       | v1.29.2           |
             | personality           | worker            |
             | status                | upgrading-kubelet |
-            | target_version        | v1.25.3           |
+            | target_version        | v1.32.2           |
             +-----------------------+-------------------+
 
     #.  Unlock the host.
@@ -420,6 +472,8 @@ and upgrade various systems.
 
             ~(keystone_admin)]$ system host-unlock worker-1
 
+        .. note:: If your upgrade includes four or more Kubernetes versions, return to the "Upgrade the control plane" step after every three minor version upgrades. For example, if your target version is 1.32.2, and your starting version is more than three versions behind, you will need to repeat the control plane upgrade process to stay within the Kubernetes version skew policy.
+
 #.  Complete the Kubernetes upgrade.
 
     .. code-block:: none
@@ -429,21 +483,23 @@ and upgrade various systems.
         | Property     | Value                                |
         +--------------+--------------------------------------+
         | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
-        | from_version | v1.24.4                              |
-        | to_version   | v1.25.3                              |
+        | from_version | v1.29.2                              |
+        | to_version   | v1.32.2                              |
         | state        | upgrade-complete                     |
         | created_at   | 2025-03-26T18:44:46.854319+00:00     |
         | updated_at   | 2025-03-26T19:06:47.515747+00:00     |
         +--------------+--------------------------------------+
 
-#.  |Optional| Update all applications that have the ``timing: post`` metadata
-    setting.
+#.  Update all applications that require updating after the K8S Version
+    Upgrade. This will update all applications that have the ``timing: post``
+    metadata setting.
 
     .. code-block:: none
 
         ~(keystone_admin)]$ system kube-post-application-update
 
-#.  Remove the alarm 900.007 (Kubernetes upgrade in progress) if it is still
+#.  Delete temporary resources associated with a Kubernetes upgrade
+    procedure. This step will also help clear Alarm 900.007 if it is still
     running after the upgrade.
 
     .. code-block:: none

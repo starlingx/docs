@@ -2,24 +2,29 @@
 .. xkr1590157116928
 .. _about-kubernetes-orchestrated-upgrades:
 
-====================================================
-About Kubernetes Version Upgrade Cloud Orchestration
-====================================================
+.. Kindly highlight the updates needed for 25.09 in this section.
 
-Kubernetes version upgrade cloud orchestration allows the Kubernetes version on
+============================================
+About Kubernetes Upgrade Cloud Orchestration
+============================================
+
+Kubernetes upgrade cloud orchestration allows the Kubernetes version on
 all hosts of an entire |prod-long| cloud to be updated with a single operation.
 
 You can configure and run Kubernetes version upgrade cloud orchestration using
 the CLI, or the stx-nfv VIM REST API.
 
+.. note::
+    The ability to abort and rollback during a Kubernetes multi-version upgrade is only supported for |AIO-SX| configuration. For multi-node clusters, while multi-version Kubernetes upgrades are now supported (as of |v_master|), abort and rollback are not available.
+
 
 .. _xkr1590157116928-section-phk-xls-tlb:
 
------------------------------------------------------------
-Kubernetes Version Upgrade Cloud Orchestration Requirements
------------------------------------------------------------
+---------------------------------------------------
+Kubernetes Upgrade Cloud Orchestration Requirements
+---------------------------------------------------
 
-Kubernetes version upgrade orchestration can only be done on a system that
+Kubernetes upgrade orchestration can only be done on a system that
 meets the following conditions:
 
 
@@ -56,5 +61,8 @@ meets the following conditions:
     version |kube-ver|.
 
     .. note::
-        Administrative controller ``swact`` operations should be avoided during
-        Kubernetes version upgrade orchestration.
+        Avoid administrative controller ``swact`` operations during Kubernetes 
+        version upgrade orchestration.
+
+
+
