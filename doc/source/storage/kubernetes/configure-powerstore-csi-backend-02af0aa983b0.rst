@@ -28,13 +28,13 @@ Enable CSI PowerStore Chart
 
     .. code-block::
 
-        (keystone_admin)$ system helm-chart-attribute-modify --enabled false dell-storage <chart_name> dell-storage
+         ~(keystone_admin)$ system helm-chart-attribute-modify --enabled false dell-storage <chart_name> dell-storage
 
 #. Enable the chart.
 
    .. code-block:: none
 
-       (keystone_admin)$  system helm-chart-attribute-modify --enabled true dell-storage csi-powerstore dell-storage
+        ~(keystone_admin)$  system helm-chart-attribute-modify --enabled true dell-storage csi-powerstore dell-storage
 
 #. Create overrides to configure the storage connection.
 
@@ -42,7 +42,7 @@ Enable CSI PowerStore Chart
 
    .. code-block:: none
 
-       :name: powerstoreOverrides.yaml
+       ~(keystone_admin)$ cat << EOF > /home/sysadmin/powerstoreOverrides.yaml
        storageClasses:
        - name: csi-powerstore-iscsi
          arrayID: <ARRAY_ID>
@@ -50,19 +50,19 @@ Enable CSI PowerStore Chart
 
        secret:
          arrays:
-
          - globalID: <GLOBAL_ID>
            username: <USERNAME>
            password: <PASSWORD>
            endpoint: https://<POWERSTORE_ADDRESS>/api/rest
            isDefault: true
            blockProtocol: "ISCSI"
+       EOF
 
    **NFS Protocol**
 
    .. code-block:: none
 
-       :name: powerstoreOverrides.yaml
+       ~(keystone_admin)$ cat << EOF > /home/sysadmin/powerstoreOverrides.yaml
        storageClasses:
        - name: csi-powerstore-nfs
          arrayID: <ARRAY_ID>
@@ -71,7 +71,6 @@ Enable CSI PowerStore Chart
 
        secret:
          arrays:
-
          - globalID: <GLOBAL_ID>
            username: <USERNAME>
            password: <PASSWORD>
@@ -79,18 +78,19 @@ Enable CSI PowerStore Chart
            isDefault: true
            blockProtocol: None
            nasName: NAS1
+       EOF
 
 #. Apply overrides.
 
    .. code-block:: none
 
-       (keystone_admin)$ system helm-override-update dell-storage csi-powerstore dell-storage --values=powerstoreOverrides.yaml
+       ~(keystone_admin)$ system helm-override-update dell-storage csi-powerstore dell-storage --values=/home/sysadmin/powerstoreOverrides.yaml
 
 #. Apply the chart.
 
    .. code-block:: none
 
-       (keystone_admin)$ system application-apply dell-storage
+       ~(keystone_admin)$ system application-apply dell-storage
 
 ------------------------
 UserOverrides Parameters
@@ -103,19 +103,19 @@ General Parameters
 .. table::
     :widths: auto
 
-    +------------------------------------------+-------------------------------------------------------+----------+------------------------------+
-    | Parameter                                | Description                                           | Required | Default                      |
-    +==========================================+=======================================================+==========+==============================+
-    | csm.replication                          | Enables/disables replication sidecar container.       | No       | false                        |
-    +------------------------------------------+-------------------------------------------------------+----------+------------------------------+
-    | csm.resiliency                           | Enables/disables podmon sidecar container.            | No       | false                        |
-    +------------------------------------------+-------------------------------------------------------+----------+------------------------------+
-    | app.starlingx.io/component               | Core Affinity.                                        | No       | platform                     |
-    +------------------------------------------+-------------------------------------------------------+----------+------------------------------+
-    | controller.replication.replicationPrefix | Change replication prefix.                            | No       | replication.storage.dell.com |
-    +------------------------------------------+-------------------------------------------------------+----------+------------------------------+
-    | controller.snapshot.deletionPolicy       | Specifies what happens when VolumeSnapshot is deleted.| No       | Delete                       |
-    +------------------------------------------+-------------------------------------------------------+----------+------------------------------+
+    +------------------------------------------+--------------------------------------------------------------------------------------------+---------+------------------------------+
+    | Parameter                                | Description                                                                               | Required | Default                      |
+    +==========================================+===========================================================================================+==========+==============================+
+    | csm.replication                          | Enables/disables replication sidecar container.                                           | No       | false                        |
+    +------------------------------------------+-------------------------------------------------------------------------------------------+----------+------------------------------+
+    | csm.resiliency                           | Enables/disables podmon sidecar container.                                                | No       | false                        |
+    +------------------------------------------+-------------------------------------------------------------------------------------------+----------+------------------------------+
+    | labels.isApplication                     | If set to true it can run with application core affinity, otherwise it runs as platform.  | No       | false                        |
+    +------------------------------------------+-------------------------------------------------------------------------------------------+----------+------------------------------+
+    | controller.replication.replicationPrefix | Change replication prefix.                                                                | No       | replication.storage.dell.com |
+    +------------------------------------------+-------------------------------------------------------------------------------------------+----------+------------------------------+
+    | controller.snapshot.deletionPolicy       | Specifies what happens when VolumeSnapshot is deleted.                                    | No       | Delete                       |
+    +------------------------------------------+-------------------------------------------------------------------------------------------+----------+------------------------------+
 
 *************************
 StorageClasses Parameters

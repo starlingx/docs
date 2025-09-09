@@ -36,7 +36,7 @@ Enable CSI PowerScale Chart
 
     .. code-block::
 
-        (keystone_admin)$ system helm-chart-attribute-modify --enabled false dell-storage <chart_name> dell-storage
+        ~(keystone_admin)$ system helm-chart-attribute-modify --enabled false dell-storage <chart_name> dell-storage
 
 #. Enable the chart.
 
@@ -48,12 +48,17 @@ Enable CSI PowerScale Chart
 
    .. code-block:: none
 
-       :name: powerscaleOverrides.yaml
+       ~(keystone_admin)$ cat << EOF > /home/sysadmin/powerscaleOverrides.yaml
+        csm:
+          replication: false
+          resiliency: false
+          authorization: false
 
         isiPath: "/my/isi/path"
 
         controller:
           replication:
+            enabled: true
             replicationPrefix: "myCustomReplicationPrefix"
 
         secret:
@@ -83,18 +88,19 @@ Enable CSI PowerScale Chart
         proxyAuthzTokens:
           access: "YWJjZGVmCg=="
           refresh: "YWJjZGVmCg=="
+        EOF
 
 #. Apply override.
 
    .. code-block::
 
-       (keystone_admin)$ system helm-override-update dell-storage csi-powerscale dell-storage --values=powerscaleOverrides.yaml
+       ~(keystone_admin)$ system helm-override-update dell-storage csi-powerscale dell-storage --values=/home/sysadmin/powerscaleOverrides.yaml
 
 #. Apply chart.
 
    .. code-block::
 
-       (keystone_admin)$ system application-apply dell-storage
+       ~(keystone_admin)$ system application-apply dell-storage
 
 ------------------------
 UserOverrides Parameters
@@ -107,33 +113,33 @@ General Parameters
 .. table::
    :widths: auto
 
-   +------------------------------------------+--------------------------------------------------------------------+----------------------------------+------------------------------+
-   | Parameter                                | Description                                                        | Required                         | Default                      |
-   +==========================================+====================================================================+==================================+==============================+
-   | app.starlingx.io/component               | Code affinity.                                                     | No                               | platform                     |
-   +------------------------------------------+--------------------------------------------------------------------+----------------------------------+------------------------------+
-   | authorization.rootCertificate            | Authorization proxy server root certificate.                       | Only if authorization is enabled | Not Applicable               |
-   +------------------------------------------+--------------------------------------------------------------------+----------------------------------+------------------------------+
-   | certSecret                               | Secret containing the certificate.                                 | No                               | Not Applicable               |
-   +------------------------------------------+--------------------------------------------------------------------+----------------------------------+------------------------------+
-   | controller.replication.replicationPrefix | Change replication prefix.                                         | No                               | replication.storage.dell.com |
-   +------------------------------------------+--------------------------------------------------------------------+----------------------------------+------------------------------+
-   | controller.snapshot.deletionPolicy       | Specifies what happens when VolumeSnapshot is deleted.             | No                               | Delete                       |
-   +------------------------------------------+--------------------------------------------------------------------+----------------------------------+------------------------------+
-   | csm.authorization                        | Enables/disables authorization sidecar container.                  | No                               | false                        |
-   +------------------------------------------+--------------------------------------------------------------------+----------------------------------+------------------------------+
-   | csm.replication                          | Enables/disables dell-csi-replicator sidecar container.            | No                               | false                        |
-   +------------------------------------------+--------------------------------------------------------------------+----------------------------------+------------------------------+
-   | csm.resiliency                           | Enables/disables podmon sidecar container.                         | No                               | false                        |
-   +------------------------------------------+--------------------------------------------------------------------+----------------------------------+------------------------------+
-   | driverName                               | Driver name.                                                       | No                               | csi-isilon.dellemc.com       |
-   +------------------------------------------+--------------------------------------------------------------------+----------------------------------+------------------------------+
-   | isiPath                                  | The base path for the volumes to be created on PowerScale cluster. | No                               | /ifs/data/csi                |
-   +------------------------------------------+--------------------------------------------------------------------+----------------------------------+------------------------------+
-   | proxyAuthzTokens.access                  | Access token for authorization sidecar container access.           | Only if authorization is enabled | Not Applicable               |
-   +------------------------------------------+--------------------------------------------------------------------+----------------------------------+------------------------------+
-   | proxyAuthzTokens.refresh                 | Refresh token for authorization sidecar container access.          | Only if authorization is enabled | Not Applicable               |
-   +------------------------------------------+--------------------------------------------------------------------+----------------------------------+------------------------------+
+   +------------------------------------------+-------------------------------------------------------------------------------------------+----------------------------------+------------------------------+
+   | Parameter                                | Description                                                                               | Required                         | Default                      |
+   +==========================================+===========================================================================================+==================================+==============================+
+   | labels.isApplication                     | If set to true it can run with application core affinity, otherwise it runs as platform.  | No                               | false                        |
+   +------------------------------------------+-------------------------------------------------------------------------------------------+----------------------------------+------------------------------+
+   | authorization.rootCertificate            | Authorization proxy server root certificate.                                              | Only if authorization is enabled | Not Applicable               |
+   +------------------------------------------+-------------------------------------------------------------------------------------------+----------------------------------+------------------------------+
+   | certSecret                               | Secret containing the certificate.                                                        | No                               | Not Applicable               |
+   +------------------------------------------+-------------------------------------------------------------------------------------------+----------------------------------+------------------------------+
+   | controller.replication.replicationPrefix | Change replication prefix.                                                                | No                               | replication.storage.dell.com |
+   +------------------------------------------+-------------------------------------------------------------------------------------------+----------------------------------+------------------------------+
+   | controller.snapshot.deletionPolicy       | Specifies what happens when VolumeSnapshot is deleted.                                    | No                               | Delete                       |
+   +------------------------------------------+-------------------------------------------------------------------------------------------+----------------------------------+------------------------------+
+   | csm.authorization                        | Enables/disables authorization sidecar container.                                         | No                               | false                        |
+   +------------------------------------------+-------------------------------------------------------------------------------------------+----------------------------------+------------------------------+
+   | csm.replication                          | Enables/disables dell-csi-replicator sidecar container.                                   | No                               | false                        |
+   +------------------------------------------+-------------------------------------------------------------------------------------------+----------------------------------+------------------------------+
+   | csm.resiliency                           | Enables/disables podmon sidecar container.                                                | No                               | false                        |
+   +------------------------------------------+-------------------------------------------------------------------------------------------+----------------------------------+------------------------------+
+   | driverName                               | Driver name.                                                                              | No                               | csi-isilon.dellemc.com       |
+   +------------------------------------------+-------------------------------------------------------------------------------------------+----------------------------------+------------------------------+
+   | isiPath                                  | The base path for the volumes to be created on PowerScale cluster.                        | No                               | /ifs/data/csi                |
+   +------------------------------------------+-------------------------------------------------------------------------------------------+----------------------------------+------------------------------+
+   | proxyAuthzTokens.access                  | Access token for authorization sidecar container access.                                  | Only if authorization is enabled | Not Applicable               |
+   +------------------------------------------+-------------------------------------------------------------------------------------------+----------------------------------+------------------------------+
+   | proxyAuthzTokens.refresh                 | Refresh token for authorization sidecar container access.                                 | Only if authorization is enabled | Not Applicable               |
+   +------------------------------------------+-------------------------------------------------------------------------------------------+----------------------------------+------------------------------+
 
 *************************
 StorageClasses Parameters
