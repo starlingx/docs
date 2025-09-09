@@ -99,7 +99,6 @@ host's pCPUs.
             developerConfiguration:
               featureGates:
               - LiveMigration
-              - Macvtap
               - Snapshot
                 - CPUManager
 
