@@ -89,6 +89,11 @@ ts2phc
 
 ``ts2phc.extts_polarity rising``
 
+**Required interface parameters**
+
+*  ``ts2phc.pin_index = 1``
+*  ``ts2phc.channel = 1``
+
 **Required user-supplied parameters**
 
 This value is the path to the GNSS serial port that is connected, it will be
