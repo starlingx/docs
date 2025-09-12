@@ -46,8 +46,6 @@ standalone |AIO-SX|.
           --network              192.168.207.0 \
           --prefix                    24 \
           --floating-address         192.168.207.2 \
-          --controller0-address  192.168.207.3 \
-          --controller1-address  192.168.207.4 \
           --gateway-address       192.168.207.1 \
           --ranges                192.168.207.1-192.168.207.50
 

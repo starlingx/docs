@@ -79,6 +79,20 @@ performed only on the subcloud.
         
 #. Create an admin network address pool.
 
+   For AIO-SX subcloud:
+
+   .. code-block:: none
+
+       ~(keystone_admin)]$ system addrpool-add --floating-address <floating-address> --gateway-address <gateway-address> <address-pool-name> <subnet> <prefix length>
+
+   For example:
+
+   .. code-block:: none
+
+       ~(keystone_admin)]$ system addrpool-add --floating-address 192.168.102.2 --gateway-address 192.168.102.1 admin 192.168.102.0 24
+
+   For AIO-DX/Standard subcloud:
+
    .. code-block:: none
 
        ~(keystone_admin)]$ system addrpool-add --floating-address <floating-address> --controller0-address <controller0-address> --controller1-address <controller1-address> --gateway-address <gateway-address> <address-pool-name> <subnet> <prefix length>
@@ -138,8 +152,6 @@ procedure is performed only on the subcloud.
        ~(keystone_admin)]$ system addrpool-modify <admin-pool-uuid> \
        --network 192.168.103.0 --prefix 24 \
        --floating-address 192.168.103.2 \
-       --controller0-address 192.168.103.3 \
-       --controller1-address 192.168.103.4 \
        --gateway-address 192.168.103.1
 
 #. On the system controller, perform the following:

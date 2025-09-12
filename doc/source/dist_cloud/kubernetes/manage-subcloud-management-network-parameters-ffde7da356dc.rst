@@ -62,8 +62,6 @@ This task is required only if the management network needs to be changed for an
           --network              192.168.103.0 \
           --prefix                    26 \
           --floating-address         192.168.103.2 \
-          --controller0-address  192.168.103.3 \
-          --controller1-address  192.168.103.4 \
           --gateway-address       192.168.103.1 \
           --ranges                192.168.103.1-192.168.103.50
 

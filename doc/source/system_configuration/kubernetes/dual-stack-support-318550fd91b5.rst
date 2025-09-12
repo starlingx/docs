@@ -253,10 +253,21 @@ dual-stack and then start by adding the correspondent pools:
 
     ~(keystone_admin)]$ system addrpool-add cluster-pod-subnet-ipv4 172.16.0.0 16 --order random --ranges 172.16.0.1-172.16.254.254
     ~(keystone_admin)]$ system addrpool-add cluster-service-subnet-ipv4 10.96.0.0 12 --order random --ranges 10.96.0.1-10.96.254.254
+
+For AIO-SX:
+
+.. code-block::
+
+    ~(keystone_admin)]$ system addrpool-add cluster-host-subnet-ipv4 192.168.204.0 24 --order random --ranges 192.168.204.1-192.168.204.254 --floating-address 192.168.204.1
+
+For AIO-DX/Standard:
+
+.. code-block::
+
     ~(keystone_admin)]$ system addrpool-add cluster-host-subnet-ipv4 192.168.204.0 24 --order random --ranges 192.168.204.1-192.168.204.254 --floating-address 192.168.204.1 --controller0-address 192.168.204.2 --controller1-address 192.168.204.3
 
-Then associate the new pools to each network (there is no preferred order
-among the three networks):
+Then associate the new pools to each network (there is no preferred order among
+the three networks):
 
 .. code-block::
 
@@ -274,6 +285,14 @@ Configure Management Network
 
 As stated, the internal communication is done through the primary pool, but it
 is possible to add dual-stack configuration by first adding the new pool:
+
+For AIO-SX:
+
+.. code-block::
+
+    ~(keystone_admin)]$ system addrpool-add management-ipv4 20.20.20.0 24 --order random --ranges 20.20.20.1-20.20.20.254 --floating-address 20.20.20.1
+
+For AIO-DX/Standard:
 
 .. code-block::
 
@@ -294,6 +313,14 @@ Configure Admin Network
 This network is used by subclouds to communicate with its system-controller
 and that is done through the primary pool. To add a dual-stack configuration
 start with a new pool:
+
+For AIO-SX:
+
+.. code-block::
+
+    ~(keystone_admin)]$ system addrpool-add admin-ipv4 30.30.30.0 24 --order random --ranges 30.30.30.1-30.30.30.254 --floating-address 30.30.30.1
+
+For AIO-DX:
 
 .. code-block::
 
