@@ -119,15 +119,73 @@ NONE
 **Other requirements**
 
 The clock type instance is a special instance used for configuring the |NIC|
-control parameters of the Westport Channel or Logan Beach |NIC| clock
-interface parameters.
+control parameters of the Westport Channel, Logan Beach, E825 (GNR-D) and E830
+(Connorsville) |NICs| clock interface parameters.
 
 These parameters can be applied to the interface of a clock instance |PTP|
 parameters:
 
-*  sma1 input/output
-*  sma2 input/output
-*  u.fl1 output
-*  u.fl2 input
-*  synce_rclka enabled
-*  synce_rclkb enabled
+- sma1 input/output
+
+- sma2 input/output
+
+- u.fl1 output
+
+- u.fl2 input
+
+- synce_rclka enabled
+
+- synce_rclkb enabled
+
+- sdp0
+
+  - output - configure SDP0 pin as output and assign to channel 1
+
+- sdp1
+
+  - input - configure SDP1 pin as input and assign to channel 1
+
+- sdp2
+
+  - output - configure SDP2 pin as output and assign to channel 2
+
+- sdp3
+
+  - input - configure SDP3 pin as input and assign to channel 2
+
+- period_sdp0
+
+  - 1pps - enable 1PPS output on SDP0 pin
+
+  - 1khz - enable 1 KHz output on SDP0 pin
+
+  - 10mhz - enable 10 MHz output on SDP0 pin
+
+- period_sdp2
+
+  - 1pps - enable 1PPS output on SDP2 pin
+
+  - 1khz - enable 1 KHz output on SDP2 pin
+
+  - 10mhz - enable 10 MHz output on SDP2 pin
+
+- tspll_cfg:
+
+  - osc_156.25 - use the 156.25 MHz oscillator clock signal as input reference
+    clock for the |PHC|
+
+  - timeref_156.25 - use the 156.25 MHz |DPLL| clock signal (TIME_REF) as input
+    reference clock for the |PHC|.
+
+- tx_clk
+
+  - enet - use the 25 MHz oscillator clock signal as |TX| reference clock for the
+    |PHY| port
+
+  - synce - use the 156.25 MHz |DPLL| clock signal as |TX| reference clock for the
+    |PHY| port.
+
+  - eref0 - use the 156.25 MHz oscillator clock signal as |TX| reference clock
+    for the |PHY| port
+
+

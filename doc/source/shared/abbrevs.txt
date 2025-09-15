@@ -62,6 +62,7 @@
 .. |DNAT| replace:: :abbr:`DNAT (Destination Network Address Translation)`
 .. |DNS| replace:: :abbr:`DNS (Domain Name System)`
 .. |DPDK| replace:: :abbr:`DPDK (Data Plane Development Kit)`
+.. |DPLL| replace:: :abbr:`DPLL (Digital Phase Locked Loop)`
 .. |DN| replace:: :abbr:`DN (Distinguished Name)`
 .. |DORA| replace:: :abbr:`DORA (Dell Open RAN Accelerator)`
 .. |DRAM| replace:: :abbr:`DRAM (Dynamic Random Access Memory)`
@@ -169,6 +170,8 @@
 .. |PMU| replace:: :abbr:`PMU (Performance Monitor Unit)`
 .. |PQDN| replace:: :abbr:`PDQN (Partially Qualified Domain Name)`
 .. |PQDNs| replace:: :abbr:`PQDNs (Partially Qualified Domain Names)`
+.. |PHY| replace:: :abbr:`PHY (Physical Layer)`
+.. |PPS| replace:: :abbr:`PPS (Pulse Per Second)`
 .. |PRTC| replace:: :abbr:`PRTC (Primary Reference Time Clock)`
 .. |PSA| replace:: :abbr:`PSA (Pod Security Admission)`
 .. |PSP| replace:: :abbr:`PSP (Pod Security Policy)`
@@ -196,6 +199,7 @@
 .. |RST| replace:: :abbr:`rST (reStructuredText)`
 .. |RVMC| replace:: :abbr:`RVMC (Redfish Virtual Media Controller)`
 .. |RWX| replace:: :abbr:`RWX (Read Write Many)`
+.. |RX| replace:: :abbr:`RX (Receiver)`
 .. |SA| replace:: :abbr:`SA (Security Association)`
 .. |SAs| replace:: :abbr:`SAs (Security Associations)`
 .. |SAN| replace:: :abbr:`SAN (Subject Alternative Name)`
@@ -243,6 +247,7 @@
 .. |TPM| replace:: :abbr:`TPM (Trusted Platform Module)`
 .. |TPMs| replace:: :abbr:`TPMs (Trusted Platform Modules)`
 .. |TTL| replace:: :abbr:`TTL (Time-to-live)`
+.. |TX| replace:: :abbr:`TX (Transmitter)`
 .. |UDP| replace:: :abbr:`UDP (User Datagram Protocol)`
 .. |UDS| replace:: :abbr:`UDS (Unix Domain Socket)`
 .. |UEFI| replace:: :abbr:`UEFI (Unified Extensible Firmware Interface)`
