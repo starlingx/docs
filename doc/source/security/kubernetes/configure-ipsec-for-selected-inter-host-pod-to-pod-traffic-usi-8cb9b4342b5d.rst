@@ -7,6 +7,30 @@
 Configure IPsec for Selected Inter-host Pod-to-pod Traffic using IPsec Policies
 ===============================================================================
 
+.. note::
+
+    Configuring IPSec policies on pod‑to‑pod traffic may degrade the CPU
+    performance. Refer to the following approximate pod and node impacts for
+    both transmitting and receiving sides based on the traffic rate between 25
+    Mbps and 500 Mbps.
+
+    +-----+--------------+-------------+
+    |     | Transmit     | Receive     |
+    +-----+--------------+-------------+
+    | Pod | 50-100%      | 0%          |
+    +-----+--------------+-------------+
+    | Node| 30-90%       | 5-40%       |
+    +-----+--------------+-------------+
+
+    Ensure that adequate resources are available to support sustained and peak
+    inter‑node traffic.
+
+.. rubric:: |prereq|
+
+The ipsec-policy-operator application must be installed and in the applied
+state before configuring the IPsec policies |CRD|. To apply the application,
+see :ref:`install-ipsec-policy-operator-system-application-95ae437a67e2`.
+
 .. rubric:: |proc|
 
 #. Create the IPsec policy.

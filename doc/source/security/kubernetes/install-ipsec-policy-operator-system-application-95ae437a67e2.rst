@@ -18,3 +18,21 @@ the following command:
 
 Once the system application is installed, ``ipsecpolicies.starlingx.io`` |CRD|
 will be created.
+
+.. note::
+
+    Configuring IPSec policies on pod‑to‑pod traffic may degrade the CPU
+    performance. Refer to the following approximate pod and node impacts for
+    both transmitting and receiving sides based on the traffic rate between 25
+    Mbps and 500 Mbps.
+
+    +-----+--------------+-------------+
+    |     | Transmit     | Receive     |
+    +-----+--------------+-------------+
+    | Pod | 50-100%      | 0%          |
+    +-----+--------------+-------------+
+    | Node| 30-90%       | 5-40%       |
+    +-----+--------------+-------------+
+
+    Ensure that adequate resources are available to support sustained and peak
+    inter‑node traffic.
