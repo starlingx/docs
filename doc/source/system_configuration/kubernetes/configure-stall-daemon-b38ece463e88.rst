@@ -66,6 +66,14 @@ To have stalld monitor only application-isolated CPUs.
 
     system host-label-assign <host> starlingx.io/stalld_cpu_functions=application-isolated
 
+Stalld can be configured with |eBPF| backend, reducing CPU usage on larger
+systems.
+
+.. code-block:: none
+
+    system host-label-assign <node> starlingx.io/stalld.backend=queue_track
+
+
 Configure Custom Stalld Parameters
 ----------------------------------
 
