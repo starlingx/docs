@@ -21,8 +21,14 @@ abort and rollback of the deployment is not possible.
 
 .. note::
 
-    Currently, software deployments cannot be rolled back after the activation
-    stage. Orchestrated rollback is supported only for |AIO-SX|.
+    Orchestrated rollback is supported for any state before the "deploy
+    delete" for all configurations.
+
+.. note::
+
+    LVM snapshot is only supported for |AIO-SX|. If you enable LVM snapshots on
+    deployment start, it will automatically be used during rollback. If any of
+    the snapshots are invalid, it will fallback to the standard rollback procedure.
 
 .. rubric:: |prereq|
 
