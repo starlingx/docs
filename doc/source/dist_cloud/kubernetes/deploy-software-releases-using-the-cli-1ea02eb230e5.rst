@@ -79,6 +79,14 @@ across the subclouds to be successful.
 -   For the deployment of major software release, ensure that the controller-0
     is the active controller on each subcloud.
 
+-   The default Docker size is 30GB. Resize the Docker filesystem on all
+    controllers to a minimum 50GB or more prior to upgrading the system using
+    the following command:
+
+    .. code-block:: none
+
+         system host-fs-modify <controller-name> docker=<GB>
+
 -   |Optional| **Only for Major Release** Upload the new software release to
     the central software release repository:
 
