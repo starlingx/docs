@@ -27,7 +27,7 @@ AIO-SX:
      - Minimum Hosts
      - Maximum Hosts
      - Default Subnets Assigned
-   * - oam [#f1]_
+   * - oam
      - 24
      - 2
      - 2\ :superscript:`24`
@@ -37,12 +37,12 @@ AIO-SX:
      - 1
      - 2\ :superscript:`24`
      - 169.254.202.0/24
-   * - management [#f2]_
+   * - management
      - 24
      - 1 (2)
      - 2\ :superscript:`24`
      - 192.168.204.0/24
-   * - admin [#f1]_
+   * - admin
      - 24
      - 2
      - 2\ :superscript:`24`
@@ -77,17 +77,17 @@ AIO-SX:
      - Minimum Hosts
      - Maximum Hosts
      - Example
-   * - oam [#f1]_
+   * - oam 
      - 64
      - 2
      - 2\ :superscript:`64`
      - 2001:db8:1::/64
-   * - management [#f2]_
+   * - management 
      - 64
      - 1 (2)
      - 2\ :superscript:`64`
      - 2001:db8:2::/64
-   * - admin [#f1]_
+   * - admin 
      - 64
      - 2
      - 2\ :superscript:`64`
@@ -125,7 +125,7 @@ AIO-DX/Standard:
      - Minimum Hosts
      - Maximum Hosts
      - Default Subnets Assigned
-   * - oam [#f1]_
+   * - oam 
      - 24
      - 4
      - 2\ :superscript:`24`
@@ -135,12 +135,12 @@ AIO-DX/Standard:
      - 3
      - 2\ :superscript:`24`
      - 169.254.202.0/24
-   * - management [#f2]_
+   * - management
      - 24
      - 3 (4)
      - 2\ :superscript:`24`
      - 192.168.204.0/24
-   * - admin [#f1]_
+   * - admin 
      - 24
      - 4
      - 2\ :superscript:`24`
@@ -175,17 +175,17 @@ AIO-DX/Standard:
      - Minimum Hosts
      - Maximum Hosts
      - Example
-   * - oam [#f1]_
+   * - oam 
      - 64
      - 4
      - 2\ :superscript:`64`
      - 2001:db8:1::/64
-   * - management [#f2]_
+   * - management 
      - 64
      - 3 (4)
      - 2\ :superscript:`64`
      - 2001:db8:2::/64
-   * - admin [#f1]_
+   * - admin 
      - 64
      - 4
      - 2\ :superscript:`64`
@@ -211,8 +211,8 @@ AIO-DX/Standard:
      - 2\ :superscript:`20`
      - 2001:db8:5::/112
 
-.. rubric:: Footnotes
-
-.. [#f1] The oam and admin network requires an extra gateway address.
-.. [#f2] The management network requires an extra gateway address when the admin network is not used.
+.. note::
+  
+    - The oam and admin network requires an extra gateway address.
+    - The management network requires an extra gateway address when the admin network is not used.
 
