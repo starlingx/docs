@@ -40,7 +40,7 @@ application and the Sidecar communicate via a REST API. See the figure below.
 To use the v1 API, deploy ``starlingx/notificationclient-base:stx.5.0-v1.0.4``
 as the sidecar container.
 
-To use the v2 API, deploy ``starlingx/notificationclient-base:stx.9.0-v2.1.1``
+To use the v2 API, deploy ``starlingx/notificationclient-base:stx.11.0-v2.3.3``
 as the sidecar container.
 
 .. rubric:: |prereq|
@@ -68,9 +68,10 @@ configured to make API calls to the notificationclient-base container.
 
 .. note::
 
-    The following example is for ``ptp-notification`` v2 API. To integrate
-    with ``ptp-notification`` v1 API, change the image from ``starlingx/notificationclient-base:stx.9.0-v2.1.1``
-    to ``starlingx/notificationclient-base:stx.5.0-v1.0.4``.
+    The following example is for ``ptp-notification`` v2 API. To integrate with
+    ``ptp-notification`` v1 API, change the image from
+    ``starlingx/notificationclient-base:stx.11.0-v2.3.3`` to
+    ``starlingx/notificationclient-base:stx.5.0-v1.0.4``.
 
 .. note::
 
@@ -109,7 +110,7 @@ configured to make API calls to the notificationclient-base container.
                     - "true"
            containers:
              - name: ptp-notification-demo-sidecar
-               image: "starlingx/notificationclient-base:|v_starlingx-notificationclient-base|"
+               image: "starlingx/notificationclient-base:stx.11.0-v2.3.3"
                imagePullPolicy: IfNotPresent
                tty: true
                stdin: true
