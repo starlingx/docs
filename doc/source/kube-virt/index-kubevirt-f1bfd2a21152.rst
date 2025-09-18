@@ -39,3 +39,4 @@ Usage Examples
    create-an-ubuntu-vm-fafb82ec424b
    set-up-remote-management-of-vms-a082461d660e
    create-a-windows-vm-82957181df02
+   enable-disk-expansion-2c4457f51802
