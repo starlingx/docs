@@ -107,7 +107,7 @@ User Account Types
       Keystone user accounts for each of your system administrators, with only
       the required privileges.
 
-   -  There are four static keystone roles for |prod| services:
+   -  There are five static keystone roles for |prod| services:
 
       -  ``admin`` - can run all commands.
 
@@ -120,6 +120,9 @@ User Account Types
          operational commands on hosts (example: lock/unlock, resets, power
          off/on) and can execute operational commands on subclouds (example:
          manage/unmanage, backup management).
+
+      -  ``member`` - is currently the same as ``reader`` role, however it may
+         be used for managing additional capabilities in future.
 
       -  ``reader`` - has read-only access to everything.
 
