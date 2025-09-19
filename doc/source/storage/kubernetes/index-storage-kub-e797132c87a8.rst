@@ -144,6 +144,7 @@ Rook Ceph Application
    rook-ceph-osd-management-674d728af874
    deployment-models-for-rook-ceph-b855bd0108cf
    performance-configurations-rook-ceph-9e719a652b02
+   host-delete-of-a-rook-ceph-cluster-member-d4892a8f4364
 
 -------------------------
 Persistent Volume Support
