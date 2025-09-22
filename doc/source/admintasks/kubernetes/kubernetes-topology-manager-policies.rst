@@ -25,6 +25,10 @@ The kube-topology-mgr-policy host label has four supported values:
 For more information on these settings, see the Kubernetes Topology Manager
 policies described at `https://kubernetes.io/docs/tasks/administer-cluster/topology-manager/#how-topology-manager-works <https://kubernetes.io/docs/tasks/administer-cluster/topology-manager/#how-topology-manager-works>`__.
 
+.. note::
+    Kubernetes resource policy names are not case sensitive (e.g. "static" and
+    Static" are both valid).
+
 .. xreflink For information about adding labels, see |node-doc|: :ref:`Configuring Node Labels Using Horizon <configuring-node-labels-using-horizon>`
 
 .. xreflink and |node-doc|: :ref:`Configuring Node Labels from the CLI <assigning-node-labels-from-the-cli>`.

@@ -37,6 +37,9 @@ system resources.
 For configuration options and detailed examples, consult the Kubernetes
 documentation at `https://kubernetes.io/docs/tasks/administer-cluster/memory-manager/ <https://kubernetes.io/docs/tasks/administer-cluster/memory-manager/>`__.
 
+.. note::
+    Kubernetes resource policy names are not case sensitive (e.g. "static" and
+    Static" are both valid).
 
 -----------
 Limitations

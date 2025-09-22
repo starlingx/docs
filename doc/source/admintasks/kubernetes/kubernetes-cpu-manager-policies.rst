@@ -47,6 +47,8 @@ Static policy customizations
     large to handle the workload. These two changes further ensure that
     low-latency applications are not interrupted by housekeeping tasks.
 
+-   Kubernetes resource policy names are not case sensitive (e.g. "static" and
+    Static" are both valid).
 
 .. xreflink For information about adding labels, see |node-doc|: :ref:`Configuring Node Labels Using Horizon <configuring-node-labels-using-horizon>`
 
