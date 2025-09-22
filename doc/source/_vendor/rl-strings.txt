@@ -440,7 +440,7 @@
 .. |common-components| replace:: :ref:`Common Components <common-components>`
 .. |deployment-and-configuration-options-standard-configuration-with-controller-storage| replace:: :ref:`Standard Configuration with Controller Storage <deployment-and-configuration-options-standard-configuration-with-controller-storage>`
 .. |worker-function-performance-profiles| replace:: :ref:`Worker Function Performance Profiles <worker-function-performance-profiles>`
-.. |standard-configuration-with-dedicated-storage| replace:: :ref:`Standard Configuration with Dedicated Storage <standard-configuration-with-dedicated-storage>`
+.. |deployment-comparison-matrix| replace:: :ref:`Deployment Model Comparison Matrix <deployment-comparison-matrix>`
 .. |deployment-options| replace:: :ref:`Deployment Options <deployment-options>`
 .. |setup-simple-dns-server-in-lab-r7| replace:: :ref:`Set up a Simple DNS Server in the Lab <setup-simple-dns-server-in-lab-r7>`
 .. |bulk-host-xml-file-format-r7| replace:: :ref:`Bulk Host XML File Format <bulk-host-xml-file-format-r7>`

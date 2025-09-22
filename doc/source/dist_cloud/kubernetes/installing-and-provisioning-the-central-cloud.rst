@@ -19,10 +19,6 @@ The Central Cloud supports the following deployment configurations:
 -  Standard with dedicated internal Storage Nodes and 1 or more Worker Nodes,
    see :ref:`Worker Function Performance Profiles <worker-function-performance-profiles>`
 
--  Standard with dedicated external Netapp Storage backend and 1 or more Worker
-   Nodes, see
-   :ref:`Standard Configuration with Dedicated Storage <standard-configuration-with-dedicated-storage>`
-
 -  Standard with Controller Storage, see
    :ref:`Standard Configuration with Controller Storage <deployment-and-configuration-options-standard-configuration-with-controller-storage>`
 

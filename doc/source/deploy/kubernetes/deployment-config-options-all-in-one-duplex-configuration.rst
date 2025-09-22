@@ -2,107 +2,105 @@
 .. nex1565202435470
 .. _deployment-config-options-all-in-one-duplex-configuration:
 
-=====================================
-All-in-one (AIO) Duplex Configuration
-=====================================
+========================================
+All-in-one Duplex (AIO-DX) Configuration
+========================================
 
-|prod| AIO Duplex provides a scaled-down |prod| deployment
-option that combines controller, storage, and worker functionality on a
-redundant pair of hosts.
+The |AIO-DX| configuration is a compact, high-availability
+deployment model consisting of two All-in-One (AIO) nodes, each performing compute,
+storage, and control functions.
 
-.. contents::
-   :local:
-   :depth: 1
+- **Architecture**:
+
+  Includes 2 controller nodes and up to 50 worker nodes. As illustrated in the
+  network diagram, these controllers are interconnected through multiple
+  networks, including |OAM|, public, data, management, and cluster host ensuring
+  robust communication and operational resilience. Fault tolerance is achieved
+  through active/standby redundancy between the controllers, while external
+  systems or the higher-level architecture may provide additional resilience
+  needs.
+
 
 .. image:: /shared/figures/deploy_install_guides/starlingx-deployment-options-duplex.png
    :width: 800
 
-See :ref:`Common Components <common-components>` for a description of common
-components of this deployment configuration.
+See :ref:`Deployment Configuration Terminology <common-components>` for a
+description of common deployment configuration terminology, including
+definitions of different node types and network types.
 
-This deployment configuration provides a solution for situations in which
-protection against overall server hardware faults and only a small amount of
-cloud processing / storage power is required.
 
-HA services run on the controller function across the two physical servers in
-either Active/Active or Active/Standby mode.
+- **Typical Deployment**:
 
-The optional storage function is provided by a small-scale two node Ceph
-cluster using one or more disks/|OSDs| from each server, and provides the
-backend for Kubernetes' |PVCs|.
+  Ideal for environments that require higher service availability and
+  processing power.
 
-The typical solution requires two or more disks per server; one for system
-requirements and container ephemeral storage, and one or more for Ceph
-|OSDs|.
+- **Storage Options**:  
 
-Optionally, instead of using an internal Ceph cluster across servers, you can
-configure an external Netapp Trident storage backend.
+  - A local internal Rook-managed Ceph cluster (in Controller Deployment Model)
+    using one or more disks for OSDs.
 
-Hosted application containers are scheduled on both worker functions.
+  - External storage backends can be configured as an alternative or in
+    addition to the local Rook-managed Ceph cluster. Supported external
+    backends are:
 
-In the event of an overall server hardware fault:
+    - External NetApp Trident backend
 
-.. _deployment-config-options-all-in-one-duplex-configuration-ul-jr3-tcy-q3b:
+    - External Dell Storage Array backend
 
--   all controller HA services enter active mode on the remaining healthy
-    server, and
+.. xreflink .. note::
+    A storage backend is not configured by default. You can use either
+    internal Ceph or an external Netapp Trident backend. For more information,
+    see the :ref:`|stor-doc| <storage-configuration-storage-resources>` guide.
 
--   all hosted application containers impacted by the failed server are
-    recovered on the remaining healthy server.
 
-On an All-in-one Duplex system, two modes of connection are supported for the
-management and cluster host network.
+- **Networking**:
 
-**Direct**
-    This mode uses direct peer-to-peer connections between the two nodes for
-    the management and an internal cluster host network connection,
-    eliminating the need for a |ToR| switch port for these
-    networks.
+  On an All-in-One Duplex system, two modes of connection are supported for the
+  management and cluster host network:
 
-    |org| recommends a 10GE shared management and cluster host network with
-    |LAG| for direct connections. If the management
-    network must be 1GE (to support PXE booting), then a separate 10GE
-    cluster host network with |LAG| is also
-    recommended. The use of |LAG| addresses failover
-    considerations unique to peer-to-peer connections.
+  - **Direct**
 
-**Switch-based**
-    This mode uses a |ToR| switch to complete the
-    management and cluster host network connections.
+    - This mode uses direct peer-to-peer connections between the two nodes for
+      the management and internal cluster host network, eliminating the need
+      for a |ToR| switch port for these networks.
 
-.. _deployment-config-options-all-in-one-duplex-configuration-section-N10099-N1001C-N10001:
+    - |prod| recommends a 10GE shared management and cluster host network with
+      |LAG| for direct connections.
 
-----------------------
-Intel Xeon D Processor
-----------------------
+    - If the management network must be 1GE (to support |PXE| booting), then a
+      separate 10GE cluster host network with LAG is also recommended.
 
-In addition to regular all-in-one deployments, |prod| Simplex and Duplex
-provide support for small scale deployments on the Intel Xeon D family of
-processors using a smaller memory and CPU footprint than the standard Simplex
-configuration.
+  - **Switch-Based (Recommended)** 
 
-For low-cost or low-power applications with minimal performance demands (40
-containers or fewer), |prod| Simplex can be deployed on a server with a
-single Intel Xeon D class processor. The platform-reserved memory and the
-maximum number of worker threads are reduced by default, but can be
-reconfigured if required.
+    This mode uses a ToR switch to complete the management and cluster host
+    network connections. In this mode, the cluster host network can optionally
+    be used for external connectivity, if required. 
+      
+  External connectivity is provided through the OAM network or optional data
+  networks.
 
-.. _deployment-config-options-all-in-one-duplex-configuration-section-N100AA-N1001C-N10001:
+--------------------------
+Extend AIO Duplex Capacity
+--------------------------
 
----------------------------------------------------
-Extending the capacity of the AIO-Duplex Deployment
----------------------------------------------------
+Up to 50 worker nodes can be added to the AIO-DX deployment,
+allowing a capacity growth path if starting with an AIO-DX deployment. 
 
-Up to fifty worker/compute nodes can be added to the  All-in-one Duplex
-deployment, allowing a capacity growth path if starting with an AIO-Duplex
-deployment.
+See `System Engineering Guidelines, System Limits, Benchmarks, and Testing <https://docs.windriver.com/r/bundle/wind-river-studio-cloud-platform_25.09_system-limits-benchmarks-and-testing/page/index-wrcp-syslimits-70a2d3162d50.html>`_
+documentation for the maximum number of additional worker nodes supported in an
+AIO-DX deployment configuration. 
+
+The extended capacity is limited compared to a Standard Deployment
+Configuration, as the controller/worker function on AIO controllers uses only a
+portion of the server's overall processing power.
+
+Hosted application containers can be scheduled on either of the AIO controller
+nodes and/or the worker nodes.
 
 .. image:: /deploy_install_guides/release/figures/starlingx-deployment-options-duplex-extended.png
    :width: 800
 
-The extended capacity is limited up to fifty worker/compute nodes as the
-controller/worker function on the AIO controllers has only a portion of the
-processing power of the overall server.
 
-Hosted application containers can be scheduled on either of the AIO controller
-nodes and/or the worker nodes.
+.. note::
+    With Rook, the storage function can be distributed over both controllers and workers in this configuration.
+

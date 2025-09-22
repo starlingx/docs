@@ -20,7 +20,8 @@
    deployment-config-optionsall-in-one-simplex-configuration
    deployment-config-options-all-in-one-duplex-configuration
    deployment-and-configuration-options-standard-configuration-with-controller-storage
-   standard-configuration-with-dedicated-storage
+   distributed-cloud-configuration-095bccf851a2
+   deployment-comparison-matrix
    worker-function-performance-profiles
 
 .. only:: starlingx
