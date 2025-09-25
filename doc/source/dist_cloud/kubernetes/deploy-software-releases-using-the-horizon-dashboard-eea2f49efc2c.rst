@@ -27,12 +27,12 @@ Deploy a Software Release on the System Controller
 
     .. image:: figures/software-management-deploy-orchestration-tab.png
 
-#.  Select **Create Strategy**. 
+#.  Select **Create Strategy**.
 
 #.  Create a Software Deploy strategy by specifying the settings for the
     parameters in the **Create Strategy** dialog box.
 
-    .. image:: figures/create-software-deploy-strategy-pop.png
+    .. image:: figures/create-software-deploy-strategy-pop1.PNG
 
     .. note::
 
@@ -199,10 +199,18 @@ across the subclouds to be successful.
     **complete**
         The software release has been deployed successfully.
 
-#.  Once the strategy state changes to **complete**, click Delete Strategy to
+#.  Once the strategy state changes to **complete**, click **Delete Strategy** to
     delete it.
 
-    .. image:: figures/strategy-delete.png
+    .. only:: starlingx
+
+        .. image:: figures/strategy-delete1.PNG
+
+    .. only:: partner
+
+        .. include:: /_includes/deploy-software-releases-using-the-horizon-dashboard.rest
+           :start-after: strategy-delete-ds-begin
+           :end-before: strategy-delete-ds-end
 
 
 .. _customizing-the-update-configuration-for-distributed-cloud-update-orchestration:

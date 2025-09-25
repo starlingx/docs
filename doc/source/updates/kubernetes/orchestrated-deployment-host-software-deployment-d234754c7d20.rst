@@ -160,6 +160,11 @@ to control and monitor their progress manually.
   :ref:`migrate-platform-certificates-to-use-cert-manager-c0b1727e4e5d` procedure
   to reconfigure it with RSA certificate/private key.
 
+.. note::
+
+    The sysadmin and admin passwords must be set to the same value prior to
+    starting an upgrade from |prod-long| Release |v_r9| to |prod| Release |v_r10|.
+
 .. rubric:: |proc|
 
 #. Create a software deployment orchestration strategy for a specified software
@@ -169,17 +174,20 @@ to control and monitor their progress manually.
 
    .. code-block::
 
-       ~(keystone_admin)]$ sw-manager sw-deploy-strategy create [--controller-apply-type {serial,ignore}]
-                                                                [--storage-apply-type {serial,parallel,ignore}]
-                                                                [--worker-apply-type {serial,parallel,ignore}]
-                                                                [--max-parallel-worker-hosts {2,3,4,5,6,7,8,9,10}]
-                                                                [--instance-action {stop-start,migrate}]
-                                                                [--alarm-restrictions {strict,relaxed}]
-                                                                [--delete]
-                                                                <software-release-id>
+       ~(keystone_admin)]$ sw-manager sw-deploy-strategy create --help usage: sw-manager sw-deploy-strategy create [--controller-apply-type {serial,ignore}]
+                                                                                                                   [--storage-apply-type {serial,parallel,ignore}]
+                                                                                                                   [--worker-apply-type {serial,parallel,ignore}]
+                                                                                                                   [--instance-action {stop-start,migrate}]
+                                                                                                                   [--alarm-restrictions {strict,relaxed}]
+                                                                                                                   [--max-parallel-worker-hosts {2,3,4,5,6,7,8,9,10}]
+                                                                                                                   [--rollback | --no-rollback]
+                                                                                                                   [--delete | --no-delete]
+                                                                                                                   [--snapshot | --no-snapshot]
+                                                                                                                   [release]
+
 
        strategy-uuid:                          5435e049-7002-4403-acfb-7886f6da14af
-       release-id:                             <software-release-id>
+       release-id:                             <release>
        controller-apply-type:                  serial
        storage-apply-type:                     serial
        worker-apply-type:                      serial
@@ -192,7 +200,7 @@ to control and monitor their progress manually.
 
    where,
 
-   ``<software-release-id>``
+   ``<release>``
        Specifies the specific software release to deploy. This can be a patch
        release or a major release.
 
@@ -275,8 +283,40 @@ to control and monitor their progress manually.
          to or greater than its management affecting severity. That is, it will use
          the ``-f`` (force) option on the precheck or start of the deployment.
 
+   ``[--rollback]``
+       (Optional) Creates strategy to roll back the platform upgrade.
+
+   ``[--no-rollback]``
+       (Optional) Ensures that the strategy being created is not for rollback and upgrade.
+
    ``[--delete]``
-       (Optional) Specifies if the software deployment needs to be deleted or not.
+       (Optional) Creates strategy which will delete the deployment once it is
+       applied successfully. The system cannot be rolled back from that state.
+
+   ``[--no-delete]``
+       (Optional) Option to not delete the deployment when the strategy is applied. The
+       system can be rolled back from that state.
+
+   ``[--snapshot]``
+       (Optional) Creates a snapshot of the main logical volumes so that, in
+       the case of a rollback, the snapshots can be restored in order to speed
+       up the overall rollback procedure. By default, the rollback procedure
+       does not use snapshots. Instead, it rolls back the individual file
+       changes on the main logical volumes.
+
+   ``[--no-snapshot]``
+       (Optional) Ensures that snapshots are not created before the platform
+       upgrade starts.
+
+   .. note::
+
+       The |LVM| snapshot option on software deploys will result in a snapshot
+       of the main logical volumes, so that in the case of a rollback, the
+       snapshots can be restored in order to speed up the overall rollback
+       procedure. By default, the rollback procedure does not use snapshots.
+       Instead, it rolls back the individual file changes on the main logical
+       volumes.
+
 
 #. Wait for the ``build`` phase of the software deployment orchestration
    strategy create to be 100% complete and its state to be ``ready-to-apply``.

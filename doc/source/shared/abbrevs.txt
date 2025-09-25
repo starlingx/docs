@@ -116,6 +116,7 @@
 .. |LSM| replace:: :abbr:`LSM (Linux Security Modules)`
 .. |LUKS| replace:: :abbr:`LUKS (Linux Unified Key Setup)`
 .. |LVG| replace:: :abbr:`LVG (Local Volume Groups)`
+.. |LVM| replace:: :abbr:`LVM (Logical Volume Manager)`
 .. |MAC| replace:: :abbr:`MAC (Media Access Control)`
 .. |MDS| replace:: :abbr:`MDS (MetaData Server for cephfs)`
 .. |MEC| replace:: :abbr:`MEC (Multi-access Edge Computing)`

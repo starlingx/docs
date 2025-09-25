@@ -26,9 +26,10 @@ abort and rollback of the deployment is not possible.
 
 .. note::
 
-    LVM snapshot is only supported for |AIO-SX|. If you enable LVM snapshots on
-    deployment start, it will automatically be used during rollback. If any of
-    the snapshots are invalid, it will fallback to the standard rollback procedure.
+    |LVM| snapshot is only supported for |AIO-SX|. If you specify the |LVM|
+    snapshots option on deployment start, it will automatically be used during
+    rollback. If any of the snapshots are invalid, it will fallback to the
+    standard rollback procedure.
 
 .. rubric:: |prereq|
 

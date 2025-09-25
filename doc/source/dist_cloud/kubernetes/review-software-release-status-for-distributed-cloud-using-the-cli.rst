@@ -96,14 +96,12 @@ across the subclouds. If a web interface is preferred, see
         | backup_status               | None                       |
         | backup_datetime             | None                       |
         | prestage_status             | complete                   |
-        | prestage_version            | 22.12,24.09                |
+        | prestage_version            | 24.09,25.09                |
         | dc-cert_sync_status         | in-sync                    |
         | firmware_sync_status        | in-sync                    |
         | identity_sync_status        | in-sync                    |
         | kubernetes_sync_status      | out-of-sync                |
         | kube-rootca_sync_status     | in-sync                    |
-        | load_sync_status            | not-available              |
-        | patching_sync_status        | not-available              |
         | platform_sync_status        | in-sync                    |
         | software_sync_status        | in-sync                    |
         | region_name                 | subcloud11                 |
@@ -111,17 +109,6 @@ across the subclouds. If a web interface is preferred, see
 
     .. note::
 
-        Prior to software release version |prod-ver|, the major software
-        release status was presented by load_sync_status attribute and the patch
-        software release status by ``patching_sync_status`` attribute. Starting
-        with software release version |prod-ver| and above, both major and minor
-        software release statuses are presented by a single
+        Starting with software release version |prod-ver| and above, both major
+        and minor software release statuses are presented by a single
         ``software_sync_status`` attribute.
-
-        The ``patching_sync_status`` is only applicable to subclouds running
-        the previous release (i.e. below |prod-ver|). It indicates whether the
-        subcloud's deployed patches of the previous release match those of
-        the Central Cloud.
-
-        Both ``patching_sync_status`` and ``load_sync_status`` attributes will
-        be removed in a future release.

@@ -75,6 +75,11 @@ For example:
     |kube-ver| and after updating |prod| to version |prod-ver|. For more
     information, see :ref:`upgrade-the-netapp-trident-software-c5ec64d213d3`.
 
+.. note::
+
+    The sysadmin and admin passwords must be set to the same value prior to
+    starting an upgrade from |prod-long| Release |v_r9| to |prod| Release |v_r10|.
+
 .. only:: partner
 
    .. include:: /_includes/configuring-kubernetes-update-orchestration.rest

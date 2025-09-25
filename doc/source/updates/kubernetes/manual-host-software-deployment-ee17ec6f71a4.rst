@@ -83,6 +83,11 @@ standard configuration.
     :ref:`migrate-platform-certificates-to-use-cert-manager-c0b1727e4e5d` procedure
     to reconfigure it with the RSA certificate/private key.
 
+.. note::
+
+    The sysadmin and admin passwords must be set to the same value prior to
+    starting an upgrade from |prod-long| Release |v_r9| to |prod| Release |v_r10|.
+
 .. rubric:: |proc|
 
 #. For a duplex (dual controller) system, switch the activity from
@@ -169,20 +174,40 @@ standard configuration.
 
    .. code-block::
 
-       ~(keystone_admin)]$ software deploy precheck [ -f ] <new-release-id>
+       ~(keystone_admin)]$ software deploy precheck [-f|--force] [-o|--options snapshot=true] <new-release-id>
        System Health:
        All hosts are provisioned: [OK]
        All hosts are unlocked/enabled: [OK]
        All hosts have current configurations: [OK]
-       All hosts are patch current: [OK]
        Ceph Storage Healthy: [OK]
        No alarms: [OK]
        All kubernetes nodes are ready: [OK]
        All kubernetes control plane pods are ready: [OK]
        All PodSecurityPolicies are removed: [OK]
        All kubernetes applications are in a valid state: [OK]
+       All hosts are patch current: [OK]
+       Active kubernetes version [v1.29.2] is a valid supported version: [OK]
+       Active controller is controller-0: [OK]
        Installed license is valid: [OK]
+       Valid upgrade path from release 24.09 to 25.09: [OK]
        Required patches are applied: [OK]
+       Docker filesystem in controllers satisfies the required size of 40GB: [OK]
+       (LVM snapshots) System is AIO-SX: [OK]
+       (LVM snapshots) Disk space available: [OK]
+
+   Where,
+
+   ``--force|-f`` will ignore non-management affecting alarms.
+   ``--options|-o snapshot=true`` will enable health checks for the |LVM| snapshot feature.
+
+   .. note::
+
+       The |LVM| snapshot option on software deploys will result in a snapshot
+       of the main logical volumes, so that in the case of a rollback, the
+       snapshots can be restored in order to speed up the overall rollback
+       procedure. By default, the rollback procedure does not use snapshots.
+       Instead, it rolls back the individual file changes on the main logical
+       volumes.
 
    Resolve any checks that are not ok and re-run the :command:`software deploy precheck` command.
    Use the `-f` option to ignore non-management affecting alarms.
@@ -214,7 +239,7 @@ standard configuration.
 
    .. code-block::
 
-       ~(keystone_admin)]$ software deploy start [ -f ] <new-release-id>
+       ~(keystone_admin)]$ software deploy start [-f|--force] [-o|--options snapshot=true] <new-release-id>
        Deployment for <new-release-id> started
 
    Then, monitor the progress of :command:`software deploy start` using the
@@ -241,11 +266,16 @@ standard configuration.
 
    .. note::
 
-       If :command:`software deploy start` fails, that is, if the state is
-       `deploy-start-failed`, review ``/var/log/software.log`` on the active
-       controller for failure details, address the issues, and run the
-       :command:`software deploy delete` command to delete the deploy and
-       re-execute the :command:`software deploy start` command.
+       - If :command:`software deploy start` fails, that is, if the state is
+         `deploy-start-failed`, review ``/var/log/software.log`` on the active
+         controller for failure details, address the issues, and run the
+         :command:`software deploy delete` command to delete the deploy and
+         re-execute the :command:`software deploy start` command.
+
+       - If |LVM| snapshot feature is enabled on deploy start (|AIO-SX| support
+         only), the system will take snapshots of the main logical volumes so
+         that these can be used to speed up the rollback by restoring the
+         snapshots, if needed.
 
 #. Deploy the new software release to all hosts.
 

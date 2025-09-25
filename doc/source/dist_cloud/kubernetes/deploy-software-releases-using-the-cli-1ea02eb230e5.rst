@@ -93,6 +93,11 @@ across the subclouds to be successful.
     subcloud will need to be prestaged again before deploying any subsequent
     releases.
 
+.. note::
+
+    The sysadmin and admin passwords must be set to the same value prior to
+    starting an upgrade from |prod-long| Release |v_r9| to |prod| Release |v_r10|.
+
 .. rubric:: |proc|
 
 #.  Review software sync status of the subclouds.
@@ -150,8 +155,6 @@ across the subclouds to be successful.
         | identity_sync_status        | unknown                          |
         | kubernetes_sync_status      | unknown                          |
         | kube-rootca_sync_status     | unknown                          |
-        | load_sync_status            | unknown                          |
-        | patching_sync_status        | unknown                          |
         | platform_sync_status        | unknown                          |
         | software_sync_status        | unknown                          |
         | region_name                 | 0aa48e9b72bf48bbaad9a624cdd0cacb |
@@ -170,6 +173,11 @@ across the subclouds to be successful.
         [–-max-parallel-subclouds <i>] \
         [–-stop-on-failure <level>] \
         [--group group] \
+        [--release-id RELEASE_ID] \
+        [--snapshot] \
+        [--rollback] \
+        [--with-delete] \
+        [--delete-only]  \
         [<subcloud>]
 
     where:
@@ -202,23 +210,65 @@ across the subclouds to be successful.
         The subcloud group values are used for subcloud apply type and max
         parallel subclouds parameters.
 
+    **snapshot**
+        Creates a snapshot of the main logical volumes so that, in the case of
+        a rollback, the snapshots can be restored in order to speed up the
+        overall rollback procedure. By default, the rollback procedure does not
+        use snapshots. Instead, it rolls back the individual file changes on
+        the main logical volumes.
+
+    **rollback**
+        Specifies that :command:`sw-deploy-strategy` should run a rollback of the
+        existing (un-deleted) software deployment on the subclouds.
+
+        This is valid after a failed :command:`sw-deploy-strategy` on a
+        subcloud or after a successful :command:`sw-deploy-strategy` on a
+        subcloud that did not delete the software deployment using
+        **--with-delete** or **--delete-only**.
+
+    **with-delete**
+        Specifies that the software deployments created on the subclouds as
+        part of the strategy apply should be deleted at the end of a successful
+        subcloud software deployment. With this option, the subclouds' software
+        deployments cannot be rolled back.
+
+        By default, the software deployment is not deleted, that is, a subcloud
+        software deployment rollback is possible, if required.
+
+    **delete-only**
+        Specifies that :command:`sw-deploy-strategy` should only run the
+        software deployment delete operation on subclouds. This command is used
+        to clean up a previous default :command:`sw-deploy-strategy` where the
+        subclouds' software deployments were not deleted.
+
     For example:
 
-    .. code-block:: none
+    .. only:: starlingx
 
-        ~(keystone_admin)]$ dcmanager sw-deploy-strategy create
-        +------------------------+----------------------------+
-        | Field                  | Value                      |
-        +------------------------+----------------------------+
-        | strategy type          | sw-deploy                  |
-        | subcloud apply type    | None                       |
-        | max parallel subclouds | 2                          |
-        | stop on failure        | False                      |
-        | release_id             | WRCP-24.09.200             |
-        | state                  | initial                    |
-        | created_at             | 2025-01-21T20:00:31.141872 |
-        | updated_at             | None                       |
-        +------------------------+----------------------------+
+        .. code-block:: none
+
+            ~(keystone_admin)]$ dcmanager sw-deploy-strategy create --release-id
+            +------------------------+----------------------------+
+            | Field                  | Value                      |
+            +------------------------+----------------------------+
+            | strategy type          | sw-deploy                  |
+            | subcloud apply type    | None                       |
+            | max parallel subclouds | 2                          |
+            | stop on failure        | False                      |
+            | release_id             | starlingx-25.09.0          |
+            | snapshot               | False                      |
+            | rollback               | False                      |
+            | delete_option          | None                       |
+            | state                  | initial                    |
+            | created_at             | 2025-08-21T22:30:53.282940 |
+            | updated_at             | None                       |
+            +------------------------+----------------------------+
+
+    .. only:: partner
+
+        .. include:: /_includes/deploy-software-releases-using-the-cli.rest
+           :start-after: sw-deploy-strategy-create-begin
+           :end-before: sw-deploy-strategy-create-end
 
 #.  To show the settings for the ``sw-deploy-strategy``, use the
     :command:`dcmanager sw-deploy-strategy show` command.
@@ -268,19 +318,31 @@ across the subclouds to be successful.
 #.  To apply the software deploy strategy, use the :command:`dcmanager sw-deploy-strategy apply`
     command.
 
-    .. code-block:: none
+    .. only:: starlingx
 
-        ~(keystone_admin)]$ dcmanager sw-deploy-strategy apply
-        +------------------------+----------------------------+
-        | Field                  | Value                      |
-        +------------------------+----------------------------+
-        | subcloud apply type    | parallel                   |
-        | max parallel subclouds | 2                          |
-        | stop on failure        | False                      |
-        | state                  | applying                   |
-        | created_at             | 2020-02-02T14:42:13.822499 |
-        | updated_at             | 2020-02-02T14:42:19.376688 |
-        +------------------------+----------------------------+
+        .. code-block:: none
+
+            ~(keystone_admin)]$ dcmanager sw-deploy-strategy apply
+            +------------------------+----------------------------+
+            | Field                  | Value                      |
+            +------------------------+----------------------------+
+            | subcloud apply type    | None                       |
+            | max parallel subclouds | 2                          |
+            | stop on failure        | False                      |
+            | release_id             | starlingx-25.09.0          |
+            | snapshot               | False                      |
+            | rollback               | False                      |
+            | delete_option          | None                       |
+            | state                  | applying                   |
+            | created_at             | 2025-08-21T22:30:53.282940 |
+            | updated_at             | None                       |
+            +------------------------+----------------------------+
+
+    .. only:: partner
+
+        .. include:: /_includes/deploy-software-releases-using-the-cli.rest
+           :start-after: sw-deploy-strategy-apply-begin
+           :end-before: sw-deploy-strategy-apply-end
 
 #.  To show the step currently being performed on each of the subclouds, use
     the :command:`dcmanager strategy-step list` command.
@@ -311,20 +373,31 @@ across the subclouds to be successful.
     sw-deploy strategy, using the :command:`dcmanager sw-deploy-strategy delete`
     command.
 
-    .. code-block:: none
+    .. only:: starlingx
 
-        ~(keystone_admin)]$ dcmanager sw-deploy-strategy delete
-        +------------------------+----------------------------+
-        | Field                  | Value                      |
-        +------------------------+----------------------------+
-        | subcloud apply type    | parallel                   |
-        | max parallel subclouds | 2                          |
-        | stop on failure        | False                      |
-        | state                  | deleting                   |
-        | created_at             | 2020-03-23T20:04:50.992444 |
-        | updated_at             | 2020-03-23T20:05:14.157352 |
-        +------------------------+----------------------------+
+        .. code-block:: none
 
+            ~(keystone_admin)]$ dcmanager sw-deploy-strategy delete
+            +------------------------+----------------------------+
+            | Field                  | Value                      |
+            +------------------------+----------------------------+
+            | subcloud apply type    | None                       |
+            | max parallel subclouds | 2                          |
+            | stop on failure        | False                      |
+            | release_id             | starlingx-25.09.0          |
+            | snapshot               | False                      |
+            | rollback               | False                      |
+            | delete_option          | None                       |
+            | state                  | deleting                   |
+            | created_at             | 2025-08-21T22:30:53.282940 |
+            | updated_at             | None                       |
+            +------------------------+----------------------------+
+
+    .. only:: partner
+
+        .. include:: /_includes/deploy-software-releases-using-the-cli.rest
+           :start-after: sw-deploy-strategy-delete-begin
+           :end-before: sw-deploy-strategy-delete-end
 
 .. rubric:: |postreq|
 
