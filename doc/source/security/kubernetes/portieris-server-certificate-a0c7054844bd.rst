@@ -27,9 +27,9 @@ This server certificate is used by Portieris webhook for secure communication
 with ``kube-apiserver``.
 
 In order for Portieris on the |prod| to securely access registries or notary
-servers with certificates signed by a custom |CA| certificate, the caCert:
-CERTIFICATE override must be added to the portieris-certs Helm chart so that
-Portieris trusts the custom |CA| certificate.
+servers with certificates signed by a custom |CA| certificate, the
+``TrustedCACert:`` CERTIFICATE override must be added to the portieris Helm
+chart so that Portieris trusts the custom |CA| certificate.
 
 This must be passed as the base-64 encoded (b64enc) format of the |CA|
 certificate and may contain one or more |CA| certificates.
