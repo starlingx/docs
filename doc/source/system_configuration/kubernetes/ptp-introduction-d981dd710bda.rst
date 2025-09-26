@@ -18,6 +18,10 @@ network interface cards, |PTP| is capable of sub-microsecond accuracy. |prod|
 supports the configuration of three services that are used for various |PTP|
 configurations: ``ptp4l``, ``phc2sys`` and ``ts2phc``.
 
+|prod| also supports a ``gnss-monitor`` service for |GNSS| monitoring and
+quality metrics. For information on the ``gnss-monitor`` service, see
+:ref:`granite-rapids-d-gnss-monitoring-and-quality-metrics-cb8c15ef6743`.
+
 |prod| also supports a 'clock' service is used to manage specific NIC
 parameters related to Synchronous Ethernet (SyncE) and Pulse Per Second (PPS)
 support. Please see :ref:`gnss-and-synce-support-62004dc97f3e` for information

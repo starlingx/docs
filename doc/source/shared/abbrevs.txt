@@ -88,6 +88,7 @@
 .. |GM| replace:: :abbr:`GM (Grand Master)`
 .. |GNP| replace:: :abbr:`GNP (Global Network Policy)`
 .. |GNPs| replace:: :abbr:`GNPs (Global Network Policies)`
+.. |GNR-D| replace:: :abbr:`GNR-D (Granite Rapids-D)`
 .. |GNSS| replace:: :abbr:`GNSS (Global Navigation Satellite System)`
 .. |GCC| replace:: :abbr:`GCC (GNU Compiler Collection)`
 .. |GPU| replace:: :abbr:`GPU (Graphics Processing Unit)`

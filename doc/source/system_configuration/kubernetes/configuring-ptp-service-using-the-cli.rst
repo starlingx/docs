@@ -139,16 +139,22 @@ types are:
     instances.
 
 ``phc2sys``
-    Represents an instance of ``phc2sys``. A node will generally only have one
+    Represents an instance of ``phc2sys``. A node will generally have only one
     of these.
 
 ``ts2phc``
     Represents an instance of ``ts2phc``.
 
 ``clock``
-    ``clock`` is not an daemon or service, but instead an abstract unit used to
+    ``clock`` is not a daemon or service, but an abstract unit used to
     hold the interfaces and configuration for setting Westport Channel
-    or Logan Beach NIC control parameters (syncE and PPS transmission).
+    or Logan Beach |NIC| control parameters (syncE and |PPS| transmission).
+
+``gnss-monitor``
+    Represents an instance of ``gpsd``. A node may have only one instance of
+    this type. ``Collectd`` communicates with ``gpsd`` to monitor the configured
+    |GNSS| devices and raise/clear alarms based on the configured threshold
+    parameters.
 
 Valid instance level parameters are found in the man pages for each service,
 under:
@@ -241,15 +247,15 @@ PTP Limitations
   re-initializing.
 
   .. note::
- 
+
      |PTP| ports frequently switching to ``FAULTY`` may degrade the accuracy of
      the |PTP| timing.
-  
+
   .. code-block:: none
-  
+
       ptp4l[80330.489]: timed out while polling for tx timestamp
       ptp4l[80330.489]: increasing tx_timestamp_timeout may correct this issue, but it is likely caused by a driver bug
-  
+
   .. note::
 
       This is due to a limitation with the Intel® ice driver as the driver
@@ -265,7 +271,7 @@ PTP Limitations
   for their system.
 
   .. code-block:: none
- 
+
      ~(keystone_admin)]$ system ptp-instance-parameter-add <instance_name> tx_timestamp_timeout=700
      ~(keystone_admin)]$ system ptp-instance-apply
 
