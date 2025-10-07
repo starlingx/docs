@@ -142,24 +142,32 @@ A number of components are common to most |prod| deployment configurations.
     The |IPMI| network must be L3/IP reachable from the controller's |OAM|
     interfaces.
 
-**PxeBoot Network (All Nodes)**
-    An *optional* network over which nodes net boot from controllers.
+**PXE Boot Network (All Nodes)**
+    An IPv4 network over which nodes netboot from controllers.  
+    
+    The node's interface to the PXE Boot Network MUST be untagged and on the
+    same physical interface as where the node's Management Network interface is
+    configured. If the node's Management Network interface is configured
+    untagged on a physical interface, then the node's interface to the PXE Boot
+    Network does NOT need to be explicitly configured.
 
-    By default, controllers network boot other nodes over the management
-    network. The PxeBoot network is required for a variety of special case situations
-    where the management network cannot be used to boot the other nodes:
+    However, if the node's Management Network interface is configured on a
+    tagged VLAN interface, then the node's interface to the PXE Boot Network
+    needs to be EXPLICITLY configured. 
+    
+    The node's Management Network interface is recommended to be configured on
+    a tagged VLAN, in the following cases:
 
-    -   When the management network must be IPv6, an IPv4 PxeBoot network must be
-        configured since IPv6 does not support PxeBoot. In this case, the
-        management network also needs to be vlan tagged.
+    -   If the Management Network MUST be IPv6, it is recommended to configure
+        the node's interface to the Management Network on tagged vlan. This
+        avoids potential complications with multiplexing an IPv4 PXE Boot
+        Network and an IPv6 Management Network on the same L2 network.
 
-    -   When the management network must be vlan tagged, most servers' BIOS do not
-        support pxebooting over a tagged network, so an untagged PxeBoot
-        network must be configured.
-
-    -   If the system is dual-stack (IPv4 and IPv6) and IPv6 is chosen as the
-        primary address pool family. To identify the primary pool, see
-        :ref:`dual-stack-support-318550fd91b5`.
+    -   If the Management Network needs to be dual-stack (IPv4 and IPv6) and
+        IPv6 is selected as the primary address pool family (see
+        :ref:`dual-stack-support-318550fd91b5`). Again this avoids potential
+        complications with multiplexing an IPv4 PXE Boot Network and a
+        dual-stack Management Network on the same L2 network.
 
 **Node Interfaces**
     In general, node network interfaces can optionally be:
