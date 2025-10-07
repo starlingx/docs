@@ -9,19 +9,21 @@ Network Requirements
 |prod| uses several different types of networks, depending on the size of the
 system and the features in use.
 
-Available networks include the optional |PXE| boot network, the internal
+Available networks include the |PXE| boot network, the internal
 management network, the cluster host network, the |OAM| network, and other
 optional networks for external network connectivity.
 
 .. note::
     If you have a small number of nodes, smaller IP subnets / address
     ranges should be used to preserve IP addresses that make the network
-    more manageable. When planning the system architecture an (optional) PXE boot,
+    more manageable. When planning the system architecture an PXE boot,
     management and cluster-host address is required for each node.
 
-    PXE Boot network is not "required" in all scenarios; in some scenarios
-    (e.g. IPv4 and non-vlan-tagged management networks), the management network
-    can be used for PXE booting.
+    By default, controllers network boot other nodes over the PXE Boot Network.
+    Node's interface to the PXE Boot Network MUST be untagged and on the
+    same physical interface as where the node's Management Network interface is
+    configured. For more information, see the description for PXE Boot Network
+    in :ref:`Common Components <common-components>`.
 
 The internal management network is required by all deployment configurations
 for internal communication.
