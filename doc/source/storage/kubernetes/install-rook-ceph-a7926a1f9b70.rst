@@ -16,6 +16,11 @@ more details, see
 https://rook.io/docs/rook/latest-release/Getting-Started/intro/. for more
 details.
 
+.. note::
+
+    For any new |prod-long| deployments Rook Ceph is mandatory in order to
+    prevent any service disruptions during migration procedures.
+
 .. rubric:: |prereq|
 
 Before configuring the deployment model and services:
