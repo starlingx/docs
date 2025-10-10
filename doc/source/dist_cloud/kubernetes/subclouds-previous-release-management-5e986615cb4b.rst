@@ -634,3 +634,18 @@ For more detailed information, see :ref:`rehoming-a-subcloud`.
     You can add the ``--release <xx.xx>`` option to the :command:`dcmanager subcloud add --migrate` command but it is not mandatory.
 
     Where, <xx.xx> is the |prod| N version.
+
+Enroll a Subcloud
+-----------------
+
+N-1 subclouds can be enrolled to System Controller running the N software release.
+
+To initiate the enrollment of a subcloud running |prod| release N-1,
+ensure that the required |prod| N-1 release deploy files are uploaded.
+
+Use the :command:`dcmanager subcloud add -enroll` command with the ``-release`` option to
+enroll a subcloud. It is not possible to enroll a subcloud running the N software
+release to a System Controller running N-1 software release. The subcloud
+should be factory installed with patches above |v_r10.1| that supports
+enrollment without rebooting the subcloud to update the network and password
+configuration.
