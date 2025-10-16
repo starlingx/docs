@@ -1,0 +1,5 @@
+.. step-begin
+.. step-end
+
+.. note-begin
+.. note-end
