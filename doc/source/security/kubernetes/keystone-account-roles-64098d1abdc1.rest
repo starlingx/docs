@@ -1,0 +1,29 @@
+.. _keystone-account-roles-64098d1abdc1:
+
+----------------------
+Keystone Account Roles
+----------------------
+
+In |prod|, 4 different keystone roles are supported: ``admin``, ``configurator``,
+``operator``, and ``reader``.
+
+-   Users with an ``admin`` role in the ``admin`` project can execute any action in the system.
+
+-   The ``configurator`` role is the same as ``admin`` role, however it cannot
+    add/remove users/groups (Keystone commands), cannot add/remove system secrets
+    (Barbican commands) nor add/remove trusted |CAs| (system ca-certificate-install/uninstall
+    commands).
+
+-   The ``operator`` role has read-only access to everything, however can execute
+    operational commands on hosts (example: lock/unlock, resets, power off/on)
+    and can execute operational commands on subclouds (example: manage/unmanage,
+    backup management).
+
+-   Users with a ``reader`` role in the ``admin`` project have read-only access.
+    They cannot perform any changes in the system but can read any configuration.
+    In the |CLI|, commands with prefix or suffix, such as, ``list``, ``query``,
+    ``show`` and ``summary`` get the configuration from the system, and are
+    allowed for this type of user, all other commands are denied. 
+
+The following sections describe how to create users with specific keystone
+roles in |prod|.
