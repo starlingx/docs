@@ -1,2 +1,0 @@
-.. intel-driver-version-begin
-.. intel-driver-version-end

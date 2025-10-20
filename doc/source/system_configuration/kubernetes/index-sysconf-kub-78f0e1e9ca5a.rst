@@ -117,9 +117,9 @@ collectd Configuration
 
    configure-collectd-to-store-host-performance-data-caf7802851bc
 
-----------------------------
-Switch Intel Driver Versions
-----------------------------
+---------------------
+Intel Driver Versions
+---------------------
 
 .. toctree::
    :maxdepth: 1
