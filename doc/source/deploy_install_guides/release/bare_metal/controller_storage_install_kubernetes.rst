@@ -834,12 +834,23 @@ Complete system configuration by reviewing procedures in:
 If configuring Rook Ceph Storage Backend, configure the environment
 *******************************************************************
 
-.. note::
+.. only:: starlingx and html
 
-   Each deployment model enforces a different structure for the Rook Ceph
-   cluster and its integration with the platform.
+   .. note::
 
-   For more details see :ref:`install-rook-ceph-a7926a1f9b70`.
+      Each deployment model enforces a different structure for the Rook Ceph
+      cluster and its integration with the platform.
+
+      For more details see :ref:`install-rook-ceph-a7926a1f9b70`.
+
+.. only:: openstack
+
+   .. note::
+
+      Each deployment model enforces a different structure for the Rook Ceph
+      cluster and its integration with the platform.
+
+      For more details see |stor-doc|: *Install Rook Ceph*.
 
 #. Check if the rook-ceph app is uploaded.
 
