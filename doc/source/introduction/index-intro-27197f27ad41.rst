@@ -69,12 +69,20 @@ For additional information about project teams, refer to the
 `StarlingX wiki <https://wiki.openstack.org/wiki/StarlingX>`_.
 
 ------------------------------
-New features in StarlingX 10.0
+New features in StarlingX 11.0
 ------------------------------
 
 .. include:: /releasenotes/index.rst
-   :start-after: start-new-features-r10
-   :end-before: end-new-features-r10
+   :start-after: start-new-features-r11
+   :end-before: end-new-features-r11
+
+.. To change this link
+
+------------------------------
+New features in StarlingX 10.0
+------------------------------
+
+**See**: https://docs.starlingx.io/r/stx.10.0/releasenotes/index.html#release-notes
 
 -----------------------------
 New features in StarlingX 9.0
