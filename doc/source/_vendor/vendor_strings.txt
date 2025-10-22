@@ -64,6 +64,8 @@
    To insert no spaces, use "replace:: \"
 
 .. |s| replace:: \
+.. |n| replace:: \  \
+
 
 .. product capabilities
 
