@@ -87,14 +87,16 @@ dir, and the base host configuration contained in
 
     nocloud-factory-install/
     ├──config
-    ├ └──localhost.yml
+    │  ├─ localhost.yml
+    │  └─ open-vcsr-example.yaml # example vcsr config, replace it with actual config or delete it
     ├──factory-install
     │ ├── scripts
     │ │  ├── 10-init-setup
     │ │  ├── 20-hardware-check
     │ │  └── 90-init-final
     │ ├── setup
-    │ │ └── 10-system-setup
+    │ │  ├── 10-system-setup
+    │ │  └── 20-vcsr-setup # sample excutable to setup vcsr, harmless but delete it if no vcsr expected
     │ ├── systemd
     │ │  ├── factory-install-bootstrap.path
     │ │  ├── factory-install-bootstrap.service
@@ -108,9 +110,15 @@ dir, and the base host configuration contained in
     │ │  └── utils
     │ │      ├──20-cloud-init.preset
     │ │      ├──20-factory-install.preset
+    | |      ├──send-factory-sel-event
     │ │      └──disable-factory-install
     │ └── tests
     │    └──10-system-health
+    ├──seed-config
+    │   ├── 99-seediso.rules
+    │   ├── cloud-init-seed.service
+    │   ├── cloud.cfg
+    │   └── run-cloud-init-from-seed.sh
     ├──meta-data
     ├──network-config
     └──user-data
@@ -690,7 +698,11 @@ Perform subcloud enrollment using the following command:
     The ``--enroll`` option is used to enroll the factory installed system as a
     subcloud. ``--bootstrap-address`` is the |OAM| floating address of the
     subcloud, and ``--bootstrap-values``, ``--deployment-config``, and
-    ``--install-values`` are the values prepared in the previous section.
+    ``--install-values`` are the values prepared in the previous section. When
+    the enrollment is initiated, the subcloud will be reconfigured using the
+    provided values without requiring a restart. This behavior is enabled by
+    predefined rules that allow it to be reconfigured once the factory install
+    is completed.
 
 If the subcloud enrollment fails, retry the enrollment process using the
 following command. If there are 250.001 config out-of-date alarms
