@@ -967,7 +967,7 @@ For host-based Ceph:
 
 For Rook-Ceph:
 
-.. only:: starlingx and html
+.. only:: not openstack
 
    .. note::
 
