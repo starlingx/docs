@@ -286,9 +286,9 @@ redundancy and improving stability.
 #.  Reapply the Rook Ceph application, with the standby controller unlocked and
     available.
 
-.. code-block:: none
+    .. code-block:: none
 
-    ~(keystone_admin)$ system application-apply rook-ceph
+        ~(keystone_admin)$ system application-apply rook-ceph
 
 
 **Remove the floating monitor**
