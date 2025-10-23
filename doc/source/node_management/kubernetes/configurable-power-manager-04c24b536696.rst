@@ -160,8 +160,9 @@ the agent must be deployed:
 
 .. note::
 
-    This command will only be accepted if the ``max_cpu_mhz_configured``
-    parameter is disabled. Do not have both activated simultaneously.
+    If you enable the ``power-management`` label in the command above, the
+    ``max_cpu_mhz_configured`` parameter will be ignored, regardless of the
+    value you assign to it.
 
 Once the label is applied, the following tasks will be automatically performed:
 
