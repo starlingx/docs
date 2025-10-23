@@ -6,6 +6,8 @@
 HTTPS and Certificates Management Overview
 ==========================================
 
+.. begin-https-certificates
+
 Certificates are required for secure HTTPS access and authentication on |prod|
 platform.
 
@@ -167,3 +169,4 @@ alarms for expire-soon certificates and for expired certificates on the system,
 see :ref:`Expiring-Soon and Expired Certificate Alarms
 <alarm-expiring-soon-and-expired-certificates-baf5b8f73009>`.
 
+.. end-https-certificates
