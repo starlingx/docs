@@ -88,6 +88,14 @@ standard configuration.
     The sysadmin and admin passwords must be set to the same value prior to
     starting an upgrade from |prod-long| Release |v_r9| to |prod| Release |v_r10|.
 
+-   The default Docker size is 30GB. Resize the Docker filesystem on all
+    controllers to a minimum 50GB or more prior to upgrading the system using
+    the following command:
+
+    .. code-block:: none
+
+         system host-fs-modify <controller-name> docker=<GB>
+
 .. rubric:: |proc|
 
 #. For a duplex (dual controller) system, switch the activity from
