@@ -67,135 +67,141 @@ which include links to detailed documentation for each application.
      - Link to more detailed application section
      - Images
    * - intel-device-plugins-operator
-     - intel-device-plugins-operator-0.30.3
+     - intel-device-plugins-operator-0.32.5
 
-       intel-device-plugins-qat-0.30.1
+       intel-device-plugins-qat-0.32.2
 
-       intel-device-plugins-gpu-0.30.0
+       intel-device-plugins-gpu-0.32.1
 
-       intel-device-plugins-dsa-0.30.1
+       intel-device-plugins-dsa-0.32.2
 
-       secret-observer-0.1.1
+       secret-observer-0.2.1
      - Optional
-     - v.0.30.0
+     - v.0.32.1
      - :ref:`intel-device-plugins-operator-application-overview-c5de2a6212ae`
-     - docker.io/intel/intel-deviceplugin-operator:0.30.0
+     - docker.io/starlingx/intel-deviceplugin-operator:0.32.1-2
 
-       docker.io/intel/intel-qat-plugin:0.30.0
+       docker.io/starlingx/intel-dsa-plugin:0.32.1-1
 
-       docker.io/intel/intel-gpu-initcontainer:0.30.0
+       docker.io/starlingx/intel-qat-plugin:0.32.1-1
 
-       docker.io/intel/intel-gpu-plugin:0.30.0
+       docker.io/starlingx/intel-gpu-plugin:0.32.1-1
 
-       gcr.io/kubebuilder/kube-rbac-proxy:v0.16.0
+       docker.io/starlingx/intel-gpu-initcontainer:0.32.1-1
 
-       docker.io/intel/intel-dsa-plugin:0.30.0
-
-       docker.io/intel/intel-idxd-config-initcontainer:0.30.0
+       docker.io/starlingx/intel-idxd-config-initcontainer:0.32.1-1
    * - kubevirt-app
-     - kubevirt-app-1.1.0
+     - kubevirt-app-1.5.0
      - Optional
-     - v1.1.0
+     - v1.5.0
      - :ref:`introduction-bb3a04279bf5`
-     - docker.io/starlingx/stx-kubevirt-app:stx.8.0-v1.1.0
+     - docker.io/starlingx/stx-kubevirt-app:stx.11.0-v1.5.0
 
-       quay.io/kubevirt/cdi-apiserver:v1.58.0
+       quay.io/kubevirt/cdi-apiserver:v1.62.0
 
-       quay.io/kubevirt/cdi-cloner:v1.58.0
+       quay.io/kubevirt/cdi-cloner:v1.62.0
 
-       quay.io/kubevirt/cdi-controller:v1.58.0
+       quay.io/kubevirt/cdi-controller:v1.62.0
 
-       quay.io/kubevirt/cdi-importer:v1.58.0
+       quay.io/kubevirt/cdi-importer:v1.62.0
 
-       quay.io/kubevirt/cdi-operator:v1.58.0
+       quay.io/kubevirt/cdi-operator:v1.62.0
 
-       quay.io/kubevirt/cdi-uploadproxy:v1.58.0
+       quay.io/kubevirt/cdi-uploadproxy:v1.62.0
 
-       quay.io/kubevirt/cdi-uploadserver:v1.58.0
+       quay.io/kubevirt/cdi-uploadserver:v1.62.0
 
-       quay.io/kubevirt/virt-api:v1.1.0
+       quay.io/kubevirt/virt-api:v1.5.0
 
-       quay.io/kubevirt/virt-controller:v1.1.0
+       quay.io/kubevirt/virt-controller:v1.5.0
 
-       quay.io/kubevirt/virt-handler:v1.1.0
+       quay.io/kubevirt/virt-handler:v1.5.0
 
-       quay.io/kubevirt/virt-launcher:v1.1.0
+       quay.io/kubevirt/virt-launcher:v1.5.0
 
-       quay.io/kubevirt/virt-operator:v1.1.0
+       quay.io/kubevirt/virt-operator:v1.5.0
    * - power-metrics
-     - cadvisor-v0.50.0
+     - cadvisor-v0.52.1
 
-       telegraf-v1.1.30
+       telegraf-v1.34.4
      - Optional
-     - cadvisor: v0.50.0
+     - cadvisor: v0.52.1
 
-       telegraf: v1.1.30
+       telegraf: v1.34.4
      - :ref:`install-power-metrics-application-a12de3db7478`
-     - docker.io/starlingx/telegraf:stx.10.0-v1.30.2
+     - docker.io/starlingx/telegraf:stx.11.0-v1.34.4
 
-       gcr.io/cadvisor/cadvisor:v0.49.1
+       gcr.io/cadvisor/cadvisor:v0.52.1
    * - dell-storage
-     - karavi-observability-1.8.0
+     - csi-isilon-2.13.0
 
-       csi-powermax-2.10.0
+       csi-powermax-2.13.0
 
-       csi-powerstore-2.10.0
+       csi-powerstore-2.13.0
 
-       csm-replication-1.8.0
+       csi-unity-2.13.0
 
-       csi-isilon-2.10.0
+       csi-vxflexos-2.13.0
 
-       csi-vxflexos-2.10.1
+       csm-replication-1.11.0
 
-       csi-unity-2.10.0
+       karavi-observability-1.10.0
      - Optional
-     - v2.10.0
+     - v2.13.0
      - :ref:`dell-storage-backend-28f5771e6d9b`
-     - docker.io/dellemc/csi-isilon:v2.10.0
-
-       docker.io/dellemc/csi-metadata-retriever:v1.7.2
-
-       docker.io/dellemc/csi-powermax:v2.10.0
-
-       docker.io/dellemc/csi-powerstore:v2.10.0
-
-       docker.io/dellemc/csi-unity:v2.10.0
-
-       docker.io/dellemc/csi-volumegroup-snapshotter:v1.5.0
-
-       docker.io/dellemc/csi-vxflexos:v2.10.0
-
-       docker.io/dellemc/csipowermax-reverseproxy:v2.9.0
-
-       docker.io/dellemc/csm-authorization-sidecar:v1.10.0
-
-       docker.io/dellemc/csm-encryption:v0.3.0
-
-       docker.io/dellemc/csm-metrics-powerflex:v1.8.0
-
-       docker.io/dellemc/csm-metrics-powermax:v1.3.0
-
-       docker.io/dellemc/csm-metrics-powerscale:v1.5.0
-
-       docker.io/dellemc/csm-metrics-powerstore:v1.8.0
-
-       docker.io/dellemc/csm-topology:v1.8.0
-
-       docker.io/dellemc/dell-csi-migrator:v1.3.0
-
-       docker.io/dellemc/dell-csi-node-rescanner:v1.2.0
-
-       docker.io/dellemc/dell-csi-replicator:v1.8.0
-
-       docker.io/dellemc/dell-replication-controller:v1.8.0
-
-       docker.io/dellemc/podmon:v1.9.0
-
-       docker.io/dellemc/sdc:4.5.1
-
-       docker.io/nginxinc/nginx-unprivileged:1.20
+     - docker.io/nginxinc/nginx-unprivileged:1.27
 
        docker.io/otel/opentelemetry-collector:0.42.0
+
+       quay.io/dell/container-storage-modules/csi-isilon:v2.13.0
+
+       quay.io/dell/container-storage-modules/csi-powermax:v2.13.0
+
+       quay.io/dell/container-storage-modules/csi-powerstore:v2.13.0
+
+       quay.io/dell/container-storage-modules/csi-unity:v2.13.0
+
+       quay.io/dell/container-storage-modules/csi-volumegroup-snapshotter:v1.8.1
+
+       quay.io/dell/container-storage-modules/csi-vxflexos:v2.13.0
+
+       quay.io/dell/container-storage-modules/csipowermax-reverseproxy:v2.12.0
+
+       quay.io/dell/container-storage-modules/csm-authorization-sidecar:v2.1.0
+
+       quay.io/dell/container-storage-modules/csm-metrics-powerflex:v1.11.0
+
+       quay.io/dell/container-storage-modules/csm-metrics-powermax:v1.6.0
+
+       quay.io/dell/container-storage-modules/csm-metrics-powerscale:v1.8.0
+
+       quay.io/dell/container-storage-modules/csm-metrics-powerstore:v1.11.0
+
+       quay.io/dell/container-storage-modules/csm-topology:v1.11.0
+
+       quay.io/dell/container-storage-modules/dell-csi-migrator:v1.7.0
+
+       quay.io/dell/container-storage-modules/dell-csi-node-rescanner:v1.6.0
+
+       quay.io/dell/container-storage-modules/dell-csi-replicator:v1.11.0
+
+       quay.io/dell/container-storage-modules/dell-replication-controller:v1.11.0
+
+       quay.io/dell/container-storage-modules/podmon:v1.12.0
+
+       quay.io/dell/storage/powerflex/sdc:4.5.2.1
+
+       registry.k8s.io/sig-storage/csi-attacher:v4.8.0
+
+       registry.k8s.io/sig-storage/csi-external-health-monitor-controller:v0.14.0
+
+       registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.13.0
+
+       registry.k8s.io/sig-storage/csi-provisioner:v5.1.0
+
+       registry.k8s.io/sig-storage/csi-resizer:v1.13.1
+
+       registry.k8s.io/sig-storage/csi-snapshotter:v8.2.0
    * - security-profiles-operator
      - security-profiles-operator-0.8.7
      - Optional
@@ -205,109 +211,78 @@ which include links to detailed documentation for each application.
 
        gcr.io/kubebuilder/kube-rbac-proxy:v0.15.0
    * - ptp-notification
-     - .. only:: partner
-
-          .. include:: /_includes/application-reference-8916dfe370cd.rest
-            :start-after: ptp-version-begin
-            :end-before: ptp-version-end
-
-       .. only:: starlingx
-
-          ptp-notification-2.0.68
-     -
+     - ptp-notification-2.0.75
+     - Optional
      - N/A
      - :ref:`install-ptp-notifications`
-     - docker.io/rabbitmq:3.13.4-management
+     - docker.io/rabbitmq:4.1.2
 
-       docker.io/starlingx/locationservice-base:stx.10.0-v2.2.3
+       docker.io/starlingx/locationservice-base:stx.11.0-v2.2.6
 
-       docker.io/starlingx/notificationclient-base:stx.10.0-v2.2.3
+       docker.io/starlingx/notificationclient-base:stx.11.0-v2.3.3
 
-       docker.io/starlingx/notificationservice-base-v2:stx.10.0-v2.2.4
+       docker.io/starlingx/notificationservice-base-v2:stx.11.0-v2.4.5
 
-       docker.io/starlingx/notificationservice-base:stx.10.0-v2.2.4
+       docker.io/starlingx/notificationservice-base:stx.11.0-v2.2.8
    * - snmp
-     - snmp-1.0.3
+     - snmp-1.0.5
      - Optional
-     - v1.0-36
+     - v1.0.5
      - :ref:`snmp-overview`
-     - docker.io/starlingx/stx-fm-subagent:stx.9.0-v1.0.1
+     - docker.io/starlingx/stx-fm-subagent:stx.11.0-v1.0.1
 
        docker.io/starlingx/stx-fm-trap-subagent:stx.9.0-v1.0.2
 
-       docker.io/starlingx/stx-snmp:stx.9.0-v1.0.2
+       docker.io/starlingx/stx-snmp:stx.10.0-v1.0.2
    * - auditd
-     - auditd-1.0.5
+     - auditd-1.0.3
      - Optional
      - N/A
      - :ref:`auditd-support-339a51d8ce16`
      - docker.io/starlingx/stx-audit:stx.10.0-v1.0.5
    * - oidc-auth-apps
-     - dex-0.20.0
+     - dex-0.23.0
 
-       secret-observer-0.1.7
+       secret-observer-0.1.8
 
-       oidc-client-0.1.23
+       oidc-client-0.1.24
      - Optional
-     - dex v2.41.1
+     - dex v2.42.0
 
-       dex helm chart 0.20.0
+       dex helm chart 0.23.0
      - :ref:`configure-oidc-auth-applications`
-     - ghcr.io/dexidp/dex:v2.41.1
+     - ghcr.io/dexidp/dex:v2.42.0
 
-       docker.io/curlimages/curl:8.11.1
+       docker.io/curlimages/curl:8.13.0
 
-       docker.io/starlingx/stx-oidc-client:stx.11.0-v1.0.8
+       docker.io/starlingx/stx-oidc-client:stx.11.0-v1.0.9
    * - node-interface-metrics-exporter
-     - node-interface-metrics-exporter-0.1.3
+     - node-interface-metrics-exporter-0.1.4
      - Optional
      - N/A
      - :ref:`node-interface-metrics-exporter-application-d98b2707c7e9`
      - registry.k8s.io/starlingx/metrics-exporter-api:v1.0.2
    * - nginx-ingress-controller
 
-     - .. only:: partner
-
-          .. include:: /_includes/application-reference-8916dfe370cd.rest
-            :start-after: nginx-version-begin
-            :end-before: nginx-version-end
-
-       .. only:: starlingx
-
-          ingress-nginx-4.12.1
-
-       secret-observer-0.1.1
-
+     - ingress-nginx-4.13.3
      - Mandatory
-
-     - .. only:: partner
-
-          .. include:: /_includes/application-reference-8916dfe370cd.rest
-            :start-after: secret-observer-begin
-            :end-before: secret-observer-end
-
-       .. only:: starlingx
-
-          v1.12.1
-
+     - v4.13.3
      - :ref:`the-cert-manager-bootstrap-process`
      - registry.k8s.io/defaultbackend-amd64:1.5
 
-       registry.k8s.io/ingress-nginx/controller:v1.12.1
+       registry.k8s.io/ingress-nginx/controller:v1.13.3
 
-       registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.1
-
-       registry.k8s.io/ingress-nginx/opentelemetry:v20230721-3e2062ee5
+       registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.6.3
    * - metrics-server
-     - metrics-server-3.12.1
+     - metrics-server-3.12.2
      - Optional
-     - v3.12.1
+     - v3.12.2
      - :ref:`kubernetes-admin-tutorials-metrics-server`
      - docker.io/starlingx/stx-metrics-server-sample-app:stx.7.0-v1.0.0
 
-       registry.k8s.io/metrics-server/metrics-server:v0.7.1
+       registry.k8s.io/metrics-server/metrics-server:v0.7.2
 
-       registry.k8s.io/autoscaling/addon-resizer:1.8.20
+       registry.k8s.io/autoscaling/addon-resizer:1.8.21
    * - harbor
      - harbor-1.12.4
      - Optional
@@ -351,11 +326,11 @@ which include links to detailed documentation for each application.
 
        docker.io/hashicorp/vault-k8s:1.2.1
 
-       docker.io/starlingx/stx-vault-manager:stx.10.0-v1.29.6-1
+       docker.io/starlingx/stx-vault-manager:stx.11.0-v1.32.6
    * - oran-o2
-     - oran-o2-v2.0.4
+     - oran-o2-v2.2.1
      - Optional
-     - v2.0.4
+     - v2.2.1
      - :ref:`oran-o2-application-b50a0c899e66`
      - docker.io/library/postgres:9.6
 
@@ -366,16 +341,16 @@ which include links to detailed documentation for each application.
        docker.io/oranscinf/pti-o2imsdms:2.0.3
 
        docker.io/oranscinf/pti-o2imsdms:2.0.4
+
+       docker.io/oranscinf/pti-o2imsdms:2.2.1
    * - portieris
-     - portieris-certs-0.1.2
-
-       portieris-0.13
+     - portieris-0.13.28-1
      - Optional
-     - IBM portieris v0.13.16
+     - IBM portieris v0.13.28
 
-       IBM portieris-helm chart v0.13.16
+       IBM portieris-helm chart v0.13.28
      - :ref:`install-portieris`
-     - icr.io/portieris/portieris:v0.13.16
+     - icr.io/portieris/portieris:v0.13.28
    * - sts-silicom
      - sts-silicom-v0.0.15
      - Optional
@@ -389,85 +364,91 @@ which include links to detailed documentation for each application.
 
        quay.io/silicom/tsyncd:2.1.3.6
    * - cert-manager
-     - cert-manager-v1.15.3
+     - cert-manager-v1.17.2
      - Mandatory
-     - v1.15.3
+     - v1.17.2
      - :ref:`the-cert-manager-bootstrap-process`
-     - quay.io/jetstack/cert-manager-controller v1.15.3
+     - quay.io/jetstack/cert-manager-controller v1.17.2
 
-       quay.io/jetstack/cert-manager-webhook:v1.15.3
+       quay.io/jetstack/cert-manager-webhook:v1.17.2
 
-       quay.io/jetstack/cert-manager-cainjector:v1.15.3
+       quay.io/jetstack/cert-manager-cainjector:v1.17.2
 
-       quay.io/jetstack/cert-manager-acmesolver:v1.15.3
+       quay.io/jetstack/cert-manager-acmesolver:v1.17.2
 
-       quay.io/jetstack/cert-manager-startupapicheck:v1.15.3
+       quay.io/jetstack/cert-manager-startupapicheck:v1.17.2
    * - platform-integ-apps
-     - ceph-csi-rbd-3.11.0
+     - ceph-csi-rbd-3.13.1
 
-       ceph-csi-cephfs-3.11.0
+       ceph-csi-cephfs-3.13.1
 
-       ceph-pools-audit-0.2.0
+       ceph-pools-audit-1.0.0
      - Optional
-     - v3.11.0
+     - v3.13.1
      - :ref:`default-behavior-of-the-cephfs-provisioner`
-     - registry.k8s.io/sig-storage/csi-provisioner:v4.0.0
+     - registry.k8s.io/sig-storage/csi-provisioner:v5.2.0
 
-       registry.k8s.io/sig-storage/csi-resizer:v1.10.0
+       registry.k8s.io/sig-storage/csi-resizer:v1.13.2
 
-       registry.k8s.io/sig-storage/csi-snapshotter:v7.0.1
+       registry.k8s.io/sig-storage/csi-snapshotter:v8.2.0
 
-       registry.k8s.io/sig-storage/csi-attacher:v4.5.0
+       registry.k8s.io/sig-storage/csi-attacher:v4.8.1
 
-       registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.10.0
+       registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.13.0
 
-       quay.io/cephcsi/cephcsi:v3.11.0
+       quay.io/cephcsi/cephcsi:v3.13.1
 
        docker.io/openstackhelm/ceph-config-helper:ubuntu_jammy_18.2.2-1-20240312
    * - node-feature-discovery
-     - node-feature-discovery-v0.16.4
+     - node-feature-discovery-v0.17.3
      - Optional
-     - v0.16.4
+     - v0.17.3
      - :ref:`install-node-feature-discovery-nfd-starlingx-application-70f6f940bb4a`
-     - registry.k8s.io/nfd/node-feature-discovery:v0.15.4
+     - registry.k8s.io/nfd/node-feature-discovery:v0.17.3
    * - sriov-fec-operator
-     - sriov-fec-operator-1.0.5
+     - sriov-fec-operator-1.0.7
      - Optional
      - v2.11.1
      - :ref:`configure-sriov-fec-operator-to-enable-hw-accelerators-for-hosted-vran-containarized-workloads`
-     - docker.io/starlingx/sriov-fec-daemon:stx.10.0-v2.9.0
+     - docker.io/starlingx/sriov-fec-daemon:stx.11.0-v2.11.1
 
-       docker.io/starlingx/sriov-fec-labeler:stx.10.0-v2.9.0
+       docker.io/starlingx/sriov-fec-labeler:stx.11.0-v2.11.1
 
-       docker.io/starlingx/sriov-fec-operator:stx.10.0-v2.9.0
-
-       ghcr.io/k8snetworkplumbingwg/sriov-cni:v2.6.3
+       docker.io/starlingx/sriov-fec-operator:stx.11.0-v2.11.1
 
        ghcr.io/k8snetworkplumbingwg/sriov-cni:v2.8.1
 
-       ghcr.io/k8snetworkplumbingwg/sriov-network-device-plugin:v3.5.1
+       ghcr.io/k8snetworkplumbingwg/sriov-cni:v2.9.0
 
-       ghcr.io/k8snetworkplumbingwg/sriov-network-device-plugin:v3.6.2
+       ghcr.io/k8snetworkplumbingwg/sriov-network-device-plugin:v3.7.0
 
        gcr.io/kubebuilder/kube-rbac-proxy:v0.15.0
    * - istio
-     - istio-operator-1.22.1
+     - base-1.26.2
 
-       kiali-server-1.85.0
+       cni-1.26.2
+
+       istiod-1.26.2
+
+       istio-ingress-1.26.2
+
+       istio-egress-1.26.2
+
+       kiali-sever-2.11.1
      - Optional
-     - Istio - v1.22.1
+     - Istio - 1.26.2
 
-       Kiali - v1.85.0
+       Kiali - 2.11.0
      - :ref:`istio-service-mesh-application-eee5ebb3d3c4`
-     - docker.io/istio/install-cni:1.22.1
+     - docker.io/istio/install-cni:1.26.2
 
-       docker.io/istio/operator:1.22.1
+       docker.io/istio/operator:1.26.2
 
-       docker.io/istio/pilot:1.22.1
+       docker.io/istio/pilot:1.26.2
 
-       docker.io/istio/proxyv2:1.22.1
+       docker.io/istio/proxyv2:1.26.2
 
-       quay.io/kiali/kiali:v1.85.0
+       quay.io/kiali/kiali:v2.11.0
    * - kubernetes-power-manager
      - kubernetes-power-manager-v2.5.1
      - Optional
@@ -479,55 +460,53 @@ which include links to detailed documentation for each application.
    * - app-netapp-storage
      - N/A
      - Optional
-     - v24.02
+     - v25.02.1
      - :ref:`configure-an-external-netapp-deployment-as-the-storage-backend`
-     - docker.io/netapp/trident-autosupport:24.02
+     - docker.io/netapp/trident:25.02.1
 
-       docker.io/netapp/trident:24.02.0
+       registry.k8s.io/sig-storage/csi-attacher:v4.8.0
 
-       registry.k8s.io/sig-storage/csi-provisioner:v4.0.0
+       registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.13.0
 
-       registry.k8s.io/sig-storage/csi-attacher:v4.5.0
+       registry.k8s.io/sig-storage/csi-provisioner:v5.2.0
 
-       registry.k8s.io/sig-storage/csi-resizer:v1.9.3
+       registry.k8s.io/sig-storage/csi-resizer:v1.13.1
 
-       registry.k8s.io/sig-storage/csi-snapshotter:v6.3.3
-
-       registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.10.0
+       registry.k8s.io/sig-storage/csi-snapshotter:v8.2.0
    * - rook-ceph
-     - rook-ceph-1.13.7
+     - rook-ceph-1.16.6
 
-       rook-ceph-cluster-1.13.7
+       rook-ceph-cluster-1.16.6
 
-       rook-ceph-provisioner-2.0.0
+       rook-ceph-provisioner-2.1.0
 
-       rook-ceph-floating-monitor-1.0.0
+       rook-ceph-floating-monitor-2.1.0
      - Optional
-     - v1.13.7
+     - v1.16.6
      - :ref:`install-rook-ceph-a7926a1f9b70`
-     - registry.local:9001/quay.io/ceph/ceph:v18.2.2
+     - quay.io/ceph/ceph:v18.2.5
 
-       registry.local:9001/quay.io/cephcsi/cephcsi:v3.10.2
+       quay.io/cephcsi/cephcsi:v3.13.1
 
-       registry.local:9001/registry.k8s.io/sig-storage/csi-provisioner:v4.0.0
+       registry.k8s.io/sig-storage/csi-provisioner:v5.1.0
 
-       registry.local:9001/registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.10.0
+       registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.13.0
 
-       registry.local:9001/registry.k8s.io/sig-storage/csi-resizer:v1.10.0
+       registry.k8s.io/sig-storage/csi-resizer:v1.13.1
 
-       registry.local:9001/registry.k8s.io/sig-storage/csi-snapshotter:v7.0.1
+       registry.k8s.io/sig-storage/csi-snapshotter:v8.2.0
 
-       registry.local:9001/docker.io/openstackhelm/ceph-config-helper:ubuntu_jammy_18.2.2-1-20240312
+       docker.io/openstackhelm/ceph-config-helper:ubuntu_jammy_18.2.2-1-20240312
 
-       docker.io/rook/ceph:v1.13.7
+       docker.io/rook/ceph:v1.16.6
 
-       registry.k8s.io/sig-storage/csi-attacher:v4.5.0
+       registry.k8s.io/sig-storage/csi-attacher:v4.8.0
 
        quay.io/airshipit/kubernetes-entrypoint:v1.0.0
 
-       docker.io/bitnami/kubectl:1.29
+       docker.io/bitnamilegacy/kubectl:1.29
 
-       docker.io/starlingx/stx-ceph-manager:stx.10.0-v18.2.2-0
+       docker.io/starlingx/stx-ceph-manager:stx.11.0-v18.2.2-0
    * - stx-openstack
      - `starlingx/openstack-armada-app <https://opendev.org/starlingx/openstack-armada-app/src/branch/master/stx-openstack-helm-fluxcd/stx-openstack-helm-fluxcd>`__
      - Optional
@@ -554,20 +533,16 @@ which include links to detailed documentation for each application.
      - .. only:: starlingx
 
           N/A
-   * - helm
-     - N/A
-     - Optional
-     - v3.12.2
-     - :ref:`kubernetes-user-tutorials-helm-package-manager`
-     - N/A
-   * - FluxCD helm-controller
-     - N/A
-     - Optional
-     - v1.0.1
-     - :ref:`kubernetes-user-tutorials-fluxcd-deploy-00d5706c3358`
-     - docker.io/fluxcd/helm-controller:v1.0.1
+   * - ipsec-policy-operator
+     - ipsec-policy-agent-1.0.4
 
-       docker.io/fluxcd/source-controller:v1.3.0
+       ipsec-policy-manager-1.0.10
+     - Optional
+     - N/A
+     - :ref:`ipsec-overview-680c2dcfbf3b`
+     - docker.io/starlingx/stx-ipsec-policy-manager-operator:stx.11.0-v1.0.0
+
+       docker.io/starlingx/stx-ipsec-policy-agent-operator:stx.11.0-v1.0.0
    * - .. only:: partner
 
           deployment-manager
