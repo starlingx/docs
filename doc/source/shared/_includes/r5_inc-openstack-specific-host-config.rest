@@ -73,8 +73,8 @@
    huge pages to enable networking and must use a flavor with property:
    hw:mem_page_size=large
 
-   Configure the huge pages for |VMs| in an |OVS-DPDK| environment with the
-   command:
+   Configure the huge pages for |VMs| in an |OVS-DPDK| environment on this
+   host, assuming 1G huge page, with the following command:
 
    ::
 

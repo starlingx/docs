@@ -182,10 +182,11 @@
       .. parsed-literal::
 
          for NODE in worker-0 worker-1; do
-           system host-label-assign $NODE  openstack-compute-node=enabled
+           system host-label-assign $NODE openstack-compute-node=enabled
            kubectl taint nodes $NODE openstack-compute-node:NoSchedule
-           system host-label-assign $NODE  |vswitch-label|
-           system host-label-assign $NODE  sriov=enabled
+           system host-label-assign $NODE |vswitch-label|
+           system host-label-assign $NODE dpdk=enabled
+           system host-label-assign $NODE sriov=enabled
          done
 
    #. **For OpenStack only:** Configure the host settings for the vSwitch.
@@ -232,7 +233,7 @@
 
          |VMs| created in an |OVS-DPDK| environment must be configured to use
          huge pages to enable networking and must use a flavor with property:
-         hw:mem_page_size=large
+         ``hw:mem_page_size=large``
 
          Configure the huge pages for |VMs| in an |OVS-DPDK| environment on
          this host, the following commands are an example that assumes that 1G
