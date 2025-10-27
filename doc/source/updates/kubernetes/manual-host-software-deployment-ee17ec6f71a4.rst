@@ -166,7 +166,7 @@ standard configuration.
           | <new-release>.patch           | <new-release-id>  |
           +-------------------------------+-------------------+
 
-   #. Ensure that the new software release was successfully uploaded.
+   #. Ensure that the new software release was successfully uploaded. For example:
 
       .. code-block::
 
@@ -253,21 +253,23 @@ standard configuration.
    Then, monitor the progress of :command:`software deploy start` using the
    following commands:
 
+   Example:
+
    .. code-block::
 
        ~(keystone_admin)]$ software deploy show
-       +--------------+------------------+------+---------------+
-       | From Release | To Release       |  RR  | State         |
-       +--------------+------------------+------+---------------+
-       | 10.0.0       | <new-release-id> | True | deploy-start  |
-       +--------------+------------------+------+---------------+
+       +-----------------+------------------+------+---------------+
+       | From Release    | To Release       |  RR  | State         |
+       +-----------------+------------------+------+---------------+
+       | starlingx-10.0.0| <new-release-id> | True | deploy-start  |
+       +-----------------+------------------+------+---------------+
 
        ~(keystone_admin)]$ software deploy show
-       +--------------+------------------+------+-------------------+
-       | From Release | To Release       |  RR  |    State          |
-       +--------------+------------------+------+-------------------+
-       | 10.0.0       | <new-release-id> | True | deploy-start-done |
-       +--------------+------------------+------+-------------------+
+       +------------------+------------------+------+-------------------+
+       | From Release     | To Release       |  RR  |    State          |
+       +------------------+------------------+------+-------------------+
+       | starlingx-10.0.0 | <new-release-id> | True | deploy-start-done |
+       +------------------+------------------+------+-------------------+
 
    The :command:`software deploy start` command may take 5-10 mins to reach
    the ``deploy-start-done`` state depending on hardware.
@@ -367,30 +369,30 @@ standard configuration.
 
            This may take 3-5 mins depending on hardware.
 
-        #. Display state of software deployment.
+        #. Display state of software deployment. For example:
 
            .. code-block::
 
                ~(keystone_admin)]$ software deploy show
-               +--------------+------------------+------+-------------+
-               | From Release | To Release       |  RR  | State       |
-               +--------------+------------------+------+-------------+
-               | 10.0.0       | <new-release-id> | True | deploy-host |
-               +--------------+------------------+------+-------------+
+               +------------------+------------------+------+------------------+
+               | From Release     | To Release       |  RR  | State            |
+               +------------------+------------------+------+------------------+
+               | starlingx-10.0.0 | <new-release-id> | True | deploy-host      |
+               +------------------+------------------+------+------------------+
 
            .. code-block::
 
                ~(keystone_admin)]$ software deploy host-list
-               +--------------+--------------+-------------------+-------+----------------------+
-               | Host         | From Release | To Release        |  RR   |  State               |
-               +--------------+--------------+-------------------+-------+----------------------+
-               | controller-0 | 10.0.0       |  <new-release-id> | True  | deploy-host-pending  |
-               | controller-1 | 10.0.0       |  <new-release-id> | True  | deploy-host-deployed |
-               | storage-0    | 10.0.0       |  <new-release-id> | True  | deploy-host-pending  |
-               | storage-1    | 10.0.0       |  <new-release-id> | True  | deploy-host-pending  |
-               | worker-0     | 10.0.0       |  <new-release-id> | True  | deploy-host-pending  |
-               | worker-1     | 10.0.0       |  <new-release-id> | True  | deploy-host-pending  |
-               +--------------+--------------+-------------------+-------+----------------------+
+               +--------------+-------------------+-------------------+-------+----------------------+
+               | Host         | From Release      | To Release        |  RR   |  State               |
+               +--------------+-------------------+-------------------+-------+----------------------+
+               | controller-0 | starlingx-10.0.0  |  <new-release-id> | True  | deploy-host-pending  |
+               | controller-1 | starlingx-10.0.0  |  <new-release-id> | True  | deploy-host-deployed |
+               | storage-0    | starlingx-10.0.0  |  <new-release-id> | True  | deploy-host-pending  |
+               | storage-1    | starlingx-10.0.0  |  <new-release-id> | True  | deploy-host-pending  |
+               | worker-0     | starlingx-10.0.0  |  <new-release-id> | True  | deploy-host-pending  |
+               | worker-1     | starlingx-10.0.0  |  <new-release-id> | True  | deploy-host-pending  |
+               +--------------+-------------------+-------------------+-------+----------------------+
 
      #. Switch the activity from controller-0 such that controller-1 becomes active.
 
@@ -440,30 +442,30 @@ standard configuration.
 
            This may take 3-5 mins depending on hardware.
 
-        #. Display state of software deployment.
+        #. Display state of software deployment. For example:
 
            .. code-block::
 
                ~(keystone_admin)]$ software deploy show
-               +--------------+------------------+------+-------------+
-               | From Release | To Release       |  RR  | State       |
-               +--------------+------------------+------+-------------+
-               | 10.0.0       | <new-release-id> | True | deploy-host |
-               +--------------+------------------+------+-------------+
+               +------------------+------------------+------+------------------+
+               | From Release     | To Release       |  RR  | State            |
+               +------------------+------------------+------+------------------+
+               | starlingx-10.0.0 | <new-release-id> | True | deploy-host      |
+               +------------------+------------------+------+------------------+
 
            .. code-block::
 
                ~(keystone_admin)]$ software deploy host-list
-               +--------------+--------------+-------------------+-------+----------------------+
-               | Host         | From Release | To Release        |  RR   |  State               |
-               +--------------+--------------+-------------------+-------+----------------------+
-               | controller-0 | 10.0.0       |  <new-release-id> | True  | deploy-host-deployed |
-               | controller-1 | 10.0.0       |  <new-release-id> | True  | deploy-host-deployed |
-               | storage-0    | 10.0.0       |  <new-release-id> | True  | deploy-host-pending  |
-               | storage-1    | 10.0.0       |  <new-release-id> | True  | deploy-host-pending  |
-               | worker-0     | 10.0.0       |  <new-release-id> | True  | deploy-host-pending  |
-               | worker-1     | 10.0.0       |  <new-release-id> | True  | deploy-host-pending  |
-               +--------------+--------------+-------------------+-------+----------------------+
+               +--------------+------------------+-------------------+-------+----------------------+
+               | Host         | From Release     | To Release        |  RR   |  State               |
+               +--------------+------------------+-------------------+-------+----------------------+
+               | controller-0 | starlingx-10.0.0 |  <new-release-id> | True  | deploy-host-deployed |
+               | controller-1 | starlingx-10.0.0 |  <new-release-id> | True  | deploy-host-deployed |
+               | storage-0    | starlingx-10.0.0 |  <new-release-id> | True  | deploy-host-pending  |
+               | storage-1    | starlingx-10.0.0 |  <new-release-id> | True  | deploy-host-pending  |
+               | worker-0     | starlingx-10.0.0 |  <new-release-id> | True  | deploy-host-pending  |
+               | worker-1     | starlingx-10.0.0 |  <new-release-id> | True  | deploy-host-pending  |
+               +--------------+------------------+-------------------+-------+----------------------+
 
      #. Check the system health to ensure that there are no unexpected alarms.
 
@@ -514,30 +516,30 @@ standard configuration.
 
               This may take 3-5 mins depending on hardware.
 
-           #. Display state of software deployment.
+           #. Display state of software deployment. For example:
 
               .. code-block::
 
                   ~(keystone_admin)]$ software deploy show
-                  +--------------+------------------+------+--------------+
-                  | From Release | To Release       |  RR  | State        |
-                  +--------------+------------------+------+--------------+
-                  | 10.0.0       | <new-release-id> | True | deploy-host  |
-                  +--------------+------------------+------+--------------+
+                  +-------------------+------------------+------+------------------+
+                  | From Release      | To Release       |  RR  | State            |
+                  +-------------------+------------------+------+------------------+
+                  | starlingx-10.0.0  | <new-release-id> | True | deploy-host      |
+                  +-------------------+------------------+------+------------------+
 
               .. code-block::
 
                   ~(keystone_admin)]$ software deploy host-list
-                  +--------------+--------------+-------------------+-------+----------------------+
-                  | Host         | From Release | To Release        |  RR   |  State               |
-                  +--------------+--------------+-------------------+-------+----------------------+
-                  | controller-0 | 10.0.0       |  <new-release-id> | True  | deploy-host-deployed |
-                  | controller-1 | 10.0.0       |  <new-release-id> | True  | deploy-host-deployed |
-                  | storage-0    | 10.0.0       |  <new-release-id> | True  | deploy-host-deployed |
-                  | storage-1    | 10.0.0       |  <new-release-id> | True  | deploy-host-pending  |
-                  | worker-0     | 10.0.0       |  <new-release-id> | True  | deploy-host-pending  |
-                  | worker-1     | 10.0.0       |  <new-release-id> | True  | deploy-host-pending  |
-                  +--------------+--------------+-------------------+-------+----------------------+
+                  +--------------+-----------------+-------------------+-------+----------------------+
+                  | Host         | From Release    | To Release        |  RR   |  State               |
+                  +--------------+-----------------+-------------------+-------+----------------------+
+                  | controller-0 | starlingx-10.0.0|  <new-release-id> | True  | deploy-host-deployed |
+                  | controller-1 | starlingx-10.0.0|  <new-release-id> | True  | deploy-host-deployed |
+                  | storage-0    | starlingx-10.0.0|  <new-release-id> | True  | deploy-host-deployed |
+                  | storage-1    | starlingx-10.0.0|  <new-release-id> | True  | deploy-host-pending  |
+                  | worker-0     | starlingx-10.0.0|  <new-release-id> | True  | deploy-host-pending  |
+                  | worker-1     | starlingx-10.0.0|  <new-release-id> | True  | deploy-host-pending  |
+                  +--------------+-----------------+-------------------+-------+----------------------+
 
         #. Repeat the above steps for each storage host.
 
@@ -588,32 +590,56 @@ standard configuration.
 
               This may take 3-5 mins depending on hardware.
 
-           #. Display state of software deployment.
+           #. Display state of software deployment. For example:
 
               .. code-block::
 
                   ~(keystone_admin)]$ software deploy show
-                  +--------------+------------------+------+--------------+
-                  | From Release | To Release       |  RR  | State        |
-                  +--------------+------------------+------+--------------+
-                  | 10.0.0       | <new-release-id> | True | deploy-host  |
-                  +--------------+------------------+------+--------------+
+                  +-------------------+------------------+------+------------------+
+                  | From Release      | To Release       |  RR  | State            |
+                  +-------------------+------------------+------+------------------+
+                  | starlingx-10.0.0  | <new-release-id> | True | deploy-host      |
+                  +-------------------+------------------+------+------------------+
 
               .. code-block::
 
                   ~(keystone_admin)]$ software deploy host-list
-                  +--------------+--------------+-------------------+-------+----------------------+
-                  | Host         | From Release | To Release        |  RR   |  State               |
-                  +--------------+--------------+-------------------+-------+----------------------+
-                  | controller-0 | 10.0.0       |  <new-release-id> | True  | deploy-host-deployed |
-                  | controller-1 | 10.0.0       |  <new-release-id> | True  | deploy-host-deployed |
-                  | storage-0    | 10.0.0       |  <new-release-id> | True  | deploy-host-deployed |
-                  | storage-1    | 10.0.0       |  <new-release-id> | True  | deploy-host-deployed |
-                  | worker-0     | 10.0.0       |  <new-release-id> | True  | deploy-host-deployed |
-                  | worker-1     | 10.0.0       |  <new-release-id> | True  | deploy-host-pending  |
-                  +--------------+--------------+-------------------+-------+----------------------+
+                  +--------------+------------------+-------------------+-------+----------------------+
+                  | Host         | From Release     | To Release        |  RR   |  State               |
+                  +--------------+------------------+-------------------+-------+----------------------+
+                  | controller-0 | starlingx-10.0.0 |  <new-release-id> | True  | deploy-host-deployed |
+                  | controller-1 | starlingx-10.0.0 |  <new-release-id> | True  | deploy-host-deployed |
+                  | storage-0    | starlingx-10.0.0 |  <new-release-id> | True  | deploy-host-deployed |
+                  | storage-1    | starlingx-10.0.0 |  <new-release-id> | True  | deploy-host-deployed |
+                  | worker-0     | starlingx-10.0.0 |  <new-release-id> | True  | deploy-host-deployed |
+                  | worker-1     | starlingx-10.0.0 |  <new-release-id> | True  | deploy-host-pending  |
+                  +--------------+------------------+-------------------+-------+----------------------+
 
-        #. Repeat the above steps for each worker host.
+        #. Repeat the above steps for each worker host until the deployment
+           state is ``deploy-host-done`` as shown in the following example:
+
+           .. code-block::
+
+               ~(keystone_admin)]$ software deploy show
+               +------------------+------------------+------+------------------+
+               | From Release     | To Release       |  RR  | State            |
+               +------------------+------------------+------+------------------+
+               | starlingx-10.0.0 | <new-release-id> | True | deploy-host-done |
+               +------------------+------------------+------+------------------+
+
+           .. code-block::
+
+               ~(keystone_admin)]$ software deploy host-list
+               +--------------+------------------+-------------------+-------+----------------------+
+               | Host         | From Release     | To Release        |  RR   |  State               |
+               +--------------+------------------+-------------------+-------+----------------------+
+               | controller-0 | starlingx-10.0.0 |  <new-release-id> | True  | deploy-host-deployed |
+               | controller-1 | starlingx-10.0.0 |  <new-release-id> | True  | deploy-host-deployed |
+               | storage-0    | starlingx-10.0.0 |  <new-release-id> | True  | deploy-host-deployed |
+               | storage-1    | starlingx-10.0.0 |  <new-release-id> | True  | deploy-host-deployed |
+               | worker-0     | starlingx-10.0.0 |  <new-release-id> | True  | deploy-host-deployed |
+               | worker-1     | starlingx-10.0.0 |  <new-release-id> | True  | deploy-host-deployed |
+               +--------------+------------------+-------------------+-------+----------------------+
 
      #. Switch the activity from controller-1 such that controller-0 becomes active.
 
@@ -645,14 +671,16 @@ standard configuration.
    software deployment, this may take up to 15-30 mins to complete depending on
    system configuration and hardware.
 
+   Example:
+
    .. code-block::
 
        ~(keystone_admin)]$ software deploy show
-       +--------------+------------------+------+---------------------+
-       | From Release | To Release       |  RR  |    State            |
-       +--------------+------------------+------+---------------------+
-       | 10.0.0       | <new-release-id> | True | deploy-activate-done|
-       +--------------+------------------+------+---------------------+
+       +------------------+------------------+------+---------------------+
+       | From Release     | To Release       |  RR  |    State            |
+       +------------------+------------------+------+---------------------+
+       | starlingx-10.0.0 | <new-release-id> | True | deploy-activate-done|
+       +------------------+------------------+------+---------------------+
 
    .. note::
 
@@ -663,6 +691,8 @@ standard configuration.
 
 #. Complete the software deployment.
 
+   Example:
+
    .. code-block::
 
        ~(keystone_admin)]$ software deploy complete
@@ -671,11 +701,11 @@ standard configuration.
    .. code-block::
 
        ~(keystone_admin)]$ software deploy show
-       +--------------+------------------+------+-------------------+
-       | From Release | To Release       |  RR  |    State          |
-       +--------------+------------------+------+-------------------+
-       | 10.0.0       | <new-release-id> | True | deploy-completed  |
-       +--------------+------------------+------+-------------------+
+       +------------------+------------------+------+-------------------+
+       | From Release     | To Release       |  RR  |    State          |
+       +------------------+------------------+------+-------------------+
+       | starlingx-10.0.0 | <new-release-id> | True | deploy-completed  |
+       +------------------+------------------+------+-------------------+
 
    .. note::
 
@@ -717,6 +747,8 @@ standard configuration.
 
    In the case of software deployment of a new major release, you should remove
    the old major release to reclaim disk space.
+
+   Example:
 
    .. code-block::
 
