@@ -834,7 +834,7 @@ Complete system configuration by reviewing procedures in:
 If configuring Rook Ceph Storage Backend, configure the environment
 *******************************************************************
 
-.. only:: not openstack
+.. only:: starlingx and platform
 
    .. note::
 
