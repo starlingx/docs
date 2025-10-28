@@ -193,30 +193,30 @@ parameters:
   - eref0 - use the 156.25 MHz oscillator clock signal as |TX| reference clock
     for the |PHY| port
 
-gnss-monitor
-============
+.. gnss-monitor
+.. ============
 
-**Default global parameters**
+.. **Default global parameters**
 
-*   satellite_count 5
-*   signal_quality_db 30
-*   cmdline_opts ''
+.. *   satellite_count 5
+.. *   signal_quality_db 30
+.. *   cmdline_opts ''
 
-**Default interface parameters**
+.. **Default interface parameters**
 
-None
+.. None
 
-**Required user-supplied parameters**
+.. **Required user-supplied parameters**
 
-``devices <space separated gnss devices to be monitored>``
+.. ``devices <space separated gnss devices to be monitored>``
 
-**Other requirements**
+.. **Other requirements**
 
-``gnss-monitor`` represents an instance of ``gpsd``. ``cmdline_opts`` and
-``devices`` are used on the ``gpsd`` service instantiation. Check ``man gpsd`` for
-detail options. ``-D 7`` is used for setting loglevel.
+.. ``gnss-monitor`` represents an instance of ``gpsd``. ``cmdline_opts`` and
+.. ``devices`` are used on the ``gpsd`` service instantiation. Check ``man gpsd`` for
+.. detail options. ``-D 7`` is used for setting loglevel.
 
-Only one instance of ``gnss-monitor`` is allowed per host. ``Collectd``
-communicates with ``gpsd`` to monitor the configured |GNSS| devices and
-raise/clear alarms based on the configured threshold parameters
-``satellite_count`` and ``signal_quality_db``.
+.. Only one instance of ``gnss-monitor`` is allowed per host. ``Collectd``
+.. communicates with ``gpsd`` to monitor the configured |GNSS| devices and
+.. raise/clear alarms based on the configured threshold parameters
+.. ``satellite_count`` and ``signal_quality_db``.
