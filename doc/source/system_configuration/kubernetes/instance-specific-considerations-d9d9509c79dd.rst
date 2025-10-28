@@ -123,9 +123,13 @@ None
 
 **Other requirements**
 
+.. The clock type instance is a special instance used for configuring the |NIC|
+.. control parameters of the Westport Channel, Logan Beach, E825 (GNR-D) and E830
+.. (Connorsville) |NICs| clock interface parameters.
+
 The clock type instance is a special instance used for configuring the |NIC|
-control parameters of the Westport Channel, Logan Beach, E825 (GNR-D) and E830
-(Connorsville) |NICs| clock interface parameters.
+control parameters of the Westport Channel or Logan Beach |NIC| clock
+interface parameters.
 
 These parameters can be applied to the interface of a clock instance |PTP|
 parameters:
@@ -142,81 +146,81 @@ parameters:
 
 - synce_rclkb enabled
 
-- sdp0
+.. - sdp0
 
-  - output - configure SDP0 pin as output and assign to channel 1
+..   - output - configure SDP0 pin as output and assign to channel 1
 
-- sdp1
+.. - sdp1
 
-  - input - configure SDP1 pin as input and assign to channel 1
+..   - input - configure SDP1 pin as input and assign to channel 1
 
-- sdp2
+.. - sdp2
 
-  - output - configure SDP2 pin as output and assign to channel 2
+..   - output - configure SDP2 pin as output and assign to channel 2
 
-- sdp3
+.. - sdp3
 
-  - input - configure SDP3 pin as input and assign to channel 2
+..   - input - configure SDP3 pin as input and assign to channel 2
 
-- period_sdp0
+.. - period_sdp0
 
-  - 1pps - enable 1PPS output on SDP0 pin
+..   - 1pps - enable 1PPS output on SDP0 pin
 
-  - 1khz - enable 1 KHz output on SDP0 pin
+..   - 1khz - enable 1 KHz output on SDP0 pin
 
-  - 10mhz - enable 10 MHz output on SDP0 pin
+..   - 10mhz - enable 10 MHz output on SDP0 pin
 
-- period_sdp2
+.. - period_sdp2
 
-  - 1pps - enable 1PPS output on SDP2 pin
+..   - 1pps - enable 1PPS output on SDP2 pin
 
-  - 1khz - enable 1 KHz output on SDP2 pin
+..   - 1khz - enable 1 KHz output on SDP2 pin
 
-  - 10mhz - enable 10 MHz output on SDP2 pin
+..   - 10mhz - enable 10 MHz output on SDP2 pin
 
-- tspll_cfg:
+.. - tspll_cfg:
 
-  - osc_156.25 - use the 156.25 MHz oscillator clock signal as input reference
-    clock for the |PHC|
+..   - osc_156.25 - use the 156.25 MHz oscillator clock signal as input reference
+..     clock for the |PHC|
 
-  - timeref_156.25 - use the 156.25 MHz |DPLL| clock signal (TIME_REF) as input
-    reference clock for the |PHC|.
+..   - timeref_156.25 - use the 156.25 MHz |DPLL| clock signal (TIME_REF) as input
+..     reference clock for the |PHC|.
 
-- tx_clk
+.. - tx_clk
 
-  - enet - use the 25 MHz oscillator clock signal as |TX| reference clock for the
-    |PHY| port
+..   - enet - use the 25 MHz oscillator clock signal as |TX| reference clock for the
+..     PHY port
 
-  - synce - use the 156.25 MHz |DPLL| clock signal as |TX| reference clock for the
-    |PHY| port.
+..   - synce - use the 156.25 MHz |DPLL| clock signal as |TX| reference clock for the
+..     PHY| port.
 
-  - eref0 - use the 156.25 MHz oscillator clock signal as |TX| reference clock
-    for the |PHY| port
+..   - eref0 - use the 156.25 MHz oscillator clock signal as |TX| reference clock
+..     for the |PHY| port
 
-gnss-monitor
-============
+.. gnss-monitor
+.. ============
 
-**Default global parameters**
+.. **Default global parameters**
 
-*   satellite_count 5
-*   signal_quality_db 30
-*   cmdline_opts ''
+.. *   satellite_count 5
+.. *   signal_quality_db 30
+.. *   cmdline_opts ''
 
-**Default interface parameters**
+.. **Default interface parameters**
 
-None
+.. None
 
-**Required user-supplied parameters**
+.. **Required user-supplied parameters**
 
-``devices <space separated gnss devices to be monitored>``
+.. ``devices <space separated gnss devices to be monitored>``
 
-**Other requirements**
+.. **Other requirements**
 
-``gnss-monitor`` represents an instance of ``gpsd``. ``cmdline_opts`` and
-``devices`` are used on the ``gpsd`` service instantiation. Check ``man gpsd`` for
-detail options. ``-D 7`` is used for setting loglevel.
+.. ``gnss-monitor`` represents an instance of ``gpsd``. ``cmdline_opts`` and
+.. ``devices`` are used on the ``gpsd`` service instantiation. Check ``man gpsd`` for
+.. detail options. ``-D 7`` is used for setting loglevel.
 
-Only one instance of ``gnss-monitor`` is allowed per host. ``Collectd``
-communicates with ``gpsd`` to monitor the configured |GNSS| devices and
-raise/clear alarms based on the configured threshold parameters
-``satellite_count`` and ``signal_quality_db``.
+.. Only one instance of ``gnss-monitor`` is allowed per host. ``Collectd``
+.. communicates with ``gpsd`` to monitor the configured |GNSS| devices and
+.. raise/clear alarms based on the configured threshold parameters
+.. ``satellite_count`` and ``signal_quality_db``.
