@@ -37,6 +37,8 @@ alarms are ignored even when the default strict restrictions are selected:
 
 - 100.103: Memory threshold exceeded.
 
+- 100.119: |PTP| alarm for SyncE
+
 - 200.001: Locked host.
 
 - 280.001: Subcloud resource off-line.
@@ -47,11 +49,15 @@ alarms are ignored even when the default strict restrictions are selected:
 
 - 750.006: Configuration change requires reapply of cert-manager.
 
-- 900.001: Patch in progress.
-
 - 900.007: Kube upgrade in progress.
 
+- 900.022: Clean up deployment data.
+
+- 900.023: Software release deploy operation in progress
+
 - 900.401: kube-upgrade-auto-apply-inprogress.
+
+- 900.701: Node tainted
 
 
 You can use ``help`` for the overall commands and also for each sub-command.
