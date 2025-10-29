@@ -76,14 +76,14 @@ GNSS and SyncE Support
 
    gnss-and-synce-support-62004dc97f3e
 
-----------------------------------------------------
-Granite Rapids-D GNSS Monitoring and Quality Metrics
-----------------------------------------------------
+.. ----------------------------------------------------
+.. Granite Rapids-D GNSS Monitoring and Quality Metrics
+.. ----------------------------------------------------
 
-.. toctree::
-   :maxdepth: 2
+.. toctree:
+   .. :maxdepth: 2
 
-   granite-rapids-d-gnss-monitoring-and-quality-metrics-cb8c15ef6743
+   .. granite-rapids-d-gnss-monitoring-and-quality-metrics-cb8c15ef6743
 
 -------------------------------
 IPv4/IPv6 Dual Stack Networking
