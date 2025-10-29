@@ -132,9 +132,6 @@ Supported hardware components for use with |prod| are listed here.
     |                                                                                | -   Maclaren Summit Intel® vRAN Accelerator ACC100 ; see `<https://networkbuilders.intel.com/solutionslibrary/virtual-ran-vran-with-hardware-acceleration?wapkw=acc100>`__         |
     |                                                                                |                                                                                                                                                                                    |
     +--------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-    | GPUs Verified for PCI Passthrough                                              | -   NVIDIA Corporation: VGA compatible controller - GM204GL (Tesla M60 rev a1)                                                                                                     |
-    |                                                                                |                                                                                                                                                                                    |
-    +--------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
     | Board Management Controllers                                                   | -   HPE iLO5                                                                                                                                                                       |
     |                                                                                |                                                                                                                                                                                    |
     |                                                                                | -   Quanta                                                                                                                                                                         |
@@ -144,24 +141,6 @@ Supported hardware components for use with |prod| are listed here.
     |                                                                                | -   MegaRAC SP-x 0.26.0                                                                                                                                                            |
     |                                                                                |                                                                                                                                                                                    |
     +--------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-
-
-.. only:: partner
-
-   **FlexRAN 24.03: Verified CPU / NICs / Accelerators**
-
-   -  Intel® vRAN Accelerator ACC100
-
-      -  3rd Generation Intel® Xeon® Scalable Processor; Intel E810-XXVDA4T
-
-   -  Intel® ACC200 Integrated Adapter of 4th Gen Intel Xeon Scalable Processor
-
-      -  4th Generation Intel® Xeon® Scalable Processor; Intel E810-XXVDA4
-
-   .. note::                                                                                                                                                                   |
-
-       FlexRAN 24.03 has been validated and tested with |prod-long| for lab usage
-       only.
 
 .. _cert-hw-details:
 
