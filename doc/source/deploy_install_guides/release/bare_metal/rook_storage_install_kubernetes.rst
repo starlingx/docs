@@ -297,8 +297,8 @@ OpenStack-specific host configuration
    pages to enable networking and must use a flavor with property:
    hw:mem_page_size=large
 
-   Configure the huge pages for |VMs| in an |OVS|-|DPDK| environment with the
-   command:
+   Configure the huge pages for |VMs| in an |OVS|-|DPDK| environment on this
+   host, assuming 1G huge page, with the following command:
 
    ::
 
@@ -609,10 +609,11 @@ OpenStack-specific host configuration
       .. parsed-literal::
 
          for NODE in worker-0 worker-1; do
-             system host-label-assign $NODE  openstack-compute-node=enabled
+             system host-label-assign $NODE openstack-compute-node=enabled
              kubectl taint nodes $NODE openstack-compute-node:NoSchedule
              system host-label-assign $NODE  |vswitch-label|
-             system host-label-assign $NODE  sriov=enabled
+             system host-label-assign $NODE dpdk=enabled
+             system host-label-assign $NODE sriov=enabled
          done
 
    .. only:: partner

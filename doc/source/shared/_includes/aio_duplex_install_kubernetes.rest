@@ -221,7 +221,7 @@ memory on each |NUMA| node on the host.
 
    |VMs| created in an |OVS-DPDK| environment must be configured to use
    huge pages to enable networking and must use a flavor with property:
-   ``hw:mem_page_size=large``
+   ``hw:mem_page_size=large``.
 
    Configure the huge pages for |VMs| in an |OVS-DPDK| environment on
    this host, the following commands are an example that assumes that 1G

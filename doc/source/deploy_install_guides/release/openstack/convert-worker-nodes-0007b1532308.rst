@@ -29,7 +29,7 @@ worker nodes to/from ``openstack-compute-nodes``.
 
         .. code-block:: none
 
-            system host-label-assign <host> --overwrite openstack-compute-node=enabled avs=enabled sriov=enabled
+            system host-label-assign <host> --overwrite openstack-compute-node=enabled openvswitch=enabled dpdk=enabled sriov=enabled
 
     #.  Allocate vswitch huge pages:
 
@@ -74,7 +74,7 @@ worker nodes to/from ``openstack-compute-nodes``.
 
         .. code-block:: none
 
-            system host-label-remove <host> openstack-compute-node avs sriov
+            system host-label-remove <host> openstack-compute-node openvswitch dpdk sriov
 
         .. note::
 

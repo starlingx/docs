@@ -667,10 +667,12 @@ Configure worker nodes
             .. parsed-literal::
           
                 for NODE in worker-0 worker-1; do
-                  system host-label-assign $NODE  openstack-compute-node=enabled
+                  system host-label-assign $NODE
+                  openstack-compute-node=enabled
                   kubectl taint nodes $NODE openstack-compute-node:NoSchedule
                   system host-label-assign $NODE  |vswitch-label|
-                  system host-label-assign $NODE  sriov=enabled
+                  system host-label-assign $NODE dpdk=enabled
+                  system host-label-assign $NODE sriov=enabled
                 done
           
          #. **For OpenStack only:** Set up a 'instances' filesystem,

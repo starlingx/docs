@@ -676,12 +676,13 @@ Configure worker nodes
          #. **For OpenStack only:** Assign OpenStack host labels to the worker nodes in
             support of installing the |prefix|-openstack manifest/helm-charts later:
 
-            ::
+            .. parsed-literal::
 
                 for NODE in worker-0 worker-1; do
-                  system host-label-assign $NODE  openstack-compute-node=enabled
+                  system host-label-assign $NODE openstack-compute-node=enabled
                   kubectl taint nodes $NODE openstack-compute-node:NoSchedule
-                  system host-label-assign $NODE  openvswitch=enabled
+                  system host-label-assign $NODE |vswitch-label|
+                  system host-label-assign $NODE dpdk=enabled
                 done
 
             .. note::
