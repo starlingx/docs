@@ -252,12 +252,6 @@ and clients for a non-admin user.
             By default, the platform |CLIs| and clients container image is
             pulled from docker.io/starlingx/stx-platformclients.
 
-            For example, to use the container images from the WRS AWS ECR:
-
-            .. parsed-literal::
-
-                $ ./configure_client.sh -t platform -r admin-openrc.sh -k user-kubeconfig -w $HOME/remote_cli_wd -p |registry-url|/starlingx/stx-platformclients:|v_starlingx-stx-platformclients|
-
             If you specify repositories that require authentication, you must
             perform a :command:`docker login` to that repository before using
             remote |CLIs|.
