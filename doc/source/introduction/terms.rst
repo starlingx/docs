@@ -86,6 +86,10 @@ commonly used in the |org| community and in this documentation.
      From `Open Glossary of Edge Computing <https://github.com/State-of-the-
      Edge/glossary/blob/master/edge-glossary.md#edge-computing>`_
 
+   Finalizer
+     A finalizer in Rook Ceph ensures that before a cluster CRD is deleted, all
+     block and file mounts are cleaned up.
+
    Infra Network
      A deprecated optional network that was historically used for access to the
      storage cluster.
@@ -107,6 +111,11 @@ commonly used in the |org| community and in this documentation.
    Kubernetes Cluster
      A set of machines that has a common control plane for running orchestrated
      applications.
+
+   Logical Volume Manager
+     LVM is a Linux system that adds a layer of abstraction between physical
+     storage (like hard drives) and the file systems used by the operating
+     system, allowing for more flexible and dynamic disk management.
 
    Management Network
      A private network (that is, not connected externally), typically 10GE,
@@ -171,32 +180,32 @@ commonly used in the |org| community and in this documentation.
      An open source software application that is used to monitor and alert
      events. For more information, see `<https://prometheus.io/>`__.
 
-   PXE Boot Network
-     An IPv4 network over which nodes netboot from controllers.  
-    
+   PXEBoot Network
+     An IPv4 network over which nodes netboot from controllers.
+
      The node's interface to the PXE Boot Network MUST be untagged and on the
      same physical interface as where the node's Management Network interface
      is configured. If the node's Management Network interface is configured
-     untagged on a physical interface, then the node's interface to the PXE Boot
-     Network does NOT need to be explicitly configured. 
-     
+     untagged on a physical interface, then the node's interface to the PXE
+     Boot Network does NOT need to be explicitly configured.
+
      However, if the node's Management Network interface is configured on a
      tagged VLAN interface, then the node's interface to the PXE Boot Network
-     needs to be EXPLICITLY configured. 
-     
+     needs to be EXPLICITLY configured.
+
      The node's Management Network interface is recommended to be configured on
-     a tagged VLAN, in the  following cases:
+     a tagged VLAN, in the following cases:
 
-    -   If the Management Network MUST be IPv6, it is recommended to configure
-        the node's interface to the Management Network on tagged vlan. This
-        avoids potential complications with multiplexing an IPv4 PXE Boot
-        Network and an IPv6 Management Network on the same L2 network.
+     - If the Management Network MUST be IPv6, it is recommended to configure
+       the node's interface to the Management Network on tagged vlan. This
+       avoids potential complications with multiplexing an IPv4 PXE Boot
+       Network and an IPv6 Management Network on the same L2 network.
 
-    -   If the Management Network needs to be dual-stack (IPv4 and IPv6) and
-        IPv6 is selected as the primary address pool family (see
-        :ref:`dual-stack-support-318550fd91b5`). Again this avoids potential
-        complications with multiplexing an IPv4 PXE Boot Network and a
-        dual-stack Management Network on the same L2 network.
+     - If the Management Network needs to be dual-stack (IPv4 and IPv6) and
+       IPv6 is selected as the primary address pool family 
+       (see :ref:`IPv4/IPv6 Dual-Stack Network <dual-stack-support-318550fd91b5>`). 
+       Again this avoids potential complications with multiplexing an IPv4 PXE Boot
+       Network and a dual-stack Management Network on the same L2 network.
 
    Rollback
      The process of reverting changes made to a system or database to a

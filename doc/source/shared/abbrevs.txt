@@ -24,6 +24,7 @@
 .. |eBPF| replace:: :abbr:`eBPF (Extended Berkeley Packet Filter)`
 .. |CA| replace:: :abbr:`CA (Certificate Authority)`
 .. |CAs| replace:: :abbr:`CAs (Certificate Authorities)`
+.. |CGL| replace:: :abbr:`CGL (Carrier Grade Linux)`
 .. |CDI| replace:: :abbr:`CDI (Containerized Data Importer)`
 .. |CIS| replace:: :abbr:`CIS (Center for Internet Security)`
 .. |CLI| replace:: :abbr:`CLI (Command Line Interface)`
@@ -50,6 +51,7 @@
 .. |CVE| replace:: :abbr:`CVE (Common Vulnerabilities and Exposure)`
 .. |CVEs| replace:: :abbr:`CVEs (Common Vulnerabilities and Exposures)`
 .. |CVSS| replace:: :abbr:`CVSS (Common Vulnerability Scoring System)`
+.. |CNCF| replace:: :abbr:`CNCF (Cloud Native Computing Foundation)`
 .. |DAD| replace:: :abbr:`DAD (Duplicate Address Detection)`
 .. |DC| replace:: :abbr:`DC (Distributed Cloud)`
 .. |DCF| replace:: :abbr:`DCF (Device Control Function)`
@@ -290,3 +292,5 @@
 .. |WAD| replace:: :abbr:`WAD (Windows Active Directory)`
 .. |XML| replace:: :abbr:`XML (eXtensible Markup Language)`
 .. |YAML| replace:: :abbr:`YAML (YAML Ain't Markup Language)`
+
+
