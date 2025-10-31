@@ -263,9 +263,16 @@ Steps:
 
     #.  Reinstall controller-0.
 
-    #.  Run the Ansible restore_platform.yml playbook to restore a full system
-        from the platform tarball archive. For this step, similar to the backup
-        procedure, we have two options: local and remote play.
+    #.  Ensure that controller-0 is configured with the same OAM IP address
+        as defined in the backup configuration before starting the restore
+        procedure.
+
+        To display the OAM IP address saved in a backup configuration check
+        the ``localhost.yml`` file located inside the backup file.
+
+    #.  Run the Ansible ``restore_platform.yml`` playbook to restore a full
+        system from the platform tarball archive. For this step, similar to the
+        backup procedure, there are two options: local and remote play.
 
         **Local play**
 
