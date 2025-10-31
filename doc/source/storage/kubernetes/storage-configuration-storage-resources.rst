@@ -117,8 +117,6 @@ NetApp Trident supports:
 
 .. _storage-configuration-storage-resources-d201e23:
 
--   AWS Cloud Volumes
-
 -   E and EF-Series SANtricity
 
 -   ONTAP AFF, FAS, Select, and Cloud
