@@ -6,7 +6,7 @@
 System Administrator - Collect System Information for Remote User Access
 ------------------------------------------------------------------------
 
-This procedure collects up a variety of data requried for a user to
+This procedure collects up a variety of data required for a user to
 remotely interface with |prod| system.
 
 The following data needs to be collected:

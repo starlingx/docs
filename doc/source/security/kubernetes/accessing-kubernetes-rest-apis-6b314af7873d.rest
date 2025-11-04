@@ -7,7 +7,7 @@
 Access Kubernetes REST APIs
 ---------------------------
 
-Access the Kubernetes REST API with the URL preﬁx of ``https://<oam-ﬂoating-ip-address>:6443``
+Access the Kubernetes REST API with the URL prefix of ``https://<oam-ﬂoating-ip-address>:6443``
 and using the API syntax described at `The Kubernetes API
 <https://kubernetes.io/docs/concepts/overview/kubernetes-api/>`__.
  

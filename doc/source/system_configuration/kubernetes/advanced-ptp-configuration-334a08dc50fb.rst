@@ -209,7 +209,7 @@ Ts2phc Offset Spike Mitigation
 ------------------------------
 
 ``ts2phc`` can be configured to detect and ignore intermittent offset spikes that
-may result in incorrect clock adjustments. This behaviour is controlled using
+may result in incorrect clock adjustments. This behavior is controlled using
 the global instance parameter ``max_phc_update_skip_cnt``. The
 ``max_phc_update_skip_cnt`` parameter is the number of consecutive offset
 spikes in a row that will be ignored. For example, setting
@@ -220,12 +220,12 @@ Offset Spike Characterization
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The |prod| systems using the realtime kernel may experience an intermittent
-offset spike behaviour in ``ts2phc``. This intermittent offset spike behaviour
+offset spike behavior in ``ts2phc``. This intermittent offset spike behavior
 results from |GNSS| messages that take time to arrive at the userspace ``ts2phc``
 application. The delayed |GNSS| messages can cause ``ts2phc`` application to
 calculate an incorrect adjustment value for the |PHCs|. This results in ``ts2phc``
 making large adjustments to its |PHCs| and can cause unstable system time. An
-example of this behaviour can be seen in the log snippet below. If log events
+example of this behavior can be seen in the log snippet below. If log events
 similar to the given example are observed, configuring offset spike mitigation
 in ``ts2phc`` can improve timing stability by detecting and ignoring these large
 offset calculations.
@@ -266,7 +266,7 @@ Example:
 Configure Offset Spike Mitigation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The offset spike mitigation behaviour is enabled in ``ts2phc`` by default with a
+The offset spike mitigation behavior is enabled in ``ts2phc`` by default with a
 value of ``max_phc_update_skip_cnt`` = 120.
 
 To configure the number of consecutive offset spikes that will be ignored by ``ts2phc``, use the
