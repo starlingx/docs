@@ -25,7 +25,7 @@ amount of time.
     Login protection is enabled by default to lockout a user on 5 consecutive
     login failures, for a lockout duration of 1800 seconds.
 
-    The following procedure allows you to customize the behaviour.
+    The following procedure allows you to customize the behavior.
 
 .. rubric:: |proc|
 

@@ -68,7 +68,7 @@ sources, and manage and monitor the ``phc2sys`` application.
 #.  Assign optional global instance parameters. These parameters determine what
     clock quality values are required by ``phc2sys`` to consider a source valid
     for selection. See :ref:`ha-phc2sys-cong-param` for more details on the
-    behaviour of these parameters.
+    behavior of these parameters.
 
     .. code-block:: none
 
@@ -472,8 +472,8 @@ as an event, viewable via :command:`fm event-list`. This event enables users to
 see when source selection events have occurred. There is no action required to
 clear this event.
 
-Phc2sys Source Selection Behaviour
-----------------------------------
+Phc2sys Source Selection Behavior
+---------------------------------
 
 When ``phc2sys`` is configured with multiple sources and "ha_enabled", a selection
 algorithm runs repeatedly to determine which source to sync the system time to.

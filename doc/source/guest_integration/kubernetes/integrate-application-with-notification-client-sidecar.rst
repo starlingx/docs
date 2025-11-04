@@ -183,7 +183,7 @@ These can be used to validate the functionality of the application deployment.
    URL containing '/././' or '/./'
 
 If the version of curl being used supports the flag '--path-as-is' then it
-should be included in the command to avoid this behaviour.
+should be included in the command to avoid this behavior.
 
 **v1 Examples**
 
