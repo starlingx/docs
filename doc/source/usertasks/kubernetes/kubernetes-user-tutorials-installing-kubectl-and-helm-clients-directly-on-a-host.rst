@@ -13,7 +13,7 @@ helm, you can install these commands directly on your remote host.
 .. rubric:: |context|
 
 Kubectl and helm installed directly on the remote host provide the best CLI
-behaviour, especially for CLI commands that reference local files or require a
+behavior, especially for CLI commands that reference local files or require a
 shell.
 
 The following procedure shows you how to configure the :command:`kubectl` and

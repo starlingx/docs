@@ -11,7 +11,7 @@ The system certificate-list command
 
 The ``system certificate-list``  command can be used to list the platform
 certificates present on the |prod| system with details such as expiry date,
-residual time, subject, issuer and renewal behaviour (manual or automatic).
+residual time, subject, issuer and renewal behavior (manual or automatic).
 
 The :command:`system certificate-list` command has the following options:
 
@@ -50,7 +50,7 @@ For example:
 
 The command ``system k8s-certificate-list`` can be used to list all k8s
 tls/opaque type certificates present on the |prod| system with details such as
-expiry date, residual time, subject, issuer and renewal behaviour (manual or
+expiry date, residual time, subject, issuer and renewal behavior (manual or
 automatic).
 
 The :command:`system k8s-certificate-list` command has the following options:
@@ -178,7 +178,7 @@ The show-certs.sh script
 
 The ``show-certs.sh`` script is an alternative way that can be used to display
 a list of the specific certificates present on a |prod| system with details
-such as expiry date, residual time, subject, issuer and renewal behaviour
+such as expiry date, residual time, subject, issuer and renewal behavior
 (manual or automatic).
 
 The :command:`show-certs.sh` command has the following options:

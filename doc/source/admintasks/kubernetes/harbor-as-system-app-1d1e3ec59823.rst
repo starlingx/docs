@@ -39,8 +39,8 @@ Harbor Installation
     - CephRBD backed PVCs ('general' storage class) can be used for |AIO-SX|
       configurations.
 
--  Create a 'harbor' K8S Namespace and a K8S secret containing the server
-   certificate for the Harbor Registry as described below:
+-   Create a 'harbor' K8S Namespace and a K8S secret containing the server
+    certificate for the Harbor Registry as described below:
 
     -   Generate the server certificate for the Harbor Registry.
 

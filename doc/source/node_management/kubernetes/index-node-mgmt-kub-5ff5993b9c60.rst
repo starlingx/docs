@@ -88,9 +88,9 @@ Common host tasks using the CLI
    common_host_tasks/resetting-a-host-using-the-cli
    common_host_tasks/deleting-a-host-using-the-cli
 
-------------------------------
-Configuring CPU core behaviour
-------------------------------
+-----------------------------
+Configuring CPU core behavior
+-----------------------------
 
 .. toctree::
    :maxdepth: 1

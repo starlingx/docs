@@ -2,5 +2,5 @@
 
 .. only:: starlingx
 
-    For information on getting started quicky using an automated virtual
+    For information on getting started quickly using an automated virtual
     installation, see :ref:`automated_install`.
