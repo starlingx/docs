@@ -27,6 +27,10 @@ A variety of |prod-long| deployment configuration options are supported.
 
 .. kub-end
 
+----------
+Kubernetes
+----------
+
 .. toctree::
     :maxdepth: 2
 
