@@ -398,7 +398,7 @@ which include links to detailed documentation for each application.
 
        quay.io/cephcsi/cephcsi:v3.13.1
 
-       docker.io/openstackhelm/ceph-config-helper:ubuntu_jammy_18.2.2-1-20240312
+       docker.io/openstackhelm/ceph-config-helper:ubuntu_jammy_19.2.1-1-20250207
    * - node-feature-discovery
      - node-feature-discovery-v0.17.3
      - Optional
