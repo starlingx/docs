@@ -15,10 +15,7 @@ Add the CA Certificate for New Registry
 
 .. code-block:: none
 
-    system certificate-install -m ssl_ca ca.crt
-    WARNING: For security reasons, the original certificate,
-    containing the private key, will be removed,
-    once the private key is processed.
+    system ca-certificate-install ca.crt
     +-------------+--------------------------------------+
     | Property    | Value                                |
     +-------------+--------------------------------------+
