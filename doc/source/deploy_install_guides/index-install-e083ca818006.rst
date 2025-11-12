@@ -15,7 +15,7 @@ Upcoming release
 
 .. look up on this branch
 
-The next release will be R12.0. Use the installation procedures in
+The next release will be StarlingX Release 12.0. Use the installation procedures in
 :ref:`index-install-r7-8966076f0e81`.
 
 ---------------
@@ -26,10 +26,9 @@ R11.0 is the current release of StarlingX.
 
 .. reference explicitely on release branch
 
-Use the `R10.0 Installation Guides
+Use the `R11.0 Installation Guides
 <https://docs.starlingx.io/r/stx.11.0/deploy_install_guides/release/index-install-r7-8966076f0e81.html>`__
-to install R11.0.
-
+to install StarlingX Release 11.0.
 
 ------------------
 Supported releases
