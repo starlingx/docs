@@ -48,9 +48,9 @@ previously established rules.
 
 To change to another deployment model, execute the following command:
 
-   .. code-block:: none
+.. code-block:: none
 
-        ~(keystone_admin)$ system storage-backend-modify ceph-rook-store -d <desired_deployment_model>
+    ~(keystone_admin)$ system storage-backend-modify ceph-rook-store -d <desired_deployment_model>
 
 Replication Factor
 ------------------

@@ -93,7 +93,7 @@ New deployments should use the v2 API.
    standard.
 
 See the respective ``ptp-notification`` v1 and v2 document subsections for
-details on the behaviour.
+details on the behavior.
 
 **Integrated Containerized Applications**
 
