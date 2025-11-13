@@ -37,7 +37,7 @@ This procedure should be performed on your Linux-based system.
 
      .. code-block::
 
-        $ wget`https://mirror.starlingx.cengn.ca/mirror/starlingx/master/debian/monolithic/latest_build/outputs/remote-cli/ <https://mirror.starlingx.cengn.ca/mirror/starlingx/master/debian/monolithic/latest_build/outputs/remote-cli/stx-remote-cli-1.0.tgz>`__\ oidc-auth
+        $ wget https://mirror.starlingx.windriver.com/mirror/starlingx/master/debian/monolithic/latest_build/outputs/remote-cli/ oidc-auth
         $ chmod a+rx oidc-auth
 
         $ sudo apt install python3-pip
