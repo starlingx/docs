@@ -166,12 +166,17 @@ to control and monitor their progress manually.
     starting an upgrade from |prod-long| Release |v_r9| to |prod| Release |v_r10|.
 
 - The default Docker size is 30GB. Resize the Docker filesystem on all
-  controllers to a minimum 50GB or more prior to upgrading the system using the
+  controllers to a minimum 40GB prior to upgrading the system using the
   following command:
 
   .. code-block:: none
 
       system host-fs-modify <controller-name> docker=<GB>
+
+  .. note::
+
+      The minimum requirement is 40GB. However, allocating 50GB or more is
+      recommended, though not mandatory.
 
 .. rubric:: |proc|
 
