@@ -88,6 +88,7 @@
 .. |FPGA| replace:: :abbr:`FPGA (Field Programmable Gate Array)`
 .. |FQDN| replace:: :abbr:`FQDN (Fully Qualified Domain Name)`
 .. |FQDNs| replace:: :abbr:`FQDNs (Fully Qualified Domain Names)`
+.. |FTS| replace:: :abbr:`FTS (Full Timing Support)`
 .. |JWT| replace:: :abbr:`JWT (JSON Web Token)`
 .. |GC| replace:: :abbr:`GC (Garbage Collection)`
 .. |GM| replace:: :abbr:`GM (Grand Master)`
@@ -98,6 +99,7 @@
 .. |GCC| replace:: :abbr:`GCC (GNU Compiler Collection)`
 .. |GPU| replace:: :abbr:`GPU (Graphics Processing Unit)`
 .. |HA| replace:: :abbr:`HA (High Availability)`
+.. |HCC| replace:: :abbr:`HCC (High Core Count)`
 .. |HT| replace:: :abbr:`HT (HyperThreading)`
 .. |ICA| replace:: :abbr:`ICA (Intermediate Certificate Authority)`
 .. |ICAs| replace:: :abbr:`ICAs (Intermediate Certificate Authorities)`
@@ -143,6 +145,7 @@
 .. |NFS| replace:: :abbr:`NFS (Network File System)`
 .. |NIC| replace:: :abbr:`NIC (Network Interface Card)`
 .. |NICs| replace:: :abbr:`NICs (Network Interface Cards)`
+.. |NMEA| replace:: :abbr:`NMEA (National Marine Electronics Association)`
 .. |NTP| replace:: :abbr:`NTP (Network Time Protocol)`
 .. |NUMA| replace:: :abbr:`NUMA (Non-Uniform Memory Access)`
 .. |NVMe| replace:: :abbr:`NVMe (Non-Volatile Memory express)`
@@ -253,8 +256,9 @@
 .. |TCP| replace:: :abbr:`TCP (Transition Control Protocol)`
 .. |TDP| replace:: :abbr:`TDP (Thermal Design Power)`
 .. |TFTP| replace:: :abbr:`TFTP (Trivial File Transfer Protocol)`
-.. |T-GM| replace:: :abbr:`T-GM (Telecom Grand Primary)`
+.. |T-GM| replace:: :abbr:`T-GM (Telecom Grandmaster)`
 .. |TLS| replace:: :abbr:`TLS (Transport Layer Security)`
+.. |ToD| replace:: :abbr:`ToD (Time of Day)`
 .. |ToR| replace:: :abbr:`ToR (Top-of-Rack)`
 .. |TPM| replace:: :abbr:`TPM (Trusted Platform Module)`
 .. |TPMs| replace:: :abbr:`TPMs (Trusted Platform Modules)`
