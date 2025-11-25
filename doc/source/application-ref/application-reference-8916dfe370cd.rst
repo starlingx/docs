@@ -225,15 +225,15 @@ which include links to detailed documentation for each application.
 
        docker.io/starlingx/notificationservice-base:stx.11.0-v2.2.8
    * - snmp
-     - snmp-1.0.5
+     - snmp-1.1-0
      - Optional
-     - v1.0.5
+     - v1.1-0
      - :ref:`snmp-overview`
-     - docker.io/starlingx/stx-fm-subagent:stx.11.0-v1.0.1
+     - docker.io/starlingx/stx-snmp:stx.10.0-v1.0.2
+
+       docker.io/starlingx/stx-fm-subagent:stx.11.0-v1.0.2
 
        docker.io/starlingx/stx-fm-trap-subagent:stx.9.0-v1.0.2
-
-       docker.io/starlingx/stx-snmp:stx.10.0-v1.0.2
    * - auditd
      - auditd-1.0.3
      - Optional
