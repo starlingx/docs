@@ -41,8 +41,8 @@ The following arrangements are possible:
     exposed externally.
 
 
-For some typical interface scenarios, see |planning-doc|: :ref:`Hardware
-Requirements <starlingx-hardware-requirements>`.
+For some typical interface scenarios, see :ref:`Hardware Requirements
+<starlingx-hardware-requirements>`.
 
 Options to share an interface using |VLAN| tagging or Multi-Netting are
 presented in the Ansible Bootstrap Playbook. To attach an interface to other
