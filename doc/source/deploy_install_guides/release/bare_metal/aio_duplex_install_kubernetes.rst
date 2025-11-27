@@ -636,6 +636,11 @@ Configure controller-0
             :start-after: ref1-begin
             :end-before: ref1-end
 
+         .. note::
+
+             When using |OVS|, the |DPDK| label must not be applied, that is ``dpdk=enabled``
+             is not applicable to |OVS|. Otherwise, the open vSwitch chart will be disabled.
+
    #. **For OpenStack only:** Due to the additional OpenStack services running
       on the |AIO| controller platform cores, additional platform cores may be
       required.
@@ -1203,13 +1208,18 @@ Configure controller-1
 
             .. code-block:: none
 
-               ~(keystone_admin)$ system host-label-assign controller-0 sriov=enabled
+               ~(keystone_admin)$ system host-label-assign controller-1 sriov=enabled
 
       .. only:: partner
 
          .. include:: /_includes/aio_duplex_install_kubernetes.rest
             :start-after: ref2-begin
             :end-before: ref2-end
+         
+         .. note::
+
+             When using |OVS|, the |DPDK| label must not be applied, that is ``dpdk=enabled``
+             is not applicable to |OVS|. Otherwise, the open vSwitch chart will be disabled.
 
    #. **For OpenStack only:** Due to the additional openstack services running
       on the |AIO| controller platform cores, additional cores may be required.
