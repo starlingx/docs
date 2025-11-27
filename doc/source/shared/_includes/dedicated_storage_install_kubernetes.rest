@@ -189,6 +189,11 @@
            system host-label-assign $NODE sriov=enabled
          done
 
+      .. note::
+
+          When using |OVS|, the |DPDK| label must not be applied, that is ``dpdk=enabled``
+          is not applicable to |OVS|. Otherwise, the open vSwitch chart will be disabled.
+
    #. **For OpenStack only:** Configure the host settings for the vSwitch.
 
       If using |OVS-DPDK| vSwitch, run the following commands:
