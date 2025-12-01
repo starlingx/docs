@@ -207,7 +207,7 @@ which include links to detailed documentation for each application.
      - Optional
      - v0.8.3
      - :ref:`install-security-profiles-operator-1b2f9a0f0108`
-     - registry.k8s.io/security-profiles-operator/security-profiles-operator:v0.8.3
+     - docker.io/starlingx/security-profiles-operator: stx.12.0-v0.8.3-1
 
        gcr.io/kubebuilder/kube-rbac-proxy:v0.15.0
    * - ptp-notification
