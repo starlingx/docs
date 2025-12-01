@@ -55,7 +55,7 @@ This procedure should be performed on your Linux-based system.
      .. parsed-literal::
 
         $ cd ~
-        $ wget https://mirror.starlingx.cengn.ca/mirror/starlingx/master/debian/monolithic/latest_build/outputs/remote-cli/stx-remote-cli-1.0.tgz
+        $ wget https://mirror.starlingx.windriver.com/mirror/starlingx/master/debian/monolithic/latest_build/outputs/remote-cli/stx-remote-cli-1.0.tgz
         $ tar xvf |prefix|-remote-cli-1.0.tgz
 
 #.   Extract the |prod| system information from the |prefix|-remote-access-info.tar
