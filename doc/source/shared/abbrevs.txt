@@ -6,6 +6,8 @@
 
 .. |ACL| replace:: :abbr:`ACL (Access Control List)`
 .. |AE| replace:: :abbr:`AE (Aggregated Ethernet)`
+.. |ACME| replace:: :abbr:`ACME (Automatic Certificate Management Environment)`
+.. |AI| replace:: :abbr:`AI (Artificial Intelligence)`
 .. |AIO| replace:: :abbr:`AIO (All-In-One)`
 .. |AIO-DX| replace:: :abbr:`AIO-DX (All-In-One Duplex)`
 .. |AIO-SX| replace:: :abbr:`AIO-SX (All-In-One Simplex)`
@@ -157,6 +159,8 @@
 .. |OSD| replace:: :abbr:`OSD (Object Storage Daemons)`
 .. |OSDs| replace:: :abbr:`OSDs (Object Storage Daemons)`
 .. |O-RAN| replace:: :abbr:`O-RAN (Open Radio Access Network)`
+.. |PC| replace:: :abbr:`PC (Private Cloud)`
+.. |PoC| replace:: :abbr:`PoC (Proof of Concept)`
 .. |PAC| replace:: :abbr:`PAC (Programmable Acceleration Card)`
 .. |PAM| replace:: :abbr:`PAM (Privileged Access Management)`
 .. |PCI| replace:: :abbr:`PCI (Peripheral Component Interconnect)`
@@ -234,6 +238,7 @@
 .. |SSDs| replace:: :abbr:`SSDs (Solid State Drives)`
 .. |SSH| replace:: :abbr:`SSH (Secure Shell)`
 .. |SSL| replace:: :abbr:`SSL (Secure Socket Layer)`
+.. |SSO| replace:: :abbr:`SSO (Single Sign-On)`
 .. |SSSD| replace:: :abbr:`SSSD (System Security Services Daemon)`
 .. |SSHD| replace:: :abbr:`SSHD (Secure Shell Daemon)`
 .. |STP| replace:: :abbr:`STP (Spanning Tree Protocol)`
