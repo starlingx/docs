@@ -66,13 +66,13 @@ To delete backup data for |prod| |prod-ver| from central storage:
 
 .. code-block:: none
 
-    ~(keystone_admin)]$ dcmanager subcloud-backup delete 22.12 --subcloud <subcloud>
+    ~(keystone_admin)]$ dcmanager subcloud-backup delete <release_id> --subcloud <subcloud>
 
 To delete backup data for |prod| |prod-ver| from local storage:
 
 .. code-block:: none
 
-    ~(keystone_admin)]$ dcmanager subcloud-backup delete 22.12 --local-only --subcloud <subcloud> --sysadmin-password <sysadmin_password>
+    ~(keystone_admin)]$ dcmanager subcloud-backup delete <release_id> --local-only --subcloud <subcloud> --sysadmin-password <sysadmin_password>
 
 
 Delete backup data for a group of subclouds
@@ -85,5 +85,5 @@ of subclouds from central storage:
 
 .. code-block:: none
 
-    ~(keystone_admin)]$ dcmanager subcloud-backup delete 22.12 -group <group>
+    ~(keystone_admin)]$ dcmanager subcloud-backup delete <release_id> -group <group>
 
