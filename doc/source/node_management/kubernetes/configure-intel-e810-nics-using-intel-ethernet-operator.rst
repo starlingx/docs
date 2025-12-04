@@ -53,54 +53,15 @@ Install Intel Ethernet Operator
     .. code-block:: none
 
       ~(keystone_admin)$ system application-upload /usr/local/share/applications/helm/intel-ethernet-operator-<version>.tgz
-      +---------------+------------------------------------------+
-      | Property      | Value                                    |
-      +---------------+------------------------------------------+
-      | active        | False                                    |
-      | app_version   | 1.0-1                                    |
-      | created_at    | 2023-08-03T09:31:43.338703+00:00         |
-      | manifest_file | fluxcd-manifests                         |
-      | manifest_name | intel-ethernet-operator-fluxcd-manifests |
-      | name          | intel-ethernet-operator                  |
-      | progress      | None                                     |
-      | status        | uploading                                |
-      | updated_at    | None                                     |
-      +---------------+------------------------------------------+
 
     .. code-block:: none
 
       ~(keystone_admin)$ system application-apply intel-ethernet-operator
-      +---------------+------------------------------------------+
-      | Property      | Value                                    |
-      +---------------+------------------------------------------+
-      | active        | False                                    |
-      | app_version   | 1.0-1                                    |
-      | created_at    | 2023-08-03T09:31:43.338703+00:00         |
-      | manifest_file | fluxcd-manifests                         |
-      | manifest_name | intel-ethernet-operator-fluxcd-manifests |
-      | name          | intel-ethernet-operator                  |
-      | progress      | None                                     |
-      | status        | applying                                 |
-      | updated_at    | 2023-08-03T09:31:46.561703+00:00         |
-      +---------------+------------------------------------------+
 
 
     .. code-block:: none
 
       ~(keystone_admin)$ system application-show intel-ethernet-operator
-      +---------------+------------------------------------------+
-      | Property      | Value                                    |
-      +---------------+------------------------------------------+
-      | active        | True                                     |
-      | app_version   | 1.0-1                                    |
-      | created_at    | 2023-08-03T09:31:43.338703+00:00         |
-      | manifest_file | fluxcd-manifests                         |
-      | manifest_name | intel-ethernet-operator-fluxcd-manifests |
-      | name          | intel-ethernet-operator                  |
-      | progress      | completed                                |
-      | status        | applied                                  |
-      | updated_at    | 2023-08-03T09:32:56.714130+00:00         |
-      +---------------+------------------------------------------+
 
 #.  Verify that all operator pods are up and running.
 
