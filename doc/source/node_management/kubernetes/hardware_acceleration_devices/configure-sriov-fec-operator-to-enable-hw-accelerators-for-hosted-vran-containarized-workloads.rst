@@ -39,19 +39,6 @@ following |vRAN| |FEC| accelerators:
     .. code-block:: none
 
         ~(keystone_admin)$ system application-upload /usr/local/share/applications/helm/sriov-fec-operator-<version>.tgz
-        +---------------+-------------------------------------+
-        | Property      | Value                               |
-        +---------------+-------------------------------------+
-        | active        | False                               |
-        | app_version   | 1.0-1                               |
-        | created_at    | 2022-09-29T19:47:29.427225+00:00    |
-        | manifest_file | fluxcd-manifests                    |
-        | manifest_name | sriov-fec-operator-fluxcd-manifests |
-        | name          | sriov-fec-operator                  |
-        | progress      | None                                |
-        | status        | uploading                           |
-        | updated_at    | None                                |
-        +---------------+-------------------------------------+
 
 #.  (Optional) Configure a different resource name for |FEC| devices as desired.
 
@@ -66,36 +53,10 @@ following |vRAN| |FEC| accelerators:
     .. code-block:: none
 
         ~(keystone_admin)$ system application-apply sriov-fec-operator
-        +---------------+-------------------------------------+
-        | Property      | Value                               |
-        +---------------+-------------------------------------+
-        | active        | False                               |
-        | app_version   | 1.0-1                               |
-        | created_at    | 2022-09-29T19:47:29.427225+00:00    |
-        | manifest_file | fluxcd-manifests                    |
-        | manifest_name | sriov-fec-operator-fluxcd-manifests |
-        | name          | sriov-fec-operator                  |
-        | progress      | None                                |
-        | status        | applying                            |
-        | updated_at    | 2022-09-29T19:47:33.599867+00:00    |
-        +---------------+-------------------------------------+
 
     .. code-block:: none
 
         ~(keystone_admin)$ system application-show sriov-fec-operator
-        +---------------+-------------------------------------+
-        | Property      | Value                               |
-        +---------------+-------------------------------------+
-        | active        | True                                |
-        | app_version   | 1.0-1                               |
-        | created_at    | 2022-09-29T19:47:29.427225+00:00    |
-        | manifest_file | fluxcd-manifests                    |
-        | manifest_name | sriov-fec-operator-fluxcd-manifests |
-        | name          | sriov-fec-operator                  |
-        | progress      | completed                           |
-        | status        | applied                             |
-        | updated_at    | 2022-09-29T19:50:27.543655+00:00    |
-        +---------------+-------------------------------------+
 
 #.  Verify that all the operator pods are up and running.
 

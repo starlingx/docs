@@ -162,30 +162,12 @@ Volume Snapshot for the |RBD| provisioner.
         .. code-block:: none
 
             ~(keystone_admin)$ system application-apply platform-integ-apps
-            +---------------+--------------------------------------+
-            | Property      | Value                                |
-            +---------------+--------------------------------------+
-            | active        | True                                 |
-            | app_version   | 1.0-65                               |
-            | created_at    | 2024-01-08T18:15:07.178753+00:00     |
-            | manifest_file | fluxcd-manifests                     |
-            | manifest_name | platform-integ-apps-fluxcd-manifests |
-            | name          | platform-integ-apps                  |
-            | progress      | None                                 |
-            | status        | applying                             |
-            | updated_at    | 2024-01-08T18:39:10.251660+00:00     |
-            +---------------+--------------------------------------+
 
     #.  Monitor progress using the application-list command.
 
         .. code-block:: none
 
             ~(keystone_admin)$ system application-list
-            +--------------------------+---------+-------------------------------------------+------------------+----------+-----------+
-            | application              | version | manifest name                             | manifest file    | status   | progress  |
-            +--------------------------+---------+-------------------------------------------+------------------+----------+-----------+
-            | platform-integ-apps      | 1.0-65  | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | applied  | completed |
-            +--------------------------+---------+-------------------------------------------+------------------+----------+-----------+
 
 #.  Confirm the creation of the Volume Snapshot Class after a few seconds.
 
