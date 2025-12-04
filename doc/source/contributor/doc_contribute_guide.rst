@@ -1287,14 +1287,13 @@ This will result in the expected numbering sequence:
    * Only the start\ |html-comment|-after and end\ |html-comment|-before
      parameters work with .. pre\ |html-comment|-include::.
 
-   * Indentation within the ``rest`` file being referenced must match the
-     calling context.
+   * Indentation of content included from a ``.rest`` file will start at the
+     character offset of the ``.. pre-include::`` directive. A base offset
+     within the file may result in content being indented more than intended
+     and cause Sphinx build errors.
+   * By having the indentation applied at build-time, the same content can be
+     reused in multiple contexts with different indentation requirements.
 
-     * If the list is not indented, the additional step(s) to be inserted should
-       not be indented.
-
-     * If the list is indented (a sublist or in a nested block context), the
-       same indentation must be applied to the additional steps.
 
 .. end-content--in-steps
 
