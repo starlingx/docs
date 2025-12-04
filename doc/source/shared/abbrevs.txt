@@ -81,6 +81,7 @@
 .. |ECDSA| replace:: :abbr:`ECDSA (Elliptic Curve Digital Signature Algorithm)`
 .. |ePRTC| replace:: :abbr:`ePRTC (Enhanced Primary Reference Time Clock)`
 .. |FEC| replace:: :abbr:`FEC (Forward Error Correction)`
+.. |FC| replace:: :abbr:`FC (Fibre Channel)`
 .. |FM| replace:: :abbr:`FM (Fault Manager)`
 .. |FPGA| replace:: :abbr:`FPGA (Field Programmable Gate Array)`
 .. |FQDN| replace:: :abbr:`FQDN (Fully Qualified Domain Name)`
@@ -151,6 +152,7 @@
 .. |OID| replace:: :abbr:`OID (Object Identifier)`
 .. |OIDC| replace:: :abbr:`OIDC (OpenID Connect)`
 .. |ONAP| replace:: :abbr:`ONAP (Open Network Automation Program)`
+.. |ONTAP SAN| replace:: :abbr:`ONTAP SAN (Storage Area Network)`
 .. |OPA| replace:: :abbr:`OPA (Open Policy Agent)`
 .. |OPAs| replace:: :abbr:`OPAs (Open Policy Agents)`
 .. |OVS| replace:: :abbr:`OVS (Open Virtual Switch)`
@@ -240,6 +242,7 @@
 .. |SWACT| replace:: :abbr:`SWACT (SWitch ACTivity)`
 .. |SWQ| replace:: :abbr:`SWQ (Shared Work Queue)`
 .. |TAI| replace:: :abbr:`TAI (International Atomic Time)`
+.. |TBCs| replace:: :abbr:`TBCs (Trident Block Controllers)`
 .. |T-BC| replace:: :abbr:`T-BC (Telecom Boundary Clock)`
 .. |TBF| replace:: :abbr:`TBF (Token Bucket Filter)`
 .. |TCP| replace:: :abbr:`TCP (Transition Control Protocol)`
