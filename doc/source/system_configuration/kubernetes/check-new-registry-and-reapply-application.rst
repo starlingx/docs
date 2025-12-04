@@ -88,17 +88,6 @@ to controller-1 and perform the same steps.
        .. code-block:: none
 
            ~(keystone)admin)$ system application-list
-           +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
-           | application              | version   | manifest name                             | manifest file    | status   | progress  |
-           +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
-           | cert-manager             | 24.09-79  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
-           | dell-storage             | 24.09-25  | dell-storage-fluxcd-manifests             | fluxcd-manifests | uploaded | completed |
-           | nginx-ingress-controller | 24.09-64  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
-           | oidc-auth-apps           | 24.09-59  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
-           | platform-integ-apps      | 24.09-141 | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | applied  | completed |
-           | rook-ceph                | 24.09-40  | rook-ceph-fluxcd-manifests                | fluxcd-manifests | uploaded | completed |
-           | snmp                     | 24.09-88  | snmp-fluxcd-manifests                     | fluxcd-manifests | applied  | completed |
-           +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
 
    .. only:: partner
 
