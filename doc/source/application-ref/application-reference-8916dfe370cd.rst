@@ -264,15 +264,15 @@ which include links to detailed documentation for each application.
      - registry.k8s.io/starlingx/metrics-exporter-api:v1.0.2
    * - nginx-ingress-controller
 
-     - ingress-nginx-4.13.3
+     - ingress-nginx-4.14.0
      - Mandatory
-     - v4.13.3
+     - v4.14.0
      - :ref:`the-cert-manager-bootstrap-process`
      - registry.k8s.io/defaultbackend-amd64:1.5
 
-       registry.k8s.io/ingress-nginx/controller:v1.13.3
+       registry.k8s.io/ingress-nginx/controller:v1.14.0
 
-       registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.6.3
+       registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.6.4
    * - metrics-server
      - metrics-server-3.12.2
      - Optional
