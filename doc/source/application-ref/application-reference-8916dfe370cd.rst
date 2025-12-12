@@ -67,29 +67,29 @@ which include links to detailed documentation for each application.
      - Link to more detailed application section
      - Images
    * - intel-device-plugins-operator
-     - intel-device-plugins-operator-0.32.5
+     - intel-device-plugins-operator-0.34-1
 
-       intel-device-plugins-qat-0.32.2
+       intel-device-plugins-qat-0.34-1
 
-       intel-device-plugins-gpu-0.32.1
+       intel-device-plugins-gpu-0.34-1
 
-       intel-device-plugins-dsa-0.32.2
+       intel-device-plugins-dsa-0.34-1
 
-       secret-observer-0.2.1
+       secret-observer-0.3-1
      - Optional
-     - v.0.32.1
+     - v.0.34-1
      - :ref:`intel-device-plugins-operator-application-overview-c5de2a6212ae`
-     - docker.io/starlingx/intel-deviceplugin-operator:0.32.1-2
+     - docker.io/intel/intel-deviceplugin-operator:0.34.1
 
-       docker.io/starlingx/intel-dsa-plugin:0.32.1-1
+       docker.io/intel/intel-gpu-plugin:0.34.1
 
-       docker.io/starlingx/intel-qat-plugin:0.32.1-1
+       docker.io/intel/intel-gpu-initcontainer:0.34.1
 
-       docker.io/starlingx/intel-gpu-plugin:0.32.1-1
+       docker.io/intel/intel-qat-plugin:0.34.1
 
-       docker.io/starlingx/intel-gpu-initcontainer:0.32.1-1
+       docker.io/intel/intel-dsa-plugin:0.34.1
 
-       docker.io/starlingx/intel-idxd-config-initcontainer:0.32.1-1
+       docker.io/intel/intel-idxd-config-initcontainer:0.34.1
    * - kubevirt-app
      - kubevirt-app-1.5.0
      - Optional
