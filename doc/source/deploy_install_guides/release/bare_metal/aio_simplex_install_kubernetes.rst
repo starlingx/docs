@@ -566,6 +566,11 @@ The newly installed controller needs to be configured.
          .. include:: /_includes/aio_simplex_install_kubernetes.rest
             :start-after: ref1-begin
             :end-before: ref1-end
+         
+         .. note::
+            
+             When using |OVS|, the |DPDK| label must not be applied, that is ``dpdk=enabled``
+             is not applicable to |OVS|. Otherwise, the open vSwitch chart will be disabled.
 
    #. **For OpenStack only:** Due to the additional OpenStack services running
       on the |AIO| controller platform cores, additional platform cores may be

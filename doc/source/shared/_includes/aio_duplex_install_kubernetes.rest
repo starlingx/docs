@@ -493,7 +493,14 @@ memory on each |NUMA| node on the host.
       kubectl taint nodes $NODE openstack-compute-node:NoSchedule
       system host-label-assign $NODE  |vswitch-label|
       system host-label-assign $NODE  sriov=enabled
+      system host-label-assign $NODE  dpdk=enabled
    done
+
+.. note::
+
+    When using |OVS|, the |DPDK| label must not be applied, that is
+    ``dpdk=enabled`` is not applicable to |OVS|. Otherwise, the open
+    vSwitch chart will be disabled.
 
 .. end-os-specific-host-config-labels-dx
 
