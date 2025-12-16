@@ -40,23 +40,17 @@ commands to manage containerized applications provided as part of |prod|.
         .. parsed-literal::
 
             ~(keystone_admin)]$ system application-list
-            +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
-            | application              | version   | manifest name                             | manifest file    | status   | progress  |
-            +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
-            | cert-manager             | 24.09-79  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
-            | dell-storage             | 24.09-25  | dell-storage-fluxcd-manifests             | fluxcd-manifests | uploaded | completed |
-            | nginx-ingress-controller | 24.09-64  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
-            | oidc-auth-apps           | 24.09-59  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
-            | platform-integ-apps      | 24.09-141 | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | applied  | completed |
-            | rook-ceph                | 24.09-48  | rook-ceph-fluxcd-manifests                | fluxcd-manifests | uploaded | completed |
-            | snmp                     | 24.09-89  | snmp-fluxcd-manifests                     | fluxcd-manifests | applied  | completed |
-            +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
 
     .. only:: partner
 
         .. include:: /_includes/system-application-list.rest
            :start-after: system-application-list-begin
            :end-before: system-application-list-end
+
+    .. note::
+
+        In the output you will be able to find the version of all applications
+        you have installed.
 
 ``application-show``
     Use the following command to show details for |prod|.
@@ -390,17 +384,6 @@ commands to manage containerized applications provided as part of |prod|.
             .. code-block:: none
 
                 ~(keystone_admin)]$ system application-list
-                    +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
-                    | application              | version   | manifest name                             | manifest file    | status   | progress  |
-                    +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
-                    | cert-manager             | 24.09-79  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
-                    | dell-storage             | 24.09-25  | dell-storage-fluxcd-manifests             | fluxcd-manifests | uploaded | completed |
-                    | nginx-ingress-controller | 24.09-64  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
-                    | oidc-auth-apps           | 24.09-59  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
-                    | platform-integ-apps      | 24.09-141 | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | applied  | completed |
-                    | rook-ceph                | 24.09-48  | rook-ceph-fluxcd-manifests                | fluxcd-manifests | uploaded | completed |
-                    | snmp                     | 24.09-89  | snmp-fluxcd-manifests                     | fluxcd-manifests | applied  | completed |
-                    +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
 
         .. only:: partner
 
