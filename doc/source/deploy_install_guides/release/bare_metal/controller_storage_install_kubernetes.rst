@@ -859,17 +859,6 @@ If configuring Rook Ceph Storage Backend, configure the environment
 
       $ source /etc/platform/openrc
       $ system application-list
-      +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
-      | application              | version   | manifest name                             | manifest file    | status   | progress  |
-      +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
-      | cert-manager             | 24.09-76  | cert-manager-fluxcd-manifests             | fluxcd-manifests | applied  | completed |
-      | dell-storage             | 24.09-25  | dell-storage-fluxcd-manifests             | fluxcd-manifests | uploaded | completed |
-      | deployment-manager       | 24.09-13  | deployment-manager-fluxcd-manifests       | fluxcd-manifests | applied  | completed |
-      | nginx-ingress-controller | 24.09-57  | nginx-ingress-controller-fluxcd-manifests | fluxcd-manifests | applied  | completed |
-      | oidc-auth-apps           | 24.09-53  | oidc-auth-apps-fluxcd-manifests           | fluxcd-manifests | uploaded | completed |
-      | platform-integ-apps      | 24.09-138 | platform-integ-apps-fluxcd-manifests      | fluxcd-manifests | uploaded | completed |
-      | rook-ceph                | 24.09-12  | rook-ceph-fluxcd-manifests                | fluxcd-manifests | uploaded | completed |
-      +--------------------------+-----------+-------------------------------------------+------------------+----------+-----------+
 
 #. Add Storage-Backend with Deployment Model.
 

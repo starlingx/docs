@@ -40,11 +40,6 @@ Volume Snapshot for the Dell |CSI| provisioner.
    .. code-block:: none
 
        ~(keystone_admin)$ system application-list
-       +--------------------------+-----------+-------------------------------------------+------------------+--------------+-----------+
-       | application              | version   | manifest name                             | manifest file    | status       | progress  |
-       +--------------------------+-----------+-------------------------------------------+------------------+--------------+-----------+
-       | dell-storage             | 24.03-36  | dell-storage-fluxcd-manifests             | fluxcd-manifests | applied      | completed |
-       +--------------------------+-----------+-------------------------------------------+------------------+--------------+-----------+
 
 #. Check if the |PVC| is created and bound.
 
