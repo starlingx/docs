@@ -119,15 +119,15 @@ In this example, |OIDC|/|LDAP| authentication is setup for local |LDAP|.
               $ cat <<EOF > /home/sysadmin/oidc/secret-observer-overrides.yaml
               cronSchedule: "*/15 * * * *"
               observedSecrets:
-                 - secretName: "dex-ca-cert"
-                 filename: "dex-ca-cert.crt"
-                 deploymentToRestart: "stx-oidc-client"
-                 - secretName: "oidc-auth-apps-certificate"
-                 filename: "tls.crt"
-                 deploymentToRestart: "stx-oidc-client"
-                 - secretName: "oidc-auth-apps-certificate"
-                 filename: "tls.crt"
-                 deploymentToRestart: "oidc-dex"
+                - secretName: "dex-ca-cert"
+                  filename: "dex-ca-cert.crt"
+                  deploymentToRestart: "stx-oidc-client"
+                - secretName: "oidc-auth-apps-certificate"
+                  filename: "tls.crt"
+                  deploymentToRestart: "stx-oidc-client"
+                - secretName: "oidc-auth-apps-certificate"
+                  filename: "tls.crt"
+                  deploymentToRestart: "oidc-dex"
               EOF
 
               $ system helm-override-update oidc-auth-apps secret-observer kube-system --values /home/sysadmin/oidc/secret-observer-overrides.yaml
@@ -156,50 +156,50 @@ In this example, |OIDC|/|LDAP| authentication is setup for local |LDAP|.
 
              $ cat <<EOF > /home/sysadmin/oidc/dex-overrides.yaml
              config:
-                staticClients:
-                - id: stx-oidc-client-app
-                   name: STX OIDC Client app
-                   redirectURIs: ['https://${OAMIP}:30555/callback']
-                   secret: stx-oidc-client-p@ssw0rd
-                expiry:
-                   idTokens: "10h"
-                connectors:
-                - type: ldap
-                   name: LocalLDAP
-                   id: localldap-1
-                   config:
-                      host: ${MGMTIP}:636
-                      rootCA: /etc/ssl/certs/adcert/local-ldap-ca-cert.crt
-                      insecureNoSSL: false
-                      insecureSkipVerify: false
-                      bindDN: CN=ldapadmin,DC=cgcs,DC=local
-                      bindPW: ${BINDPW}
-                      usernamePrompt: Username
-                      userSearch:
-                         baseDN: ou=People,dc=cgcs,dc=local
-                         filter: "(objectClass=posixAccount)"
-                         username: uid
-                         idAttr: DN
-                         emailAttr: uid
-                         nameAttr: gecos
-                      groupSearch:
-                         baseDN: ou=Group,dc=cgcs,dc=local
-                         filter: "(objectClass=posixGroup)"
-                         userMatchers:
-                         - userAttr: uid
-                            groupAttr: memberUid
-                         nameAttr: cn
-             volumeMounts:
-             - mountPath: /etc/ssl/certs/adcert
-                name: certdir
-             - mountPath: /etc/dex/tls
-                name: https-tls
-             volumes:
-             - name: certdir
-                secret:
+               staticClients:
+               - id: stx-oidc-client-app
+                 name: STX OIDC Client app
+                 redirectURIs: ['https://${OAMIP}:30555/callback']
+                 secret: stx-oidc-client-p@ssw0rd
+               expiry:
+                 idTokens: "10h"
+               connectors:
+               - type: ldap
+                 name: LocalLDAP
+                 id: localldap-1
+                 config:
+                   host: ${MGMTIP}:636
+                   rootCA: /etc/ssl/certs/adcert/local-ldap-ca-cert.crt
+                   insecureNoSSL: false
+                   insecureSkipVerify: false
+                   bindDN: CN=ldapadmin,DC=cgcs,DC=local
+                   bindPW: ${BINDPW}
+                   usernamePrompt: Username
+                   userSearch:
+                     baseDN: ou=People,dc=cgcs,dc=local
+                     filter: "(objectClass=posixAccount)"
+                     username: uid
+                     idAttr: DN
+                     emailAttr: uid
+                     nameAttr: gecos
+                 groupSearch:
+                   baseDN: ou=Group,dc=cgcs,dc=local
+                   filter: "(objectClass=posixGroup)"
+                   userMatchers:
+                   - userAttr: uid
+                     groupAttr: memberUid
+                   nameAttr: cn
+               volumeMounts:
+               - mountPath: /etc/ssl/certs/adcert
+                 name: certdir
+               - mountPath: /etc/dex/tls
+                 name: https-tls
+               volumes:
+               - name: certdir
+                 secret:
                    secretName: local-ldap-ca-cert
-             - name: https-tls
-                secret:
+               - name: https-tls
+                 secret:
                    defaultMode: 420
                    secretName: oidc-auth-apps-certificate
              EOF

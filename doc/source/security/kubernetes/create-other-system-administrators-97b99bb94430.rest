@@ -105,29 +105,29 @@ In the following example, creating other system administrators consists of:
                   apiVersion: rbac.authorization.k8s.io/v1
                   kind: ClusterRole
                   metadata:
-                     name: Level2SystemAdmin
+                    name: Level2SystemAdmin
                   rules:
                   # For the core API group (""), allow full access to all resource types
                   # EXCEPT for serviceaccounts and resource policies (limitranges and resourcequotas) only allow read access
-                  - 	apiGroups: [""]
-                     resources: ["bindings", "configmaps", "endpoints", "events", "persistentvolumeclaims", "pods", "podtemplates", "replicationcontrollers", "secrets", "services"]
-                     verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
-                  - 	apiGroups: [""]
-                     resources: [ "serviceaccounts", "limitranges", "resourcequotas" ]
-                     verbs: ["get", "list"]
+                  - apiGroups: [""]
+                    resources: ["bindings", "configmaps", "endpoints", "events", "persistentvolumeclaims", "pods", "podtemplates", "replicationcontrollers", "secrets", "services"]
+                    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+                  - apiGroups: [""]
+                    resources: [ "serviceaccounts", "limitranges", "resourcequotas" ]
+                    verbs: ["get", "list"]
                   ---
                   apiVersion: rbac.authorization.k8s.io/v1
                   kind: ClusterRoleBinding
                   metadata:
-                     name: Level2SystemAdmin
+                    name: Level2SystemAdmin
                   subjects:
-                  - 	kind: Group
-                     name: Level2SystemAdmin
-                     apiGroup: rbac.authorization.k8s.io
+                  - kind: Group
+                    name: Level2SystemAdmin
+                    apiGroup: rbac.authorization.k8s.io
                   roleRef:
-                     kind: ClusterRole
-                     name: Level2SystemAdmin
-                     apiGroup: rbac.authorization.k8s.io
+                    kind: ClusterRole
+                    name: Level2SystemAdmin
+                    apiGroup: rbac.authorization.k8s.io
                   EOF
 
                   $ kubectl apply -f /home/joefulladmin/users/Level2SystemAdmin-clusterrolebinding.yml
@@ -169,24 +169,24 @@ In the following example, creating other system administrators consists of:
                   apiVersion: rbac.authorization.k8s.io/v1
                   kind: ClusterRole
                   metadata:
-                     name: Level3SystemAdmin
+                    name: Level3SystemAdmin
                   rules:
-                  - 	apiGroups: [""] # "" indicates the core API group
-                     resources: ["*"]
-                     verbs: ["get", "watch", "list"]
+                  - apiGroups: [""] # "" indicates the core API group
+                    resources: ["*"]
+                    verbs: ["get", "watch", "list"]
                   ---
                   apiVersion: rbac.authorization.k8s.io/v1
                   kind: ClusterRoleBinding
                   metadata:
-                     name: Level3SystemAdmin
+                    name: Level3SystemAdmin
                   subjects:
-                  - 	kind: Group
-                     name: Level3SystemAdmin
-                     apiGroup: rbac.authorization.k8s.io
+                  - kind: Group
+                    name: Level3SystemAdmin
+                    apiGroup: rbac.authorization.k8s.io
                   roleRef:
-                     kind: ClusterRole
-                     name: Level3SystemAdmin
-                     apiGroup: rbac.authorization.k8s.io
+                    kind: ClusterRole
+                    name: Level3SystemAdmin
+                    apiGroup: rbac.authorization.k8s.io
                   EOF
 
                   $ kubectl apply -f /home/joefulladmin/users/Level3SystemAdmin-clusterrolebinding.yml
