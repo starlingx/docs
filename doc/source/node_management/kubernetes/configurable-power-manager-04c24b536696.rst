@@ -40,16 +40,10 @@ Manager is delivered as a |prod| Application.
 .. rubric:: **Dependencies**
 
 The installer will look for the |NFD| application on the cluster. In case the
-|NFD| is not installed, as Intel recommends its use, the installation will fail
-until you either install the |NFD| or create the ``user_override`` parameter
-``nfd-required`` with value False to allow the installation of Power Manager
-without the |NFD| application.
-
-You can see an example below on how to override ``nfd-required`` parameter:
-
-.. code-block:: none
-
-    (keystone_admin)]$ system helm-override-update --set nfd-required=False kubernetes-power-manager kubernetes-power-manager intel-power
+|NFD| is not installed, as Intel recommends its use, a warning message will be
+shown to the user on :command:`system application-list` command. The user will
+be able to complete the installation, however the message will be displayed
+until |NFD| is installed.
 
 
 Power Manager Installation
