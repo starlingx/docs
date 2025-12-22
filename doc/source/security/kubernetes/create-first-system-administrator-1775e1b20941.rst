@@ -78,15 +78,15 @@ it can create subsequent system administrators and end users.
                apiVersion: rbac.authorization.k8s.io/v1
                kind: ClusterRoleBinding
                metadata:
-                  name: Level1SystemAdmin
+                 name: Level1SystemAdmin
                subjects:
-                 - kind: Group
-                   name: Level1SystemAdmin
-                   apiGroup: rbac.authorization.k8s.io
+               - kind: Group
+                 name: Level1SystemAdmin
+                 apiGroup: rbac.authorization.k8s.io
                roleRef:
-                  kind: ClusterRole
-                  name: cluster-admin
-                  apiGroup: rbac.authorization.k8s.io
+                 kind: ClusterRole
+                 name: cluster-admin
+                 apiGroup: rbac.authorization.k8s.io
                EOF
 
                $ kubectl apply -f /home/sysadmin/users/Level1SystemAdmin-clusterrolebinding.yml
@@ -124,9 +124,9 @@ it can create subsequent system administrators and end users.
         $ USERNAME="joefulladmin"
         $ USERPASSWORD="<password>"
         $ PROJECTNAME="admin"
-        $ PROJECTID=`openstack project list | grep ${PROJECTNAME} | awk '{print $2}'\`
+        $ PROJECTID=`openstack project list | grep ${PROJECTNAME} | awk '{print $2}'`
         $ openstack user create --password "${USERPASSWORD}" --project ${PROJECTID} "${USERNAME}"
-        $ openstack role add --project ${PROJECTNAME} --user ${USERNAME}_member_
+        $ openstack role add --project ${PROJECTNAME} --user ${USERNAME} _member_
 
      #.   Add full |prod| authorization privileges to the first system
           administrator's keystone user account.

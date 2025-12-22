@@ -38,7 +38,7 @@ This procedure should be performed on your Linux-based system.
 
      .. code-block::
 
-        $ wget https://mirror.starlingx.windriver.com/mirror/starlingx/master/debian/monolithic/latest_build/outputs/remote-cli/ oidc-auth
+        $ wget https://mirror.starlingx.windriver.com/mirror/starlingx/master/debian/monolithic/latest_build/outputs/remote-cli/oidc-auth
         $ chmod a+rx oidc-auth
 
         $ sudo apt install python3-pip
@@ -49,7 +49,7 @@ This procedure should be performed on your Linux-based system.
 
      .. parsed-literal::
 
-        # Files from your StarlingX System Administrator
+        # Files from your |prod| System Administrator
         $ ls ~/|prefix|-remote-access-info.tar
 
         $ tar xvf ~/|prefix|-remote-access-info.tar
@@ -61,15 +61,15 @@ This procedure should be performed on your Linux-based system.
          $ mkdir ~/.kube
          $ cp ~/|prefix|-remote-access-info/kubeconfig ~/.kube/config
          $ vi ~/.kube/config
-            // and change YOURUSERNAMEHERE to your StarlingX LDAP Username, everywhere in file
+              // and change YOURUSERNAMEHERE to your |prod| LDAP Username, everywhere in file
 
          # Add ~/|prefix|-remote-access-info/stx.ca.crt to the list of Trusted CA 
          #       e.g. commands shown for ubuntu below
          $ sudo cp ~/|prefix|-remote-access-info/stx.ca.crt /usr/local/share/ca-certificates
          $ sudo update-ca-certificates
 
-         # Authenticate with OIDC/LDAP on StarlingX ... and token will be put in ~/.kube/config
-         $ ./oidc-auth -u <StarlingX-LDAP-Username> -c <OAM-FLOATING-IP>
+         # Authenticate with OIDC/LDAP on |prod| ... and token will be put in ~/.kube/config
+         $ ./oidc-auth -u <LDAP-Username> -c <OAM-FLOATING-IP>
 
 .. rubric:: |postreq|
 
