@@ -203,6 +203,7 @@
 .. |RBD| replace:: :abbr:`RBD (RADOS Block Device)`
 .. |RCA| replace:: :abbr:`RCA (Root Certificate Authority)`
 .. |RCAs| replace:: :abbr:`RCAs (Root Certificate Authorities)`
+.. |RDMA| replace:: :abbr:`RDMA (Remote Direct Memory Access)`
 .. |RG| replace:: :abbr:`RG (Replication Group)`
 .. |RPOs| replace:: :abbr:`RPOs (Recovery Point Objective)`
 .. |RPC| replace:: :abbr:`RPC (Remote Procedure Call)`

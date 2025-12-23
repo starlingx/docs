@@ -30,6 +30,16 @@ The |SRIOV| device plugin can also expose the ``/dev/vhost-net`` device to a
 container by using the ``needVhostNet`` parameter. To enable it, apply the
 ``sriovdp-vhostnet`` label.
 
+.. note::
+
+    Mellanox-based |SRIOV| interfaces have the |RDMA| capability enabled by
+    default. Therefore, they should be associated to ``netdevice``
+    vf-driver for both kernel and user space usage. If the ``isRdma`` option is
+    disabled, the |SRIOV| |VFs| is no longer available as |RDMA| capability. In
+    this case, the |SRIOV| |VF| can be associated either to ``vfio`` or
+    ``netdevice``. To disable the |RDMA| capability, assign the label: ``system
+    host-label-assign <node> sriovdp-isrdma=disabled``.
+
 For information about creating and using network attachments,
 see |usertasks-doc|: :ref:`Create Network Attachment Definitions
 <creating-network-attachment-definitions>`
@@ -90,6 +100,25 @@ See |datanet-doc|: :ref:`Add Data Networks using the CLI
       | label_key   | sriovdp-vhostnet                     |
       | label_value | enabled                              |
       +-------------+--------------------------------------+
+
+#. |Optional| To disable the ``isRdma`` configuration for Mellanox-based
+   interfaces, use the :command:`host-label-assign` command to assign the
+   ``sriovdp-isrdma`` label to the node.
+
+   For example, to set ``sriovdp-isrdma`` on worker-0, run the following
+   command:
+
+   .. code-block:: none
+
+       ~(keystone_admin)]$ system host-label-assign compute-0 sriovdp-isrdma=disabled
+       +-------------+--------------------------------------+
+       | Property    | Value                                |
+       +-------------+--------------------------------------+
+       | uuid        | 6a46edd0-3eea-4175-b88d-dd05a74eb85a |
+       | host_uuid   | 8c28fe10-8849-4597-8a5d-89a97ea8febf |
+       | label_key   | sriovdp-isrdma                       |
+       | label_value | disbled                              |
+       +-------------+--------------------------------------+
 
 #.  Identify the interfaces to be configured.
 
