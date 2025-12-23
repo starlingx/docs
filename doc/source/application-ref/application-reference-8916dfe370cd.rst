@@ -400,11 +400,11 @@ which include links to detailed documentation for each application.
 
        docker.io/openstackhelm/ceph-config-helper:ubuntu_jammy_19.2.1-1-20250207
    * - node-feature-discovery
-     - node-feature-discovery-v0.17.3
+     - node-feature-discovery-v0.18.3
      - Optional
-     - v0.17.3
+     - v0.18.3
      - :ref:`install-node-feature-discovery-nfd-starlingx-application-70f6f940bb4a`
-     - registry.k8s.io/nfd/node-feature-discovery:v0.17.3
+     - registry.k8s.io/nfd/node-feature-discovery:v0.18.3
    * - sriov-fec-operator
      - sriov-fec-operator-1.0.7
      - Optional
