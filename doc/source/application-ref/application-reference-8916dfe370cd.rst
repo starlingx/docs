@@ -91,35 +91,35 @@ which include links to detailed documentation for each application.
 
        docker.io/intel/intel-idxd-config-initcontainer:0.34.1
    * - kubevirt-app
-     - kubevirt-app-1.5.0
+     - kubevirt-app-1.5.1
      - Optional
-     - v1.5.0
+     - v1.5.1
      - :ref:`introduction-bb3a04279bf5`
-     - docker.io/starlingx/stx-kubevirt-app:stx.11.0-v1.5.0
+     - docker.io/starlingx/stx-kubevirt-app:stx.12.0-v1.5.1
 
-       quay.io/kubevirt/cdi-apiserver:v1.62.0
+       quay.io/kubevirt/cdi-apiserver:v1.63.0
 
-       quay.io/kubevirt/cdi-cloner:v1.62.0
+       quay.io/kubevirt/cdi-cloner:v1.63.0
 
-       quay.io/kubevirt/cdi-controller:v1.62.0
+       quay.io/kubevirt/cdi-controller:v1.63.0
 
-       quay.io/kubevirt/cdi-importer:v1.62.0
+       quay.io/kubevirt/cdi-importer:v1.63.0
 
-       quay.io/kubevirt/cdi-operator:v1.62.0
+       quay.io/kubevirt/cdi-operator:v1.63.0
 
-       quay.io/kubevirt/cdi-uploadproxy:v1.62.0
+       quay.io/kubevirt/cdi-uploadproxy:v1.63.0
 
-       quay.io/kubevirt/cdi-uploadserver:v1.62.0
+       quay.io/kubevirt/cdi-uploadserver:v1.63.0
 
-       quay.io/kubevirt/virt-api:v1.5.0
+       quay.io/kubevirt/virt-api:v1.5.1
 
-       quay.io/kubevirt/virt-controller:v1.5.0
+       quay.io/kubevirt/virt-controller:v1.5.1
 
-       quay.io/kubevirt/virt-handler:v1.5.0
+       quay.io/kubevirt/virt-handler:v1.5.1
 
-       quay.io/kubevirt/virt-launcher:v1.5.0
+       quay.io/kubevirt/virt-launcher:v1.5.1
 
-       quay.io/kubevirt/virt-operator:v1.5.0
+       quay.io/kubevirt/virt-operator:v1.5.1
    * - power-metrics
      - cadvisor-v0.52.1
 
