@@ -1,0 +1,158 @@
+.. WARNING: Add no lines of text between the label immediately following
+.. and the title.
+
+.. _configure-frontend-dex-oidc-00bf4ed7c37c:
+
+---------------------------
+Configure Frontend Dex OIDC
+---------------------------
+
+Perform the following steps to configure frontend Dex |OIDC|:
+
+.. rubric:: |proc|
+
+#.  Create certificates for |OIDC| servers.
+
+    Certificates used by ``oidc-auth-apps`` can be managed by Cert-Manager.
+    Doing so will automatically renew the certificates before they expire.
+    The ``system-local-ca`` ClusterIssuer (see
+    :ref:`system-local-ca-issuer-9196c5794834`)
+    will be used to issue this certificate.
+
+    .. note::
+
+        If a signing |CA| is not a well-known trusted |CA|, ensure that the
+        system trusts the |CA| by specifying it either during the bootstrap
+        phase of system installation, by specifying ``ssl_ca_cert:
+        <certificate_file>`` in the ansible bootstrap overrides
+        ``localhost.yml`` file, or by using the :command:`system
+        ca-certificate-install` command. See :ref:`add-a-trusted-ca`.
+
+    .. important::
+
+        The namespace for ``oidc-auth-apps`` resources must be ``kube-system``.
+
+    #.  Create the |OIDC| client and |IdP| server certificate and private key
+        pair.
+
+        .. code-block:: none
+
+            ~(keystone_admin)]$ cat <<EOF > oidc-auth-apps-certificate.yaml
+            ---
+            apiVersion: cert-manager.io/v1
+            kind: Certificate
+            metadata:
+              name: oidc-auth-apps-certificate
+              namespace: kube-system
+            spec:
+              secretName: oidc-auth-apps-certificate
+              duration: 2160h # 90 days
+              renewBefore: 360h # 15 days
+              issuerRef:
+                name: system-local-ca
+                kind: ClusterIssuer
+              commonName: <OAM_floating_IP_address>
+              subject:
+                organizations:
+                  - ABC-Company
+                organizationalUnits:
+                  - StarlingX-system-oidc-auth-apps
+              ipAddresses:
+              - <OAM_floating_IP_address>
+
+            EOF
+
+        .. include:: /shared/_includes/recommended-renewbefore-value-for-certificates-c929cf42b03b.rest
+
+    #.  Apply the configuration.
+
+        .. code-block:: none
+
+            ~(keystone_admin)]$ kubectl apply -f oidc-auth-apps-certificate.yaml
+
+    #.  Verify the configuration.
+
+        .. code-block:: none
+
+            ~(keystone_admin)]$ kubectl get certificate oidc-auth-apps-certificate –n kube-system
+
+    #.  Configure the |OIDC|-client with both the |OIDC| Client and |IdP|
+        Server Certificate and its associated trusted |CA| certificate.
+
+        Configure the certificate of the root |CA| that signed the |OIDC| client
+        certificate and the |IdP| server certificate. In this example, it will
+        be ``ca.crt`` of ``oidc-auth-apps-certificate`` created above.
+
+        .. code-block:: none
+
+            ~(keystone_admin)]$ cat <<EOF > stx-oidc-client.yaml
+            tlsName: oidc-auth-apps-certificate
+            config:
+              # The OIDC-client container mounts the dex-ca-cert secret at /home, therefore
+              # issuer_root_ca: /home/<filename-only-of-generic-secret>
+              issuer_root_ca: /home/ca.crt
+              issuer_root_ca_secret: oidc-auth-apps-certificate
+            EOF
+
+            ~(keystone_admin)]$ system helm-override-update oidc-auth-apps oidc-client kube-system --values stx-oidc-client.yaml
+
+    #.  Configure the secret observer to track changes.
+
+        Change the cronSchedule according to your requirement. The cronSchedule
+        controls how often the application checks to see if the certificate
+        mounted on the Dex and the ``oidc-client`` pods had changed.
+
+        Create a yaml configuration to modify the cronSchedule according to
+        your requirement.
+
+        The following example sets the schedule to every 15 minutes.
+
+        .. code-block:: none
+
+            ~(keystone_admin)]$ cat <<EOF > secret-observer-overrides.yaml
+            cronSchedule: "*/15 * * * *"
+            observedSecrets:
+              - secretName: "oidc-auth-apps-certificate"
+                filename: "ca.crt"
+                deploymentToRestart: "stx-oidc-client"
+              - secretName: "oidc-auth-apps-certificate"
+                filename: "tls.crt"
+                deploymentToRestart: "stx-oidc-client"
+              - secretName: "oidc-auth-apps-certificate"
+                filename: "tls.crt"
+                deploymentToRestart: "oidc-dex"
+            EOF
+
+        Run the following command to update the overrides:
+
+        .. code-block:: none
+
+            ~(keystone_admin)]$ system helm-override-update oidc-auth-apps secret-observer kube-system --values secret-observer-overrides.yaml
+
+#. Update the secret in the |OIDC| client.
+
+   Add the following to the `config:` section of the ``stx-oidc-client.yaml``
+   Helm overrides file from the previous step:
+
+   .. code-block:: none
+
+       config:
+         client_secret: <your-custom-secret-for-dex-client>
+
+   .. note::
+
+       This secret must match the `secret` in ``stx-oidc-client-app`` of the
+       `staticClients` section of the ``dex-overrides.yaml`` file, in the
+       sections on configuring backends.
+
+   Update the ``stx-oidc-client.yaml`` overrides file again.
+
+   .. code-block:: none
+
+       ~(keystone_admin)]$ system helm-override-update oidc-auth-apps oidc-client kube-system --values /home/sysadmin/oidc-client-overrides.yaml --reuse-values
+
+#.  Re-apply :command:`oidc-auth-apps` to apply the override changes:
+
+    .. code-block:: none
+
+        ~(keystone_admin)]$ system application-apply oidc-auth-apps

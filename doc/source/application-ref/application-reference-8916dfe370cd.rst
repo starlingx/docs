@@ -255,7 +255,7 @@ which include links to detailed documentation for each application.
      - dex v2.44.0
 
        dex helm chart 0.24.0
-     - :ref:`configure-oidc-auth-applications`
+     - :ref:`local-oidc-idp-proxy-dex-a60ef1273c4f`
      - ghcr.io/dexidp/dex:v2.44.0
 
        docker.io/curlimages/curl:8.17.0

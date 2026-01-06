@@ -105,6 +105,8 @@
 .. |ICA| replace:: :abbr:`ICA (Intermediate Certificate Authority)`
 .. |ICAs| replace:: :abbr:`ICAs (Intermediate Certificate Authorities)`
 .. |ICMP| replace:: :abbr:`ICMP (Internet Control Message Protocol)`
+.. |IdP| replace:: :abbr:`IdP (Identity Provider)`
+.. |IdPs| replace:: :abbr:`IdPs (Identity Providers)`
 .. |IEEE| replace:: :abbr:`IEEE (Institute of Electrical and Electronics Engineers)`
 .. |IGMP| replace:: :abbr:`IGMP (Internet Group Management Protocol)`
 .. |ILM| replace:: :abbr:`ILM (Index Life Cycle Management)`
@@ -117,11 +119,13 @@
 .. |ISA| replace:: :abbr:`ISA (Instruction Set Architecture)`
 .. |iSCSI| replace:: :abbr:`iSCSI (Internet Small Computer Systems Interface)` 
 .. |JVM| replace:: :abbr:`JVM (Java Virtual Machine)`
+.. |JWKS| replace:: :abbr:`JWKS (JSON Web Key Set)`
 .. |KEK| replace:: :abbr:`KEK (Key Exchange Key)`
 .. |KVM| replace:: :abbr:`KVM (Kernel-based Virtual Machine)`
 .. |LACP| replace:: :abbr:`LACP (Link Aggregation Control Protocol)`
 .. |LAG| replace:: :abbr:`LAG (Link Aggregation)`
 .. |LDAP| replace:: :abbr:`LDAP (Lightweight Directory Access Protocol)`
+.. |LDAPs| replace:: :abbr:`LDAPs (Lightweight Directory Access Protocols)`
 .. |LDPC| replace:: :abbr:`LDPC (Low-Density Parity Check)`
 .. |LLDP| replace:: :abbr:`LLDP (Link Layer Discovery Protocol)`
 .. |LSM| replace:: :abbr:`LSM (Linux Security Modules)`
@@ -131,6 +135,7 @@
 .. |MAC| replace:: :abbr:`MAC (Media Access Control)`
 .. |MDS| replace:: :abbr:`MDS (MetaData Server for cephfs)`
 .. |MEC| replace:: :abbr:`MEC (Multi-access Edge Computing)`
+.. |MFA| replace:: :abbr:`MFA (Multi-factor Authentication)`
 .. |MGR| replace:: :abbr:`MGR (Ceph Manager)`
 .. |MLD| replace:: :abbr:`MLD (Multicast Listener Discovery)`
 .. |ML| replace:: :abbr:`ML (Machine Learning)`

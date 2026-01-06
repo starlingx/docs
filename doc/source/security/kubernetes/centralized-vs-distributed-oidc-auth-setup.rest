@@ -12,13 +12,13 @@ centralized or distributed setup.
 - **Centralized setup**: The oidc-auth-apps OIDC Identity Provider runs only on
   the System Controller, with both the System Controller and all subcloud
   Kubernetes clusters configured to use this central oidc-auth-apps OIDC
-  Identity Provider. 
+  Identity Provider.
 
 - **Distributed setup**: The oidc-auth-apps OIDC Identity Provider runs on both
   the System Controller and subclouds. The System Controller’s Kubernetes cluster
   uses the System Controller’s oidc-auth-apps OIDC Identity Provider, while
   subcloud’s Kubernetes cluster uses their local oidc-auth-apps OIDC Identity
-  Provider. 
+  Provider.
 
 By default, during bootstrap or installation of the System Controller and
 subclouds, OIDC authentication is configured in the centralized setup, using
@@ -46,7 +46,7 @@ For a centralized |OIDC| authentication setup, use the following procedure:
 
 #.  Configure the **oidc-auth-apps** only on the System Controller. For more
     information, see :ref:`Configure OIDC Auth Applications
-    <configure-oidc-auth-applications>`.
+    <local-oidc-idp-proxy-dex-a60ef1273c4f>`.
 
 #.  Configure the **kube-apiserver** parameters on the System Controller and
     each subcloud either during bootstrapping or by using the **system
@@ -86,14 +86,14 @@ For a distributed |OIDC| authentication setup, use the following procedure:
 .. rubric:: |proc|
 
 #.  Configure the **oidc-auth-apps** on both System Controller and on subclouds.
-    
+
     All clouds **oidc-auth-apps** can be configured to communicate to the same
     or different authentication servers (Windows Active Directory and/or
     |LDAP|). However, each cloud manages |OIDC| tokens individually. A user must
     login, authenticate, and get an |OIDC| token for each cloud independently.
 
     For more information, see :ref:`Configure OIDC Auth Applications
-    <configure-oidc-auth-applications>`. 
+    <local-oidc-idp-proxy-dex-a60ef1273c4f>`.
 
 #.  Configure the **kube-apiserver** parameters on the System Controller using
     the System Controller's floating OAM IP address as the oidc-issuer-url.

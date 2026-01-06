@@ -1,0 +1,112 @@
+.. WARNING: Add no lines of text between the label immediately following
+.. and the title.
+
+.. _configure-local-ldap-backend-6c46562bbd95:
+
+----------------------------
+Configure Local LDAP Backend
+----------------------------
+
+Perform the following steps to configure local |LDAP| backend:
+
+.. rubric:: |proc|
+
+#.  Create a secret with the certificate of the |CA| that signed the certificate
+    of the |prod| local |LDAP| |IdP|.
+
+    Use ``ca.crt`` from ``system-openldap-local-certificate``.
+
+    ``system-openldap-local-certificate`` will be used in the following step when
+    configuring the Dex |IdP| server overrides.
+
+#.  Specify user overrides for the Dex |IdP| server.
+
+    The ``dex-overrides.yaml`` file contains the desired Dex Helm chart
+    overrides (that is, one or more connectors, in this case, |prod|'s local
+    |LDAP|, optional token expiry, and so on), and volume mounts for providing
+    access to the required certificates. See example of the
+    ``dex-overrides.yaml`` file for a local |LDAP| backend/connector below.
+
+    For the complete list of Dex Helm chart values supported, see `Dex Helm
+    Chart Values
+    <https://github.com/dexidp/helm-charts/blob/dex-0.18.0/charts/dex/values.yaml>`__.
+    For the complete list of parameters of the Dex |LDAP| connector
+    configuration, see `Authentication Through LDAP
+    <https://dexidp.io/docs/connectors/ldap/>`__. For list of default values
+    for the Dex Helm chart, see
+    :ref:`default-helm-overrides-for-oidc-auth-apps-application-781e2fc9528e`.
+
+    The overall Dex documentation is available on `dexidp.io
+    <https://dexidp.io/docs/>`__.  The configuration of Dex server version
+    v2.44.0 is described on github
+    (https://github.com/dexidp/dex/blob/v2.44.0/config.yaml.dist) with example
+    ``config.dev.yaml``
+    (https://github.com/dexidp/dex/blob/v2.44.0/config.dev.yaml).
+
+    The example below configures a token expiry of ten hours, an `ldap` type
+    connector to |prod|'s Local |LDAP| |IdP| using HTTPS / |LDAPS| using
+    ``system-openldap-local-certificate``, the required |prod|'s local |LDAP|
+    |IdP|'s administrator login information (that is, bindDN and bindPW), and
+    example :command:`userSearch`, and :command:`groupSearch` clauses.
+
+    The value of bindPW can be retrieved through :command:`keyring get ldap
+    ldapadmin` command run in the controller where the local |LDAP| server is
+    running. In |prod-dc| environment, the MGMT floating IP address to be used
+    is the one from the System Controller.
+
+    .. code-block:: none
+
+        cat <<EOF > dex-overrides.yaml
+        config:
+          staticClients:
+          - id: stx-oidc-client-app
+            name: STX OIDC Client app
+            secret: <your-custom-secret-for-dex-client>
+            redirectURIs:
+            - https://<OAM floating IP address>:30555/callback
+          expiry:
+            idTokens: "10h"
+          connectors:
+          - type: ldap
+            name: LocalLDAP
+            id: localldap-1
+            config:
+              host: <MGMT floating IP address>:636
+              rootCA: /etc/ssl/certs/idpcert/ca.crt
+              insecureNoSSL: false
+              insecureSkipVerify: false
+              bindDN: CN=ldapadmin,DC=cgcs,DC=local
+              bindPW: [<password>]
+              usernamePrompt: Username
+              userSearch:
+                baseDN: ou=People,dc=cgcs,dc=local
+                filter: "(objectClass=posixAccount)"
+                username: uid
+                idAttr: DN
+                emailAttr: uid
+                nameAttr: gecos
+              groupSearch:
+                baseDN: ou=Group,dc=cgcs,dc=local
+                filter: "(objectClass=posixGroup)"
+                userMatchers:
+                - userAttr: uid
+                  groupAttr: memberUid
+                nameAttr: cn
+        volumeMounts:
+        - mountPath: /etc/ssl/certs/idpcert
+          name: certdir
+        - mountPath: /etc/dex/tls
+          name: https-tls
+        volumes:
+        - name: certdir
+          secret:
+            secretName: system-openldap-local-certificate
+        - name: https-tls
+          secret:
+            defaultMode: 420
+            secretName: oidc-auth-apps-certificate
+
+    .. code-block:: none
+
+        ~(keystone_admin)]$ system helm-override-update oidc-auth-apps dex kube-system --values /home/sysadmin/dex-overrides.yaml
+

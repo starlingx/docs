@@ -11,8 +11,8 @@ Kubernetes Authentication & Authorization
    :local:
    :depth: 2
 
-Kubernetes API User Authentication Using LDAP Server
-====================================================
+Kubernetes API User Authentication to use OIDC DEX
+==================================================
 
 .. include:: overview-of-ldap-servers.rest
 
@@ -22,12 +22,12 @@ Kubernetes API User Authentication Using LDAP Server
 
 .. include:: configure-kubernetes-for-oidc-token-validation-after-bootstrapping-the-system.rest
 
-.. include:: configure-oidc-auth-applications.rest
-
 .. include:: configure-kubernetes-client-access.rest
 
-Kubernetes API User Authorization For LDAP Server
-=================================================
+.. _kubernetes-api-user-authentication:
+
+Kubernetes API User Authorization
+=================================
 
 .. include:: configure-users-groups-and-authorization.rest
 
@@ -47,3 +47,5 @@ Kubernetes API User Access
 .. include:: accessing-kubernetes-clis-and-gui-remotely-cf4c13cf3089.rest
 
 .. include:: accessing-kubernetes-rest-apis-6b314af7873d.rest
+
+.. include:: configure-kubconfig-for-oidc-login.rest

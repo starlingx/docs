@@ -115,6 +115,7 @@ Reference Material
    :maxdepth: 3
 
    user-account-types-51cf01ac63bf
+   local-oidc-idp-proxy-dex-a60ef1273c4f
    starlingx-authentication-and-authorization-95bb323e247b
    kubernetes-authentication-and-authorization-5083f8977b9c
    ssh-authentication-and-authorization-664769a1e276

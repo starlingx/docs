@@ -28,7 +28,7 @@ configuration is required in order to use :command:`helm`.
 
 You must configure the **oidc-auth-apps** |OIDC| Identity Provider (dex)
 on the target |prod| environment to get Kubernetes authentication tokens. See
-:ref:`Set up OIDC Auth Applications <configure-oidc-auth-applications>` for more
+:ref:`Set up OIDC Auth Applications <local-oidc-idp-proxy-dex-a60ef1273c4f>` for more
 information.
 
 .. rubric:: |proc|

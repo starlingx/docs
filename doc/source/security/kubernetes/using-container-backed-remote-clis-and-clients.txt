@@ -17,7 +17,7 @@ variables and aliases for the remote |CLI| commands.
 -   You must have configured the **oidc-auth-apps** |OIDC| Identity Provider
     (dex) on the target |prod| environment to get Kubernetes authentication
     tokens. See :ref:`Set up OIDC Auth Applications
-    <configure-oidc-auth-applications>` for more information.
+    <local-oidc-idp-proxy-dex-a60ef1273c4f>` for more information.
 
 -   Consider adding the following command to your .login or shell rc file, such
     that your shells will automatically be initialized with the environment

@@ -8,23 +8,5 @@ Overview of OIDC DEX backend Identity Providers
 
 Kubernetes is configured by default to support OIDC Authentication using the
 'oidc-auth-apps' OIDC DEX Proxy Identity Provider. Refer to the procedures in
-this section to validate or customize the configuration. 'oidc-auth-apps' OIDC
-DEX Proxy Identity Provider supports backend connectors to both LDAP and OIDC
-Identity Providers. This enables integration with Identity Providers (IdPs)
-that implement these protocols, for example, 
-
-- **LDAP** 
-
-  - |prod| Local LDAP server: This is the backend connector configured by
-    default. The Local |LDAP| server is present in |prod| deploys. This server
-    runs on the controllers. The only exception is the |DC| environments, where
-    this |LDAP| server runs only on the SystemController's controllers; it is
-    not present in the subcloud's controllers. 
-
-  - A remote external Windows Active Directory (WAD) Identity Provider.
-  
-- **OIDC**
-
-  - A remote external OIDC Identity Provider. For example, an external Keycloak
-    deployment (optionally with MFA enabled ).
+this section to validate or customize the configuration.
 

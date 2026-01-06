@@ -27,9 +27,9 @@ your system.
 
 .. include:: end-users-local-access-using-ssh-or-k8s-cli-2b88b1235671.rest
 
-.. include:: remote-access-2209661be417.rest   
-   
-   
-   
-   
+.. include:: remote-access-2209661be417.rest
+
+
+
+
 

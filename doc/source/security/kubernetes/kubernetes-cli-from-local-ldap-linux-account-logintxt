@@ -20,7 +20,7 @@ Linux Accounts <create-ldap-linux-accounts>`.
 
 You must configure the **oidc-auth-apps** |OIDC| Identity Provider (dex) to get
 Kubernetes authentication tokens. See :ref:`Set up OIDC Auth Applications
-<configure-oidc-auth-applications>` for more information.
+<local-oidc-idp-proxy-dex-a60ef1273c4f>` for more information.
 
 .. rubric:: |proc|
 

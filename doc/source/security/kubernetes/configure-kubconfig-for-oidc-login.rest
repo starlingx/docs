@@ -1,0 +1,334 @@
+.. _configure-kubconfig-for-oidc-login:
+
+-----------------------------------
+Configure Kubeconfig for OIDC Login
+-----------------------------------
+
+|prod| supports the oidc-login plugin for kubectl. It provides an improved user
+experience when using |OIDC| authentication with Kubernetes CLI (kubectl).
+
+With kubectl configured to use oidc-login, you can run kubectl commands
+directly. If there is no token or an expired token in the kubectl cache, then
+the plugin will open a browser for |OIDC| login (with |MFA| if applicable). If
+login is successful, the kubectl cache will be updated automatically with the
+resulting token, and kubectl will continue and send the command.
+
+.. note::
+
+    If a valid browser session is available which previously logged into the
+    |OIDC| |IdP|, such that browser cookies can still access a valid token, then
+    user login is bypassed and the existing token is used.
+
+.. note::
+
+    ``oidc-auth`` is still available, however, it works only with |LDAP| or
+    |WAD| backends on |OIDC|/Dex.
+
+.. rubric:: |prereq|
+
+Extract and save the system-local-ca.crt certificate.
+
+.. code-block:: none
+
+    ~(keystone_admin)]$ kubectl -n cert-manager get secret system-local-ca -o jsonpath='{.data.ca\.crt}' | base64 -d > system-local-ca.crt
+
+Save the system-local-ca.crt file in the same directory as the kubeconfig file
+created in the following steps.
+
+
+Local kubectl
+-------------
+
+Follow these steps to configure external |IdP|:
+
+.. rubric:: |proc|
+
+#. Create local |OIDC| login Kubeconfig.
+
+   #. Set the following variables with your cluster-specific values:
+
+      .. code-block:: none
+
+          CA=system-local-ca.crt
+          FLOATING_OAM_IP=128.224.49.105
+          OIDC_CLIENT_ID=stx-oidc-client-app
+          OIDC_CLIENT_SECRET=St8rlingX
+
+      Where,
+
+      ``CA``
+         The ``system-local-ca.crt`` file created in previous step.
+
+      ``FLOATING_OAM_IP``
+          The |prod| system's floating |OAM| IP address. Get this from the
+          |prod| system with :command:`system addrpool-list`.
+
+      ``OIDC_CLIENT_ID / OIDC_CLIENT_SECRET``
+          The values which are configured with Helm overrides for
+          oidc-auth-apps. Get these from the |prod| system with
+          :command:`system helm-override-show oidc-auth-apps dex kube-system`
+          using the ``staticClient.id`` and ``staticClient.secret`` fields.
+
+   #. Create the ``local-oidc-login-kubeconfig.yml`` file.
+
+      .. code-block:: none
+
+          cat << EOF > local-oidc-login-kubeconfig.yml
+          apiVersion: v1
+          clusters:
+          - cluster:
+              certificate-authority: ${CA}
+              server: https://${FLOATING_OAM_IP}:6443
+            name: kubernetes
+          contexts:
+          - context:
+              cluster: kubernetes
+            name: kubernetes-admin@kubernetes
+          current-context: kubernetes-admin@kubernetes
+          kind: Config
+          preferences: {}
+          users:
+          - user:
+              exec:
+                apiVersion: client.authentication.k8s.io/v1
+                command: kubectl
+                args:
+                  - oidc-login
+                  - get-token
+                  - --oidc-issuer-url=https://${FLOATING_OAM_IP}:30556/dex
+                  - --oidc-client-id=${OIDC_CLIENT_ID}
+                  - --oidc-client-secret=${OIDC_CLIENT_SECRET}
+                  - --certificate-authority=${CA}
+                  - --oidc-extra-scope=openid,profile,email,groups
+                  - --skip-open-browser
+                  - --oidc-redirect-url=http://${FLOATING_OAM_IP}:8000
+                  - --listen-address=0.0.0.0:8000
+                  interactiveMode: IfAvailable
+          EOF
+
+#. Verify the configuration by running the following command:
+
+   .. code-block:: none
+
+       KUBECONFIG=local-oidc-login-kubeconfig.yml
+       kubectl get pods -n kube-system
+       Please visit the following URL in your browser: http://128.224.48.105:8000/
+
+   Open the link in your browser. Type user, password, and the OTP token. Once
+   authenticated in the browser, get back to the command line, and it should be
+   authenticated.
+
+
+Remote Standalone kubectl
+-------------------------
+
+You can use kubectl remotely in a standalone environment. For installation
+details, refer to the `official Kubernetes documentation <https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/>`__.
+
+#.  Install the oidc-login plugin using the kubectl naming convention
+    (kubectl-<plugin-name>).
+
+    .. code-block:: none
+
+        mkdir oidc-login
+        cd oidc-login
+        wget https://github.com/int128/kubelogin/releases/download/v1.34.2/kubelogin_linux_amd64.zip
+        unzip kubelogin_linux_amd64.zip
+        mv kubelogin /usr/local/bin/kubectl-oidc_login
+
+#. Create remote |OIDC| login Kubeconfig.
+
+   #. Set the following variables with your cluster-specific values:
+
+      .. code-block:: none
+
+          CA=system-local-ca.crt
+          FLOATING_OAM_IP=128.224.49.105
+          OIDC_CLIENT_ID=stx-oidc-client-app
+          OIDC_CLIENT_SECRET=St8rlingX
+
+   #. Create the ``remote-kubectl-oidc-login-kubeconfig.yml`` file.
+
+      .. code-block:: none
+
+          cat << EOF > remote-kubectl-oidc-login-kubeconfig.yml
+          apiVersion: v1
+          clusters:
+          - cluster:
+              certificate-authority: ${CA}
+              server: https://${FLOATING_OAM_IP}:6443
+            name: kubernetes
+          contexts:
+          - context:
+              cluster: kubernetes
+            name: kubernetes-admin@kubernetes
+          current-context: kubernetes-admin@kubernetes
+          kind: Config
+          preferences: {}
+          users:
+          - user:
+              exec:
+                apiVersion: client.authentication.k8s.io/v1
+                command: kubectl
+                args:
+                  - oidc-login
+                  - get-token
+                  - --oidc-issuer-url=https://${FLOATING_OAM_IP}:30556/dex
+                  - --oidc-client-id=${OIDC_CLIENT_ID}
+                  - --oidc-client-secret=${OIDC_CLIENT_SECRET}
+                  - --certificate-authority=${CA}
+                  - --oidc-extra-scope=openid,profile,email,groups
+                interactiveMode: IfAvailable
+          EOF
+
+#. Verify the configuration by running the following command:
+
+   .. code-block:: none
+
+       KUBECONFIG=remote-kubectl-oidc-login-kubeconfig.yml
+       kubectl get pods -n kube-system
+       Please visit the following URL in your browser: http://localhost:8000
+
+   .. note::
+
+       The default web browser will pop up automatically. If not, open the link
+       manually. Type user, password, and the OTP token. Once authenticated in
+       the browser, get back to the command line, and it should be
+       authenticated.
+
+
+Remote kubectl in remote_cli
+----------------------------
+
+.. rubric:: |prereq|
+
+Configure remote_cli as described in :ref:`kubernetes-user-tutorials-configuring-container-backed-remote-clis-and-clients`.
+
+.. rubric:: |proc|
+
+#. Create Kubeconfig for remote_cli.
+
+   Be on the working directory for remote_cli:
+
+   .. code-block:: none
+
+       cd $HOME/remote_cli_wd
+
+   Ensure that ``system-local-ca.crt`` is in the working directory. If not,
+   copy it in the working directory:
+
+   .. code-block:: none
+
+       ~/remote_cli_wd$ ls  $HOME/remote_cli_wd/system-local-ca.crt
+       /home/user/remote_cli_wd/system-local-ca.crt
+
+   #. Set the following variables with your cluster-specific values:
+
+      .. code-block:: none
+
+          CA=system-local-ca.crt
+          FLOATING_OAM_IP=128.224.49.105
+          OIDC_CLIENT_ID=stx-oidc-client-app
+          OIDC_CLIENT_SECRET=St8rlingX
+
+   #. Create the ``remotecli-oidc-login-kubeconfig.yml`` file:
+
+
+      .. code-block:: none
+
+          cat << EOF > remotecli-kubectl-oidc-login-kubeconfig.yml
+          apiVersion: v1
+          clusters:
+          - cluster:
+              certificate-authority: ${CA}
+              server: https://${FLOATING_OAM_IP}:6443
+            name: kubernetes
+          contexts:
+          - context:
+              cluster: kubernetes
+            name: kubernetes-admin@kubernetes
+          current-context: kubernetes-admin@kubernetes
+          kind: Config
+          preferences: {}
+          users:
+          - user:
+              exec:
+                apiVersion: client.authentication.k8s.io/v1
+                command: kubectl
+                args:
+                  - oidc-login
+                  - get-token
+                  - --oidc-issuer-url=https://${FLOATING_OAM_IP}:30556/dex
+                  - --oidc-client-id=${OIDC_CLIENT_ID}
+                  - --oidc-client-secret=${OIDC_CLIENT_SECRET}
+                  - --certificate-authority=${CA}
+                  - --oidc-extra-scope=openid,profile,email,groups
+                  - --token-cache-dir=cache
+                  - --skip-open-browser
+                interactiveMode: IfAvailable
+          EOF
+
+#. Verify the configuration by running the following command:
+
+   .. code-block:: none
+
+       alias "kubectl"="${PATH_TO_SCRIPT}/client_wrapper.sh kubectl --kubeconfig remotecli-kubectl-oidc-login-kubeconfig.yml"
+       kubectl get pods -n kube-system
+       Please visit the following URL in your browser: http://localhost:8000/
+
+   Open the link in your browser. Enter user, password, and the OTP token. Once
+   authenticated in the browser, get back to the command line, and it should be
+   authenticated.
+
+Cache Behaviour
+---------------
+
+There are two places where cache is stored: the command line where kubectl is
+run and the local browser where the user enters user, password, and the OTP
+token.
+
+If you want to effectively clear the cache for development or testing purposes
+or switching between users, it is necessary to clear the two caches.
+
+Clear Cache in Command Line
+***************************
+
+Local kubectl
+~~~~~~~~~~~~~
+
+.. code-block:: none
+
+    kubectl oidc-login clean
+    Deleted the token cache from /home/user/.kube/cache/oidc-login
+    Deleted the token cache from the keyring
+
+Remote Standalone kubectl
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: none
+
+    kubectl oidc-login clean
+    Deleted the token cache from /home/user/.kube/cache/oidc-login
+    Deleted the token cache from the keyring
+
+Remote kubectl in remote_cli
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Remote CLI is a containerized environment and it requires different handling.
+
+.. code-block:: none
+
+    cd $HOME/remote_cli_wd
+    sudo rm -rf cache/
+
+Clear Cache in the Browser
+**************************
+
+For the default web browser in the system used for authentication with kubectl
+oidc-login, it is necessary to either clear the cookies in the external |IdP|
+domain or clear all the cookies.
+
+The details of how to do it in each browser are found on Google or the
+official documentation for each browser. It is beyond the scope of this
+document to go on further details about this.
+

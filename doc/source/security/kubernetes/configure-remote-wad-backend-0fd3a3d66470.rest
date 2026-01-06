@@ -1,0 +1,93 @@
+.. WARNING: Add no lines of text between the label immediately following
+.. and the title.
+
+.. _configure-remote-wad-backend-0fd3a3d66470:
+
+----------------------------
+Configure Remote WAD Backend
+----------------------------
+
+Perform the following steps to configure remote |WAD| backend:
+
+.. rubric:: |proc|
+
+#. Create the secret ``wad-ca-cert`` with the |CA|'s certificate that signed
+   the Active Directory's certificate using the following command:
+
+   .. note::
+
+       It is assumed below that you have obtained this certificate and have it
+       in a local file ``wad-ca-cert.crt``.
+
+   .. code-block:: none
+
+       ~(keystone_admin)]$ kubectl create secret generic wad-ca-cert --from-file=wad-ca-cert.crt -n kube-system
+
+#. Specify user overrides for Dex |IdP| server:
+
+   The ``dex-overrides.yaml`` file contains the desired Dex Helm chart
+   overrides (that is, one or more connectors, in this case, a remote |WAD|),
+   volume mounts for providing access to the required certificates. See example
+   of the ``dex-overrides.yaml`` file for a |WAD| backend/connector:
+
+   The example below configures a token expiry of ten hours, an `ldap` type
+   connector to the remote |WAD| |IdP| using HTTPS / |LDAPS|, the required
+   remote |WAD| |IdP|'s admin login information (that is, bindDN, and bindPW),
+   and example :command:`userSearch`, and :command:`groupSearch` clauses.
+
+   The following is the configuration for a |WAD| server:
+
+   .. code-block:: none
+
+       config:
+         staticClients:
+         - id: stx-oidc-client-app
+           name: STX OIDC Client app
+           redirectURIs: ['https://<OAM floating IP address>:30555/callback']
+           secret: <your-custom-secret-for-dex-client>
+         expiry:
+           idTokens: "10h"
+         connectors:
+         - type: ldap
+           name: WAD
+           id: wad-1
+           config:
+             host: pv-windows-acti.windows-activedir.example.com:636
+             rootCA: /etc/ssl/certs/idpcert/wad-ca-cert.crt
+             insecureNoSSL: false
+             insecureSkipVerify: false
+             bindDN: cn=Administrator,cn=Users,dc=windows-activedir,dc=example,dc=com
+             bindPW: [<password>]
+             usernamePrompt: Username
+             userSearch:
+               baseDN: ou=Users,ou=Titanium,dc=windows-activedir,dc=example,dc=com
+               filter: "(objectClass=user)"
+               username: sAMAccountName
+               idAttr: sAMAccountName
+               emailAttr: sAMAccountName
+               nameAttr: displayName
+             groupSearch:
+               baseDN: ou=Groups,ou=Titanium,dc=windows-activedir,dc=example,dc=com
+               filter: "(objectClass=group)"
+               userMatchers:
+               - userAttr: DN
+                 groupAttr: member
+               nameAttr: cn
+       volumeMounts:
+       - mountPath: /etc/ssl/certs/idpcert
+         name: certdir
+       - mountPath: /etc/dex/tls
+         name: https-tls
+       volumes:
+       - name: certdir
+         secret:
+           secretName: wad-ca-cert
+       - name: https-tls
+         secret:
+           defaultMode: 420
+           secretName: oidc-auth-apps-certificate
+
+   .. code-block:: none
+
+       ~(keystone_admin)]$ system helm-override-update oidc-auth-apps dex kube-system --values /home/sysadmin/dex-overrides.yaml
+
