@@ -534,15 +534,15 @@ which include links to detailed documentation for each application.
 
           N/A
    * - ipsec-policy-operator
-     - ipsec-policy-agent-1.0.4
+     - ipsec-policy-agent-1.0.0
 
-       ipsec-policy-manager-1.0.10
+       ipsec-policy-manager-1.0.0
      - Optional
      - N/A
-     - :ref:`ipsec-overview-680c2dcfbf3b`
-     - docker.io/starlingx/stx-ipsec-policy-manager-operator:stx.11.0-v1.0.0
+     - :ref:`configure-ipsec-for-selected-inter-host-pod-to-pod-traffic-usi-8cb9b4342b5d`
+     - docker.io/starlingx/stx-ipsec-policy-manager-operator:stx.12.0-v1.0.0
 
-       docker.io/starlingx/stx-ipsec-policy-agent-operator:stx.11.0-v1.0.0
+       docker.io/starlingx/stx-ipsec-policy-agent-operator:stx.12.0-v1.0.0
    * - .. only:: partner
 
           deployment-manager
