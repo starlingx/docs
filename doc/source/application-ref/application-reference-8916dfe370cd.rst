@@ -25,7 +25,7 @@ applications are categorized into two types:
 
 * **Optional applications** - can be added later to expand or customize the
   platform.
-    
+
 The **Application Reference** table below lists the applications supported in
 |prod|. The table also indicates which applications are mandatory and which
 are optional. Use the links in the table to access detailed descriptions,
@@ -54,7 +54,7 @@ which include links to detailed documentation for each application.
     occur automatically when patches are removed. For uploaded  applications,
     manual updates require deleting the existing version before uploading a new
     one.
-   
+
 
 
 .. list-table::
@@ -235,11 +235,11 @@ which include links to detailed documentation for each application.
 
        docker.io/starlingx/stx-fm-trap-subagent:stx.9.0-v1.0.2
    * - auditd
-     - auditd-1.0.3
+     - auditd-1.0.4
      - Optional
      - N/A
      - :ref:`auditd-support-339a51d8ce16`
-     - docker.io/starlingx/stx-audit:stx.10.0-v1.0.5
+     - docker.io/starlingx/stx-audit:stx.12.0-v1.0.0
    * - oidc-auth-apps
      - dex-0.23.0
 
