@@ -393,7 +393,7 @@ and upgrade various systems.
 
         .. code-block:: none
 
-            ~(keystone_admin)]$ swact
+            ~(keystone_admin)]$ system host-swact controller-0
 
     #.  Lock the controller-0.
 
