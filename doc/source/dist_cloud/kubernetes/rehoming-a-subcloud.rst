@@ -265,6 +265,17 @@ There are six phases for Rehoming a subcloud:
     use the :command:`dcmanager kube-rootca-update-strategy` command and pass the
     ``kube-root`` |CA| cert from the new system controller.
 
+    Perform the following steps on the new system controller:
+
+    .. code-block:: none
+
+        cat /etc/kubernetes/pki/ca.crt /etc/kubernetes/pki/ca.key > /tmp/k8s_rootca.pem
+        dcmanager kube-rootca-update-strategy create --group <rehomed-subcloud-group> --cert-file /tmp/k8s_rootca.pem
+        dcmanager kube-rootca-update-strategy apply
+
+    Wait for the strategy to complete.
+
+
 .. rubric:: Error Recovery
 
 If the subcloud rehoming process begins successfully, (status changes to
