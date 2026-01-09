@@ -224,3 +224,27 @@ including those that are in-sync that will expire in one year.
         | created_at                  | 2021-10-26T14:27:44.856345 |
         | updated_at                  | 2021-10-26T14:30:53.557978 |
         +-----------------------------+----------------------------+
+
+.. rubric:: |eg|
+
+This is an example of a subcloud becoming ``out-of-sync`` after it has been rehomed and managed.
+
+#.  Read the contents of the certificate and key files, then concatenate them.
+
+    .. code-block::
+
+        ~(keystone_admin)]$ cat /etc/kubernetes/pki/ca.crt /etc/kubernetes/pki/ca.key > /tmp/k8s_rootca.pem
+
+#.  Create a Kubernetes Root |CA| update strategy.
+
+    .. code-block::
+
+        ~(keystone_admin)]$ dcmanager kube-rootca-update-strategy create --group <rehomed-subcloud-group> --cert-file /tmp/k8s_rootca.pem
+
+#.  Apply the strategy.
+
+    .. code-block::
+
+        ~(keystone_admin)]$ dcmanager kube-rootca-update-strategy apply
+
+#.  Wait for the strategy to complete.
