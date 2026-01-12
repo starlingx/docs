@@ -121,17 +121,17 @@ which include links to detailed documentation for each application.
 
        quay.io/kubevirt/virt-operator:v1.5.0
    * - power-metrics
-     - cadvisor-v0.52.1
+     - cadvisor-v0.53.0
 
-       telegraf-v1.34.4
+       telegraf-v1.36.4
      - Optional
-     - cadvisor: v0.52.1
+     - cadvisor: v0.53.0
 
-       telegraf: v1.34.4
+       telegraf: v1.36.4
      - :ref:`install-power-metrics-application-a12de3db7478`
-     - docker.io/starlingx/telegraf:stx.11.0-v1.34.4
+     - docker.io/starlingx/telegraf:stx.12.0-v1.36.4
 
-       gcr.io/cadvisor/cadvisor:v0.52.1
+       ghcr.io/google/cadvisor:v0.53.0
    * - dell-storage
      - csi-isilon-2.13.0
 
