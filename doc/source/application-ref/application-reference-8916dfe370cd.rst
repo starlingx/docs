@@ -424,31 +424,29 @@ which include links to detailed documentation for each application.
 
        gcr.io/kubebuilder/kube-rbac-proxy:v0.15.0
    * - istio
-     - base-1.26.2
+     - base-1.28.1
 
-       cni-1.26.2
+       cni-1.28.1
 
-       istiod-1.26.2
+       istiod-1.28.1
 
-       istio-ingress-1.26.2
+       istio-ingress-1.28.1
 
-       istio-egress-1.26.2
+       istio-egress-1.28.1
 
-       kiali-sever-2.11.1
+       kiali-server-2.18.0
      - Optional
-     - Istio - 1.26.2
+     - Istio - 1.28.1
 
-       Kiali - 2.11.0
+       Kiali - v2.18.0
      - :ref:`istio-service-mesh-application-eee5ebb3d3c4`
-     - docker.io/istio/install-cni:1.26.2
+     - docker.io/istio/install-cni:1.28.1
 
-       docker.io/istio/operator:1.26.2
+       docker.io/istio/pilot:1.28.1
 
-       docker.io/istio/pilot:1.26.2
+       docker.io/istio/proxyv2:1.28.1
 
-       docker.io/istio/proxyv2:1.26.2
-
-       quay.io/kiali/kiali:v2.11.0
+       quay.io/kiali/kiali:v2.18.0
    * - kubernetes-power-manager
      - kubernetes-power-manager-v2.5.1
      - Optional
