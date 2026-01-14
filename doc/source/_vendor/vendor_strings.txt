@@ -12,6 +12,7 @@
 
 .. Short and long product names such as "StarlingX" and "Acme Co. StarlingX"
 .. |prod| replace:: StarlingX
+.. |prod-bold| replace:: **StarlingX**
 .. |prod-long| replace:: StarlingX
 .. |prod-os| replace:: StarlingX OpenStack
 .. |prod-dc| replace:: Distributed Cloud
