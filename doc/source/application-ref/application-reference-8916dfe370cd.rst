@@ -344,13 +344,13 @@ which include links to detailed documentation for each application.
 
        docker.io/oranscinf/pti-o2imsdms:2.2.1
    * - portieris
-     - portieris-0.13.28-1
+     - Debian-0.13.34-1
      - Optional
-     - IBM portieris v0.13.28
-
-       IBM portieris-helm chart v0.13.28
+     - v0.13.34
      - :ref:`install-portieris`
-     - icr.io/portieris/portieris:v0.13.28
+     - icr.io/portieris/portieris:v0.13.34
+
+       registry.local:9001/icr.io/portieris
    * - sts-silicom
      - sts-silicom-v0.0.15
      - Optional
