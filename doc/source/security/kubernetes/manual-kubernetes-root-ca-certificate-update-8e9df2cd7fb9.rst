@@ -6,8 +6,8 @@ Manual Kubernetes Root CA Certificate Update
 
 .. rubric:: |context|
 
-You can update Kubernetes Root |CA| certificate on a running system, with
-either an uploaded certificate or an auto generated certificate.
+You can update Kubernetes Root |CA| certificate on a running system to a new auto
+generated certificate.
 
 A set of 'system' |CLI| subcommands, prefixed by ``kube-rootca-update-``, are
 provided to accomplish this task. These |CLI| commands need to be executed in
@@ -35,16 +35,13 @@ host.
 
 -   The system must be clear of alarms (with the exception of alarms for locked
     hosts, stopped instances, certificate expiring soon, certificate expired,
-    and Kubernetes root ca update in progress).
+    and Kubernetes root |CA| update in progress).
 
--   All hosts must be unlocked, enabled and available.
+-   All hosts must be unlocked, enabled, and available.
 
 -   All Kubernetes pods must be ready.
 
--   Cert-manager app is applied.
-
--   A file containing a self-signed certificate and corresponding private key
-    if choose to upload a new Root |CA| certificate.
+-   Cert-manager application is applied.
 
 .. rubric:: |proc|
 
@@ -76,7 +73,7 @@ and ``/etc/kubernetes/pki/ca.key``.
         | updated_at	    | None                                  |
         +-------------------+---------------------------------------+
 
-#.  Upload or generate a new Kubernetes Root |CA| certificate.
+#.  Generate a new Kubernetes Root |CA| certificate.
 
     To generate a new Kubernetes Root |CA| certificate:
 
@@ -99,18 +96,6 @@ and ``/etc/kubernetes/pki/ca.key``.
     It has to be in the format ``C=<Country> ST=<State/Province> L=<Locality>
     O=<Organization> OU=<OrganizationUnit> CN=<commonName>``. If not specified,
     the new certificate will have "Kubernetes" as default.
-
-    Alternatively, to upload a self-signed certificate as the new Root |CA|
-    certificate:
-
-    .. code-block::
-
-        ~(keystone_admin)]$ system kube-rootca-update-upload-cert ca_with_key.crt
-        Uploaded new rootca certificate: 8503e172a63b23e6-12808492498813125379
-
-    The value returned is the ID of the uploaded Root |CA| certificate. The
-    ``ca_with_key.crt`` file contains both the new certifcate and the
-    corresponding private key.
 
 #.  Show the cluster overall update status using the
     :command:`kube-rootca-update-show` command.
@@ -366,8 +351,6 @@ and ``/etc/kubernetes/pki/ca.key``.
 **States of the update procedure**
 
 ``update-started``: semantic checks passed, health check passed, update started.
-
-``update-new-rootca-cert-uploaded``: the new Root |CA| certificate is uploaded.
 
 ``update-new-rootca-cert-generated``: the new Root |CA| certificate is
 generated.

@@ -6,8 +6,8 @@ Kubernetes Root CA Certificate Update Cloud Orchestration
 
 .. rubric:: |context|
 
-You can update Kubernetes Root |CA| certificate on a running system, with
-either an uploaded certificate or an auto generated certificate.
+You can update Kubernetes Root |CA| certificate on a running system with a new
+auto generated certificate.
 
 .. warning::
 
@@ -38,9 +38,6 @@ either an uploaded certificate or an auto generated certificate.
 
 -   Cert-manager app is applied.
 
--   A file containing a self-signed certificate and corresponding private key
-    if choose to upload a new Root |CA| certificate.
-
 .. rubric:: |proc|
 
 Before starting the update, it is highly recommended to backup the existing
@@ -65,20 +62,6 @@ and ``/etc/kubernetes/pki/ca.key``.
         state: building
         inprogress: true
 
-    .. code-block::
-
-        ~(keystone_admin)$ sw-manager kube-rootca-update-strategy create --cert-file some_cert.pem
-
-        strategy-uuid: 9575f1ea-4d66-4f13-8013-b04c2f420eff
-        controller-apply-type: serial
-        storage-apply-type: serial
-        worker-apply-type: serial
-        default-instance-action: stop-start
-        alarm-restrictions: strict
-        current-phase: build
-        current-phase-completion: 0%
-        state: building
-        inprogress: true
 
     ``--expiry-date``
 
@@ -92,29 +75,6 @@ and ``/etc/kubernetes/pki/ca.key``.
     It has to be in the format ``C=<Country> ST=<State/Province> L=<Locality>
     O=<Organization> OU=<OrganizationUnit> CN=<commonName>``. If not specified,
     the new certificate will have "Kubernetes" as default.
-
-    ``--cert-file``
-
-    Optional argument to upload a self-signed certificate as the new Root |CA|
-    certificate.
-
-    .. note::
-
-        Passing ``--cert-file`` uses an existing certificate, but
-        ``--expiry-date`` and ``--subject`` generate a certificate.  Using an
-        existing certificate will ignore any arguments to generate a
-        certificate.
-
-    .. note::
-        
-        Ensure the certificates have RSA key length >= 2048 bits. The
-        |prod-long| Release |this-ver| provides a new version of ``openssl``
-        which requires a minimum of 2048-bit keys for RSA for better
-        security / encryption strength.
-        
-        You can check the key length by running ``openssl x509 -in <the certificate file> -noout -text``
-        and looking for the "Public-Key" in the output. For more information see
-        :ref:`Create Certificates Locally using openssl <create-certificates-locally-using-openssl>`.
 
 #.  Apply the strategy.
 

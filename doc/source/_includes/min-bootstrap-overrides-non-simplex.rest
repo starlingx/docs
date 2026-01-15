@@ -20,12 +20,4 @@
    admin_password: <admin-password>
    ansible_become_pass: <sysadmin-password>
 
-   # OPTIONALLY provide a ROOT CA certificate and key for k8s root ca,
-   # if not specified, one will be auto-generated,
-   # see ‘Kubernetes Root CA Certificate’ in Security Guide for details.
-   k8s_root_ca_cert: < your_root_ca_cert.pem >
-   k8s_root_ca_key: < your_root_ca_key.pem >
-   apiserver_cert_sans:
-     - < your_hostname_for_oam_floating.your_domain >
-
    EOF

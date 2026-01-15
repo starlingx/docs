@@ -354,11 +354,6 @@ Example:
     admin_password:
     # password for factory install stage, need to be align with the admin_password
     ansible_become_pass:
-    # optional, need to install the same cert with the System Controller, otherwise
-    # the k8s-rootca endpoint will be out-of-sync after enrollment, but can use
-    # k8s-rootca-update ochestration to sync it
-    k8s_root_ca_cert:
-    k8s_root_ca_key:
     # system SSL CA certs are required, and need to align with the System Controllers
     system_root_ca_cert:
     system_local_ca_cert:

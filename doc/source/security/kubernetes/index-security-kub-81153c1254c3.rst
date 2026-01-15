@@ -49,7 +49,6 @@ Certificate Management
    utility-script-to-display-certificates
    etcd-certificates-c1fc943e4a9c
    kubernetes-certificates-f4196d7cae9c
-   kubernetes-root-ca-certificate
    update-renew-kubernetes-certificates-52b00bd0bdae
    manual-kubernetes-root-ca-certificate-update-8e9df2cd7fb9
    kubernetes-root-ca-certificate-update-cloud-orchestration-a627f9d02d6d

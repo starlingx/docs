@@ -30,32 +30,29 @@ certificates. This is also the |CA| certificate various components use to
 verify server and client certificates signed by the Kubernetes Root |CA|
 certificate. For example, applications running in pods use Kubernetes Root |CA|
 certificate embedded in service account token to verify the
-``kube-apiserver``'s server certificate when it makes calls to the
-kube-apiserver.
+``kube-apiserver``'s server certificate when it makes calls to ``kube-apiserver``.
 
-By default, the Kubernetes Root |CA| is automatically generated at installation time.
+The Kubernetes Root |CA| is automatically generated at installation time. This
+certificate is only used for internal access. External access goes through
+HAproxy, which uses the |prod| REST API/GUI certificate, issued by the
+Platform Issuer (system-local-ca). For more information about how to customize the Platform
+Issuer, see
+`https://docs.starlingx.io/deploy_install_guides/release/ansible_bootstrap_configs.html
+<https://docs.starlingx.io/deploy_install_guides/release/ansible_bootstrap_configs.html>`__.
 
-If required, you can externally generate a Root |CA| certificate and key, and
-configure it as the Kubernetes Root |CA| during installation. See
-:ref:`kubernetes-root-ca-certificate`. This certificate is only used for
-internal access. External access goes through HAproxy, which uses the |prod| REST
-API/GUI certificate, issued by the Platform Issuer (system-local-ca). For more
-information about how to customize the Platform Issuer, see `https://docs.starlingx.io/deploy_install_guides/release/ansible_bootstrap_configs.html <https://docs.starlingx.io/deploy_install_guides/release/ansible_bootstrap_configs.html>`__.
+.. note::
 
-.. warning::
+    The issuer for external connections, Platform Issuer (system-local-ca)
+    supports intermediate |CAs| including multi-layered ones.
 
-    The Kubernetes |CA| must be a Root |CA| and not an intermediate |CA|. The
-    issuer for external connections, Platform Issuer (system-local-ca) supports
-    intermediate |CAs| including multi-layered ones.
-
-In a |prod-dc| system, by default, the subclouds are deployed with the same
-Kubernetes Root |CA| and Platform Issuer (system-local-ca) as the System
-Controller. The Root |CA| public certificate from the Platform Issuer
-(system-local-ca) whether auto-generated or specified, needs to be configured
-as a trusted |CA| by the external clients connecting to Cloud Platform’s
-Kubernetes API endpoint (example, via a remotely installed kubectl client).
-This certificate is stored in a K8s |TLS| secret and can be retrieved using the
-following command:
+In a |prod-dc| system, subclouds will have different Kubernetes Root |CA| from
+the System Controller (each cloud generates the internal certificates
+independently), however the Platform Issuer (system-local-ca) will be same
+as the System Controller's. The Root |CA| public certificate from the Platform
+Issuer (system-local-ca) needs to be configured as a trusted |CA| by the
+external clients connecting to Cloud Platform’s Kubernetes API endpoint
+(example, via a remotely installed kubectl client). This certificate is stored
+in a K8s |TLS| secret and can be retrieved using the following command:
 
 .. code-block:: none
 
