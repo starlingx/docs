@@ -6,16 +6,28 @@
 PXE Boot Network
 ================
 
-You can set up a |PXE| boot network for booting all nodes to allow a
-non-standard management network configuration.
+The |PXE| Boot network is used by the active controller to install new hosts over
+the network. 
 
-The internal management network is used for |PXE| booting of new hosts and the
-|PXE| boot network is not required. However there are scenarios where the
-internal management network cannot be used for |PXE| booting of new hosts. For
-example, if the internal management network needs to be on a |VLAN|-tagged
-network for deployment reasons, or if it must support IPv6, you must configure
-the optional untagged |PXE| boot network for |PXE| booting of new hosts using
-IPv4.
+On each host, the |PXE| Boot network must be assigned to the untagged physical
+interface where the Management interface is configured. For example:
+
+- If the Management Network is assigned to the untagged physical eth0
+  interface, the |PXE| Boot network should also be assigned to that same
+  interface, multi-netting both the |PXE| Boot Network and the Management Network
+  on untagged eth0 interface.
+  
+  Note that in this case, the configuration is optional, because the system
+  automatically assumes that an untagged physical interface assigned to the
+  Management Network is also assigned to the |PXE| Boot Network. 
+
+- If the Management Network is assigned to a |VLAN| (for example, VLAN 12) on the
+  physical eth0 interface, the |PXE| Boot network must be assigned to the
+  untagged physical eth0 interface.
+
+
+For more information, see the description for PXE Boot Network in
+:ref:`Common Components <common-components>`.
 
 .. only:: partner
 
@@ -26,5 +38,4 @@ IPv4.
 
 .. note::
 
-    When you use the |PXE| boot network, the |PXE| boot network and management
-    network should be isolated with |VLAN|.
+    The |PXE| Boot network and management network should be isolated with |VLAN|.
