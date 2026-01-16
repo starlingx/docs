@@ -4,6 +4,12 @@
 Configure Intel E810 NICs using Intel Ethernet Operator
 =======================================================
 
+.. note::
+
+    The Intel Ethernet Operator project was officially deprecated on June 25,
+    2025 by Intel and its support has ended. Considering this, the StarlingX
+    application was removed.
+
 .. rubric:: |context|
 
 This section provides instructions for installing and using **Intel
@@ -309,7 +315,7 @@ Update firmware and |DDP| of E810 NICs
       A reboot is performed by an operator after updating the |DDP| profile to one
       requested in ``EthernetClusterConfig``. Reloading the ice driver should be
       done by the user.
-      
+
     .. note::
       The ``/lib/firmware`` (the directory from which the |DDP| profile is read) is
       read-only on |prod|. As a result, the |DDP| profile is updated in
