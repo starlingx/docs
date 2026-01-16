@@ -66,6 +66,7 @@ PTP Server Configuration
    configure-silicom-sts-ptp-application-1bc4a8d07aad
    ptp-instance-examples-517dce312f56
    ptp-instance-troubleshooting-7a7c576ee57a
+   update-leap-seconds-file-1d70b894d9df
 
 ----------------------
 GNSS and SyncE Support

@@ -101,6 +101,7 @@
 .. |HA| replace:: :abbr:`HA (High Availability)`
 .. |HCC| replace:: :abbr:`HCC (High Core Count)`
 .. |HT| replace:: :abbr:`HT (HyperThreading)`
+.. |IANA| replace:: :abbr:`IANA (Internet Assigned Numbers Authority)`
 .. |ICA| replace:: :abbr:`ICA (Intermediate Certificate Authority)`
 .. |ICAs| replace:: :abbr:`ICAs (Intermediate Certificate Authorities)`
 .. |ICMP| replace:: :abbr:`ICMP (Internet Control Message Protocol)`
@@ -271,6 +272,8 @@
 .. |UEFI| replace:: :abbr:`UEFI (Unified Extensible Firmware Interface)`
 .. |UFT| replace:: :abbr:`UFT (Unified Flow Tool)`
 .. |USM| replace:: :abbr:`USM (Unified Software Management)`
+.. |UT1| replace:: :abbr:`UT1 (Astronomical Time)`
+.. |UTC| replace:: :abbr:`UTC (Coordinated Universal Time)`
 .. |UUID| replace:: :abbr:`UUID (Universally Unique Identifier)`
 .. |UUIDs| replace:: :abbr:`UUIDs (Universally Unique Identifiers)`
 .. |vCPU| replace:: :abbr:`vCPU (Virtual Central Processing Unit)`
