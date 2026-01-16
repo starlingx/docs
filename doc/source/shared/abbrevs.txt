@@ -71,6 +71,7 @@
 .. |GPU| replace:: :abbr:`GPU (Graphics Processing Unit)`
 .. |HA| replace:: :abbr:`HA (High Availability)`
 .. |HT| replace:: :abbr:`HT (HyperThreading)`
+.. |IANA| replace:: :abbr:`IANA (Internet Assigned Numbers Authority)`
 .. |ICA| replace:: :abbr:`ICA (Intermediate Certificate Authority)`
 .. |ICAs| replace:: :abbr:`ICAs (Intermediate Certificate Authorities)`
 .. |ICMP| replace:: :abbr:`ICMP (Internet Control Message Protocol)`
@@ -197,6 +198,9 @@
 .. |UDS| replace:: :abbr:`UDS (Unix Domain Socket)`
 .. |UEFI| replace:: :abbr:`UEFI (Unified Extensible Firmware Interface)`
 .. |UFT| replace:: :abbr:`UFT (Unified Flow Tool)`
+.. |USM| replace:: :abbr:`USM (Unified Software Management)`
+.. |UT1| replace:: :abbr:`UT1 (Astronomical Time)`
+.. |UTC| replace:: :abbr:`UTC (Coordinated Universal Time)`
 .. |UUID| replace:: :abbr:`UUID (Universally Unique Identifier)`
 .. |UUIDs| replace:: :abbr:`UUIDs (Universally Unique Identifiers)`
 .. |VF| replace:: :abbr:`VF (Virtual Function)`
