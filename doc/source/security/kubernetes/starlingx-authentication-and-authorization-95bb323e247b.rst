@@ -3,35 +3,35 @@
 
 .. _starlingx-authentication-and-authorization-95bb323e247b:
 
-==========================================
-StarlingX Authentication and Authorization
-==========================================
+=======================================
+|prod| Authentication and Authorization
+=======================================
 
 .. rubric:: |context|
 
-|prod| REST API, CLI and Horizon/GUI authentication is automatically configured
-to use Keystone user and password for authentication.  See :ref:`keystone-accounts`
-for details. 
-
-|prod| REST API , CLI and Horizon/GUI authorization is automatically configured
+|prod| REST API, CLI and Horizon/GUI authentication is, by default,
+automatically configured to use Keystone user and password for authentication.
+See :ref:`keystone-accounts` for details. |prod| REST API , CLI and Horizon/GUI authorization is automatically configured
 to use Keystone roles for authorization.  See :ref:`keystone-account-roles-64098d1abdc1`
-for details to assign Keystone roles to Keystones users and details on supported Keystone roles. 
+for details to assign Keystone roles to Keystones users and details on supported Keystone roles.
+
+|prod| CLIs, REST APIs, and Horizon also support |OIDC| authentication. See :ref:`enablingoidcforapi` for details.
 
 .. contents:: |minitoc|
    :local:
    :depth: 2
 
------------------------------------
-StarlingX Horizon/GUI Configuration 
------------------------------------
+--------------------------------
+|prod| Horizon/GUI Configuration 
+--------------------------------
  
 .. include:: configure-http-and-https-ports-for-horizon-using-the-cli.rest
 
 .. include:: configure-horizon-user-lockout-on-failed-logins.rest
 
------------------------------------------------------------
-Access StarlingX CLI locally from SSH/Local Console Session 
------------------------------------------------------------
+--------------------------------------------------------
+Access |prod| CLI locally from SSH/Local Console Session 
+--------------------------------------------------------
 
 You can access the system via a local CLI from the active controller
 node's local console or by SSH-ing to the OAM floating IP Address.
@@ -55,7 +55,7 @@ You can now access all |prod| CLI commands.
 
 **system commands**
 
-StarlingX system and host management commands are executed with the
+|prod| system and host management commands are executed with the
 :command:`system` command.
 
 For example:
@@ -73,7 +73,7 @@ Use :command:`system help` for a full list of :command:`system` subcommands.
 
 **fm commands**
 
-StarlingX fault management commands are executed with the :command:`fm` command.
+|prod| fault management commands are executed with the :command:`fm` command.
 
 For example:
 
@@ -172,8 +172,7 @@ shown below:
     ~(keystone_admin)$ system ca-certificate-install cert-file --yes
 
 For the list of CLI commands that will ask for confirmation when the CLI
-Confirmation capability is enabled, see
-:ref:`confirmation-support-8f0f2784db15`.
+Confirmation capability is enabled, see :ref:`confirmation-support-8f0f2784db15`.
 
 Enable CLI Confirmation
 ***********************
@@ -221,30 +220,111 @@ To disable CLI Confirmation capability, run the following commands:
     ~(keystone_admin)$ system service-parameter-apply platform
     ~(keystone_admin)$ source /etc/profile.d/cli_env.sh
 
---------------------------------------
-Access StarlingX CLIs and GUI Remotely  
---------------------------------------
+-----------------------------------
+Access |prod| CLIs and GUI Remotely  
+-----------------------------------
 
 For details on how to setup and use remote access to |prod| CLIs and GUI, see
 :ref:`remote-access-2209661be417`. 
 
+
+.. _enablingoidcforapi:
+
+------------------------------------------------------------
+Using OIDC Authentication and Authorization with |prod| CLIs 
+------------------------------------------------------------
+
+|prod| CLIs use Keystone for authentication and authorization by default,
+but can alternatively be configured to use |OIDC|. This section describes how
+to configure and use OIDC-based authentication and authorization with |prod|
+CLIs.
+
+.. rubric:: |prereq|
+
+Before using OIDC with the |prod| CLIs, ensure that a system administrator completes the following configuration steps:
+
+- Configure and apply the |prod| oidc-auth-apps system application. For more information, see :ref:`Kubernetes Authentication and Authorization <kubernetes-authentication-and-authorization-5083f8977b9c>`.
+
+- Configure the kube-apiserver OIDC issuer variables (also used by |prod| API Servers). For more information, see :ref:`Kubernetes Authentication and Authorization <kubernetes-authentication-and-authorization-5083f8977b9c>`.
+
+- Create a user and optionally a group in the LDAP backend of the oidc-auth-apps system application.
+
+- Configure |prod| OIDC authorization policies and establish role bindings between:
+
+- OIDC usernames and/or group names, and
+- |prod| static roles (for example, admin, member, reader)
+
+Use the following syntax to add the role bindings:
+
+.. code-block::
+        
+    system service-parameter-add identity stx role-bindings=rolebinding1;rolebinding2;...
+
+where each role binding is of the form:
+
+.. code-block::
+
+    %<OIDC-GROUP> or <OIDC-USER>:<|prod|-ROLE>
+
+Apply the configuration with the following command:
+
+.. code-block::
+
+    system service-parameter-apply identity --section stx 
+
+
+.. rubric:: |context|
+
+To use OIDC authentication with the |prod| CLI, complete the following steps from an SSH session connected to the active controller:
+
+.. rubric:: |proc|
+
+#. Run the following commands to set up your kubeconfig file (~/.kube/config). This setup only needs to be done once.
+    
+.. code-block::
+
+    kubeconfig-setup
+    source ~/.profile
+
+#. Run the oidc-auth command to request a new or refreshed OIDC token. The
+   oidc-auth command prompts you for your OIDC/LDAP password and updates your
+   kubeconfig file (for example, ~/.kube/config).
+
+.. note::
+
+    OIDC tokens expire. You must rerun oidc-auth periodically to refresh the token.
+
+#. Set up |prod| environment variables and pass in the new 'oidc' argument
+   to specify that OIDC Authentication will be used by setting the
+   STX_AUTH_TYPE environment variable to 'oidc':
+
+.. code-block:: 
+
+    source local_starlingxrc oidc
+
+.. note::
+
+    - If STX_AUTH_TYPE is set to 'oidc', |prod| CLIs use OIDC Authentication and the OIDC token from the user's kubeconfig file (e.g. ~/.kube/config).
+    - If STX_AUTH_TYPE is not set, Keystone authentication is used by default.
+    - The --stx-auth-type=oidc flag can also be added to the command if the environment variable is not set.
+
 --------------------------
-Access StarlingX REST APIs  
+Access |prod| REST APIs  
 --------------------------
 
 .. _security-rest-api-access:
 
 The REST APIs provide programmatic access to the |prod|.
 
-The StarlingX Platform related public REST API Endpoints can be listed by
+The |prod| related public REST API Endpoints can be listed by
 running the following command:
 
 .. code-block:: none
 
     $ openstack endpoint list | grep public
 
-Use these URLs as the prefix for the URL target of StarlingX Platform
-services REST API messages documented here:
+Use these URLs as the prefix for the URL target of |prod| services REST API
+messages documented here:
 
 
 .. _security-rest-api-access-d18e40:
