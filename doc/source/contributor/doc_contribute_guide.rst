@@ -963,8 +963,51 @@ This sample shows three problems.
            Substitutions cannot be used in ASCII "picture" style tables. If you
            need a substitution in a table, use the ``.. list-table::`` format
            instead.
+   * - Broken internal links
+     - Validates HTML href attributes pointing to ``.html`` files
+     - Check for missing target files or incorrect relative paths
+   * - Missing alt text
+     - Identifies ``<img>`` tags without ``alt`` attributes
+     - Accessibility compliance issues. All images should provide alt text
+       describing the content.
+   * - Oversized files
+     - Reports HTML files larger than 500KB
+     - Performance concerns for large pages. Consider whether the file can be
+       logically broken up into smaller files.
+   * - Duplicate file names
+     - Finds HTML files with identical names in different directories
+     - Potential navigation and linking conflicts. |org| documentation source
+       files must have unique names. If a file name is not unique:
+
+       #. Use the ``tox -e newfile`` command to create a new one (this command
+          will guarantee uniqueness.)
+
+       #. Copy the contents from the old file to the new one.
+
+       #. Delete the old file.
+
+       #. Update index and other references.
+
+       #. Run a test build and correct any errors.
+
+   * - Problematic references
+     - Locates elements with ``class="problematic"``
+     - Unresolved cross-references, broken links, and other issues flagged by
+       Sphinx during the build.
+
+       Reasons for output to be tagged as ``problematic`` include:
+
+       * Broken Inline Markup: Incorrectly nested or unclosed characters.
+       * Unresolved References: Using link, footnote, or citation names that
+         have no definition elsewhere in the topic set.
+       * Undefined Substitution: Referencing a substitution (e.g., |prod|) that
+         has not been defined using the ``.. |<substitution-name>| replace:: ...``
+         directive.
+       * Other Errors: General reStructuredText syntax problems that make the
+         structure confusing to the parser.
 
 .. end-post-build-checks
+
 
 ***********
 Link checks
