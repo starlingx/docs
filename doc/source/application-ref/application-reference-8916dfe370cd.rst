@@ -133,75 +133,75 @@ which include links to detailed documentation for each application.
 
        ghcr.io/google/cadvisor:v0.53.0
    * - dell-storage
-     - csi-isilon-2.13.0
+     - csi-isilon-2.15.0
 
-       csi-powermax-2.13.0
+       csi-powermax-2.15.0
 
-       csi-powerstore-2.13.0
+       csi-powerstore-2.15.0
 
-       csi-unity-2.13.0
+       csi-unity-2.15.0
 
-       csi-vxflexos-2.13.0
+       csi-vxflexos-2.15.0
 
-       csm-replication-1.11.0
+       csm-replication-1.13.0
 
-       karavi-observability-1.10.0
+       karavi-observability-1.13.0
      - Optional
-     - v2.13.0
+     - v2.15.0
      - :ref:`dell-storage-backend-28f5771e6d9b`
-     - docker.io/nginxinc/nginx-unprivileged:1.27
+     - docker.io/nginxinc/nginx-unprivileged:1.29
 
-       docker.io/otel/opentelemetry-collector:0.42.0
+       docker.io/otel/opentelemetry-collector:0.135.0
 
-       quay.io/dell/container-storage-modules/csi-isilon:v2.13.0
+       quay.io/dell/container-storage-modules/csi-isilon:v2.15.0
 
-       quay.io/dell/container-storage-modules/csi-powermax:v2.13.0
+       quay.io/dell/container-storage-modules/csi-powermax:v2.15.0
 
-       quay.io/dell/container-storage-modules/csi-powerstore:v2.13.0
+       quay.io/dell/container-storage-modules/csi-powerstore:v2.15.0
 
-       quay.io/dell/container-storage-modules/csi-unity:v2.13.0
+       quay.io/dell/container-storage-modules/csi-unity:v2.15.0
 
        quay.io/dell/container-storage-modules/csi-volumegroup-snapshotter:v1.8.1
 
-       quay.io/dell/container-storage-modules/csi-vxflexos:v2.13.0
+       quay.io/dell/container-storage-modules/csi-vxflexos:v2.15.0
 
-       quay.io/dell/container-storage-modules/csipowermax-reverseproxy:v2.12.0
+       quay.io/dell/container-storage-modules/csipowermax-reverseproxy:v2.14.0
 
-       quay.io/dell/container-storage-modules/csm-authorization-sidecar:v2.1.0
+       quay.io/dell/container-storage-modules/csm-authorization-sidecar:v2.3.0
 
-       quay.io/dell/container-storage-modules/csm-metrics-powerflex:v1.11.0
+       quay.io/dell/container-storage-modules/csm-metrics-powerflex:v1.13.0
 
-       quay.io/dell/container-storage-modules/csm-metrics-powermax:v1.6.0
+       quay.io/dell/container-storage-modules/csm-metrics-powermax:v1.8.0
 
-       quay.io/dell/container-storage-modules/csm-metrics-powerscale:v1.8.0
+       quay.io/dell/container-storage-modules/csm-metrics-powerscale:v1.10.0
 
-       quay.io/dell/container-storage-modules/csm-metrics-powerstore:v1.11.0
+       quay.io/dell/container-storage-modules/csm-metrics-powerstore:v1.12.0
 
        quay.io/dell/container-storage-modules/csm-topology:v1.11.0
 
-       quay.io/dell/container-storage-modules/dell-csi-migrator:v1.7.0
+       quay.io/dell/container-storage-modules/dell-csi-migrator:v1.9.0
 
-       quay.io/dell/container-storage-modules/dell-csi-node-rescanner:v1.6.0
+       quay.io/dell/container-storage-modules/dell-csi-node-rescanner:v1.8.0
 
-       quay.io/dell/container-storage-modules/dell-csi-replicator:v1.11.0
+       quay.io/dell/container-storage-modules/dell-csi-replicator:v1.13.0
 
-       quay.io/dell/container-storage-modules/dell-replication-controller:v1.11.0
+       quay.io/dell/container-storage-modules/dell-replication-controller:v1.13.0
 
-       quay.io/dell/container-storage-modules/podmon:v1.12.0
+       quay.io/dell/container-storage-modules/podmon:v1.14.0
 
-       quay.io/dell/storage/powerflex/sdc:4.5.2.1
+       quay.io/dell/storage/powerflex/sdc:4.5.4
 
-       registry.k8s.io/sig-storage/csi-attacher:v4.8.0
+       registry.k8s.io/sig-storage/csi-attacher:v4.9.0
 
-       registry.k8s.io/sig-storage/csi-external-health-monitor-controller:v0.14.0
+       registry.k8s.io/sig-storage/csi-external-health-monitor-controller:v0.15.0
 
-       registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.13.0
+       registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.14.0
 
-       registry.k8s.io/sig-storage/csi-provisioner:v5.1.0
+       registry.k8s.io/sig-storage/csi-provisioner:v5.3.0
 
-       registry.k8s.io/sig-storage/csi-resizer:v1.13.1
+       registry.k8s.io/sig-storage/csi-resizer:v1.14.0
 
-       registry.k8s.io/sig-storage/csi-snapshotter:v8.2.0
+       registry.k8s.io/sig-storage/csi-snapshotter:v8.3.0
    * - security-profiles-operator
      - security-profiles-operator-0.8.7
      - Optional
