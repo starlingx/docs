@@ -274,15 +274,15 @@ which include links to detailed documentation for each application.
 
        registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.6.4
    * - metrics-server
-     - metrics-server-3.12.2
+     - metrics-server-3.13.0
      - Optional
-     - v3.12.2
+     - v3.13.0
      - :ref:`kubernetes-admin-tutorials-metrics-server`
      - docker.io/starlingx/stx-metrics-server-sample-app:stx.7.0-v1.0.0
 
-       registry.k8s.io/metrics-server/metrics-server:v0.7.2
+       registry.k8s.io/metrics-server/metrics-server:v0.8.0
 
-       registry.k8s.io/autoscaling/addon-resizer:1.8.21
+       registry.k8s.io/autoscaling/addon-resizer:1.8.23
    * - harbor
      - harbor-1.12.4
      - Optional
