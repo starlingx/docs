@@ -10,6 +10,11 @@
 
 .. _application-reference-8916dfe370cd:
 
+.. NOTE: Tables in this file may be modified during builds.
+.. These changes and any others that have not been checked in, are reverted
+.. after the build. If you make changes, you must check them in before building
+.. or they will be lost.
+
 =====================
 Application Reference
 =====================
