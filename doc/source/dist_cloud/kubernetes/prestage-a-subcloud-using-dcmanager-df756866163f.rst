@@ -70,9 +70,6 @@ There are two types of subcloud prestage:
        it is not recommended unless it is certain that the prestaging
        process will not exacerbate the alarm condition on the subcloud.
 
--  Subcloud ``/opt/platform-backup`` must have enough available disk space
-   for prestage data.
-
 -  Subcloud ``/var/lib/docker`` must have enough space for all prestage
    image pulls and archive file generation. If the total size of prestage
    images is N GB, available Docker space should be N*2 GB.
@@ -102,6 +99,13 @@ Prestage images must already exist in the configured source(s) prior to
 subcloud prestaging. For example, if the subcloud is configured to download
 images from the central registry, the specified images must already exist in
 the registry on the system controller.
+
+.. note::
+
+    Prestaged files are excluded from backup storage. When a subcloud is restored
+    from a backup, any previously prestaged files will not be recovered as part of
+    the restore process. After the subcloud restore is complete, you must prestage
+    the required files again.
 
 .. _prestaging-image-list:
 
