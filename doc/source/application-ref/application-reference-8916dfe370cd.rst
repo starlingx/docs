@@ -383,27 +383,27 @@ which include links to detailed documentation for each application.
 
        quay.io/jetstack/cert-manager-startupapicheck:v1.18.3
    * - platform-integ-apps
-     - ceph-csi-rbd-3.13.1
+     - ceph-csi-rbd-3.15.0
 
-       ceph-csi-cephfs-3.13.1
+       ceph-csi-cephfs-3.15.0
 
-       ceph-pools-audit-1.0.0
+       ceph-pools-audit-1.1.0
      - Optional
-     - v3.13.1
+     - v3.15.0
      - :ref:`default-behavior-of-the-cephfs-provisioner`
-     - registry.k8s.io/sig-storage/csi-provisioner:v5.2.0
+     - registry.k8s.io/sig-storage/csi-provisioner:v5.3.0
 
-       registry.k8s.io/sig-storage/csi-resizer:v1.13.2
+       registry.k8s.io/sig-storage/csi-resizer:v1.14.0
 
-       registry.k8s.io/sig-storage/csi-snapshotter:v8.2.0
+       registry.k8s.io/sig-storage/csi-snapshotter:v8.3.0
 
-       registry.k8s.io/sig-storage/csi-attacher:v4.8.1
+       registry.k8s.io/sig-storage/csi-attacher:v4.10.0
 
-       registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.13.0
+       registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.15.0
 
-       quay.io/cephcsi/cephcsi:v3.13.1
+       quay.io/cephcsi/cephcsi:v3.15.0
 
-       docker.io/openstackhelm/ceph-config-helper:ubuntu_jammy_19.2.1-1-20250207
+       docker.io/openstackhelm/ceph-config-helper:ubuntu_jammy_18.2.2-1-20241210
    * - node-feature-discovery
      - node-feature-discovery-v0.18.3
      - Optional
