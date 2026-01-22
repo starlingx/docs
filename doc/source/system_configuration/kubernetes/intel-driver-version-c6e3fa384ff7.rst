@@ -31,9 +31,10 @@ out-of-tree driver versions.
       - iavf: 4.11.1
 
 -   In-tree drivers
-      - ice: Same as 6.6.7 kernel in-tree driver / Required NVM/firmware: 4.20
-      - i40e: Same as 6.6.7 kernel in-tree driver / Required NVM/firmware: 9.00
-      - iavf: Same as 6.6.7 kernel in-tree driver
+      - ice: Same as 6.6.71 kernel in-tree driver / Required NVM/firmware: 4.20
+      - i40e: Same as 6.6.71 kernel in-tree driver / Required NVM/firmware: 9.00
+      - iavf: Same as 6.6.71 kernel in-tree driver
+
 
 ----------------------------------------------------------
 Switch between the In-tree and Out-of-tree Driver Versions
