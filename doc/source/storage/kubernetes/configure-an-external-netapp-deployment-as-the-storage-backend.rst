@@ -141,6 +141,7 @@ procedure.
                   managementLIF: "<management IP>"
                   dataLIF: "<data IP>"
                   svm: "<svm>"
+                  nfsMountOptions: "proto=tcp,vers=4"
                   credentials:
                     name: backend-tbc-secret
 
@@ -186,7 +187,6 @@ procedure.
                   sanType: "<iscsi or fcp>"
                   backendName: san-backend
                   managementLIF: "<management IP>"
-                  dataLIF: "<data IP>"
                   svm: "<svm>"
                   credentials:
                     name: backend-tbc-secret

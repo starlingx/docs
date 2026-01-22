@@ -463,19 +463,21 @@ which include links to detailed documentation for each application.
    * - app-netapp-storage
      - N/A
      - Optional
-     - v25.02.1
+     - v25.10.0
      - :ref:`configure-an-external-netapp-deployment-as-the-storage-backend`
-     - docker.io/netapp/trident:25.02.1
+     - docker.io/netapp/trident:25.10.0
 
-       registry.k8s.io/sig-storage/csi-attacher:v4.8.0
+       registry.k8s.io/sig-storage/csi-attacher:v4.10.0
 
-       registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.13.0
+       registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.15.0
 
-       registry.k8s.io/sig-storage/csi-provisioner:v5.2.0
+       registry.k8s.io/sig-storage/csi-provisioner:v5.3.0
 
-       registry.k8s.io/sig-storage/csi-resizer:v1.13.1
+       registry.k8s.io/sig-storage/csi-resizer:v1.14.0
 
-       registry.k8s.io/sig-storage/csi-snapshotter:v8.2.0
+       registry.k8s.io/sig-storage/csi-snapshotter:v8.3.0
+
+       docker.io/library/busybox:1.37.0
    * - rook-ceph
      - rook-ceph-1.16.6
 
