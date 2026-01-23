@@ -411,23 +411,19 @@ which include links to detailed documentation for each application.
      - :ref:`install-node-feature-discovery-nfd-starlingx-application-70f6f940bb4a`
      - registry.k8s.io/nfd/node-feature-discovery:v0.18.3
    * - sriov-fec-operator
-     - sriov-fec-operator-1.0.7
+     - sriov-fec-operator-1.0.8
      - Optional
-     - v2.11.1
+     - v2.12.0
      - :ref:`configure-sriov-fec-operator-to-enable-hw-accelerators-for-hosted-vran-containarized-workloads`
-     - docker.io/starlingx/sriov-fec-daemon:stx.11.0-v2.11.1
+     - docker.io/starlingx/sriov-fec-daemon:stx.12.0-v2.12.0
 
-       docker.io/starlingx/sriov-fec-labeler:stx.11.0-v2.11.1
+       docker.io/starlingx/sriov-fec-labeler:stx.12.0-v2.12.0
 
-       docker.io/starlingx/sriov-fec-operator:stx.11.0-v2.11.1
-
-       ghcr.io/k8snetworkplumbingwg/sriov-cni:v2.8.1
-
-       ghcr.io/k8snetworkplumbingwg/sriov-cni:v2.9.0
+       docker.io/starlingx/sriov-fec-operator:stx.12.0-v2.12.0
 
        ghcr.io/k8snetworkplumbingwg/sriov-network-device-plugin:v3.7.0
 
-       gcr.io/kubebuilder/kube-rbac-proxy:v0.15.0
+       registry.k8s.io/kubebuilder/kube-rbac-proxy:v0.15.0
    * - istio
      - base-1.28.1
 
