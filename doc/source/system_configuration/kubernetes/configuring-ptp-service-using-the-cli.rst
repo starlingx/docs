@@ -150,7 +150,7 @@ types are:
     hold the interfaces and configuration for setting Westport Channel
     or Logan Beach |NIC| control parameters (syncE and |PPS| transmission).
 
-.. ``gnss-monitor``
+``gnss-monitor``
     Represents an instance of ``gpsd``. A node may have only one instance of
     this type. ``Collectd`` communicates with ``gpsd`` to monitor the configured
     |GNSS| devices and raise/clear alarms based on the configured threshold
