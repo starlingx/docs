@@ -80,16 +80,16 @@ In the following example, creating end users consists of:
          apiVersion: rbac.authorization.k8s.io/v1
          kind: ClusterRole
          metadata:
-            name: GeneralEndUser
+           name: GeneralEndUser
          rules:
          # For the core API group (""), allow full access to all resource types
          # EXCEPT for resource policies (limitranges and resourcequotas) only allow read access
-         - 	apiGroups: [""]
-            resources: ["bindings", "configmaps", "endpoints", "events", "persistentvolumeclaims", "pods", "podtemplates", "replicationcontrollers", "secrets", "serviceaccounts", "services"]
-            verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
-         - 	apiGroups: [""]
-            resources: [ "limitranges", "resourcequotas" ]
-            verbs: ["get", "list"]
+         - apiGroups: [""]
+           resources: ["bindings", "configmaps", "endpoints", "events", "persistentvolumeclaims", "pods", "podtemplates", "replicationcontrollers", "secrets", "serviceaccounts", "services"]
+           verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+         - apiGroups: [""]
+           resources: [ "limitranges", "resourcequotas" ]
+           verbs: ["get", "list"]
          # Allow full access to all resource types of the following explicit list of apiGroups.
          # Notable exceptions here are:
          #     ApiGroup                      ResourceTypes
@@ -98,13 +98,13 @@ In the following example, creating end users consists of:
          #     networking.k8s.io             networkpolicies
          #     admissionregistration.k8s.io  mutatingwebhookconfigurations, validatingwebhookconfigurations
          #
-         - 	apiGroups: ["apps", "batch", "extensions", "autoscaling", "apiextensions.k8s.io", "rbac.authorization.k8s.io"]
-            resources: ["*"]
-            verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+         - apiGroups: ["apps", "batch", "extensions", "autoscaling", "apiextensions.k8s.io", "rbac.authorization.k8s.io"]
+           resources: ["*"]
+           verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
          # Cert Manager API access
-         - 	apiGroups: ["cert-manager.io", "acme.cert-manager.io"]
-            resources: ["*"]
-            verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+         - apiGroups: ["cert-manager.io", "acme.cert-manager.io"]
+           resources: ["*"]
+           verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
          EOF
 
          $ kubectl apply -f /home/joefulladmin/users/GeneralEndUser-ClusterRole.yml
@@ -149,16 +149,16 @@ In the following example, creating end users consists of:
                   apiVersion: rbac.authorization.k8s.io/v1
                   kind: RoleBinding
                   metadata:
-                     name: ABC-EndUsers
-                     namespace: abc-ns
+                    name: ABC-EndUsers
+                    namespace: abc-ns
                   subjects:
-                  - 	kind: Group
-                     name: ABC-EndUsers
-                     apiGroup: rbac.authorization.k8s.io
+                  - kind: Group
+                    name: ABC-EndUsers
+                    apiGroup: rbac.authorization.k8s.io
                   roleRef:
-                     kind: ClusterRole
-                     name: GeneralEndUser
-                     apiGroup: rbac.authorization.k8s.io
+                    kind: ClusterRole
+                    name: GeneralEndUser
+                    apiGroup: rbac.authorization.k8s.io
                   EOF
 
                   $ kubectl apply -f  /home/joefulladmin/users/ABC-EndUsers-rolebinding.yml

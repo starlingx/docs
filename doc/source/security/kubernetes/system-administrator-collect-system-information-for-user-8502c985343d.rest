@@ -52,36 +52,40 @@ The following data needs to be collected:
 
 #.   Create a directory for storing information for remote users.
 
-     .. code-block::
+     .. parsed-literal::
 
-        $ mkdir ~/stx-remote-access-info
+          $ mkdir ~/|prefix|-remote-access-info
+
 
 #.   Get public certificate of the Root |CA| that signed the certificates of the
      |prod| system.
 
-     .. code-block::
 
-         $ kubectl get secret system-local-ca -n cert-manager -o=jsonpath='{.data.ca\.crt}' | base64 --decode > ~/stx-remote-access-info/stx.ca.crt
+     .. parsed-literal::
+
+          $ OUTPUT_FILE="~/|prefix|-remote-access-info/stx.ca.crt"
+          $ kubectl get secret system-local-ca -n cert-manager -o=jsonpath='{.data.ca\.crt}' | base64 --decode > "$OUTPUT_FILE"
+
 
 #.   Get the Kubernetes environment data for the |prod| system.
 
-     .. code-block::
+     .. parsed-literal::
 
-         $ OAMIP=$(system oam-show | egrep "(oam_ip|oam_floating_ip)" | awk '{print $4}')
-         $ touch ~/stx-remote-access-info/kubeconfig
-         $ kubectl config --kubeconfig ~/stx-remote-access-info/kubeconfig set-cluster stx-cluster --server=https://${OAMIP}:6443 --embed-certs --certificate-authority=~/stx-remote-access-info/stx.ca.crt
-         $ kubectl config --kubeconfig ~/stx-remote-access-info/kubeconfig set-context YOURUSERNAMEHERE@stx-cluster --cluster=stx-cluster --user YOURUSERNAMEHERE
-         $ kubectl config --kubeconfig ~/stx-remote-access-info/kubeconfig use-context YOURUSERNAMEHERE@stx-cluster
+          $ OAMIP=$(system oam-show | egrep "(oam_ip|oam_floating_ip)" | awk '{print $4}')
+          $ touch ~/|prefix|-remote-access-info/kubeconfig
+          $ kubectl config --kubeconfig ~/|prefix|-remote-access-info/kubeconfig set-cluster stx-cluster --server=https://${OAMIP}:6443 --embed-certs --certificate-authority=~/|prefix|-remote-access-info/stx.ca.crt
+          $ kubectl config --kubeconfig ~/|prefix|-remote-access-info/kubeconfig set-context YOURUSERNAMEHERE@stx-cluster --cluster=stx-cluster --user YOURUSERNAMEHERE
+          $ kubectl config --kubeconfig ~/|prefix|-remote-access-info/kubeconfig use-context YOURUSERNAMEHERE@stx-cluster
 
 #.   Get the |prod| environment data for the |prod| system.
 
-     .. code-block::
+     .. parsed-literal::
 
          $ OAMIP=$(system oam-show | egrep "(oam_ip|oam_floating_ip)" | awk '{print $4}')
          $ PROJECTNAME="admin"
          $ PROJECTID=`openstack project list | grep ${PROJECTNAME} | awk '{print $2}'`
 
-         $ cat <<EOF > ~/stx-remote-access-info/starlingxrc
+         $ cat <<EOF > ~/|prefix|-remote-access-info/starlingxrc
          #!/usr/bin/env bash
          #
          export OS_AUTH_URL=https://${OAMIP}:5000/v3
@@ -97,7 +101,7 @@ The following data needs to be collected:
          export OS_REGION_NAME=${OS_REGION_NAME}
          export OS_INTERFACE=public
          export OS_IDENTITY_API_VERSION=3
-         export OS_CACERT=./stx-remote-access-info/stx.ca.crt
+         export OS_CACERT=./|prefix|-remote-access-info/stx.ca.crt
          EOF
 
 #.   Package up the following files for a remote user to use when
@@ -106,7 +110,7 @@ The following data needs to be collected:
      .. parsed-literal::
 
         $ cd ~
-        $ tar cvf |prefix|-remote-access-info.tar ./stx-remote-access-info
+        $ tar cvf |prefix|-remote-access-info.tar ./|prefix|-remote-access-info
 
 .. rubric:: |postreq|
 
