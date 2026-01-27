@@ -44,8 +44,14 @@ this data network.
 
 .. note::
 
-   Mellanox-based interfaces should be bound to the ``netdevice`` vf-driver for
-   both kernel and user space usage.
+    Mellanox-based |SRIOV| interfaces have the |RDMA| capability enabled by
+    default. Therefore, they should be associated to ``netdevice`` vf-driver
+    for both kernel and user space usage. If the ``isRdma`` option is disabled,
+    the |SRIOV| |VFs| is no longer available as |RDMA| capability. In this
+    case, the |SRIOV| |VF| can be associated either to ``vfio`` or
+    ``netdevice``. To disable the |RDMA| capability, assign the label: ``system
+    host-label-assign <node> sriovdp-isrdma=disabled``. The ``isRdma``
+    configuration is just applied for Mellanox interfaces.
 
 After |SRIOV| interfaces have been provisioned and the hosts labeled and
 unlocked, available |SRIOV| |VF| resources are automatically advertised.
@@ -391,8 +397,12 @@ devices as you have network annotations.
 
     .. note::
 
-       Mellanox based NICs should be bound to a netdevice (default)
-       ``vf-driver``.
+        Mellanox-based |NICs| must be associated to the ``netdevice`` vf-driver
+        (default) because the |RDMA| capability is enabled on these interfaces.
+        If the |RDMA| capability is disabled for a Mellanox interface (for
+        example: system host-label-assign <node> sriovdp-isrdma=disabled), then
+        the |SRIOV| |VF| can be associated to either the ``vfio`` or
+        ``netdevice`` driver.
 
     #.  Populate the configuration file ``pod4.yaml`` with the following
         contents.
