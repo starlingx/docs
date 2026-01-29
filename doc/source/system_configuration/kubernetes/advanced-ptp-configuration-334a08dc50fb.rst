@@ -341,3 +341,51 @@ The offset spike mitigation can be disabled by setting ``max_phc_update_skip_cnt
     ##
     ts2phc.extts_polarity rising
 
+Adjust ts2phc Holdover Interval
+-------------------------------
+
+In a |PTP| |T-GM| deployment, the system typically receives
+|ToD| information and 1 |PPS| signal from a |GNSS| receiver to maintain
+accurate time synchronization.
+
+The ``ts2phc`` utility synchronizes the |NIC| |PHC| with the |GNSS| timing
+information. The |ToD| information is acquired through |NMEA| serial messages from
+the configured |GNSS| serial port, while the 1 |PPS| signal is received from the
+|GNSS| receiver via the |DPLL|.
+
+When the |GNSS| signal becomes unavailable, the |ToD| information stream
+halts. As a result, ``ts2phc`` no longer adjusts |PHC|. Although the
+|NIC|'s |PHC| continues being adjusted using the |DPLL|'s internal oscillator as
+a reference, ``ts2phc`` stops adjusting it by default. This causes the |PHC|
+values to diverge from the accurate time reference, eventually triggering
+out-of-tolerance alarms.
+
+To maintain |PHC| synchronization during temporary |GNSS| outages, ``ts2phc``
+supports a holdover mode configured through the ``ts2phc.holdover`` parameter.
+This parameter specifies the holdover interval (in seconds) during which
+``ts2phc`` continues synchronizing the |PHC| after the |ToD| information
+becomes unavailable.
+
+During holdover, ``ts2phc`` continues to adjust the |PHC| using the |DPLL|'s 1
+|PPS| signal as a frequency reference to maintain timing accuracy.
+
+However, the holdover mode only operates when the servo is stable
+(SERVO_LOCKED_STABLE state). To enable this state, configure the
+``servo_offset_threshold`` parameter to define the maximum offset value (in
+nanoseconds) that indicates stable synchronization. The servo is considered
+stable when the number of offset samples specified by
+``servo_num_offset_values`` remain below the ``servo_offset_threshold`` value.
+
+.. note::
+
+    Holdover is not supported when using the ``-a`` option or when ``ts2phc.extts_polarity``
+    is set to ``both``.
+
+To configure the holdover mode on a ``ts2phc`` instance, use the :command:`system ptp-instance-parameter-add`
+command to set the holdover parameters. The following example configures
+a 4 hours holdover period (14400 seconds) with stability criteria of 5 offset samples below 10 nanoseconds.
+
+.. code-block:: none
+
+    ~(keystone_admin)]$ system ptp-instance-parameter-add <ts2phc instance> ts2phc.holdover=14400 servo_num_offset_values=5 servo_offset_threshold=10
+
