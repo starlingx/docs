@@ -2,33 +2,60 @@
 .. fyl1552681364538
 .. _use-uefi-secure-boot:
 
-====================
-Use UEFI Secure Boot
-====================
+============================
+Configuring UEFI Secure Boot
+============================
 
 Secure Boot is supported in |UEFI| installations only. It is not used when
-booting |prod| as a legacy boot target.
+booting |prod| as a legacy (Bios) boot target.
 
 .. contents:: |minitoc|
    :local:
    :depth: 1
 
-|prod| currently does not support switching from legacy to |UEFI| mode after a
-system has been installed. Doing so requires a reinstallation of the system.
-This also means that upgrading from a legacy install to a secure boot install
+|prod| currently does not support switching from legacy (Bios) to |UEFI| mode after a
+server has been installed. Doing so requires a reinstallation of the system.
+This also means that upgrading from a legacy (Bios) install to a secure boot install
 (|UEFI|) is not supported.
 
-When upgrading a |prod| system from a version which does not support secure
+When upgrading a |prod| server from a version which does not support secure
 boot to a version that does, do not enable secure boot in |UEFI| firmware until
 the upgrade is complete.
 
-For each node that is going to use secure boot, you must populate the |prod|
-public certificate/key in the |UEFI| Secure Boot authorized database in
-accordance with the board manufacturer's process. This must be done for each
-node before starting installation.
+For each server that is going to use secure boot, do the following in accordance
+with the board manufacturer’s documentation:
 
-You may need to work with your hardware vendor to have the certificate
-installed.
+-   **Take Ownership of Secure Boot**
+
+    -   you must insert the public key of a key pair, that your organization owns
+        into the server’s UEFI Secure Boot |KEK| database.
+
+    -   this is required to enable future changes to the Secure Boot configuration from USER MODE while the server is running.
+
+        -   without this, changes would require taking the server out of service and entering SETUP mode.
+
+    -   specifically, you must
+
+        -   **Create a KEK Key Pair**
+
+            -   generate your own Secure Boot KEK certificate (public key) and private key.
+
+            -   use the same |KEK| key pair across all servers and |prod| systems that your organization owns.
+
+                -   this key pair should serve as your company’s |prod| Secure Boot KEK key pair.
+
+        -   **Populate the KEK Database**
+
+            -   add your company’s Secure Boot KEK certificate (public key) to the server’s Secure Boot |KEK| database.
+
+            -   securely store the corresponding private key so it can be used in the future to update Secure Boot configurations across your |prod| servers.
+
+        -   **Populate the Authorized Database**
+
+            -   insert the |prod|’s certificate (public key) into the server’s Secure Boot database (authorized database).
+
+You may need to work with your hardware vendor to have the |KEK| and database
+certificates installed.
 
 There is often an option in the |UEFI| setup utility which allows a user to
 browse to a file containing a certificate to be loaded in the authorized
