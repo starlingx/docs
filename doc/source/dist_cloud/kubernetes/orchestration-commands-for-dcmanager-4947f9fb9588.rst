@@ -90,7 +90,6 @@ status.
         [--group GROUP]
         [--subject SUBJECT]
         [--expiry-date EXPIRY_DATE]
-        [--cert-file CERT_FILE]
         [cloud_name]
 
         Create a Kubernetes Root CA update strategy. This strategy supports
@@ -110,11 +109,9 @@ status.
         --group GROUP
             Name or ID of subcloud group to update.
         --subject 'C=CA ST=ON L=OTT O=WR OU=STX CN=OTHER'
-            Only applicable if not specifying '--cert-file', this will be the subject for the auto-generated rootca certificate.
+            This will be the subject for the auto-generated rootca certificate.
         --expiry-date YYYY-MM-DD
-            Only applicable if not specifying '--cert-file', this will be the expiry date for the auto-generated rootca certificate; expected format is YYYY-MM-DD.
-        --cert-file CERT_FILE
-            Path to a certificate to upload.
+            This will be the expiry date for the auto-generated rootca certificate; expected format is YYYY-MM-DD.
 
 .. rubric:: |eg|
 

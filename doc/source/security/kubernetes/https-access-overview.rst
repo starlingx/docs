@@ -89,14 +89,10 @@ present on |DC| SystemController systems or |DC| Subclouds.
      - ALL
      - Kubernetes root |CA| certificate used to sign all other K8s server and
        client certificates. This certificate is automatically generated during
-       bootstrap, with a default expiration period of 10 years. While bootstrap
-       overrides remain supported, their usage is deprecated and will be phased
-       out in future releases.
+       bootstrap, with a default expiration period of 10 years.
      - Yes
      - 10 years
-     - NOT AUTO-RENEWED; Default expiry is set at 10 years; MUST be renewed via
-       CLI. When an override is provided, it is recommended to to use a CA
-       certificate with a long remaining validity (~5-10 years).
+     - NOT AUTO-RENEWED; Default expiry is set to 10 years. Must be renewed via CLI.
      - Manual (alarmed within 30 days of expiry)
      - K8s cluster is not usable which will likely impact service of K8S workloads
    * - Cluster Admin client certificate used by kubectl / admin.conf

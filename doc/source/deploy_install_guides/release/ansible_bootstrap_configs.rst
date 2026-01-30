@@ -128,8 +128,8 @@ Install-time-only parameters
 
 **Certificates**
 
-* ``k8s_root_ca_cert``
-* ``k8s_root_ca_key``
+.. * ``k8s_root_ca_cert``
+.. * ``k8s_root_ca_key``
 
 **Kubernetes Parameters**
 
@@ -360,59 +360,59 @@ docker_no_proxy
 
 .. _k8s-root-ca-cert-key-r7:
 
---------------------------------------
-Kubernetes root CA certificate and key
---------------------------------------
+.. --------------------------------------
+.. Kubernetes root CA certificate and key
+.. --------------------------------------
 
-By default the Kubernetes Root CA Certificate and Key are auto-generated and
-result in the use of self-signed certificates for the Kubernetes API server. In
-the case where self-signed certificates are not acceptable, use the bootstrap
-override values `k8s_root_ca_cert` and `k8s_root_ca_key` to specify the
-certificate and key for the Kubernetes root CA.
+.. By default the Kubernetes Root CA Certificate and Key are auto-generated and
+.. result in the use of self-signed certificates for the Kubernetes API server. In
+.. the case where self-signed certificates are not acceptable, use the bootstrap
+.. override values `k8s_root_ca_cert` and `k8s_root_ca_key` to specify the
+.. certificate and key for the Kubernetes root CA.
 
-k8s_root_ca_cert
-   Specifies the certificate for the Kubernetes root CA. The `k8s_root_ca_cert`
-   value is the absolute path of the certificate file. The certificate must be
-   in PEM format and the value must be provided as part of a pair with
-   `k8s_root_ca_key`. The playbook will not proceed if only one value is provided.
+.. k8s_root_ca_cert
+..    Specifies the certificate for the Kubernetes root CA. The `k8s_root_ca_cert`
+..    value is the absolute path of the certificate file. The certificate must be
+..    in PEM format and the value must be provided as part of a pair with
+..    `k8s_root_ca_key`. The playbook will not proceed if only one value is provided.
 
-k8s_root_ca_key
-   Specifies the key for the Kubernetes root CA. The `k8s_root_ca_key`
-   value is the absolute path of the certificate file. The certificate must be
-   in PEM format and the value must be provided as part of a pair with
-   `k8s_root_ca_cert`. The playbook will not proceed if only one value is provided.
+.. k8s_root_ca_key
+..    Specifies the key for the Kubernetes root CA. The `k8s_root_ca_key`
+..    value is the absolute path of the certificate file. The certificate must be
+..    in PEM format and the value must be provided as part of a pair with
+..    `k8s_root_ca_cert`. The playbook will not proceed if only one value is provided.
 
-.. important::
+.. .. important::
 
-   The default length for the generated Kubernetes root CA certificate is 10
-   years. Replacing the root CA certificate is an involved process so the custom
-   certificate expiry should be as long as possible. We recommend ensuring root
-   CA certificate has an expiry of at least 5-10 years.
+..    The default length for the generated Kubernetes root CA certificate is 10
+..    years. Replacing the root CA certificate is an involved process so the custom
+..    certificate expiry should be as long as possible. We recommend ensuring root
+..    CA certificate has an expiry of at least 5-10 years.
 
-The administrator can also provide values to add to the Kubernetes API server
-certificate Subject Alternative Name list using the `apiserver_cert_sans`
-override parameter.
+.. The administrator can also provide values to add to the Kubernetes API server
+.. certificate Subject Alternative Name list using the `apiserver_cert_sans`
+.. override parameter.
 
-apiserver_cert_sans
-   Specifies a list of Subject Alternative Name entries that will be added to the
-   Kubernetes API server certificate. Each entry in the list must be an IP address
-   or domain name. For example:
+.. apiserver_cert_sans
+..    Specifies a list of Subject Alternative Name entries that will be added to the
+..    Kubernetes API server certificate. Each entry in the list must be an IP address
+..    or domain name. For example:
 
-   ::
+..    ::
 
-      apiserver_cert_sans:
-        - hostname.domain
-        - 198.51.100.75
+..       apiserver_cert_sans:
+..         - hostname.domain
+..         - 198.51.100.75
 
-StarlingX automatically updates this parameter to include IP records for the OAM
-floating IP and both OAM unit IP addresses.
+.. StarlingX automatically updates this parameter to include IP records for the OAM
+.. floating IP and both OAM unit IP addresses.
 
-.. note::
+.. .. note::
 
-    The overrides ``k8s_root_ca_cert``, ``k8s_root_ca_key``, and
-    ``apiserver_cert_sans`` are planned to be discontinued in future releases.
-    External connections to kube-apiserver go through a proxy which uses the
-    REST API/GUI certificate, issued by the Platform Issuer (system-local-ca).
+..     The overrides ``k8s_root_ca_cert``, ``k8s_root_ca_key``, and
+..     ``apiserver_cert_sans`` are planned to be discontinued in future releases.
+..     External connections to kube-apiserver go through a proxy which uses the
+..     REST API/GUI certificate, issued by the Platform Issuer (system-local-ca).
 
 ----------------------------------------------------
 OpenID Connect authentication for Kubernetes cluster
