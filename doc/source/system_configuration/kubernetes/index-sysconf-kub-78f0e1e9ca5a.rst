@@ -222,6 +222,15 @@ Disable SCTP Autoload in the Kernel
 
    disable-sctp-autoload-in-the-kernel-e16de9f1204f
 
+--------------------------------
+Modify Runtime Kernel Parameters
+--------------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   modify-runtime-kernel-parameters-437855113511
+
 ----------------------
 Configure stall daemon
 ----------------------
