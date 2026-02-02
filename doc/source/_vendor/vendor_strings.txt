@@ -152,6 +152,7 @@
 .. Used to expand to different values in different contexts, i.e. stx vs partner
 
 .. |v_master| replace:: r11
+.. |v_r11|    replace:: r11
 .. |v_r10|    replace:: r10
 .. |v_r10.1|  replace:: |v_r10|
 .. |v_r9|     replace:: r9
