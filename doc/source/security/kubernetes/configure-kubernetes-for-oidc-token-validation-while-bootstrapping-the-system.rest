@@ -6,14 +6,13 @@
 Configure Kubernetes for OIDC Token Validation while Bootstrapping the System
 -----------------------------------------------------------------------------
 
-You must configure the Kubernetes cluster's **kube-apiserver** to use the
-**oidc-auth-apps** |OIDC| identity provider for validation of tokens in
-Kubernetes API requests, which use |OIDC| authentication.
+Kubernetes cluster's **Kube-apiserver** is configured by default to validate
+OIDC tokens using 'oidc-auth-apps' OIDC DEX Identity Provider. 
 
 .. rubric:: |context|
 
-Complete these steps to configure Kubernetes for |OIDC| token validation
-during bootstrapping and deployment.
+Use this procedure only when you need to override the default OIDC parameters
+during bootstrap.
 
 The values set in this procedure can be changed at any time using service
 parameters as described in :ref:`Configure Kubernetes for OIDC Token
@@ -32,7 +31,7 @@ Validation after Bootstrapping the System
         apiserver_oidc:
           client_id: stx-oidc-client-app
           issuer_url: https://<oam-floating-ip>:<oidc-auth-apps-dex-service-NodePort>/dex
-          username_claim: email
+          username_claim: name
           groups_claim: groups
         EOF
 

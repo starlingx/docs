@@ -6,9 +6,11 @@
 Configure Kubernetes for OIDC Token Validation after Bootstrapping the System
 -----------------------------------------------------------------------------
 
-You must configure the Kubernetes cluster's **kube-apiserver** to use the
-**oidc-auth-apps** |OIDC| identity provider for validation of tokens in
-Kubernetes API requests, which use |OIDC| authentication.
+Kubernetes cluster's kube-apiserver |OIDC| token validation is configured by
+default to use the 'oidc-auth-apps' OIDC DEX Identity Provider.
+
+Use this procedure to modify OIDC‑related settings after bootstrap,
+such as changing the issuer URL, client ID, or claims.
 
 .. rubric:: |context|
 
@@ -24,19 +26,19 @@ you can do so at any time using service parameters.
 .. _configure-kubernetes-for-oidc-token-validation-after-bootstrapping-the-system-steps-vlw-k2p-zkb:
 
 #.  Set the following service parameters using the :command:`system
-    service-parameter-add kubernetes kube_apiserver` command.
+    service-parameter-modify kubernetes kube_apiserver` command.
 
     For example:
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ system service-parameter-add kubernetes kube_apiserver oidc-client-id=stx-oidc-client-app
+        ~(keystone_admin)$ system service-parameter-modify kubernetes kube_apiserver oidc-client-id=stx-oidc-client-app
 
-        ~(keystone_admin)]$ system service-parameter-add kubernetes kube_apiserver oidc-issuer-url=https://${OAMIP}:<oidc-auth-apps-dex-service-NodePort>/dex
+        ~(keystone_admin)$ system service-parameter-modify kubernetes kube_apiserver oidc-issuer-url=https://${OAMIP}:<oidc-auth-apps-dex-service-NodePort>/dex
 
-        ~(keystone_admin)]$ system service-parameter-add kubernetes kube_apiserver oidc-username-claim=email
+        ~(keystone_admin)$ system service-parameter-modify kubernetes kube_apiserver oidc-username-claim=name
 
-        ~(keystone_admin)]$ system service-parameter-add kubernetes kube_apiserver oidc-groups-claim=groups
+        ~(keystone_admin)$ system service-parameter-modify kubernetes kube_apiserver oidc-groups-claim=groups
 
     where:
 
