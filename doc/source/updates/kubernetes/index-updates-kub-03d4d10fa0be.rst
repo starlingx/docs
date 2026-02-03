@@ -10,6 +10,12 @@
 
 .. only:: partner
 
+   .. include:: /_includes/upgrade-note2.rest
+      :start-after: warning-begin
+      :end-before: warning-end
+
+.. only:: partner
+
    .. include:: /updates/index-updates-e3b970bb69ce.rst
       :start-after: kub-begin
       :end-before: kub-end
