@@ -8,18 +8,6 @@ Kubernetes Verified Commercial Hardware
 
 Supported hardware components for use with |prod| are listed here.
 
-.. .. only:: starlingx
-..
-..    For more information on the supported hardware platforms and server
-..    configurations validated for |prod-long|, please refer to
-..    :ref:`Self-Validated and Certified Servers <cert-hw-details>`.
-
-.. only:: partner
-
-   For more information on the verified and certified hardware components for
-   hardware platforms and server configurations validated for |prod-long|,
-   please refer to https://www.windriver.com/certified
-
 .. _verified-commercial-hardware-verified-components:
 
 .. table:: Table 1. Verified Components
