@@ -187,6 +187,7 @@
 .. |PSPs| replace:: :abbr:`PSPs (Pod Security Policies)`
 .. |PTP| replace:: :abbr:`PTP (Precision Time Protocol)`
 .. |PTS| replace:: :abbr:`PTS (Primary Time Source)`
+.. |PV| replace:: :abbr:`PV (Persistent Volume)`
 .. |PVs| replace:: :abbr:`PVs (Persistent Volumes)`
 .. |PVC| replace:: :abbr:`PVC (Persistent Volume Claim)`
 .. |PVCs| replace:: :abbr:`PVCs (Persistent Volume Claims)`
