@@ -349,11 +349,11 @@ which include links to detailed documentation for each application.
 
        docker.io/oranscinf/pti-o2imsdms:2.2.1
    * - portieris
-     - Debian-0.13.34-1
+     - Portieris Helm-0.13.35-1
      - Optional
-     - v0.13.34
+     - v0.13.35
      - :ref:`install-portieris`
-     - icr.io/portieris/portieris:v0.13.34
+     - icr.io/portieris/portieris:v0.13.35
 
        registry.local:9001/icr.io/portieris
    * - sts-silicom
