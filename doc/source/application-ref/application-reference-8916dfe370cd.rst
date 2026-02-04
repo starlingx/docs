@@ -475,39 +475,37 @@ which include links to detailed documentation for each application.
 
        docker.io/library/busybox:1.37.0
    * - rook-ceph
-     - rook-ceph-1.16.6
+     - rook-ceph-1.17.8
 
-       rook-ceph-cluster-1.16.6
+       rook-ceph-cluster-1.17.8
 
-       rook-ceph-provisioner-2.1.0
+       rook-ceph-provisioner-2.2.0
 
-       rook-ceph-floating-monitor-2.1.0
+       rook-ceph-floating-monitor-2.2.0
      - Optional
-     - v1.16.6
+     - v1.17.8
      - :ref:`install-rook-ceph-a7926a1f9b70`
-     - quay.io/ceph/ceph:v18.2.5
+     - quay.io/ceph/ceph:v18.2.7
 
-       quay.io/cephcsi/cephcsi:v3.13.1
+       quay.io/cephcsi/cephcsi:v3.14.2
 
-       registry.k8s.io/sig-storage/csi-provisioner:v5.1.0
+       registry.k8s.io/sig-storage/csi-provisioner:v5.2.0
 
        registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.13.0
 
-       registry.k8s.io/sig-storage/csi-resizer:v1.13.1
+       registry.k8s.io/sig-storage/csi-resizer:v1.13.2
 
-       registry.k8s.io/sig-storage/csi-snapshotter:v8.2.0
+       registry.k8s.io/sig-storage/csi-snapshotter:v8.2.1
 
-       docker.io/openstackhelm/ceph-config-helper:ubuntu_jammy_18.2.2-1-20240312
+       docker.io/openstackhelm/ceph-config-helper:ubuntu_jammy_18.2.2-1-20241210
 
-       docker.io/rook/ceph:v1.16.6
+       docker.io/rook/ceph:v1.17.8
 
-       registry.k8s.io/sig-storage/csi-attacher:v4.8.0
+       registry.k8s.io/sig-storage/csi-attacher:v4.8.1
 
-       quay.io/airshipit/kubernetes-entrypoint:v1.0.0
+       docker.io/bitnamilegacy/kubectl:1.33.4
 
-       docker.io/bitnamilegacy/kubectl:1.29
-
-       docker.io/starlingx/stx-ceph-manager:stx.11.0-v18.2.2-0
+       docker.io/starlingx/stx-ceph-manager:stx.12.0-v18.2.2-0
    * - stx-openstack
      - `starlingx/openstack-armada-app <https://opendev.org/starlingx/openstack-armada-app/src/branch/master/stx-openstack-helm-fluxcd/stx-openstack-helm-fluxcd>`__
      - Optional
