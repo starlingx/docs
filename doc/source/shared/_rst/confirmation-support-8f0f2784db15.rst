@@ -7,6 +7,8 @@
 CLI Confirmation Support Commands
 =================================
 
+.. begin-cli-ref-listing
+
 When the user runs any of the following commands, a confirmation request
 message is prompted if the user CLI confirmation request feature is enabled.
 For details on CLI confirmation feature, see :ref:`cliconfirmationsupport`.
@@ -108,3 +110,5 @@ For details on CLI confirmation feature, see :ref:`cliconfirmationsupport`.
 
 For the list of other commands such as ``dcmanager``, ``fm``, ``sw-manager``,
 ``system``, see `CLI Reference <https://docs.starlingx.io/cli_ref/index.html>`__.
+
+.. end-cli-ref-listing
