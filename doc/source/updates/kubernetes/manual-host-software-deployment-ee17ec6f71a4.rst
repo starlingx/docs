@@ -747,8 +747,8 @@ standard configuration.
 
    .. note::
 
-       If it is a System Controller, the deployment should not be deleted
-       until the subclouds are up-to-date.
+       Do not delete any previous release(s) from the System Controller while
+       there are subclouds running those release(s).
 
    In the case of software deployment of a new major release, you should remove
    the old major release to reclaim disk space.
