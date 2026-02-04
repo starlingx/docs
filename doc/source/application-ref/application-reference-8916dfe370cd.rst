@@ -425,27 +425,27 @@ which include links to detailed documentation for each application.
 
        registry.k8s.io/kubebuilder/kube-rbac-proxy:v0.15.0
    * - istio
-     - base-1.28.1
+     - base-1.28.3
 
-       cni-1.28.1
+       cni-1.28.3
 
-       istiod-1.28.1
+       istiod-1.28.3
 
-       istio-ingress-1.28.1
+       istio-ingress-1.28.3
 
-       istio-egress-1.28.1
+       istio-egress-1.28.3
 
        kiali-server-2.18.0
      - Optional
-     - Istio - 1.28.1
+     - Istio - 1.28.3
 
        Kiali - v2.18.0
      - :ref:`istio-service-mesh-application-eee5ebb3d3c4`
-     - docker.io/istio/install-cni:1.28.1
+     - docker.io/istio/install-cni:1.28.3
 
-       docker.io/istio/pilot:1.28.1
+       docker.io/istio/pilot:1.28.3
 
-       docker.io/istio/proxyv2:1.28.1
+       docker.io/istio/proxyv2:1.28.3
 
        quay.io/kiali/kiali:v2.18.0
    * - kubernetes-power-manager
