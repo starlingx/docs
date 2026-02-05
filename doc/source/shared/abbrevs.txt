@@ -138,6 +138,7 @@
 .. |mTLS| replace:: :abbr:`mTLS (Mutual Transport Layer Security)`
 .. |MTU| replace:: :abbr:`MTU (Maximum Transmission Unit)`
 .. |NA| replace:: :abbr:`NA (Not Applicable)`
+.. |NAC| replace:: :abbr:`NAC (Network Acceleration Complex)`
 .. |NAT| replace:: :abbr:`NAT (Network Address Translation)`
 .. |NAS| replace:: :abbr:`NAS (Network Attached Storage)`
 .. |NF| replace:: :abbr:`NF (Network Function)`
