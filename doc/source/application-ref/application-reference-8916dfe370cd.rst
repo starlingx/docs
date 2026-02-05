@@ -154,7 +154,7 @@ which include links to detailed documentation for each application.
      - Optional
      - v2.15.0
      - :ref:`dell-storage-backend-28f5771e6d9b`
-     - docker.io/nginxinc/nginx-unprivileged:1.29
+     - docker.io/nginxinc/nginx-unprivileged:1.29.3
 
        docker.io/otel/opentelemetry-collector:0.135.0
 
