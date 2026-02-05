@@ -85,14 +85,14 @@ For example:
 
 -   If you are using NetApp Trident, ensure that your NetApp backend version is
     compatible with Trident 25.10.0 before upgrading Kubernetes to version
-    |kube-ver| and after updating |prod| to version |prod-ver|. For more
+    1.34.1 and after updating |prod| to version |v_master|. For more
     information, see :ref:`Upgrade the NetApp Trident Software
     <upgrade-the-netapp-trident-software-c5ec64d213d3>`.
 
 .. note::
 
     The sysadmin and admin passwords must be set to the same value prior to
-    starting an upgrade from |prod-long| Release |v_r9| to |prod| Release |v_r10|.
+    starting an upgrade from |prod-long| Release |v_r11| to |prod| Release |v_master|.
 
 
 .. only:: partner
