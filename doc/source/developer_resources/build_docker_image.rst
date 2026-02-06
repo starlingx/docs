@@ -18,6 +18,26 @@ builder.
    :local:
    :depth: 1
 
+-----------------------
+Environment Setup
+-----------------------
+
+The Docker image build scripts (build-stx-base.sh, build-stx-images.sh,
+build-wheel-tarball.sh) should be run inside the StarlingX builder container,
+which provides the necessary build environment and Docker-in-Docker capability.
+
+To enter the builder container:
+
+::
+
+    stx shell
+
+Once inside the builder container, the required environment variables
+(MY_REPO, MY_WORKSPACE, DEBIAN_SNAPSHOT, etc.) are automatically set.
+
+For complete setup instructions on creating the build environment, refer to
+the :ref:`StarlingX Build Guide <starlingx_build_tools>`.
+
 ----------
 Base image
 ----------
@@ -26,76 +46,138 @@ The StarlingX base image is the operating system image that provides the
 base for the StarlingX Docker images. This is built using the
 build-stx-base.sh tool in stx-root/build-tools/build-docker-images.
 
-Currently, we build two base images with CentOS - one for use with
-the stable build stream images, and one for the dev build stream
-(bleeding edge) images:
+Currently, we build base images for Debian with different codenames (e.g., bullseye, trixie)
+and architectures (e.g., amd64) - one for use with the stable build stream images,
+and one for the dev build stream (bleeding edge) images:
 
 *  The stable base image is configured with repo commands to point to
    the StarlingX build output as the source for packages to be installed
-   in the images. After setting up the repo configuration, a yum upgrade
+   in the images. After setting up the repo configuration, an apt upgrade
    is performed to update installed packages with versions from the
    StarlingX build, to try to align with the host OS as much as
    possible.
 *  The dev base image does not point to the StarlingX build, as packages
-   will come primarily from upstream sources. It currently installs
-   centos-release-openstack-stein in order to add repo configuration to
-   point to the Stein release, which is currently the latest available
-   release.
+   will come primarily from upstream sources.
 
 The base image is passed into the StarlingX Docker image build command
 as an argument.
+
+Base image tags follow the format: ``${OS_CODENAME}-${OS_ARCH}-${BUILD_STREAM}-${IMAGE_VERSION}``
+
+Where IMAGE_VERSION should be:
+
+* **Local builds:** ``${BRANCH}-${USER}`` (e.g., master-slittle1)
+* **Official builds:** ``${BRANCH}-${TIMESTAMP}`` (e.g., master-20231214T070059Z)
+
+When using ``--push --latest --latest-tag ${BRANCH}-latest``, an additional tag is created
+pointing to the most recent build (e.g., master-latest), while keeping versioned tags for
+specific builds.
+
+.. note::
+
+   The examples below use DOCKER_REGISTRY to specify where to push built images.
+   For local development and testing, you can set up a private Docker registry.
+   See :ref:`virtual-create-and-bootstrap-from-a-private-docker-registry` for
+   instructions on creating a local registry.
+
+   Use PUSH_ARGS to optionally push images to a registry and clean up local copies
+   after the build. Omit PUSH_ARGS to keep images locally without pushing.
 
 Example stable build command:
 
 ::
 
-    OS=centos
+    # Verify build environment variables are set (typically provided by build environment)
+    # OS=debian
+    # OS_CODENAME=bullseye
+    # OS_ARCH=amd64
+
     BUILD_STREAM=stable
     BRANCH=master
-    IMAGE_VERSION=${BRANCH}-${BUILD_STREAM}-${USER}
-    LATEST=${BRANCH}-${BUILD_STREAM}-latest
+    IMAGE_VERSION=${BRANCH}-${USER}
+    LATEST_TAG=${BRANCH}-latest
     DOCKER_USER=${USER}
     DOCKER_REGISTRY=192.168.0.1:9001 # Some private registry you've setup for your testing, for example
 
+    # Optional: Push to registry and clean up local images after build
+    PUSH_ARGS="--push --clean"
+
+    # Optional: Keep images locally without pushing
+    # PUSH_ARGS=""
+
     time $MY_REPO/build-tools/build-docker-images/build-stx-base.sh \
         --os ${OS} \
+        --os-codename ${OS_CODENAME} \
+        --os-arch ${OS_ARCH} \
         --stream ${BUILD_STREAM} \
         --version ${IMAGE_VERSION} \
         --user ${DOCKER_USER} --registry ${DOCKER_REGISTRY} \
-        --push \
-        --latest-tag ${LATEST} \
-        --repo local-stx-build,http://${HOSTNAME}:8088/${MY_WORKSPACE}/std/rpmbuild/RPMS \
-        --repo stx-distro,http://${HOSTNAME}:8088/${MY_REPO}/cgcs-${OS}-repo/Binary \
-        --clean
+        --latest --latest-tag ${LATEST_TAG} \
+        --repo "deb [trusted=yes] ${REPOMGR_DEPLOY_URL}deb-local-binary ${OS_CODENAME} main" \
+        --repo "deb [trusted=yes] ${REPOMGR_DEPLOY_URL}deb-local-binary-containers ${OS_CODENAME} main" \
+        --repo "deb [trusted=yes] ${REPOMGR_DEPLOY_URL}deb-local-build ${OS_CODENAME} main" \
+        ${PUSH_ARGS}
+
+.. note::
+
+   The REPOMGR_DEPLOY_URL variable is automatically set in the builder container
+   and points to the local aptly repository.
+
+   For container builds, you need to specify multiple --repo arguments to include:
+
+   * deb-local-binary: Base binary packages (common layer)
+   * deb-local-binary-containers: Container-specific packages
+   * deb-local-build: Your locally built StarlingX packages (highest priority)
+
+   The deb-merge-all repository used for ISO builds does not include the containers
+   layer by default. Container builds require packages from deb-local-binary-containers
+   that are not included in the ISO merge.
 
 Example dev build command:
 
 ::
 
-    OS=centos
+    # Verify build environment variables are set (typically provided by build environment)
+    # OS=debian
+    # OS_CODENAME=bullseye
+    # OS_ARCH=amd64
+
     BUILD_STREAM=dev
     BRANCH=master
-    IMAGE_VERSION=${BRANCH}-${BUILD_STREAM}-${USER}
-    LATEST=${BRANCH}-${BUILD_STREAM}-latest
+    IMAGE_VERSION=${BRANCH}-${USER}
+    LATEST_TAG=${BRANCH}-latest
     DOCKER_USER=${USER}
     DOCKER_REGISTRY=192.168.0.1:9001 # Some private registry you've setup for your testing, for example
 
+    # Optional: Push to registry and clean up local images after build
+    PUSH_ARGS="--push --clean"
+
+    # Optional: Keep images locally without pushing
+    # PUSH_ARGS=""
+
     time $MY_REPO/build-tools/build-docker-images/build-stx-base.sh \
         --os ${OS} \
+        --os-codename ${OS_CODENAME} \
+        --os-arch ${OS_ARCH} \
         --stream ${BUILD_STREAM} \
         --version ${IMAGE_VERSION} \
         --user ${DOCKER_USER} --registry ${DOCKER_REGISTRY} \
-        --push \
-        --latest-tag ${LATEST} \
-       --clean
+        --latest --latest-tag ${LATEST_TAG} \
+        --local \
+        ${PUSH_ARGS}
 
-If you are not making changes to any source packages (ie. RPMs) that
-need to be installed in your designer-built images, you can use the
-official StarlingX built stx-base image. For example:
-https://hub.docker.com/r/starlingx/stx-centos/tags
+.. note::
 
-*  Stable base image: starlingx/stx-centos:master-stable-latest
-*  Dev base image: starlingx/stx-centos:master-dev-latest
+   Dev builds use the --local flag to build from locally built StarlingX packages
+   in your build environment.
+
+If you are not making changes to any source packages that need to be
+installed in your designer-built images, you can use the official
+StarlingX built stx-base image. For example:
+https://hub.docker.com/r/starlingx/stx-debian/tags
+
+*  Stable base image: starlingx/stx-debian:bullseye-amd64-master-stable-latest
+*  Dev base image: starlingx/stx-debian:bullseye-amd64-master-dev-latest
 
 ---------------
 Building wheels
@@ -118,9 +200,9 @@ If you are not modifying any python modules, you can use the official
 StarlingX built wheels tarball:
 
 *  Stable wheels:
-   https://mirror.starlingx.windriver.com/mirror/starlingx/master/centos/latest_docker_image_build/outputs/wheels/stx-centos-stable-wheels.tar
+   https://mirror.starlingx.windriver.com/mirror/starlingx/master/debian/bullseye/amd64/monolithic/latest_docker_image_build/outputs/wheels/stx-debian-stable-wheels.tar
 *  Dev wheels:
-   https://mirror.starlingx.windriver.com/mirror/starlingx/master/centos/latest_docker_image_build/outputs/wheels/stx-centos-dev-wheels.tar
+   https://mirror.starlingx.windriver.com/mirror/starlingx/master/debian/bullseye/amd64/monolithic/latest_docker_image_build/outputs/wheels/stx-debian-dev-wheels.tar
 
 ***********
 Base wheels
@@ -149,26 +231,26 @@ Example build command:
 
 ::
 
-    OS=centos
     BUILD_STREAM=stable
 
-    ${MY_REPO}//build-tools/build-wheels/build-wheel-tarball.sh \
+    ${MY_REPO}/build-tools/build-wheels/build-wheel-tarball.sh \
         --os ${OS} \
+        --os-codename ${OS_CODENAME} \
         --stream ${BUILD_STREAM}
 
 | This will produce a wheels tarball in your workspace:
-| ${MY_WORKSPACE}/std/build-wheels-${OS}-${BUILD_STREAM}/stx-${OS}-${BUILD_STREAM}-wheels.tar
+| ${MY_WORKSPACE}/std/build-wheels-${OS}-${OS_CODENAME}-${BUILD_STREAM}/stx-${OS}-${BUILD_STREAM}-wheels.tar
 
 ****************
 StarlingX wheels
 ****************
 
 The StarlingX build provides support for producing python wheels during
-the build. For CentOs, this means updating the package rpm specfile to
-build the wheel and package it in a -wheels package. The names of the
+the build. For Debian, this means updating the package debian/rules file
+to build the wheel and package it in a -wheels package. The names of the
 wheels packages to be included in the tarball are listed in the
 wheels.inc files in the corresponding repo (ie.
-centos_stable_wheels.inc).
+debian_stable_wheels.inc).
 
 ---------------
 Building images
@@ -179,54 +261,39 @@ files, with the base image and wheels tarball as input. The images are
 built by the build-stx-images.sh tool, in
 stx-root/build-tools/build-docker-images. The build-stx-images.sh tool
 will search the StarlingX repos for a corresponding docker_images.inc
-file (ie. centos_dev_docker_images.inc) which contains a list of
-subdirectories that contain the associated image directives files, which
-are processed and built.
+file which contains a list of subdirectories that contain the associated
+image directives files, which are processed and built.
 
-The following diff provides an example of changes made to a specfile to
-add building a wheel to a package:
+The docker_images.inc files follow these naming patterns:
+
+* **${OS}_${OS_CODENAME}_${BUILD_STREAM}_docker_images.inc** (preferred format)
+  Example: debian_bullseye_stable_docker_images.inc
+* **${OS}_${BUILD_STREAM}_docker_images.inc** (backward compatibility, will be removed)
+  Example: debian_dev_docker_images.inc
+
+Application image tags follow the format: ``${PREFIX}-${OS}-${OS_CODENAME}-${OS_ARCH}-${BUILD_STREAM}-${VERSION}.${UPDATE_VER}``
+
+The following diff provides an example of changes made to a debian/rules file to
+add building a wheel to a package (example for reference):
 
 ::
 
-    diff --git a/openstack/distributedcloud-client/centos/distributedcloud-client.spec b/openstack/distributedcloud-client/centos/distributedcloud-client.spec
-    index c6e17f6..7dc83f5 100644
-    --- a/openstack/distributedcloud-client/centos/distributedcloud-client.spec
-    +++ b/openstack/distributedcloud-client/centos/distributedcloud-client.spec
-    @@ -20,6 +20,8 @@ BuildArch:     noarch
+    # Example showing wheel build integration in debian/rules
+    # Add python3-pip and python3-wheel to Build-Depends in debian/control
 
-     BuildRequires: python2-devel
-     BuildRequires: python-setuptools
-    +BuildRequires: python2-pip
-    +BuildRequires: python2-wheel
-     BuildRequires: python-jsonschema >= 2.0.0
-     BuildRequires: python-keystonemiddleware
-     BuildRequires: python-oslo-concurrency
-    @@ -75,10 +77,13 @@ rm -rf {test-,}requirements.txt tools/{pip,test}-requires
-     %build
-     export PBR_VERSION=%{version}
-     %{__python2} setup.py build
-    +%py2_build_wheel
+    override_dh_auto_build:
+        dh_auto_build
+        python3 setup.py bdist_wheel
 
-     %install
-     export PBR_VERSION=%{version}
-     %{__python2} setup.py install --skip-build --root %{buildroot}
-    +mkdir -p $RPM_BUILD_ROOT/wheels
-    +install -m 644 dist/*.whl $RPM_BUILD_ROOT/wheels/
+    override_dh_auto_install:
+        dh_auto_install
+        mkdir -p debian/tmp/wheels
+        cp dist/*.whl debian/tmp/wheels/
 
-     # prep SDK package
-     mkdir -p %{buildroot}/usr/share/remote-clients
-    @@ -94,3 +99,11 @@ tar zcf %{buildroot}/usr/share/remote-clients/%{pypi_name}-%{version}.tgz --excl
-     %files sdk
-     /usr/share/remote-clients/%{pypi_name}-%{version}.tgz
-
-    +%package wheels
-    +Summary: %{name} wheels
-    +
-    +%description wheels
-    +Contains python wheels for %{name}
-    +
-    +%files wheels
-    +/wheels/*
+    # Create a separate wheels package in debian/control:
+    # Package: <package-name>-wheels
+    # Architecture: all
+    # Description: Python wheels for <package-name>
 
 The get-stx-wheels.sh script, called by build-wheel-tarball.sh, will
 gather the set of -wheels packages, defined by the corresponding
@@ -321,7 +388,7 @@ loci include:
 *  PROJECT_REF: git branch or tag for main project source repo
 *  PIP_PACKAGES: list of python modules to be installed, beyond those
    specified by project dependencies or requirements
-*  DIST_PACKAGES: additional packages to be installed (eg. RPMs from
+*  DIST_PACKAGES: additional packages to be installed (eg. Debian packages from
    repo, configured by base image)
 *  PROFILES: bindep profiles supported by project to be installed (eg.
    apache)
@@ -367,22 +434,55 @@ Example image build command, using the official StarlingX base image and wheels:
 
 ::
 
-    OS=centos
+    # Verify build environment variables are set (typically provided by build environment)
+    # OS=debian
+    # OS_CODENAME=bullseye
+    # OS_ARCH=amd64
+
     BUILD_STREAM=stable
     BRANCH=master
-    CENTOS_BASE=starlingx/stx-centos:${BRANCH}-${BUILD_STREAM}-latest
-    WHEELS=https://mirror.starlingx.windriver.com/mirror/starlingx/master/centos/latest_docker_image_build/outputs/wheels//stx-centos-${BUILD_STREAM}-wheels.tar
-    DOCKER_USER=${USER}
-    DOCKER_REGISTRY=192.168.0.1:9001 # Some private registry you've setup for your testing, for example
+
+    # Option 1: Use official StarlingX base image
+    DEBIAN_BASE=starlingx/stx-debian:${OS_CODENAME}-${OS_ARCH}-${BUILD_STREAM}-${BRANCH}-latest
+
+    # Option 2: Use locally built base image (must include registry prefix)
+    # DEBIAN_BASE=${DOCKER_REGISTRY}/${DOCKER_USER}/stx-debian:${OS_CODENAME}-${OS_ARCH}-${BUILD_STREAM}-${BRANCH}-${DOCKER_USER}
+
+    # Option 1: Use official StarlingX wheels
+    WHEELS=https://mirror.starlingx.windriver.com/mirror/starlingx/master/debian/bullseye/amd64/monolithic/latest_docker_image_build/outputs/wheels//stx-debian-${BUILD_STREAM}-wheels.tar
+
+    # Option 2: Use locally built wheels
+    # WHEELS=${MY_WORKSPACE}/std/build-wheels-${OS}-${OS_CODENAME}-${BUILD_STREAM}/stx-${OS}-${BUILD_STREAM}-wheels.tar
+
+    # Option 1: Use official StarlingX registry (Docker Hub)
+    DOCKER_USER=starlingx
+    DOCKER_REGISTRY=docker.io
+
+    # Option 2: Use local private registry
+    # DOCKER_USER=${USER}
+    # DOCKER_REGISTRY=192.168.0.1:9001 # Some private registry you've setup for your testing, for example
+
+    # Image versioning
+    IMAGE_VERSION=${BRANCH}-${USER}  # For local builds, or ${BRANCH}-${TIMESTAMP} for official builds
+    LATEST_PREFIX=${BRANCH}-latest   # Tag for most recent build
+
+    # Optional: Push to registry and clean up local images after build
+    PUSH_ARGS="--push --clean"
+
+    # Optional: Keep images locally without pushing
+    # PUSH_ARGS=""
 
     time $MY_REPO/build-tools/build-docker-images/build-stx-images.sh \
-        --os centos \
+        --os debian \
+        --os-codename ${OS_CODENAME} \
+        --os-arch ${OS_ARCH} \
         --stream ${BUILD_STREAM} \
-        --base ${CENTOS_BASE} \
+        --base ${DEBIAN_BASE} \
         --wheels ${WHEELS} \
         --user ${DOCKER_USER} --registry ${DOCKER_REGISTRY} \
-        --push --latest \
-        --clean
+        --version ${IMAGE_VERSION} \
+        --latest --latest-prefix ${LATEST_PREFIX} \
+        ${PUSH_ARGS}
 
 If I want to build using the wheels tarball from my build, instead:
 
@@ -457,7 +557,7 @@ of the entire image. The tool allows for updates via:
    *  Python module source directory
    *  Python module source git repository
 
-*  software packages (currently only supporting RPM packages on CentOS)
+*  software packages (currently supporting Debian packages)
 *  customization script: a bash script that the updater will run that
    can make necessary modifications in the image that can't be handled
    by updating software
@@ -514,7 +614,7 @@ Examples
 ::
 
     ## Upstream image:
-    STX_MIRROR_DOCKER_URL="https://mirror.starlingx.windriver.com/mirror/starlingx/master/centos/latest_docker_image_build/outputs/docker-images"
+    STX_MIRROR_DOCKER_URL="https://mirror.starlingx.windriver.com/mirror/starlingx/master/debian/bullseye/amd64/monolithic/latest_docker_image_build/outputs/docker-images"
     DOCKER_USER=mydockerid # My docker ID
     DOCKER_REGISTRY=docker.io # The docker registry to use for pushing. This can be a private registry, like 192.168.2.10:9001
 
@@ -523,7 +623,7 @@ Examples
     #
     # updates/pip-packages/modules/aodh - a git clone of upstream aodh, where I've made changes
     # updates/pip-packages/wheels - a directory with multiple wheel files
-    # updates/dist-packages - a directory with multiple RPM files
+    # updates/dist-packages - a directory with multiple Debian package files
     #
     # Additionally, there's a basic updates/customize.sh bash script that creates
     # a couple of files in /etc:
@@ -536,7 +636,7 @@ Examples
     #
 
     # Get the latest versioned stx-aodh image tag
-    STX_AODH=$(curl ${STX_MIRROR_DOCKER_URL}/images-centos-stable-versioned.lst 2>/dev/null | grep stx-aodh:)
+    STX_AODH=$(curl ${STX_MIRROR_DOCKER_URL}/images-debian-stable-versioned.lst 2>/dev/null | grep stx-aodh:)
     echo ${STX_AODH}
 
     BASE_VERSION=$(echo ${STX_AODH} | sed 's/.*://')
@@ -608,14 +708,12 @@ Examples
     time bash -x ${MY_REPO}/build-tools/build-docker-images/update-stx-image.sh \
         --user ${DOCKER_USER} --registry ${DOCKER_REGISTRY} \
         --from ${DOCKER_REGISTRY}/${DOCKER_USER}/stx-aodh:${BASE_VERSION%.0}.3 \
-        --pkg "${MY_WORKSPACE}/updates/dist-packages/*.rpm" \
+        --pkg "${MY_WORKSPACE}/updates/dist-packages/*.deb" \
         --push \
         --update-id example.4
 
     # We can now do a diff of the piplst files from the updates and verify the change (which can also be seen in output of the tool):
-    # $ diff std/update-images/example.3/stx-aodh-${BASE_VERSION%.0}.3.rpmlst std/update-images/example.4/stx-aodh-${BASE_VERSION%.0}.4.rpmlst
-    # 156a157
-    # > perl-Data-Dumper-2.145-3.el7.x86_64
+    # $ diff std/update-images/example.3/stx-aodh-${BASE_VERSION%.0}.3.dpkglst std/update-images/example.4/stx-aodh-${BASE_VERSION%.0}.4.dpkglst
 
 
     # All of the above can also be done in a single command:
@@ -623,7 +721,7 @@ Examples
         --user ${DOCKER_USER} --registry ${DOCKER_REGISTRY} \
         --from ${STX_AODH} \
         --wheel "${MY_WORKSPACE}/updates/pip-packages/wheels/*.whl" \
-        --pkg "${MY_WORKSPACE}/updates/dist-packages/*.rpm" \
+        --pkg "${MY_WORKSPACE}/updates/dist-packages/*.deb" \
         --module-src ${MY_WORKSPACE}/updates/pip-packages/modules/aodh \
         --customize ${MY_WORKSPACE}/updates/customize.sh \
         --extra ${MY_REPO}/build-tools/build-docker-images/build-stx-base.sh \
