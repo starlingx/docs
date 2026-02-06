@@ -437,6 +437,18 @@ clock
        ~(keystone_admin)]$ system ptp-interface-parameter-add clock0if0 tx_clk=synce
        ~(keystone_admin)]$ system host-if-ptp-assign controller-0 enp1s0f0 clk0if0
 
+   .. note::
+
+      For the :command:`host-if-ptp-assign` command, it is necessary to use the
+      port that provides the interface to the |NIC| |PHC|. To find the port,
+      locate the directory containing the "ptp" subdirectory on required |NIC|:
+
+      .. code-block:: none
+
+         $ ls -dR /sys/class/net/*/device/ptp
+         /sys/class/net/enp1s0f0/device/ptp
+         /sys/class/net/enp2s0f0/device/ptp
+
 #. Create an interface to configure the other ports of NIC1. Use |DPLL| clock
    signal (SyncE) as |TX| reference clock for |PHY| port.
 
@@ -461,6 +473,18 @@ clock
        ~(keystone_admin)]$ system ptp-interface-add clock0if2 clock0
        ~(keystone_admin)]$ system ptp-interface-parameter-add clock0if2 sdp1=input
        ~(keystone_admin)]$ system host-if-ptp-assign controller-0 enp2s0f0 clock0if2
+
+   .. note::
+
+      For the :command:`host-if-ptp-assign` command, it is necessary to use the
+      port that provides the interface to the |NIC| |PHC|. To find the port,
+      locate the directory containing the "ptp" subdirectory on required |NIC|:
+
+      .. code-block:: none
+
+         $ ls -dR /sys/class/net/*/device/ptp
+         /sys/class/net/enp1s0f0/device/ptp
+         /sys/class/net/enp2s0f0/device/ptp
 
 #. Assign the instance to a host.
 
@@ -501,12 +525,36 @@ ts2phc
         ~(keystone_admin)]$ system ptp-interface-parameter-add ts0if0 ts2phc.channel=1 ts2phc.pin_index=1
         ~(keystone_admin)]$ system host-if-ptp-assign controller-0 enp1s0f0 ts0if0
 
+    .. note::
+
+       For the :command:`host-if-ptp-assign` command, it is necessary to use the
+       port that provides the interface to the |NIC| |PHC|. To find the port,
+       locate the directory containing the "ptp" subdirectory on required |NIC|:
+
+       .. code-block:: none
+
+          $ ls -dR /sys/class/net/*/device/ptp
+          /sys/class/net/enp1s0f0/device/ptp
+          /sys/class/net/enp2s0f0/device/ptp
+
 #. Assign the host interface(s) of the other |NICs| that will be
    synchronized by the |GNSS| timestamps.
 
    .. code-block:: none
 
        ~(keystone_admin)]$ system host-if-ptp-assign controller-0 enp2s0f0 ts0if0
+   
+   .. note::
+
+       For the :command:`host-if-ptp-assign` command, it is necessary to use the
+       port that provides the interface to the |NIC| |PHC|. To find the port,
+       locate the directory containing the "ptp" subdirectory on required |NIC|:
+
+       .. code-block:: none
+
+            $ ls -dR /sys/class/net/*/device/ptp
+            /sys/class/net/enp1s0f0/device/ptp
+            /sys/class/net/enp2s0f0/device/ptp
 
 #. Assign the instance to a host.
 
@@ -592,17 +640,17 @@ phc2sys
        ~(keystone_admin)]$ system ptp-instance-parameter-add phc0 uds_address=/var/run/ptp4l-ptp0
        ~(keystone_admin)]$ system ptp-instance-parameter-add phc0 cmdline_opts='-w -s enp1s0f0'
 
-    : note:
+   .. note::
 
-       For the -s option in the ``cmdline_opts`` parameter, it is necessary to
-       add the |PTP| port of NIC1. To find the |PTP| port, find the interface
-       that contains the ``ptp`` folder:
+       For the -s option in the cmdline_opts parameter, it is necessary to add
+       the |PTP| port of NIC1. To identify the |PTP| port, find the interface
+       that contains the ptp folder on required |NIC|:
 
        .. code-block:: none
 
-           $ ls /sys/class/net/enp1*/device/ptp
-           /sys/class/net/enp1s0f0/device/ptp:
-           ptp0
+           $ ls -dR /sys/class/net/*/device/ptp
+           /sys/class/net/enp1s0f0/device/ptp
+           /sys/class/net/enp2s0f0/device/ptp
 
 #. Assign the instance to a host.
 
@@ -658,6 +706,18 @@ clock
        ~(keystone_admin)]$ system ptp-interface-parameter-add clock0if0 tx_clk=synce
        ~(keystone_admin)]$ system host-if-ptp-assign controller-0 enp1s0f0 clk0if0
 
+   .. note::
+
+      For the :command:`host-if-ptp-assign` command, it is necessary to use the
+      port that provides the interface to the |NIC| |PHC|. To find the port,
+      locate the directory containing the "ptp" subdirectory on required |NIC|:
+
+      .. code-block:: none
+
+         $ ls -dR /sys/class/net/*/device/ptp
+         /sys/class/net/enp1s0f0/device/ptp
+         /sys/class/net/enp2s0f0/device/ptp
+
 #. Create an interface to configure the other ports of NIC1. Use |DPLL| clock
    signal (SyncE) as |TX| reference clock for |PHY| port.
 
@@ -683,6 +743,18 @@ clock
        ~(keystone_admin)]$ system ptp-interface-add clock0if2 clock0
        ~(keystone_admin)]$ system ptp-interface-parameter-add clock0if2 sdp1=input
        ~(keystone_admin)]$ system host-if-ptp-assign controller-0 enp2s0f0 clock0if2
+
+   .. note::
+
+      For the :command:`host-if-ptp-assign` command, it is necessary to use the
+      port that provides the interface to the |NIC| |PHC|. To find the port,
+      locate the directory containing the "ptp" subdirectory on required |NIC|:
+
+      .. code-block:: none
+
+         $ ls -dR /sys/class/net/*/device/ptp
+         /sys/class/net/enp1s0f0/device/ptp
+         /sys/class/net/enp2s0f0/device/ptp
 
 #. Assign the instance to a host.
 
@@ -716,6 +788,19 @@ ts2phc
          ~(keystone_admin)]$ system ptp-interface-add ts0if0 ts0
          ~(keystone_admin)]$ system ptp-interface-parameter-add ts0if0 ts2phc.channel=1 ts2phc.pin_index=1
          ~(keystone_admin)]$ system host-if-ptp-assign controller-0 enp2s0f0 ts0if0
+
+     .. note::
+
+         For the :command:`host-if-ptp-assign` command, it is necessary to use
+         the port that provides the interface to the |NIC| |PHC|. To find the
+         port, locate the directory containing the "ptp" subdirectory on
+         required |NIC|:
+
+         .. code-block:: none
+
+            $ ls -dR /sys/class/net/*/device/ptp
+            /sys/class/net/enp1s0f0/device/ptp
+            /sys/class/net/enp2s0f0/device/ptp
 
 #. Assign the instance to a host.
 
@@ -799,6 +884,18 @@ phc2sys
        ~(keystone_admin)]$ system ptp-instance-parameter-add phc0 domainNumber=24
        ~(keystone_admin)]$ system ptp-instance-parameter-add phc0 uds_address=/var/run/ptp4l-ptp0
        ~(keystone_admin)]$ system ptp-instance-parameter-add phc0 cmdline_opts='-w -s enp1s0f0'
+
+   .. note::
+
+       For the -s option in the cmdline_opts parameter, it is necessary to add
+       the |PTP| port of NIC1. To identify the |PTP| port, find the interface
+       that contains the ptp folder on required |NIC|:
+
+       .. code-block:: none
+
+           $ ls -dR /sys/class/net/*/device/ptp
+           /sys/class/net/enp1s0f0/device/ptp
+           /sys/class/net/enp2s0f0/device/ptp
 
 #. Assign the instance to a host.
 
