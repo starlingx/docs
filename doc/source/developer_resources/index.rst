@@ -9,6 +9,7 @@ Developer Resources
    :maxdepth: 1
 
    build_guide
+   multi_os_support
    backup_restore
    build_docker_image
    code-submission-guide

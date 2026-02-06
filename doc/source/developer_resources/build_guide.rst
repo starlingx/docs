@@ -251,6 +251,14 @@ The build expects a configuration file, ``stx.conf`` (`example <https://opendev.
 to exist at the root of the build tools working directory. It is a key/value file containing
 various build options. The ``stx config`` command may be used to add/modify entries in the file.
 
+Key configuration parameters:
+
+* ``os_id`` - Operating system identifier (debian)
+* ``os_codename`` - Debian release codename (bullseye or trixie)
+* ``os_arch`` - Architecture (amd64 or arm64)
+
+For detailed information about building multiple Debian releases, see :doc:`multi_os_support`.
+
 ::
 
   # Init stx tool
@@ -266,8 +274,11 @@ various build options. The ``stx config`` command may be used to add/modify entr
   stx config --add project.gituser ${USER}
   stx config --add project.gitemail ${USER_EMAIL}
 
-  # This will be included in the name of your build container and the basename for $MY_REPO_ROOT_DIR  
+  # This will be included in the name of your build container and the basename for $MY_REPO_ROOT_DIR
   stx config --add project.name ${PROJECT}
+
+  # Set OS codename (bullseye or trixie)
+  stx config --add os_codename bullseye
 
   stx config --show
   # Show usage information
@@ -426,28 +437,33 @@ the repo root ``$MY_REPO/stx`` the download directory is: ``$STX_MIRROR``
 
 All the below lists with build types will be scanned in the repo root ``$MY_REPO/stx``:
 
-* debian_pkg_dirs
-* debian_pkg_dirs_rt
-* debian_pkg_dirs_installer
+* debian_${os_codename}_pkg_dirs_std
+* debian_${os_codename}_pkg_dirs_rt
+* debian_${os_codename}_pkg_dirs_installer
+
+Where ``${os_codename}`` is the value from ``stx.conf`` (e.g., bullseye or trixie).
+
+.. note::
+   Legacy names ``debian_pkg_dirs`` and ``debian_pkg_dirs_rt`` are still supported for Bullseye builds.
 
 **********************************
 Download 3rd-party tar & deb files
 **********************************
 
-Run below command to download the debian binary packages (distribution: bullseye)
+Run below command to download the debian binary packages for the configured OS release
 into directory ``$STX_MIRROR/binaries``:
 
 ::
 
   downloader -b -B std,rt
 
-All the below lists of binary packages will be downloaded:
+All the below lists of binary packages will be downloaded based on ``os_codename`` in ``stx.conf``:
 
 ::
 
-  $MY_REPO_ROOT_DIR/stx-tools/debian-mirror-tools/config/debian/common/base-bullseye.lst
-  $MY_REPO_ROOT_DIR/stx-tools/debian-mirror-tools/config/debian/<layer>/os-std.lst
-  $MY_REPO_ROOT_DIR/stx-tools/debian-mirror-tools/config/debian/<layer>/os-rt.lst
+  $MY_REPO_ROOT_DIR/stx-tools/debian-mirror-tools/config/debian/${os_codename}/common/base-${os_codename}.lst
+  $MY_REPO_ROOT_DIR/stx-tools/debian-mirror-tools/config/debian/${os_codename}/<layer>/os-std.lst
+  $MY_REPO_ROOT_DIR/stx-tools/debian-mirror-tools/config/debian/${os_codename}/<layer>/os-rt.lst
 
 You can also run below command to download both sources and binaries:
 
@@ -495,7 +511,7 @@ The ``build-pkgs`` has two phases based on the Debian package's build:
       if the dsc file of package dhcp exists:
           reuse the existing dsc file
           return
-      create dsc file for package 'dhcp' and add the checksum to cache 
+      create dsc file for package 'dhcp' and add the checksum to cache
 
 2) Build avoidance is enabled by default for this phase, the build option '-c' will turn 'build avoidance' off.
 
@@ -516,7 +532,7 @@ To Build packages:
   build-pkgs
 
   # If you want to clean and build all:
-  build-pkgs --clean 
+  build-pkgs --clean
 
   # If you just want to resume the previous build, please run without '-c':
   # build-pkgs
@@ -541,7 +557,7 @@ To Build packages:
   Be careful, ``--clean`` not only cleans the whole build directory
   ``/localdisk/loadbuild/<user>/<project>/{std,rt}`` but also cleans the local
   repository "deb-local-build". This means all the starlingX packages will be
-  built from scratch and this will take time. 
+  built from scratch and this will take time.
 
 .. _build_iso:
 
