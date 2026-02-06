@@ -331,7 +331,7 @@ which include links to detailed documentation for each application.
 
        docker.io/hashicorp/vault-k8s:1.2.1
 
-       docker.io/starlingx/stx-vault-manager:stx.11.0-v1.32.6
+       docker.io/starlingx/stx-vault-manager:stx.12.0-v1.34.3
    * - oran-o2
      - oran-o2-v2.2.1
      - Optional
