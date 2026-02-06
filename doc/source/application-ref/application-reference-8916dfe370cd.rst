@@ -246,21 +246,21 @@ which include links to detailed documentation for each application.
      - :ref:`auditd-support-339a51d8ce16`
      - docker.io/starlingx/stx-audit:stx.12.0-v1.0.0
    * - oidc-auth-apps
-     - dex-0.23.0
+     - dex-0.24.0
 
-       secret-observer-0.1.8
+       secret-observer-0.1.9
 
-       oidc-client-0.1.24
+       oidc-client-0.1.25
      - Optional
-     - dex v2.42.0
+     - dex v2.44.0
 
-       dex helm chart 0.23.0
+       dex helm chart 0.24.0
      - :ref:`configure-oidc-auth-applications`
-     - ghcr.io/dexidp/dex:v2.42.0
+     - ghcr.io/dexidp/dex:v2.44.0
 
-       docker.io/curlimages/curl:8.13.0
+       docker.io/curlimages/curl:8.17.0
 
-       docker.io/starlingx/stx-oidc-client:stx.11.0-v1.0.9
+       docker.io/starlingx/stx-oidc-client:stx.12.0-v1.0.10
    * - node-interface-metrics-exporter
      - node-interface-metrics-exporter-0.1.6
      - Optional
