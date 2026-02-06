@@ -47,11 +47,7 @@ Orchestrate the Deployment of a Software Release Across the Subclouds
 After the System Controller has been successfully updated with a new major or
 patch software release; distributed software deployment orchestration can be
 initiated to bring the managed subclouds to the same software level as the
-System Controller. The subclouds must, however, be prestaged with the target
-software before orchestrated deployment can take place.
-
-For more information on Prestaging Subcloud Orchestration see
-:ref:`orchestrate-subcloud-prestage-using-the-cli-eb516473582f`.
+System Controller.
 
 Before orchestrating a major software release deployment across the subclouds,
 it is strongly recommended that a backup of each subcloud to be upgraded is
@@ -71,10 +67,16 @@ across the subclouds to be successful.
 -   Subcloud certificates are up-to-date or will not expire during the
     deployment of the new software release.
 
--   All target subclouds have been prestaged with the software release and the
-    new container images required for that release. See
-    :ref:`orchestrate-subcloud-prestage-using-the-cli-eb516473582f` for
-    instructions.
+-   |Optional|, prestage the new software release and container images to
+    subclouds before the maintenance window to reduce software deployment
+    time. See :ref:`orchestrate-subcloud-prestage-using-the-cli-eb516473582f`.
+
+    -   The :command:`dcmanager sw-deploy-strategy create` command assumes
+        subclouds have been prestaged beforehand and will fail the new
+        software deployment otherwise.
+
+    -   Specify ``--with-prestage`` option to include prestaging in the same
+        strategy along with the sw-deploy operation.
 
 -   For the deployment of major software release, ensure that the controller-0
     is the active controller on each subcloud.
@@ -186,6 +188,8 @@ across the subclouds to be successful.
         [–-max-parallel-subclouds <i>] \
         [–-stop-on-failure <level>] \
         [--group group] \
+        [--with-prestage] \
+        [--sysadmin-password] \
         [--release-id RELEASE_ID] \
         [--snapshot] \
         [--rollback] \
@@ -222,6 +226,33 @@ across the subclouds to be successful.
         strategy that is only applied to all subclouds in the specified group.
         The subcloud group values are used for subcloud apply type and max
         parallel subclouds parameters.
+
+    **with-prestage**
+        Enables orchestration to prestage and then deploy the new software on
+        subclouds that lack the required software and container images. Without
+        this option, the software deployment will fail for non-prestaged subclouds.
+
+        When the ``--with-prestage`` option is used, ``dcmanager`` requires the
+        sysadmin password to run prestage operations on subclouds. You can enter
+        the password interactively or pass it through the command line.
+
+        For Example:
+
+        Prompting the user for the password:
+
+        .. code-block:: none
+
+            ~(keystone_admin)]$ dcmanager sw-deploy-strategy create --with-prestage --release_id starlingx-26.03.0
+
+        Providing the password inline:
+
+        .. code-block:: none
+
+            ~(keystone_admin)]$ dcmanager sw-deploy-strategy create --with-prestage --sysadmin-password PASSWORD --release_id starlingx-26.03.0
+
+    **sysadmin-password**
+        Pass the sysadmin password (optional). Required when using ``--with-prestage``.
+        The password can be provided through command line with this option.
 
     **snapshot**
         Creates a snapshot of the main logical volumes so that, in the case of
@@ -417,7 +448,6 @@ across the subclouds to be successful.
 If the subclouds are upgraded with a major software release, it is recommended
 to also upversion Kubernetes right after the software deployment. See
 :ref:`kubernetes-upversion-orchestration`.
-
 
 Error Handling During an Orchestrated Subcloud Software Deployment
 ------------------------------------------------------------------
