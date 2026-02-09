@@ -369,19 +369,19 @@ which include links to detailed documentation for each application.
 
        quay.io/silicom/tsyncd:2.1.3.6
    * - cert-manager
-     - cert-manager-v1.18.3
+     - cert-manager-v1.18.5
      - Mandatory
-     - v1.18.3
+     - v1.18.5
      - :ref:`the-cert-manager-bootstrap-process`
-     - quay.io/jetstack/cert-manager-controller:v1.18.3
+     - quay.io/jetstack/cert-manager-controller:v1.18.5
 
-       quay.io/jetstack/cert-manager-webhook:v1.18.3
+       quay.io/jetstack/cert-manager-webhook:v1.18.5
 
-       quay.io/jetstack/cert-manager-cainjector:v1.18.3
+       quay.io/jetstack/cert-manager-cainjector:v1.18.5
 
-       quay.io/jetstack/cert-manager-acmesolver:v1.18.3
+       quay.io/jetstack/cert-manager-acmesolver:v1.18.5
 
-       quay.io/jetstack/cert-manager-startupapicheck:v1.18.3
+       quay.io/jetstack/cert-manager-startupapicheck:v1.18.5
    * - platform-integ-apps
      - ceph-csi-rbd-3.15.0
 
