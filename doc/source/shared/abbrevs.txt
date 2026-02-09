@@ -107,6 +107,7 @@
 .. |ICMP| replace:: :abbr:`ICMP (Internet Control Message Protocol)`
 .. |IEEE| replace:: :abbr:`IEEE (Institute of Electrical and Electronics Engineers)`
 .. |IGMP| replace:: :abbr:`IGMP (Internet Group Management Protocol)`
+.. |ILM| replace:: :abbr:`ILM (Index Life Cycle Management)`
 .. |IMS| replace:: :abbr:`IMS (O-Cloud Infrastructure Management Services)`
 .. |IoT| replace:: :abbr:`IoT (Internet of Things)`
 .. |IPAM| replace:: :abbr:`IPAM (IP Address Management)`
