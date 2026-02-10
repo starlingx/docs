@@ -53,12 +53,12 @@ meets the following conditions:
     must be spare openstack-compute (worker) capacity to move instances off the
     openstack-compute (worker) host(s) being upgraded.
 
--   If you are using NetApp Trident in |prod| |prod-ver| and have upgraded from
+-   If you are using NetApp Trident in |prod| |v_master| and have upgraded from
     the |prod| previous version, ensure that your NetApp backend version is
     compatible with Trident 25.10.0 and follow the steps in :ref:`Upgrade the
     NetApp Trident Software <upgrade-the-netapp-trident-software-c5ec64d213d3>`
     to upgrade the Trident drivers to 25.10.0 before upgrading Kubernetes to
-    version |kube-ver|.
+    version 1.34.1.
 
     .. note::
         Avoid administrative controller ``swact`` operations during Kubernetes 

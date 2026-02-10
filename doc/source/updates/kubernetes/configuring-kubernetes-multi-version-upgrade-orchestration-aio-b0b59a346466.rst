@@ -80,13 +80,13 @@ For example:
 
 -   If you are using NetApp Trident, ensure that your NetApp backend version is
     compatible with Trident 25.10.0 before upgrading Kubernetes to version
-    |kube-ver| and after updating |prod| to version |prod-ver|. For more
+    |kube-ver| and after updating |prod| to version |v_master|. For more
     information, see :ref:`upgrade-the-netapp-trident-software-c5ec64d213d3`.
 
 .. note::
 
     The sysadmin and admin passwords must be set to the same value prior to
-    starting an upgrade from |prod-long| Release |v_r10| to |prod| Release |v_master|.
+    starting an upgrade from |prod-long| Release |v_r11| to |prod| Release |v_master|.
 
 .. only:: partner
 
@@ -99,14 +99,13 @@ For example:
    .. code-block:: none
 
       ~(keystone_admin)$ system kube-version-list
-       +-----------------+--------+-------------+
-       | Version         | Target | State       |
-       +-----------------+--------+-------------+
-       | v1.29.2         | True   | active      |
-       | v1.30.6         | False  | available   |
-       | v1.31.5         | False  | available   |
-       | v1.32.2         | False  | available   |
-       +-----------------+--------+-------------+
+      +---------+--------+-------------+
+      | version | target | state       |
+      +---------+--------+-------------+
+      | v1.32.2 | True   | active      |
+      | v1.33.0 | False  | available   |
+      | v1.34.1 | False  | available   |
+      +---------+--------+-------------+
 
 #.  Confirm that the system is healthy.
 
@@ -151,7 +150,7 @@ For example:
 
     .. code-block:: none
 
-        ~(keystone_admin)$ sw-manager kube-upgrade-strategy create --to-version v1.32.2
+        ~(keystone_admin)$ sw-manager kube-upgrade-strategy create --to-version v1.34.1
         Strategy Kubernetes Upgrade Strategy:
           strategy-uuid:                          f03f5944-ee79-4047-8d2e-68bfa6775210
           controller-apply-type:                  serial
@@ -167,7 +166,7 @@ For example:
     where:
 
     ``--to-version``
-       The version of Kubernetes to upgrade to, for example, ``v1.32.2``.
+       The version of Kubernetes to upgrade to, for example, ``v1.34.1``.
        This argument is required.
 
     ``--controller-apply-type`` and ``--storage-apply-type``
@@ -282,14 +281,12 @@ For example:
         stage-name: kube-pre-application-update
         stage-name: kube-upgrade-networking
         stage-name: kube-upgrade-storage
-        stage-name: kube-upgrade-first-control-plane v1.30.6
-        stage-name: kube-upgrade-second-control-plane v1.30.6
-        stage-name: kube-upgrade-first-control-plane v1.31.5
-        stage-name: kube-upgrade-second-control-plane v1.31.5
-        stage-name: kube-upgrade-first-control-plane v1.32.2
-        stage-name: kube-upgrade-second-control-plane v1.32.2
-        stage-name: kube-upgrade-kubelet v1.32.2
-        stage-name: kube-upgrade-kubelet v1.32.2
+        stage-name: kube-upgrade-first-control-plane v1.33.0
+        stage-name: kube-upgrade-second-control-plane v1.33.0
+        stage-name: kube-upgrade-first-control-plane v1.34.1
+        stage-name: kube-upgrade-second-control-plane v1.34.1
+        stage-name: kube-upgrade-kubelet v1.34.1
+        stage-name: kube-upgrade-kubelet v1.34.1
         stage-name: kube-upgrade-complete
         stage-name: kube-post-application-update
         stage-name: kube-upgrade-cleanup
@@ -333,12 +330,12 @@ For example:
         | Property     | Value                                |
         +--------------+--------------------------------------+
         | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
-        | from_version | v1.29.2                              |
-        | to_version   | v1.32.2                              |
-        | state        | downloading-images                   |
-        | created_at   | 2025-09-25T18:32:10.820488+00:00     |
-        | updated_at   | 2025-09-25T18:32:10.885709+00:00     |
-        +--------------+--------------------------------------+
+        | from_version | v1.32.2                              |
+        | to_version   | v1.34.1                              |
+        | state        | downloaded-images                    |
+        | created_at   | 2025-12-18T21:07:35.191352+00:00     |
+        | updated_at   | 2025-12-18T21:08:52.961862+00:00     |
+        +--------------+--------------------------------------+ 
 
     You will see the ``state`` property transition through values, such as
     ``downloading-images``, ``downloaded-images``, ``upgraded-networking``,
@@ -362,22 +359,21 @@ For example:
        | Property     | Value                                |
        +--------------+--------------------------------------+
        | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
-       | from_version | v1.29.2                              |
-       | to_version   | v1.32.2                              |
+       | from_version | v1.32.2                              |
+       | to_version   | v1.34.1                              |
        | state        | upgrade-complete                     |
-       | created_at   | 2025-09-25T18:52:10.885709+00:00     |
-       | updated_at   | 2025-09-25T18:52:11.673259+00:00     |
+       | created_at   | 2025-12-18T21:07:35.191352+00:00     |
+       | updated_at   | 2025-12-18T21:19:44.495586+00:00     |
        +--------------+--------------------------------------+
 
        ~(keystone_admin)$ system kube-version-list
-       +-----------------+--------+-------------+
-       | Version         | Target | State       |
-       +-----------------+--------+-------------+
-       | v1.29.2         | False  | unavailable |
-       | v1.30.6         | False  | unavailable |
-       | v1.31.5         | False  | unavailable |
-       | v1.32.2         | True   | active      |
-       +-----------------+--------+-------------+
+       +---------+--------+-------------+
+       | version | target | state       |
+       +---------+--------+-------------+
+       | v1.32.2 | False  | unavailable |
+       | v1.33.0 | False  | unavailable |
+       | v1.34.1 | True   | active      |
+       +---------+--------+-------------+
 
 #.  Delete the strategy.
 

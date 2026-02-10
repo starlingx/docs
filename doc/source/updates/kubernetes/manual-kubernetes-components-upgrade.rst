@@ -55,17 +55,17 @@ and upgrade various systems.
 -   All updates required for the new Kubernetes version must be transferred to
     the active controller.
 
--   If you are using NetApp Trident in |prod| |prod-ver| and have upgraded from
+-   If you are using NetApp Trident in |prod| |v_master| and have upgraded from
     the |prod| previous version, ensure that your NetApp backend version is
     compatible with Trident 25.10.0 and follow the steps in :ref:`Upgrade the
     NetApp Trident Software <upgrade-the-netapp-trident-software-c5ec64d213d3>`
     to upgrade the Trident drivers to 25.10.0 before upgrading Kubernetes to
-    version 1.32.
+    version 1.34.1.
 
 .. note::
 
     The sysadmin and admin passwords must be set to the same value prior to
-    starting an upgrade from |prod-long| Release |v_r9| to |prod| Release |v_r10|.
+    starting an upgrade from |prod-long| Release |v_r11| to |prod| Release |v_master|.
 
 .. rubric:: |proc|
 
@@ -97,7 +97,7 @@ and upgrade various systems.
 
 #.  List the available Kubernetes versions.
 
-    On a fresh install of |prod| |prod-ver|, the following output appears, for
+    On a fresh install of |prod| |v_master|, the following output appears, for
     example:
 
     .. code-block:: none
@@ -106,13 +106,12 @@ and upgrade various systems.
         +---------+--------+-------------+
         | version | target | state       |
         +---------+--------+-------------+
-        | v1.29.2 | False  | unavailable |
-        | v1.30.6 | False  | unavailable |
-        | v1.31.5 | False  | unavailable |
-        | v1.32.2 | True   | active      |
+        | v1.32.2 | False  | unavailable |
+        | v1.33.0 | False  | unavailable |
+        | v1.34.1 | True   | active      |
         +---------+--------+-------------+
 
-    If |prod| was upgraded to |prod-ver|, the following appears:
+    If |prod| was upgraded to |v_master|, the following appears:
 
     .. code-block:: none
 
@@ -120,10 +119,9 @@ and upgrade various systems.
         +---------+--------+-------------+
         | version | target | state       |
         +---------+--------+-------------+
-        | v1.29.2 | True   | active      |
-        | v1.30.6 | False  | available   |
-        | v1.31.5 | False  | available   |
-        | v1.32.2 | False  | available   |
+        | v1.32.2 | True   | active      |
+        | v1.33.0 | False  | available   |
+        | v1.34.1 | False  | available   |
         +---------+--------+-------------+
    
     The following meanings apply to the output shown:
@@ -155,13 +153,16 @@ and upgrade various systems.
 
     .. code-block:: none
 
-        ~(keystone_admin)]$ system kube-upgrade-start v1.32.2
+        ~(keystone_admin)]$ system kube-upgrade-start v1.34.1
         +--------------+--------------------------------------+
         | Property     | Value                                |
         +--------------+--------------------------------------+
-        | from_version | v1.29.2                              |
-        | to_version   | v1.32.2                              |
+        | uuid         | 66f8294a-b937-431e-acf4-707ca0ccfdd4 |
+        | from_version | v1.32.2                              |
+        | to_version   | v1.34.1                              |
         | state        | upgrade-started                      |
+        | created_at   | 2025-12-18T21:07:35.191352+00:00     |
+        | updated_at   | None                                 |
         +--------------+--------------------------------------+
 
     The upgrade process checks the *applied*/*available* updates, the upgrade
@@ -183,13 +184,13 @@ and upgrade various systems.
         +--------------+--------------------------------------+
         | Property     | Value                                |
         +--------------+--------------------------------------+
-        | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
-        | from_version | v1.29.2                              |
-        | to_version   | v1.32.2                              |
+        | uuid         | 66f8294a-b937-431e-acf4-707ca0ccfdd4 |
+        | from_version | v1.32.2                              |
+        | to_version   | v1.34.1                              |
         | state        | downloading-images                   |
-        | created_at   | 2025-03-26T18:44:46.854319+00:00     |
+        | created_at   | 2025-12-18T21:07:35.191352+00:00     |
         | updated_at   | None                                 |
-        +--------------+--------------------------------------+
+        +--------------+--------------------------------------+ 
 
 #.  Confirm that the download has completed.
 
@@ -199,13 +200,14 @@ and upgrade various systems.
         +--------------+--------------------------------------+
         | Property     | Value                                |
         +--------------+--------------------------------------+
-        | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
-        | from_version | v1.29.2                              |
-        | to_version   | v1.32.2                              |
+        | uuid         | 66f8294a-b937-431e-acf4-707ca0ccfdd4 |
+        | from_version | v1.32.2                              |
+        | to_version   | v1.34.1                              |
         | state        | downloaded-images                    |
-        | created_at   | 2025-03-26T18:44:46.854319+00:00     |
-        | updated_at   | 2025-03-26T18:51:29.486448+00:00     |
-        +--------------+--------------------------------------+
+        | created_at   | 2025-12-18T21:07:35.191352+00:00     |
+        | updated_at   | 2025-12-18T21:08:52.961862+00:00     |
+        +--------------+--------------------------------------+ 
+
 
 #.  Update all applications that require updating before performing the
     Kubernetes version upgrade. This will update all applications that have the
@@ -217,12 +219,12 @@ and upgrade various systems.
         +--------------+--------------------------------------+
         | Property     | Value                                |
         +--------------+--------------------------------------+
-        | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
-        | from_version | v1.29.2                              |
-        | to_version   | v1.32.2                              |
+        | uuid         | 66f8294a-b937-431e-acf4-707ca0ccfdd4 |
+        | from_version | v1.32.2                              |
+        | to_version   | v1.34.1                              |
         | state        | pre-updating-apps                    |
-        | created_at   | 2025-03-26T18:44:46.854319+00:00     |
-        | updated_at   | 2025-03-26T18:51:29.486448+00:00     |
+        | created_at   | 2025-12-18T21:07:35.191352+00:00     |
+        | updated_at   | 2025-12-18T21:08:52.961862+00:00     |
         +--------------+--------------------------------------+
     
     .. note::
@@ -238,12 +240,12 @@ and upgrade various systems.
         +--------------+--------------------------------------+
         | Property     | Value                                |
         +--------------+--------------------------------------+
-        | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
-        | from_version | v1.29.2                              |
-        | to_version   | v1.32.2                              |
+        | uuid         | 66f8294a-b937-431e-acf4-707ca0ccfdd4 |
+        | from_version | v1.32.2                              |
+        | to_version   | v1.34.1                              |
         | state        | upgrading-networking                 |
-        | created_at   | 2025-03-26T18:44:46.854319+00:00     |
-        | updated_at   | 2025-03-26T18:51:29.486448+00:00     |
+        | created_at   | 2025-12-18T21:07:35.191352+00:00     |
+        | updated_at   | 2025-12-18T21:10:40.442401+00:00     |
         +--------------+--------------------------------------+
 
     The state ``upgraded-networking`` will be entered when the networking
@@ -257,12 +259,12 @@ and upgrade various systems.
         +--------------+--------------------------------------+
         | Property     | Value                                |
         +--------------+--------------------------------------+
-        | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
-        | from_version | v1.29.2                              |
-        | to_version   | v1.32.2                              |
+        | uuid         | 66f8294a-b937-431e-acf4-707ca0ccfdd4 |
+        | from_version | v1.32.2                              |
+        | to_version   | v1.34.1                              |
         | state        | upgrading-storage                    |
-        | created_at   | 2025-03-13T18:44:46.854319+00:00     |
-        | updated_at   | 2025-03-13T18:51:29.486448+00:00     |
+        | created_at   | 2025-12-18T21:07:35.191352+00:00     |
+        | updated_at   | 2025-12-18T21:11:03.365239+00:00     |
         +--------------+--------------------------------------+
 
     The state ``upgraded-storage`` will be entered when the storage upgrade has
@@ -278,13 +280,13 @@ and upgrade various systems.
         +-----------------------+-------------------------+
         | Property              | Value                   |
         +-----------------------+-------------------------+
-        | control_plane_version | v1.29.2                 |
+        | control_plane_version | v1.32.2                 |
         | hostname              | controller-1            |
         | id                    | 2                       |
-        | kubelet_version       | v1.29.2                 |
+        | kubelet_version       | v1.32.2                 |
         | personality           | controller              |
         | status                | upgrading-control-plane |
-        | target_version        | v1.32.2                 |
+        | target_version        | v1.34.1                 |
         +-----------------------+-------------------------+
 
     The state ``upgraded-first-master`` will be entered when the first control
@@ -298,13 +300,13 @@ and upgrade various systems.
         +-----------------------+-------------------------+
         | Property              | Value                   |
         +-----------------------+-------------------------+
-        | control_plane_version | v1.29.2                 |
+        | control_plane_version | v1.32.2                 |
         | hostname              | controller-0            |
         | id                    | 1                       |
-        | kubelet_version       | v1.29.2                 |
+        | kubelet_version       | v1.32.2                 |
         | personality           | controller              |
         | status                | upgrading-control-plane |
-        | target_version        | v1.32.2                 |
+        | target_version        | v1.34.1                 |
         +-----------------------+-------------------------+
 
     The state ``upgraded-second-master`` will be entered when the upgrade has
@@ -321,13 +323,13 @@ and upgrade various systems.
         +----+--------------+-------------+----------------+-----------------------+-----------------+--------+
         | id | hostname     | personality | target_version | control_plane_version | kubelet_version | status |
         +----+--------------+-------------+----------------+-----------------------+-----------------+--------+
-        | 1  | controller-0 | controller  | v1.32.2        | v1.32.2               | v1.29.2         | None   |
-        | 2  | controller-1 | controller  | v1.32.2        | v1.32.2               | v1.29.2         | None   |
-        | 3  | worker-0     | worker      | v1.29.2        | N/A                   | v1.29.2         | None   |
-        | 4  | worker-1     | worker      | v1.29.2        | N/A                   | v1.29.2         | None   |
+        | 1  | controller-0 | controller  | v1.34.1        | v1.34.1               | v1.32.2         | None   |
+        | 2  | controller-1 | controller  | v1.34.1        | v1.34.1               | v1.32.2         | None   |
+        | 3  | worker-0     | worker      | v1.32.2        | N/A                   | v1.32.2         | None   |
+        | 4  | worker-1     | worker      | v1.32.2        | N/A                   | v1.32.2         | None   |
         +----+--------------+-------------+----------------+-----------------------+-----------------+--------+
 
-    The control planes of both controllers are now upgraded to v1.32.2.
+    The control planes of both controllers are now upgraded to v1.34.1.
 
 #.  Upgrade kubelet on both controllers.
 
@@ -356,14 +358,15 @@ and upgrade various systems.
             +-----------------------+-------------------+
             | Property              | Value             |
             +-----------------------+-------------------+
-            | control_plane_version | v1.32.2           |
+            | control_plane_version | v1.34.1           |
             | hostname              | controller-1      |
             | id                    | 2                 |
-            | kubelet_version       | v1.29.2           |
+            | kubelet_version       | v1.32.2           |
             | personality           | controller        |
             | status                | upgrading-kubelet |
-            | target_version        | v1.32.2           |
+            | target_version        | v1.34.1           |
             +-----------------------+-------------------+
+
 
     #.  Confirm the kubelet upgrade status before proceeding.
 
@@ -375,10 +378,10 @@ and upgrade various systems.
             +----+--------------+-------------+----------------+-----------------------+-----------------+--------------------+
             | id | hostname     | personality | target_version | control_plane_version | kubelet_version | status             |
             +----+--------------+-------------+----------------+-----------------------+-----------------+--------------------+
-            | 1  | controller-0 | controller  | v1.32.2        | v1.32.2               | v1.29.2         | None               |
-            | 2  | controller-1 | controller  | v1.32.2        | v1.32.2               | v1.29.2         | upgraded-kubelet   |
-            | 3  | worker-0     | worker      | v1.29.2        | N/A                   | v1.29.2         | None               |
-            | 4  | worker-1     | worker      | v1.29.2        | N/A                   | v1.29.2         | None               |
+            | 1  | controller-0 | controller  | v1.34.1        | v1.34.1               | v1.32.2         | None               |
+            | 2  | controller-1 | controller  | v1.34.1        | v1.34.1               | v1.32.2         | upgraded-kubelet   |
+            | 3  | worker-0     | worker      | v1.32.2        | N/A                   | v1.32.2         | None               |
+            | 4  | worker-1     | worker      | v1.32.2        | N/A                   | v1.32.2         | None               |
             +----+--------------+-------------+----------------+-----------------------+-----------------+--------------------+
 
     #.  Unlock the controller.
@@ -423,12 +426,12 @@ and upgrade various systems.
         +--------------+--------------------------------------+
         | Property     | Value                                |
         +--------------+--------------------------------------+
-        | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
-        | from_version | v1.29.2                              |
-        | to_version   | v1.32.2                              |
+        | uuid         | 66f8294a-b937-431e-acf4-707ca0ccfdd4 |
+        | from_version | v1.32.2                              |
+        | to_version   | v1.34.1                              |
         | state        | upgrading-kubelets                   |
-        | created_at   | 2025-03-26T18:44:46.854319+00:00     |
-        | updated_at   | 2025-03-26T19:41:57.936617+00:00     |
+        | created_at   | 2025-12-18T21:07:35.191352+00:00     |
+        | updated_at   | 2025-12-18T21:08:06.313128+00:00     |
         +--------------+--------------------------------------+
 
 #.  Upgrade the kubelet on each worker node by repeating the following steps
@@ -455,13 +458,13 @@ and upgrade various systems.
             +-----------------------+-------------------+
             | Property              | Value             |
             +-----------------------+-------------------+
-            | control_plane_version | v1.32.2           |
+            | control_plane_version | v1.34.1           |
             | hostname              | worker-1          |
             | id                    | 3                 |
-            | kubelet_version       | v1.29.2           |
+            | kubelet_version       | v1.32.2           |
             | personality           | worker            |
             | status                | upgrading-kubelet |
-            | target_version        | v1.32.2           |
+            | target_version        | v1.34.1           |
             +-----------------------+-------------------+
 
     #.  Unlock the host.
@@ -472,7 +475,7 @@ and upgrade various systems.
 
             ~(keystone_admin)]$ system host-unlock worker-1
 
-        .. note:: If your upgrade includes four or more Kubernetes versions, return to the "Upgrade the control plane" step after every three minor version upgrades. For example, if your target version is 1.32.2, and your starting version is more than three versions behind, you will need to repeat the control plane upgrade process to stay within the Kubernetes version skew policy.
+        .. note:: If your upgrade includes four or more Kubernetes versions, return to the "Upgrade the control plane" step after every three minor version upgrades. For example, if your target version is 1.34.1, and your starting version is more than three versions behind, you will need to repeat the control plane upgrade process to stay within the Kubernetes version skew policy.
 
 #.  Complete the Kubernetes upgrade.
 
@@ -482,12 +485,12 @@ and upgrade various systems.
         +--------------+--------------------------------------+
         | Property     | Value                                |
         +--------------+--------------------------------------+
-        | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
-        | from_version | v1.29.2                              |
-        | to_version   | v1.32.2                              |
+        | uuid         | 66f8294a-b937-431e-acf4-707ca0ccfdd4 |
+        | from_version | v1.32.2                              |
+        | to_version   | v1.34.1                              |
         | state        | upgrade-complete                     |
-        | created_at   | 2025-03-26T18:44:46.854319+00:00     |
-        | updated_at   | 2025-03-26T19:06:47.515747+00:00     |
+        | created_at   | 2025-12-18T21:07:35.191352+00:00     |
+        | updated_at   | 2025-12-18T21:19:44.495586+00:00     |
         +--------------+--------------------------------------+
 
 #.  Update all applications that require updating after the K8S Version
