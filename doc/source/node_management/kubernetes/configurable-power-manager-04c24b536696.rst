@@ -31,9 +31,9 @@ Manager is delivered as a |prod| Application.
 -   Support and enable the BIOS functionality to delegate ``c-states`` and
     ``p-states`` control to the operating system
 
--   intel_pstate and acpi_cpufreq drivers
+-   intel_pstate and intel_cpufreq drivers
 
--   intel_idle or acpi_idle module
+-   intel_idle module
 
 -   3rd and 4th Generation Intel® Xeon® Scalable Processors
 
@@ -242,20 +242,6 @@ and then creates or updates the appropriate Power Workload.
     single Power Profile per pod. If two profiles are requested in different
     containers, the pod gets created, but the cores are not tuned.
     This will only work if the pods use ``isolcpus``.
-
-
-Exclude kernel parameter
-------------------------
-
-When you apply the ``power-management`` label, the ``intel_idle.max_cstate``
-parameter is removed from the kernel arguments.
-
-.. note::
-
-    This change will take effect after reboot, until then, it retains the
-    current behavior and the Power Manager will manage the CPU c-states using
-    the ``acpi_idle`` driver which may not expose all c-states supported by the
-    processor. After reboot, ensure that all overrides are applied.
 
 
 .. _configurable-power-manager-04c24b536696-user-defined-settings:
@@ -467,6 +453,5 @@ will avoid the disruption of other applications that use it. The
 
 .. note::
 
-    While the label is assigned to a host, the ``intel_idle.max_cstate`` kernel
-    parameter will not be restored on that host and the
-    ``max_cpu_mhz_configured`` parameter will remain disabled.
+    While the label is assigned to a host, the ``max_cpu_mhz_configured``
+    parameter will remain disabled.
