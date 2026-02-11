@@ -146,20 +146,6 @@ Rook Ceph Application
    performance-configurations-rook-ceph-9e719a652b02
    host-delete-of-a-rook-ceph-cluster-member-d4892a8f4364
 
-
----------------------------------
-Bare-Metal to Rook Ceph Migration
----------------------------------
-
-.. toctree::
-   :maxdepth: 1
-
-   rook-migration-prerequisites-4477c5bafa1f
-   rook-migration-methods-83ce5f43f9f3
-   rook-migration-using-cli-and-api-d149c398c99e
-   rook-migration-playbooks-cddcbeefee49
-   rook-migration-recommendations-8243a67cf12d
-
 -------------------------
 Persistent Volume Support
 -------------------------
