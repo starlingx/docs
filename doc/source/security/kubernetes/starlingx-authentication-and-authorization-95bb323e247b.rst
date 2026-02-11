@@ -243,70 +243,81 @@ CLIs.
 
 Before using OIDC with the |prod| CLIs, ensure that a system administrator completes the following configuration steps:
 
-- Configure and apply the |prod| oidc-auth-apps system application. For more information, see :ref:`Kubernetes Authentication and Authorization <kubernetes-authentication-and-authorization-5083f8977b9c>`.
+-   Configure and apply the |prod| oidc-auth-apps system application. For more information, see :ref:`configure-oidc-auth-applications`.
 
-- Configure the kube-apiserver OIDC issuer variables (also used by |prod| API Servers). For more information, see :ref:`Kubernetes Authentication and Authorization <kubernetes-authentication-and-authorization-5083f8977b9c>`.
+-   Configure the kube-apiserver OIDC issuer variables (also used by |prod| API Servers). For more information, see :ref:`configure-kubernetes-for-oidc-token-validation-after-bootstrapping-the-system`.
 
-- Create a user and optionally a group in the LDAP backend of the oidc-auth-apps system application.
+-   Create one or more users and groups in the Identity Provider backend (e.g. |prod| Local LDAP, Remote |WAD| or Remote |OIDC|) of the oidc-auth-apps system application.
 
-- Configure |prod| OIDC authorization policies and establish role bindings between:
+-   Configure |prod| OIDC authorization policies and establish role bindings between:
 
-- OIDC usernames and/or group names, and
-- |prod| static roles (for example, admin, member, reader)
+    -   |OIDC| Identity Provider (dex) backend usernames and/or group names, and
 
-Use the following syntax to add the role bindings:
+    -   |prod| static roles (for example, admin, configurator, operator, reader)
 
-.. code-block::
-        
-    system service-parameter-add identity stx role-bindings=rolebinding1;rolebinding2;...
+        -   Use the following syntax to add the role bindings:
 
-where each role binding is of the form:
+            .. code-block::
 
-.. code-block::
+                system service-parameter-add identity stx role-bindings=rolebinding1\;\rolebinding2\;\...
 
-    %<OIDC-GROUP> or <OIDC-USER>:<|prod|-ROLE>
+            where each role binding is of the form:
 
-Apply the configuration with the following command:
+            .. code-block::
 
-.. code-block::
+                %<OIDC-GROUP> or <OIDC-USER>:<|prod|-ROLE>
 
-    system service-parameter-apply identity --section stx 
+            Example:
+
+            .. code-block::
+
+                $ system service-parameter-add identity stx role-bindings=%Level1SystemAdmin:admin,reader,member\;\%Reader:reader
+
+        -   Apply the configuration with the following command:
+
+            .. code-block::
+
+                $ system service-parameter-apply identity --section stx
 
 
 .. rubric:: |context|
 
-To use OIDC authentication with the |prod| CLI, complete the following steps from an SSH session connected to the active controller:
+To use |OIDC| authentication with the |prod| CLI, within an SSH session connected to the active controller, complete the following steps:
 
 .. rubric:: |proc|
 
-#. Run the following commands to set up your kubeconfig file (~/.kube/config). This setup only needs to be done once.
-    
-.. code-block::
+#.  Run the following commands to set up your kubeconfig file (~/.kube/config). This setup only needs to be done once.
 
-    kubeconfig-setup
-    source ~/.profile
+    .. code-block::
 
-#. Run the oidc-auth command to request a new or refreshed OIDC token. The
-   oidc-auth command prompts you for your OIDC/LDAP password and updates your
-   kubeconfig file (for example, ~/.kube/config).
+        $ kubeconfig-setup
+        $ source ~/.profile
 
-.. note::
+#.  Run the oidc-auth command to request a new or refreshed OIDC token. The
+    oidc-auth command prompts you for your OIDC/LDAP password and updates your
+    kubeconfig file (for example, ~/.kube/config).
 
-    OIDC tokens expire. You must rerun oidc-auth periodically to refresh the token.
+    .. code-block::
 
-#. Set up |prod| environment variables and pass in the new 'oidc' argument
-   to specify that OIDC Authentication will be used by setting the
-   STX_AUTH_TYPE environment variable to 'oidc':
+        $ oidc-auth
 
-.. code-block:: 
+    .. note::
 
-    source local_starlingxrc oidc
+        OIDC tokens expire. You must rerun oidc-auth periodically to refresh the token.
 
-.. note::
+#.  Set up |prod| environment variables and specify that OIDC Authentication will
+    be used by adding the ``oidc`` argument. This sets the ``STX_AUTH_TYPE``
+    environment variable to ``oidc``.
 
-    - If STX_AUTH_TYPE is set to 'oidc', |prod| CLIs use OIDC Authentication and the OIDC token from the user's kubeconfig file (e.g. ~/.kube/config).
-    - If STX_AUTH_TYPE is not set, Keystone authentication is used by default.
-    - The --stx-auth-type=oidc flag can also be added to the command if the environment variable is not set.
+    .. code-block::
+
+        $ source local_starlingxrc oidc
+
+    .. note::
+
+        - If STX_AUTH_TYPE is set to 'oidc', |prod| CLIs use OIDC Authentication and the OIDC token from the user's kubeconfig file (e.g. ~/.kube/config).
+        - If STX_AUTH_TYPE is not set, Keystone authentication is used by default.
+        - The --stx-auth-type=oidc flag can also be added to the command if the environment variable is not set.
 
 --------------------------
 Access |prod| REST APIs  
