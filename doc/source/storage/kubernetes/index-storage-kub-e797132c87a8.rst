@@ -145,6 +145,7 @@ Rook Ceph Application
    deployment-models-for-rook-ceph-b855bd0108cf
    performance-configurations-rook-ceph-9e719a652b02
    host-delete-of-a-rook-ceph-cluster-member-d4892a8f4364
+   rook-ceph-tiers-and-chassis-8fa30418f919
 
 
 ---------------------------------

@@ -52,6 +52,25 @@ environment configurations to prevent an automatic reinstall.
 
     #.  Remove |OSDs|.
 
+        .. important::
+
+            It is recommended to delete one |OSD| at a time to avoid issues with
+            data replication and data loss.
+        
+        .. note::
+
+            If after several minutes the |OSD| entry is reverted to the
+            configured state, then the |OSD| removal is considered unsafe and is
+            aborted to avoid data loss.
+
+            You can proceed using system ``host-stor-delete --force <uuid>``.
+            This will skip data integrity checks and will forcefully remove the
+            |OSD|. However, this may cause loss of data. Thus, use this only
+            when you are sure that there is enough replicas of data. Otherwise,
+            before using the ``--force`` option, always attempt the standard
+            deletion first.
+
+
         #.  List all |OSDs| to get the uuid of each |OSD|.
 
             .. code-block:: none

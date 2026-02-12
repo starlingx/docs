@@ -116,6 +116,45 @@ with the command:
 
     ~(keystone_admin)$ system storage-backend-modify ceph-rook-store min_replication=<size>
 
+
+Failure Domains in Different Deployment Models
+----------------------------------------------
+
+Failure domain defines how the replication is distributed. In Rook Ceph, there
+are two types of failure domains:
+
+Host
+    Replication size dictates how many hosts with |OSDs| the cluster needs. To
+    fulfill the replication, at least one |OSD| placed in each host is needed.
+
+    For example: Replication = 3 will need at least 3 hosts with at least one
+    |OSDs| in each one.
+
+OSD
+    Replication size dictates how many |OSDs| the cluster needs, regardless of
+    where they are placed. To fulfill the replication, an |OSD| count equal or
+    greater than the replication size is needed.
+
+    For example: Replication = 3 will need at least 3 OSDs configured.
+
+Each association of deployment model and platform uses by default the following
+failure domains:
+
++---------------------+---------------------+------------------+
+| Platform Type       | Deployment model    | Failure Domain   |
++---------------------+---------------------+------------------+
+| SX                  | Controller          | OSD              |
+|                     | Open                | OSD              |
++---------------------+---------------------+------------------+
+| DX                  | Controller          | Host             |
+|                     | Open                | OSD              |
++---------------------+---------------------+------------------+
+| Standard and DX+    | Controller          | Host             |
+|                     | Dedicated           | Host             |
+|                     | Open                | OSD              |
++---------------------+---------------------+------------------+
+
+
 Monitor, Host-fs and controllerfs
 ----------------------------------
 
