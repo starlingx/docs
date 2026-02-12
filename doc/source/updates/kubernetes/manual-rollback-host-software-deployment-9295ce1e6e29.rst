@@ -121,10 +121,15 @@ You can roll back the manual host software deployment after a successful
 
    .. _rollbackhost:
 
-#. Roll back host.
+#. Roll back all hosts.
 
-   Perform the following commands in the order: all worker nodes, all
-   storage nodes, controller-1, and controller-0:
+   Perform the following commands on each host, in the following host order:
+
+   - When rolling back a patch: controller-1, controller-0, all storage nodes,
+     and all worker nodes
+
+   - When rolling back a major release: all worker nodes, all storage nodes,
+     controller-0, and controller-1
 
    .. code-block:: none
 
