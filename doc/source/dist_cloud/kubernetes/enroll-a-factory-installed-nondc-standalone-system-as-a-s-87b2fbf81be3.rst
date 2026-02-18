@@ -640,6 +640,10 @@ controller and the subcloud via |OAM| network.
     bmc_address: bmc address
     bmc_username: bmc username
     bootstrap_vlan: vlanID for the bootstrap interface
+    enroll_overrides: # optional
+      ipmi_sel_event_monitoring: false # optional, default true if with cloud-init-config, only if the BMC doesn't support ipmi monitor
+      update_subcloud_clock: true # optional, default true
+      enroll_boot_wait_time: 420 # optional, default 420, if ipmi_sel_event_monitoring set to false, consider extending the timeout if needed
 
 .. only:: partner
 
@@ -667,6 +671,26 @@ should be similar to the original deployment.
        :start-after: dmconfiguration-begin
        :end-before: dmconfiguration-end
 
+**Cloud-init configurations(optional)**
+
+To apply additional configurations by Cloud-init, compress this configuration
+file as a tarball.
+
+.. code-block::
+
+    ~(keystone_admin)]$ tar czvf cloud-init-config.tar cloud-init-config
+    cloud-init-config/
+    cloud-init-config/scripts/
+    cloud-init-config/scripts/20-vcsr-config  # This script must be excutable for cloud-init to run
+    cloud-init-config/scripts/data.yaml       # Data to be used by the 20-vcsr-config script
+
+.. note::
+
+    The customizations (example: ``20-vcsr-config``) are merged with the existing
+    ``cloud-init`` scripts. The customization scripts should be executed after
+    the default script. As the default script index is 10, start the
+    customizations above 10.
+
 ***************************
 Perform Subcloud Enrollment
 ***************************
@@ -686,7 +710,7 @@ Perform subcloud enrollment using the following command:
 
 .. code-block::
 
-    ~(keystone_admin)]$ dcmanager subcloud add --enroll --bootstrap-address <> --bootstrap-values <> --deployment-config <> --install-values <> --sysadmin-password <> --bmc-password <>
+    ~(keystone_admin)]$ dcmanager subcloud add --enroll --bootstrap-address <> --bootstrap-values <> --deployment-config <> --install-values <>  --cloud-init-config <> --sysadmin-password <> --bmc-password <>
 
 .. note::
 
@@ -699,6 +723,12 @@ Perform subcloud enrollment using the following command:
     predefined rules that allow it to be reconfigured once the factory install
     is completed.
 
+Optionally, ``--cloud-init-config`` provides additional configurations using
+``cloud-init`` during enrollment. |IPMI| |SEL| event monitoring is enabled by
+default if ``--cloud-init-config`` is specified. If |BMC| does not support |IPMI|
+|SEL| event monitoring, set ``ipmi_sel_event_monitoring`` to false in the
+install values to disable it.
+
 If the subcloud enrollment fails, retry the enrollment process using the
 following command. If there are 250.001 config out-of-date alarms
 that need to be cleared, lock and unlock the host to clear the alarms before
@@ -709,11 +739,11 @@ retrying.
     ~(keystone_admin)]$ dcmanager subcloud deploy enroll <subcloud-name>
 
 If any value needs to be updated, append the bootstrap values, install values, |BMC|
-password, sysadmin password, and deployment configurations as the optional arguments.
+password and sysadmin password as the optional arguments.
 
 .. code-block::
 
-    ~(keystone_admin)]$ dcmanager subcloud deploy enroll <subcloud-name> --boostrap-values <>  --install-values <>   --deploy-config <>   --sysadmin-password<>  --bmc-password<>
+    ~(keystone_admin)]$ dcmanager subcloud deploy enroll <subcloud-name> --boostrap-values <>  --install-values <>  --cloud-init-config <> --sysadmin-password<>  --bmc-password<>
 
 After the subcloud reaches the ``enroll-complete`` status, further
 operation (config) can be triggered using the following command to reach the
