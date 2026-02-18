@@ -115,6 +115,7 @@
 .. |IOPS| replace:: :abbr:`IOPS (I/O operations per second)`
 .. |IRQ| replace:: :abbr:`IRQ (Interrupt Request)`
 .. |ISA| replace:: :abbr:`ISA (Instruction Set Architecture)`
+.. |iSCSI| replace:: :abbr:`iSCSI (Internet Small Computer Systems Interface)` 
 .. |JVM| replace:: :abbr:`JVM (Java Virtual Machine)`
 .. |KEK| replace:: :abbr:`KEK (Key Exchange Key)`
 .. |KVM| replace:: :abbr:`KVM (Kernel-based Virtual Machine)`
