@@ -228,6 +228,7 @@
 .. |SCSI| replace:: :abbr:`SCSI (Small Computer System Interface)`
 .. |SCTP| replace:: :abbr:`SCTP (Stream Control Transmission Protocol)`
 .. |SDO| replace:: :abbr:`SDO (Secure Device Onboard)`
+.. |SEL| replace:: :abbr:`SEL (System Event Log)`
 .. |SGX| replace:: :abbr:`SGX (Software Guard Extensions)`
 .. |SLA| replace:: :abbr:`SLA (Service Level Agreement)`
 .. |SLAs| replace:: :abbr:`SLAs (Service Level Agreements)`
@@ -280,6 +281,8 @@
 .. |UUIDs| replace:: :abbr:`UUIDs (Universally Unique Identifiers)`
 .. |vCPU| replace:: :abbr:`vCPU (Virtual Central Processing Unit)`
 .. |vCPUs| replace:: :abbr:`vCPUs (Virtual Central Processing Units)`
+.. |vCSR| replace:: :abbr:`vCSR (Virtual Cell Site Router)`
+.. |vCSRs| replace:: :abbr:`vCSRs (Virtual Cell Site Routers)`
 .. |VF| replace:: :abbr:`VF (Virtual Function)`
 .. |VFIO| replace:: :abbr:`VFIO (Virtual Function I/O)`
 .. |VFs| replace:: :abbr:`VFs (Virtual Functions)`
