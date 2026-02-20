@@ -104,6 +104,10 @@ IPMI Network
 
   You can optionally connect all node types to the |IPMI| network.
 
+iSCSI (Internet Small Computer Systems Interface)
+  Is a storage networking protocol that allows servers to access storage
+  devices over a standard IP network (such as Ethernet).
+
 Kubernetes Cluster
   A set of machines that has a common control plane for running orchestrated
   applications.
