@@ -5,8 +5,7 @@ Pod Security Admission Controller
 ---------------------------------
 
 Pod Security Admission (PSA) Controller is the |PSP| replacement, and this
-document describes the |PSA| functionality, which is 'beta' quality in
-Kubernetes v1.24 .
+document describes the |PSA| functionality.
 
 The |PSA| controller acts on creation and modification of the pod and
 determines if it should be admitted based on the requested security context and
@@ -81,26 +80,6 @@ For more information refer to
 `https://kubernetes.io/docs/concepts/security/pod-security-admission/
 <https://kubernetes.io/docs/concepts/security/pod-security-admission/>`__.
 
-Enable Pod Security Admission
------------------------------
-
-To enable |PSA|, Pod Security feature gate must be enabled.
-
-Starting with Kubernetes 1.24 version, Pod Security feature gate is enabled by
-default.
-
-For Kubernetes version 1.22, Pod Security feature gate can be enabled using
-option ``feature-gates`` in bootstrap overrides file, ``localhost.yml``. As the
-example shown below:
-
-.. code-block:: none
-
-    apiserver_extra_args:
-     feature-gates: "TTLAfterFinished=true,HugePageStorageMediumSize=true,RemoveSelfLink=false,MemoryManager=true,PodSecurity=true"
-
-See :ref:`Kubernetes Custom Configuration
-<kubernetes-custom-configuration-31c1fd41857d>` for more details on kubernetes
-configuration, ``apiserver_extra_args`` and ``apiserver_extra_volumes``.
 
 .. _configure-defaults-for-the-pod-security-admission-controller-525590d11815:
 
