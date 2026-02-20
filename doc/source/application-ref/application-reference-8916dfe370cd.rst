@@ -251,7 +251,7 @@ which include links to detailed documentation for each application.
        secret-observer-0.1.9
 
        oidc-client-0.1.25
-     - Optional
+     - Mandatory
      - dex v2.44.0
 
        dex helm chart 0.24.0
