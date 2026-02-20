@@ -19,7 +19,7 @@ PTP-notification consists of two main components:
 
 -  The ``ptp-notification`` system application can be installed on nodes
    using |PTP| clock synchronization. This monitors the various time services
-   and provides the v1 and v2 REST API for clients to query and subscribe to.
+   and provides the v2 REST API for clients to query and subscribe to.
 
 -  The ``ptp-notification`` sidecar. This is a container image which can be
    configured as a sidecar and deployed alongside user applications that wish
@@ -67,33 +67,9 @@ PTP-notification consists of two main components:
 
 .. _ptp-notifications-overview-simpletable-n1r-dcf-t4b:
 
----------------------------------------
-Differences between v1 and v2 REST APIs
----------------------------------------
-
-Use of the v1 and v2 APIs is distinguished by the version identifier in the
-URI when interacting with the sidecar container. Both are always available.
-For example:
-
-**v1 API**
-
--  /ocloudNotifications/v1/subscriptions
-
--  /ocloudNotifications/v2/subscriptions
-
-The v1 API is maintained for backward compatibility with existing deployments.
-New deployments should use the v2 API.
-
-**v1 Limitations**
-
--  Support for monitoring a single ``ptp4l`` instance per host - no other services
-   can be queried/subscribed to.
-
--  API does not conform to the O-RAN.WG6.O-Cloud Notification API-v02.01
-   standard.
-
-See the respective ``ptp-notification`` v1 and v2 document subsections for
-details on the behavior.
+------------
+v2 REST APIs
+------------
 
 **Integrated Containerized Applications**
 
@@ -154,25 +130,17 @@ manifest to include these parameters.
 
 **Container images and API compatibility**
 
-The ``ptp-notification`` provides a v1 API for backwards compatibility with
-client applications deployed on |prod| |prod-ver|, as well as a v2 API for
-O-RAN Spec Compliant Timing notifications. By default, ``ptp-notification``
-deploys two ``notificationservice-base`` containers to support these APIs.
-Users must decide which API they will use by deploying the appropriate
+The ``ptp-notification`` provides a v2 API for O-RAN Spec Compliant Timing
+notifications. ``ptp-notification`` deploys ``notificationservice-base-v2``
+container to support this API. To use v2 API, users deploy the compatible
 ``notificationclient-base`` image as a sidecar with their consumer application.
 
--   The v1 API uses ``starlingx/notificationservice-base:stx.11.0-v2.2.8``
+The v2 API uses ``starlingx/notificationservice-base-v2:stx.11.0-v2.4.5``
 
-    -   Compatible with the image:
-        ``starlingx/notificationclient-base:stx.5.0-v1.0.4``
-
--   The v2 API uses ``starlingx/notificationservice-base-v2:stx.11.0-v2.4.5``
-
-    -   Compatible with the image:
-        ``starlingx/notificationclient-base:stx.11.0-v2.3.3``
+-   Compatible with the image:
+    ``starlingx/notificationclient-base:stx.11.0-v2.3.3``
 
 Upgrades of |prod| |prod-ver| to the next patch will automatically upgrade the
-``ptp-notification`` application and deploy both the v1 and v2 API containers.
-Consumer applications determine which API they interact with based on the
-version of ``notificationclient-base`` that is deployed along side their
-application.
+``ptp-notification`` application and deploy v2 API containers. Consumer
+applications interact with v2 API with compatible version of
+``notificationclient-base`` that is deployed along side their application.

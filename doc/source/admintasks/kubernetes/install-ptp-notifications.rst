@@ -24,18 +24,6 @@ pull the state of each service on demand.
     This allows the containers to reload the updated configuration files and
     monitor the services correctly.
 
-**v1 API**
-
-The legacy functionality of ``ptp-notification`` remains available and is
-accessible through the v1 API; v1 is only capable of reporting status changes
-for the |PTP| Sync State on a system.
-
-**Limitations**
-
-The v1 API only supports monitoring a single ``ptp4l + phc2sys`` instance.
-Ensure the system is not configured with multiple instances when using the v1
-API.
-
 **v2 API**
 
 The API conforms to O-RAN.WG6.O-Cloud Notification API-v02.01. Using the v2
@@ -118,115 +106,10 @@ For example, follow the steps below:
 
         ~(keystone_admin)]$ system helm-override-update ptp-notification ptp-notification notification --values notification-override.yaml
 
-    .. note::
 
-        You can override the default values for the ``ptp-notification``
-        application either by creating separate override sections for v1
-        and v2 APIs or by including v1 and v2 APIs in a single file as
-        shown in the example below.
-
-    .. code-block:: none
-
-        ~(keystone_admin)]$ cat notification-override.yaml
-        ptptracking:
-          ptp4lServiceName: ptp4l-legacy
-          phc2sysServiceName: phc2sys-legacy
-          logging_level: INFO
-          ptp4lClockClassLockedList: "6,7,135"
-          device:
-            holdover_seconds: 15
-            poll_freq_seconds: 2
-        ptptrackingv2:
-          ptp4lServiceName: True
-          phc2sysServiceName: True
-          ts2phcServiceName: True
-          ptp4lClockClassLockedList: "6,7,135"
-          phc2sysToleranceThreshold: 1000
-          log_level: INFO
-          control_timeout: 2
-          device:
-            holdover_seconds: 15
-          osclock:
-            holdover_seconds: 15
-          overall:
-            holdover_seconds: 15
-
-    #.  To configure the ``ptp-notification`` v1 API in a seperate section,
-        include the following in the ``notification-override.yaml`` file.
-        Ensure that values are updated to match the configured instance
-        names on your system.
-
-        .. code-block:: none
-
-            ptptracking:
-              enabled: True
-              ptp4lSocket: /var/run/ptp4l-instancename
-              ptp4lServiceName: ptp4l-instancename
-              phc2sysServiceName: phc2sys-instancename
-              logging_level: INFO
-              ptp4lClockClassLockedList: "6,7,135"
-              device:
-                holdover_seconds: 15
-                poll_freq_seconds: 2
-
-        ``ptptracking``
-
-        where the values are:
-
-        ``ptp4lSocket``
-            Update this value to include the correct instance name of your
-            configured ptp4l instance.
-
-        ``ptp4lServiceName``
-            Update this value to the instance name of your configured ptp4l
-            instance.
-
-        ``phc2sysServiceName``
-            Update this value to the instance name of your configure phc2sys
-            instance.
-
-        ``logging_level: INFO``
-            Set the logging level. DEBUG can be used for additional logs.
-
-        ``notification_format: standard``
-            Set the notification output format to standard formatting. The
-            value can be set to "legacy" for compatibility with older client
-            versions.        
-
-        ``ptp4lClockClassLockedList``
-            Set the list of clock classes that will allow ``ptp-notification``
-            to report **Locked**. The clockClass for a monitored ptp4l instance
-            is read via the |PMC|. If the instance clockClass matches one of
-            the ``ptp4lClockClassLockedList`` values, then ``ptp-notification``
-            will report **Locked** for that instance.
-
-            The default values are "6,7,135", which means that
-            ``ptp-notification`` will report locked when reading a clockClass
-            of 6, 7 or 135 from the configured ptp4l instance. These values are
-            recommended for nodes operating as Boundary Clock (BC).
-
-            For nodes operating as |GM|, it is recommended to set the value to
-            "6", so that only clockClass 6 is reported as locked.
-
-        ``holdover_seconds``
-            ``holdover_seconds`` configures how long each service will stay in
-            the HOLDOVER state before transitioning to FREERUN. The holdover
-            value used by the application equates to: holdover_seconds -
-            (poll_freq_seconds * 2).
-
-            This is done in order to account for time between the monitor
-            polling cycles. The ``holdover_seconds`` value should be configured
-            to match the validated holdover time provided by the device
-            manufacturer.
-
-        ``poll_freq_seconds``
-            ``poll_freq_seconds`` sets how frequently, in seconds the services
-            are checked.
-
-    #.  To configure the ``ptp-notification`` v2 API in a separate section,
-        include the following in the ``notification-override.yaml`` file.
-        Ensure that values are updated to match the configured instance
-        names on your system.
+    #.  To configure the ``ptp-notification`` v2 API include the following in
+        the ``notification-override.yaml`` file. Ensure that values are updated
+        to match the configured instance names on your system.
 
         .. code-block:: none
 
@@ -385,8 +268,6 @@ Helm overrides can be used to configure liveness probes for the following
 
 - locationservice-base
 
-- notificationservice-base
-
 - notificationservice-base-v2
 
 To enable the liveness probe for each container, include the following in the
@@ -397,14 +278,6 @@ notification-override.yaml file:
     location:
       endpoint:
         port: 8080
-        liveness: True
-        livenessDelaySeconds: 60
-        livenessPeriodSeconds: 3
-        livenessFailureThreshold: 3
-        livenessTimeoutSeconds: 3
-    ptptracking:
-      endpoint:
-        port: 8081
         liveness: True
         livenessDelaySeconds: 60
         livenessPeriodSeconds: 3
@@ -432,48 +305,13 @@ Apply the override values using the following commands:
 These applications are able to receive PTP status notifications from |prod-long|
 hosting the application. For more information see:
 
--  :ref:`PTP Notifications Overview <ptp-notifications-overview>`
+-   :ref:`PTP Notifications Overview <ptp-notifications-overview>`
 
--  `API PTP Notifications <https://docs.starlingx.io/api-ref/ptp-notification-armada-app/api_ptp_notifications_definition_v1.html>`__
+-   https://docs.starlingx.io/api-ref/ptp-notification-armada-app/api_ptp_notifications_definition_v2.html
 
 .. only:: partner
 
     .. include:: /_includes/install-ptp-notifications-3a94b1ea1ae3.rest
-
----------------------------------------
-Disable PTP Notification v1/v2 API Pods
----------------------------------------
-
-When installing and configuring ``ptp-notification-v2``, it is recommended to
-disable the ``ptp-notification-v1`` API pod to reduce configuration complexity
-resulting from running the v1 and v2 API pods at the same time.
-
-.. rubric:: |proc|
-
-#. Set the ``enabled`` flag to False in the Helm override file for either
-   ``ptptracking`` or ``ptptrackingv2``.
-
-   .. code-block:: none
-
-       ptptracking:
-        enabled: False
-
-   .. code-block:: none
-
-       ptptrackingv2:
-        enabled: False
-
-#. Update Helm override.
-
-   .. code-block:: none
-
-       ~(keystone_admin)]$ system helm-override-update ptp-notification ptp-notification notification --values notification-override.yaml
-
-#. Apply ``ptp-notification``.
-
-   .. code-block:: none
-
-       ~(keystone_admin)]$ system application-apply ptp-notification
 
 -----------------------------------
 Change default rabbitmq credentials

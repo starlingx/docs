@@ -20,9 +20,7 @@ responses for either of the API definitions available at:
 
 **See**:
 
--  https://docs.starlingx.io/api-ref/ptp-notification-armada-app/api_ptp_notifications_definition_v1.html
-
--  https://docs.starlingx.io/api-ref/ptp-notification-armada-app/api_ptp_notifications_definition_v2.html
+https://docs.starlingx.io/api-ref/ptp-notification-armada-app/api_ptp_notifications_definition_v2.html
 
 
 .. Cole please confirm if this is required
@@ -36,9 +34,6 @@ application and the Sidecar communicate via a REST API. See the figure below.
    .. include:: /_includes/integrate-application-with-notification-client-sidecar.rest
       :start-after: note-begin
       :end-before: note-end
-
-To use the v1 API, deploy ``starlingx/notificationclient-base:stx.5.0-v1.0.4``
-as the sidecar container.
 
 To use the v2 API, deploy ``starlingx/notificationclient-base:stx.11.0-v2.3.3``
 as the sidecar container.
@@ -68,10 +63,7 @@ configured to make API calls to the notificationclient-base container.
 
 .. note::
 
-    The following example is for ``ptp-notification`` v2 API. To integrate with
-    ``ptp-notification`` v1 API, change the image from
-    ``starlingx/notificationclient-base:stx.11.0-v2.3.3`` to
-    ``starlingx/notificationclient-base:stx.5.0-v1.0.4``.
+    The following example is for ``ptp-notification`` v2 API.
 
 .. note::
 
@@ -184,46 +176,6 @@ These can be used to validate the functionality of the application deployment.
 
 If the version of curl being used supports the flag '--path-as-is' then it
 should be included in the command to avoid this behavior.
-
-**v1 Examples**
-
-.. code-block:: none
-
-    # pull
-
-    curl --path-as-is -v -H 'Content-Type: application/json'
-    http://127.0.0.1:8080/ocloudNotifications/v1/PTP/CurrentState |
-    python -m json.tool
-
-    # subscribe
-
-    curl --path-as-is -v -d '{"ResourceType": "PTP", "ResourceQualifier":
-    {"NodeName":"controller-0"}, "EndpointUri": "http://127.0.0.1:9090/v1/resource_status/ptp"}'
-    -H 'Content-Type: application/json' -X POST http://127.0.0.1:8080/ocloudNotifications/v1/subscriptions
-    |python -m json.tool
-    curl --path-as-is -v -d '{"ResourceType": "PTP", "ResourceQualifier":
-    {"NodeName":"controller-1"}, "EndpointUri": "http://127.0.0.1:9090/v1/resource_status/ptp"}'
-    -H 'Content-Type: application/json' -X POST http://127.0.0.1:8080/ocloudNotifications/v1/subscriptions
-    |python -m json.tool
-
-    # get subscriptions
-
-    curl --path-as-is -v -H 'Content-Type: application/json'
-    http://127.0.0.1:8080/ocloudNotifications/v1/subscriptions |python -m json.tool
-
-    # get one subscription
-
-    # must supply the subscription ID found in "get subscriptions"
-
-    curl --path-as-is -v -H 'Content-Type: application/json'
-    http://127.0.0.1:8080/ocloudNotifications/v1/subscriptions/<subscription id> |
-    python -m json.tool
-
-    # unsubscribe
-    # must supply the subscription ID found in "get subscriptions"
-    curl --path-as-is -X DELETE -v -H 'Content-Type: application/json'
-    http://127.0.0.1:8080/ocloudNotifications/v1/subscriptions/df71709c-9fff-11ec-bf54-6aa223637e5f
-
 
 **v2 Examples**
 
