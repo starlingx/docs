@@ -262,11 +262,11 @@ which include links to detailed documentation for each application.
 
        docker.io/starlingx/stx-oidc-client:stx.12.0-v1.0.10
    * - node-interface-metrics-exporter
-     - node-interface-metrics-exporter-0.1.6
+     - node-interface-metrics-exporter-0.1.8
      - Optional
      - N/A
      - :ref:`node-interface-metrics-exporter-application-d98b2707c7e9`
-     - registry.k8s.io/starlingx/metrics-exporter-api:stx.12.0-v1.0.0
+     - registry.k8s.io/starlingx/metrics-exporter-api:stx.12.0-v3.0.0
    * - nginx-ingress-controller
 
      - ingress-nginx-4.14.3
