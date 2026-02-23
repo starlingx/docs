@@ -127,7 +127,7 @@ for more information.
 Helm
 ****
 
-StarlingX Kubernetes also supports Helm with Tiller, the Kubernetes package
+StarlingX Kubernetes also supports Helm, the Kubernetes package
 manager that can be used to manage the life cycle of applications within the
 Kubernetes cluster.
 

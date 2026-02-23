@@ -99,9 +99,6 @@ included in your infrastructure security planning.
 
 -   OAM / API Firewall includes default firewall rules automatically applied
     and customer modifiable through Calico network policies
-
--   Helm v3 support including the removal of the default use of Helmv2/Tiller
-    (insecure)
      
 -   Secure User Management including:
 
