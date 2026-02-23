@@ -266,7 +266,7 @@ which include links to detailed documentation for each application.
      - Optional
      - N/A
      - :ref:`node-interface-metrics-exporter-application-d98b2707c7e9`
-     - registry.k8s.io/starlingx/metrics-exporter-api:v1.0.2
+     - registry.k8s.io/starlingx/metrics-exporter-api:stx.11.0-v1.0.0
    * - nginx-ingress-controller
 
      - ingress-nginx-4.13.3
