@@ -79,18 +79,20 @@ across the subclouds to be successful.
 -   For the deployment of major software release, ensure that the controller-0
     is the active controller on each subcloud.
 
--   The default Docker size is 30GB. Resize the Docker filesystem on all
-    controllers to a minimum 40GB prior to upgrading the system using the
-    following command:
+-   The default size of the Docker filesystem is 30GB. However, before upgrading from version
+    |v_r11| to |v_master| on multinode systems (AIO-DX, AIO-DX with worker
+    node, and Standard), it is recommended to resize the Docker filesystem on
+    all controllers to at least 50GB. You can resize the Docker filesystem using the following
+    command:
 
     .. code-block:: none
 
-         system host-fs-modify <controller-name> docker=<GB>
+         system host-fs-modify <controller-name> docker=50
 
     .. note::
 
-        The minimum requirement is 40GB. However, allocating 50GB or more is
-        recommended, though not mandatory.
+        Allocating 50 GB or more will prevent filesystem threshold alarms
+        during upgrades or updates.
 
 -   |Optional| **Only for Major Release** Upload the new software release to
     the central software release repository:
