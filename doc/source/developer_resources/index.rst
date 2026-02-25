@@ -10,6 +10,7 @@ Developer Resources
 
    build_guide
    multi_os_support
+   debian_packaging
    backup_restore
    build_docker_image
    code-submission-guide

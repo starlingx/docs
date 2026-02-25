@@ -153,6 +153,9 @@ Package directory list files have been renamed to include the OS codename.
 .. note::
    Legacy ``debian_pkg_dirs``, ``debian_pkg_dirs_rt``, and ``debian_pkg_dirs_sign`` locations are still supported for Bullseye builds.
 
+.. note::
+   For details on build types (_std, _rt, _sign), layer configuration, and build order, see :doc:`debian_packaging`.
+
 ISO Image Configuration
 ========================
 
@@ -298,6 +301,264 @@ If changes required for Trixie are also compatible with Bullseye, use Scenario 1
 * New language features are introduced gradually across Debian releases
 * The package was coded to an older standard
 * Updates work on both releases
+
+--------------------------------------
+Detailed Packaging Guidance
+--------------------------------------
+
+This section provides detailed guidance on choosing the appropriate packaging approach based on the type and extent of changes between Debian releases.
+
+Decision Tree
+=============
+
+Use this decision tree to determine the appropriate packaging approach:
+
+1. **No source code differences between releases?**
+
+   * Yes → Use **Approach 3** (Scenario 1: Shared Packaging)
+   * No → Continue to step 2
+
+2. **Are changes minimal with no code duplication?**
+
+   * Yes → Use **Approach 2** with conditional logic (Scenario 2)
+   * No → Continue to step 3
+
+3. **Can changes be isolated to patches?**
+
+   * Yes → Use **Approach 2** with build-time patches
+   * No → Continue to step 4
+
+4. **Are changes extensive affecting most/all source files?**
+
+   * Yes → Use **Approach 1** (Scenario 3: Fully Separated)
+
+Approach 1: Fully Separated (Extensive Changes)
+================================================
+
+Use when changes are extensive and impact most or all source files (e.g., stx-puppet).
+
+**Directory Structure:**
+
+::
+
+    package_name/
+    └── debian/
+        ├── bullseye/
+        │   ├── deb_folder/
+        │   ├── metadata.yaml
+        │   └── src/
+        └── trixie/
+            ├── deb_folder/
+            ├── metadata.yaml
+            └── src/
+
+**When to Use:**
+
+* Major refactoring between releases
+* Significant API changes
+* Different dependency trees
+* Extensive file-level changes
+
+**Limitations:**
+
+* High maintenance overhead
+* Risk of divergence between releases
+* Duplicate bug fixes required
+* Increased repository size
+
+**Example Repositories:**
+
+* stx-puppet (merged)
+
+Approach 2: Shared Source with Release-Specific Packaging
+==========================================================
+
+Use when packaging differs but source code is the same or has minimal differences.
+
+**Directory Structure:**
+
+::
+
+    package_name/
+    ├── debian/
+    │   ├── bullseye/
+    │   │   ├── deb_folder/
+    │   │   └── metadata.yaml
+    │   └── trixie/
+    │       ├── deb_folder/
+    │       └── metadata.yaml
+    └── src/
+
+**When to Use:**
+
+* Different build dependencies
+* Different runtime dependencies
+* Minor source code differences
+* Release-specific build flags
+
+**Implementation Options:**
+
+Option 2a: Conditional Logic
+-----------------------------
+
+For very minimal changes with no code duplication. Changes implemented using conditional logic.
+
+**Example - debian/rules:**
+
+::
+
+    #!/usr/bin/make -f
+
+    DEB_CODENAME := $(shell lsb_release -cs)
+
+    ifneq ($(filter trixie,$(DEB_CODENAME)),)
+    override_dh_auto_configure:
+        ./configure --enable-trixie
+    else
+    override_dh_auto_configure:
+        ./configure
+    endif
+
+    %:
+        dh $@
+
+**Example - Makefile:**
+
+::
+
+    DEB_CODENAME := $(shell lsb_release -cs)
+
+    ifneq ($(filter trixie,$(DEB_CODENAME)),)
+    override_dh_auto_configure:
+        ./configure --enable-trixie
+    else
+    override_dh_auto_configure:
+        ./configure
+    endif
+
+**Example - Python:**
+
+::
+
+    def get_debian_codename():
+        """
+        Returns the Debian codename, e.g., 'bookworm', 'trixie', 'bullseye'.
+        """
+        # Preferred way: parse /etc/os-release
+        try:
+            with open("/etc/os-release") as f:
+                lines = f.readlines()
+                for line in lines:
+                    if line.startswith("VERSION_CODENAME="):
+                        return line.strip().split("=")[1]
+        except FileNotFoundError:
+            return None
+        return None
+
+    codename = get_debian_codename()
+    if codename == "trixie":
+        # Trixie-specific implementation
+        pass
+
+**Limitations:**
+
+* Runtime overhead from conditional checks
+* Code complexity increases
+* Harder to test both paths
+
+Option 2b: Build-Time Patches
+------------------------------
+
+For minimal changes that don't impact the entire source code. Patches are created and applied during build time.
+
+**Example:**
+
+See: https://review.opendev.org/c/starlingx/update/+/975125
+
+**Limitations:**
+
+* Patch maintenance overhead
+* Time-consuming to create and test patches
+* Not recommended for frequently updated repositories
+* Patches may conflict with upstream changes
+
+**Example Repositories:**
+
+* config (sysinv) - Approach 2 (merged)
+* metal (rest) - Approach 2 (merged)
+* ha (service-mgmt-api) - Approach 2 (merged)
+* update - Approach 2 with patches (merged)
+
+Approach 3: Shared Packaging and Source (Recommended)
+======================================================
+
+Use when both packaging metadata and source code are identical for all releases.
+
+**Directory Structure:**
+
+::
+
+    package_name/
+    └── debian/
+        └── all/
+            ├── deb_folder/
+            ├── metadata.yaml
+            └── src/
+
+**When to Use:**
+
+* No differences between releases
+* Forward-compatible code
+* Minimal maintenance overhead desired
+
+**Benefits:**
+
+* Minimal duplication
+* Single source of truth
+* Easier maintenance
+* Reduced repository size
+
+**Example Repositories:**
+
+* ansible-playbooks - Approach 3 (merged)
+* config (rest) - Approach 3 (merged)
+* metal (rest) - Approach 3 (merged)
+* ha (rest) - Approach 3 (merged)
+* fault - Approach 3 (merged)
+* app-deployment-manager - Approach 3 (merged)
+* titanium-utils - Approach 3 (merged)
+* sdk - Approach 3 (merged)
+* wrcp - Approach 3 (merged)
+
+Migration Considerations
+========================
+
+When migrating packages to support multiple releases:
+
+**Python Version Differences:**
+
+* Bullseye (25.09): Python 3.9
+* Trixie (26.09): Python 3.12
+
+Consider compatibility when backporting changes.
+
+**Ansible Syntax Changes:**
+
+Some Ansible playbook syntax changes were made due to version updates. These changes could be applied to Bullseye, but require testing.
+
+**Testing Requirements:**
+
+* Test on both releases before merging
+* Verify conditional logic paths
+* Check for runtime performance impact
+* Validate patch application
+
+**Review Process:**
+
+All multi-OS packaging changes should be reviewed with the topic:
+
+* Upstream: ``topic:"stx-trixie-dir-change"``
+* WRS: ``topic:"wrs-trixie-dir-change"``
 
 --------------------------------------
 Detecting Debian Version in Build Code
@@ -500,7 +761,7 @@ Download Binary Packages
 
     downloader -b -B std,rt
 
-Downloads binary packages from mirror lists.
+Downloads binary packages from mirror lists. See :doc:`debian_packaging` for details on package list organization (``base-*.lst``, ``os-std.lst``, ``os-rt.lst``).
 
 Download Both
 =============
@@ -692,4 +953,5 @@ Related Documentation
 
 * :doc:`build_guide` - General build instructions
 * :doc:`build_docker_image` - Docker image building
-* :doc:`packaging_ref` - Package creation reference
+* :doc:`debian_packaging` - Debian package creation reference
+* :doc:`packaging_ref` - Legacy CentOS/RPM packaging reference (historical)
