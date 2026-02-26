@@ -24,12 +24,12 @@ You can view the configured |OAM| firewall rules with the following command:
     metadata:
       annotations:
         kubectl.kubernetes.io/last-applied-configuration: |
-          {"apiVersion":"crd.projectcalico.org/v1","kind":"GlobalNetworkPolicy","metadata":{"annotations":{},"name":"controller-oam-if-gnp"},"spec":{"applyOnForward":true,"egress":[{"action":"Allow","ipVersion":6,"metadata":{"annotations":{"name":"stx-egr-controller-oam-tcp6"}},"protocol":"TCP"},{"action":"Allow","ipVersion":6,"metadata":{"annotations":{"name":"stx-egr-controller-oam-udp6"}},"protocol":"UDP"},{"action":"Allow","ipVersion":6,"metadata":{"annotations":{"name":"stx-egr-controller-oam-icmpv66"}},"protocol":"ICMPv6"}],"ingress":[{"action":"Allow","destination":{"ports":[22,4545,5000,6385,6443,7480,7777,9001,9002,9311,15491,18002]},"ipVersion":6,"metadata":{"annotations":{"name":"stx-ingr-controller-oam-tcp6"}},"protocol":"TCP"},{"action":"Allow","destination":{"ports":[123,320,2222,2223]},"ipVersion":6,"metadata":{"annotations":{"name":"stx-ingr-controller-oam-udp6"}},"protocol":"UDP"},{"action":"Allow","ipVersion":6,"metadata":{"annotations":{"name":"stx-ingr-controller-oam-icmpv66"}},"protocol":"ICMPv6"}],"order":100,"selector":"has(nodetype) \u0026\u0026 nodetype == 'controller' \u0026\u0026 has(iftype) \u0026\u0026 iftype contains 'oam'","types":["Ingress","Egress"]}}
-      creationTimestamp: "2023-07-26T02:53:50Z"
+          {"apiVersion":"crd.projectcalico.org/v1","kind":"GlobalNetworkPolicy","metadata":{"annotations":{},"name":"controller-oam-if-gnp"},"spec":{"applyOnForward":false,"egress":[{"action":"Allow","ipVersion":6,"metadata":{"annotations":{"name":"stx-egr-controller-oam-tcp6"}},"protocol":"TCP"},{"action":"Allow","ipVersion":6,"metadata":{"annotations":{"name":"stx-egr-controller-oam-udp6"}},"protocol":"UDP"},{"action":"Allow","ipVersion":6,"metadata":{"annotations":{"name":"stx-egr-controller-oam-icmpv66"}},"protocol":"ICMPv6"}],"ingress":[{"action":"Allow","destination":{"nets":["fd00::/64"],"ports":[22,4545,5000,6385,6443,7777,8000,8119,8443,9001,9002,9311,15497,18002,25000,25497,26385]},"ipVersion":6,"metadata":{"annotations":{"name":"stx-ingr-controller-oam-tcp6"}},"protocol":"TCP"},{"action":"Allow","destination":{"nets":["fd00::/64"],"ports":[123,319,320,2222,2223]},"ipVersion":6,"metadata":{"annotations":{"name":"stx-ingr-controller-oam-udp6"}},"protocol":"UDP"},{"action":"Allow","destination":{"nets":["fd00::/64","fe80::/64","ff02::/16"]},"ipVersion":6,"metadata":{"annotations":{"name":"stx-ingr-controller-oam-icmpv66"}},"protocol":"ICMPv6"}],"order":100,"selector":"((has(nodetype) \u0026\u0026 nodetype == 'controller') || (has(notetype) \u0026\u0026 notetype == 'controller')) \u0026\u0026 has(iftype) \u0026\u0026 iftype contains 'oam'","types":["Ingress","Egress"]}}
+      creationTimestamp: "2026-02-20T12:22:42Z"
       generation: 1
       name: controller-oam-if-gnp
-      resourceVersion: "189409"
-      uid: d07c92ca-5cb6-4175-8891-16b4f66f5da4
+      resourceVersion: "20692"
+      uid: cdc9e5b4-53e5-4773-8bf8-aa67f1072a28
     spec:
       applyOnForward: false
       egress:
@@ -54,19 +54,26 @@ You can view the configured |OAM| firewall rules with the following command:
       ingress:
       - action: Allow
         destination:
+          nets:
+          - fd00::/64
           ports:
           - 22
           - 4545
           - 5000
           - 6385
           - 6443
-          - 7480
           - 7777
+          - 8000
+          - 8119
+          - 8443
           - 9001
           - 9002
           - 9311
-          - 15491
+          - 15497
           - 18002
+          - 25000
+          - 25497
+          - 26385
         ipVersion: 6
         metadata:
           annotations:
@@ -74,8 +81,11 @@ You can view the configured |OAM| firewall rules with the following command:
         protocol: TCP
       - action: Allow
         destination:
+          nets:
+          - fd00::/64
           ports:
           - 123
+          - 319
           - 320
           - 2222
           - 2223
@@ -85,14 +95,19 @@ You can view the configured |OAM| firewall rules with the following command:
             name: stx-ingr-controller-oam-udp6
         protocol: UDP
       - action: Allow
+        destination:
+          nets:
+          - fd00::/64
+          - fe80::/64
+          - ff02::/16
         ipVersion: 6
         metadata:
           annotations:
             name: stx-ingr-controller-oam-icmpv66
         protocol: ICMPv6
       order: 100
-      selector: has(nodetype) && nodetype == 'controller' && has(iftype) && iftype contains
-        'oam'
+      selector: ((has(nodetype) && nodetype == 'controller') || (has(notetype) && notetype
+        == 'controller')) && has(iftype) && iftype contains 'oam'
       types:
       - Ingress
       - Egress
@@ -112,7 +127,7 @@ Where:
     +========================+========================+========================+
     | tcp                    | 22                     | ssh                    |
     +------------------------+------------------------+------------------------+
-    | tcp                    | 8443                   | horizon (https only)   |
+    | tcp                    | 4545                   | stx-nfv                |
     +------------------------+------------------------+------------------------+
     | tcp                    | 5000                   | keystone-api           |
     +------------------------+------------------------+------------------------+
@@ -120,27 +135,41 @@ Where:
     |                        |                        |                        |
     |                        |                        | stx-config             |
     +------------------------+------------------------+------------------------+
-    | tcp                    | 8119                   | stx-distcloud          |
+    | tcp                    | 6443                   | Kubernetes api server  |
     +------------------------+------------------------+------------------------+
-    | tcp                    | 18002                  | stx-fault              |
+    | tcp                    | 7480                   | ceph-radosgw           |
     +------------------------+------------------------+------------------------+
     | tcp                    | 7777                   | stx-ha                 |
     +------------------------+------------------------+------------------------+
-    | tcp                    | 4545                   | stx-nfv                |
+    | tcp                    | 8000                   | horizon (http)         |
     +------------------------+------------------------+------------------------+
-    | tcp                    | 6443                   | Kubernetes api server  |
+    | tcp                    | 8119                   | stx-distcloud          |
+    +------------------------+------------------------+------------------------+
+    | tcp                    | 8443                   | horizon (https)        |
     +------------------------+------------------------+------------------------+
     | tcp                    | 9001                   | Docker registry        |
     +------------------------+------------------------+------------------------+
     | tcp                    | 9002                   | Registry token server  |
     +------------------------+------------------------+------------------------+
-    | tcp                    | 15491                  | stx-update             |
+    | tcp                    | 9311                   | usm                    |
+    +------------------------+------------------------+------------------------+
+    | tcp                    | 15497                  | stx-update             |
+    +------------------------+------------------------+------------------------+
+    | tcp                    | 18002                  | stx-fault              |
+    +------------------------+------------------------+------------------------+
+    | tcp                    | 25000                  | dcorch-identity-proxy  |
+    +------------------------+------------------------+------------------------+
+    | tcp                    | 25497                  | dcorch-usm-proxy       |
+    +------------------------+------------------------+------------------------+
+    | tcp                    | 26385                  | dcorch-sysinv-proxy    |
     +------------------------+------------------------+------------------------+
     | icmp                   |                        | icmp                   |
     +------------------------+------------------------+------------------------+
     | udp                    | 123                    | ntp                    |
     +------------------------+------------------------+------------------------+
-    | udp                    | 161                    | snmp                   |
+    | udp                    | 319                    | ptp                    |
+    +------------------------+------------------------+------------------------+
+    | udp                    | 320                    | ptp                    |
     +------------------------+------------------------+------------------------+
     | udp                    | 2222                   | service manager        |
     +------------------------+------------------------+------------------------+
@@ -338,4 +367,3 @@ role (system controller or subcloud). The selected L4 ports are described in
     synchronization and heart beating between the controllers. All messages are
     authenticated with a SHA512 HMAC. Only packets originating from the peer
     controller are permitted; all other packets are dropped.
-
