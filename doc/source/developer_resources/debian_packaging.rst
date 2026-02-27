@@ -114,7 +114,8 @@ The ``metadata.yaml`` file contains StarlingX-specific build metadata.
 * ``debname``: Package name (matches the package directory)
 * ``debver``: Package version
 * ``src_path``: Path to source code relative to the debian directory
-* ``revision``: Version control information
+* ``src_files``: List of additional source files or directories to include
+* ``revision``: Version control information (see Revision Fields below)
 
 **With dl_hook:**
 
@@ -129,6 +130,146 @@ For packages requiring multiple source directories or external files:
     revision:
       dist: $STX_DIST
       PKG_GITREVCOUNT: true
+
+Revision Fields
+===============
+
+The ``revision`` section controls version numbering and build reuse detection. 
+
+**Version Format:**
+
+StarlingX package versions are composed as ``<debian-version>-<revision>``, where:
+
+* ``<debian-version>`` is the ``debver`` field from metadata.yaml
+* ``<revision>`` is calculated from git commit counts and other factors
+
+For example, if ``debver: 1.0`` and the calculated revision is ``stx.15``, the final package version becomes ``1.0-stx.15``.
+
+Git commit counts are added to the Debian revision number to track source changes.
+
+**Common Fields:**
+
+* ``dist``: Distribution name. This is used as a prefix for the revision number (typically ``$STX_DIST``, which is currently set to ``stx``)
+
+**Git Revision Count Options:**
+
+PKG_GITREVCOUNT
+---------------
+
+Tracks changes to the ``debian/`` directory only.
+
+::
+
+    revision:
+      dist: $STX_DIST
+      PKG_GITREVCOUNT: true
+      PKG_BASE_SRCREV: "abc123"  # optional: count commits from this base
+
+**Effect:** Adds commit count from ``debian/`` directory to package version.
+
+FILES_GITREVCOUNT
+-----------------
+
+Tracks changes to individual files or directories listed in ``src_files``.
+
+::
+
+    src_files:
+      - /path/to/file1
+      - /path/to/directory2
+    revision:
+      dist: $STX_DIST
+      FILES_GITREVCOUNT:
+        - "commit_hash_1"  # base commit for file1
+        - "commit_hash_2"  # base commit for directory2
+
+**Effect:** Adds commit counts from each src_file location to package version.
+Requires one base commit per src_file entry.
+
+SRC_GITREVCOUNT
+---------------
+
+Tracks changes to the ``src_path`` directory.
+
+::
+
+    src_path: src
+    revision:
+      dist: $STX_DIST
+      SRC_GITREVCOUNT:
+        SRC_BASE_SRCREV: "def456"  # optional: count commits from this base
+
+**Effect:** Adds commit count from ``src_path`` directory to package version.
+
+GITREVCOUNT
+-----------
+
+Tracks changes in a custom directory and affects both version and checksum calculation.
+
+::
+
+    revision:
+      dist: $STX_DIST
+      GITREVCOUNT:
+        SRC_DIR: "$MY_REPO/some/path"  # optional: defaults to debian/
+        BASE_SRCREV: "xyz789"  # required
+
+**Effect:**
+
+* Adds commit count to package version
+* Includes git log (last 10 commits) and git diff in checksum calculation
+* Changes to git history trigger rebuild even if files unchanged
+* Only GITREVCOUNT variant that affects reuse detection
+
+**Combining Multiple Options:**
+
+You can use multiple GITREVCOUNT options together:
+
+::
+
+    src_path: src
+    src_files:
+      - /external/file
+    revision:
+      dist: $STX_DIST
+      PKG_GITREVCOUNT: true
+      SRC_GITREVCOUNT:
+        SRC_BASE_SRCREV: "abc123"
+      FILES_GITREVCOUNT:
+        - "def456"
+
+The total revision number is the sum of all git commit counts plus any uncommitted changes.
+
+stx_patch
+---------
+
+Adds a fixed numeric offset to the package revision number.
+
+::
+
+    revision:
+      dist: $STX_DIST
+      PKG_GITREVCOUNT: true
+      stx_patch: 5
+
+**Effect:** Adds the specified integer value to the package revision.
+
+**Use Cases:**
+
+* Force a version bump without code changes
+* Maintain version continuity when switching packaging approaches
+* Override automatic revision numbering for special releases
+* Ensure a patched package has a higher version than the base package
+
+**Example:**
+
+If PKG_GITREVCOUNT calculates revision as 10, and stx_patch is 5, the final revision becomes 15.
+
+**Requirements:**
+
+* Must be an integer value
+* Can be combined with any GITREVCOUNT options
+* Added after all git commit counts are calculated
 
 dl_hook Script
 ==============
