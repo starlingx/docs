@@ -47,7 +47,7 @@ its certificate with the following command.
 
 .. code-block:: none
 
-    ~(keystone_admin)]$ system certificate-install --mode ssl_ca <trusted-ca-bundle-pem-file>
+    ~(keystone_admin)]$ system ca-certificate-install <trusted-ca-bundle-pem-file>
 
 where:
 
