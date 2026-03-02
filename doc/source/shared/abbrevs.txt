@@ -118,6 +118,7 @@
 .. |iSCSI| replace:: :abbr:`iSCSI (Internet Small Computer Systems Interface)` 
 .. |JVM| replace:: :abbr:`JVM (Java Virtual Machine)`
 .. |KEK| replace:: :abbr:`KEK (Key Exchange Key)`
+.. |KMM| replace:: :abbr:`KMM (Kernel Module Management)`
 .. |KVM| replace:: :abbr:`KVM (Kernel-based Virtual Machine)`
 .. |LACP| replace:: :abbr:`LACP (Link Aggregation Control Protocol)`
 .. |LAG| replace:: :abbr:`LAG (Link Aggregation)`
