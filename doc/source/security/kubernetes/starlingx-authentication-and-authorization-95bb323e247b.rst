@@ -265,13 +265,18 @@ Before using OIDC with the |prod| CLIs, ensure that a system administrator compl
 
             .. code-block::
 
-                %<OIDC-GROUP> or <OIDC-USER>:<|prod|-ROLE>
+                %<OIDC-GROUP> or <OIDC-USER>:domain,project,role
+
+            Where ``domain`` and ``project`` are optional. If not specified,
+            ``domain`` defaults to **Default** and ``project`` defaults to **admin**.
+            Currently, the only supported domain value is **Default**, and the
+            only supported project value is **admin**.
 
             Example:
 
             .. code-block::
 
-                $ system service-parameter-add identity stx role-bindings=%Level1SystemAdmin:admin,reader,member\;\%Reader:reader
+                $ system service-parameter-add identity stx role-bindings=%Level1SystemAdmin:Default,admin,admin\;\%Reader:reader
 
         -   Apply the configuration with the following command:
 
