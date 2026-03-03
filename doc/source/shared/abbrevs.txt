@@ -121,6 +121,7 @@
 .. |JVM| replace:: :abbr:`JVM (Java Virtual Machine)`
 .. |JWKS| replace:: :abbr:`JWKS (JSON Web Key Set)`
 .. |KEK| replace:: :abbr:`KEK (Key Exchange Key)`
+.. |KMM| replace:: :abbr:`KMM (Kernel Module Management)`
 .. |KVM| replace:: :abbr:`KVM (Kernel-based Virtual Machine)`
 .. |LACP| replace:: :abbr:`LACP (Link Aggregation Control Protocol)`
 .. |LAG| replace:: :abbr:`LAG (Link Aggregation)`

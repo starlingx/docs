@@ -424,6 +424,15 @@ Intel Device Plugins Operator Application
    gpu-device-plugin-configuration-615e2f6edfba
    data-streaming-accelerator-db88a67c930c
 
+------------------------------------
+Kernel Module Management Application
+------------------------------------
+
+.. toctree::
+   :maxdepth: 2
+
+   kernel-module-management-application-b5e83f99936a
+
 
 -------------
 Provision BMC
