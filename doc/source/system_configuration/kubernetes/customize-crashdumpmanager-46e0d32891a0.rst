@@ -260,3 +260,46 @@ If you need to modify or delete any parameter, perform the following:
        | f2a6d3b4-0b9f-40d9-89b1-4e06d425cf79 | platform   | crashdump    | max_used         | 10G        | None
        | da4af8a9-0a19-41d7-9f70-e803e312925c | platform   | crashdump    | min_available    | 4,5Gi      | None        | None     |
 
+
+When a kdump crash dump is triggered, you can gather additional data beyond the
+vmcore by using custom hook scripts.
+
+**Hook directories**
+
+-   Pre-dump hooks: ``/etc/kdump/pre-hooks.d/``
+
+    Executed before crash dump collection
+
+-   Post-dump hooks:  ``/etc/kdump/post-hooks.d/``
+
+    Executed after crash dump collection
+
+Hook directories are mounted from the root logical volume during a crash dump,
+so any scripts that are present and executable run automatically. Script
+failures, if any, do not prevent crash dump collection.
+
+**Script Naming Convention**
+
+Use zero-padded numbers for execution order: 001-script-name, 002-script-name,
+etc.
+
+Scripts will be run in the order given by ``sort -V``. Only root or sysadmin
+users can add the scripts.
+
+**Requirements**
+
+Set executable permissions (chmod ug+x script-name)
+
+**Recommendations**
+
+Crash kernel supports shell, bash, python and perl interpreters
+
+.. note::
+
+    In duplex or multinode backup and restore (multi-controller systems), hook
+    scripts are only restored on controller-0. You must manually restore
+    scripts on other nodes.
+
+    The maximum allowable size for a vmcore file is set to 5GB. If the vmcore
+    exceeds this limit, it will be deleted; however, the associated hook
+    scripts will still be executed.
