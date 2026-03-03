@@ -1,0 +1,236 @@
+.. WARNING: Add no lines of text between the label immediately following
+.. and the title.
+
+.. _configure-remote-oidc-backend-bb091ccb1c32:
+
+-----------------------------
+Configure Remote OIDC Backend
+-----------------------------
+
+You can use a Dex |OIDC| connector to configure an external |OIDC| |IdP| for
+Kubernetes authentication and optionally |prod| authentication. This document
+uses the open-source |IdP| Keycloak as an example, but other |OIDC| providers
+work in similar manner (example: Azure active Directory or Google).
+
+Modern |OIDC| |IdPs| typically enable additional security layers, such as |MFA|
+which are recommended for a secure configuration.
+
+.. rubric:: |prereq|
+
+Before configuring the |OIDC| connector/backend, ensure that you have the following:
+
+- Administrative access to your |prod| system
+
+- Access to configure the external |OIDC| |IdP|
+
+- The public certificate of the |CA| that signed the external |OIDC| |IdP|'s
+  certificate
+
+- Using the documentation provided by the external |OIDC| |IdP|
+  (example: Keycloak) you are using, perform the following:
+
+  #. Configure an |OIDC| client in your external |IdP| with the following
+     client settings:
+
+     - **Client ID**: Unique identifier of the client
+
+     - **Client Secret**: Secure secret for client authentication
+
+     - **Redirect URI**: Points to Dex callback in |prod|: https://$ {STARLINGX_OAM_FLOATING_IP}:dex/callback
+
+     .. note::
+
+         These values will also be configured as Helm overrides to Dex later to
+         establish the connection.
+
+  #. Configure users and groups in the external |OIDC| |IdP|. These
+     users and/or groups can be used in configured K8s RoleBindings to manage
+     authorization/access control for the users and groups.
+
+
+Configure the Dex OIDC Connector
+--------------------------------
+
+Perform the following steps to configure the Dex |OIDC| connector:
+
+.. rubric:: |proc|
+
+#. Import the external |OIDC| |IdP| |CA| certificate.
+
+   .. note::
+
+       It is assumed below that you have obtained this certificate and have it
+       in the local file ``upstream-ca.crt``.
+
+   Create a Kubernetes secret containing the external |IdP|'s |CA| certificate:
+
+   .. code-block:: none
+
+       ~(keystone_admin)]$ kubectl -n kube-system create secret generic oidc-upstream-idp-ca --from-file upstream-ca.crt
+
+#. Create a Helm overrides file for the ``oidc-auth-apps`` configuration.
+
+   Populate the following variables:
+
+   .. code-block:: none
+
+       OAM_FLOATING_IP=128.224.49.105
+       CLIENT_ID=api-client
+       CLIENT_SECRET=97h72eC8v9P4hiKENR924lIG3vhZGL7j
+       EXTERNAL_IDP_ISSUER_URL=https://idp.example.com/realms/stx-realm
+
+   Where,
+
+   ``OAM_FLOATING_IP``
+       The |prod| system's floating |OAM| IP address. Get this in the |prod|
+       system with :command:`system addrpool-list`.
+
+   ``CLIENT_ID``
+       The |OIDC| client identifier registered in the external |IdP|. Dex uses
+       this value to identify itself during |OIDC| authorization and token
+       exchange. Get this in the external |IdP| portal.
+
+   ``CLIENT_SECRET``
+       The client secret associated with the |OIDC| client registered in the
+       external |IdP|. Dex uses this secret to authenticate itself
+       during the OAuth2 token exchange. Get this in the external |IdP| portal.
+
+   ``EXTERNAL_IDP_ISSUER_URL``
+       The |OIDC| issuer URL of the external |IdP|. Dex uses this
+       URL for |OIDC| discovery (/.well-known/openid-configuration) and to
+       locate authorization, token, and |JWKS| endpoints. Get this in the
+       external |IdP| portal.
+
+   Then, create the override file:
+
+   .. code-block:: none
+
+       cat << EOF> external-idp-connector.yml
+       config:
+         connectors:
+         - config:
+             claimMapping:
+               email: email
+               name: name
+               preferred_username: preferred_username
+             clientID: ${CLIENT_ID}
+             clientSecret: ${CLIENT_SECRET}
+             getUserInfo: true
+             issuer: ${EXTERNAL_IDP_ISSUER_URL}
+             rootCA: /etc/ssl/certs/idpca/upstream-ca.crt
+             redirectURI: https://${OAM_FLOATING_IP}:30556/dex/callback
+             insecureEnableGroups: true
+             scopes:
+             - profile
+             - email
+             userIDKey: preferred_username
+             userNameKey: preferred_username
+           id: keycloak
+           name: keycloak
+           type: oidc
+       staticClients:
+       - id: stx-oidc-client-app
+         name: STX OIDC Client app
+         redirectURIs:
+         - https://${OAM_FLOATING_IP}:30555/callback
+         - http://localhost:8000
+         - http://${OAM_FLOATING_IP}:8000
+         secret: St8rlingX
+       volumeMounts:
+         - mountPath: /etc/dex/tls
+           name: https-tls
+         - mountPath: /etc/ssl/certs/idpca
+           name: oidc-idp-ca
+       volumes:
+         - name: https-tls
+           secret:
+             defaultMode: 420
+             secretName: oidc-auth-apps-certificate
+         - name: oidc-idp-ca
+           secret:
+             secretName: oidc-upstream-idp-ca
+       envVars:
+        - name: SSL_CERT_FILE
+          value: /etc/ssl/certs/idpca/upstream-ca.crt
+       EOF
+
+#. Apply the Helm overrides and update the application.
+
+   .. code-block:: none
+
+       ~(keystone_admin)]$ system helm-override-update oidc-auth-apps dex kube-system --values external-idp-connector.yml
+       ~(keystone_admin)]$ system application-apply oidc-auth-apps
+
+.. rubric:: |postreq|
+
+Configure user/group authorization for K8s. For details, see :ref:`kubernetes-api-user-authentication`.
+
+
+OIDC Connector Configuration Parameters
+---------------------------------------
+
+The following table provides the full list of the ``config`` parameters under a
+Dex connector of type `oidc`.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Parameter
+     - Description
+
+   * - id
+     - Unique identifier for the connector within Dex
+
+   * - name
+     - Human-readable label displayed on the Dex login screen
+
+   * - type
+     - Connector type must be oidc for |OIDC| providers
+
+   * - claimMapping
+     - Maps claim names from external |IdP| to Dex's internal
+       claims. For instance, the external |IdP| may use mail and may
+       need to map to email in Dex.
+
+   * - clientID
+     - OAuth2 client ID registered in the external |OIDC| provider
+
+   * - clientSecret
+     - OAuth2 client secret for token exchange with the provider
+
+   * - getUserInfo
+     - If true, Dex calls the |IdP|'s userinfo endpoint for additional claims
+
+   * - issuer
+     - Issuer URL of the external |OIDC| |IdP| for discovery and
+       |JWKS|
+
+   * - rootCA
+     - Path to custom |CA| bundle for trusting the external |IdP|'s
+       |TLS| certificate
+
+   * - redirectURI
+     - Callback URL where the external |IdP| sends authorization responses
+
+   * - insecureEnable Groups
+     - Enables group information extraction from non-standard structures
+
+   * - scopes
+     - OAuth2/OIDC scopes requested during authentication
+
+   * - userIDKey
+     - Claim used as the unique user identifier (stable and immutable)
+
+   * - userNameKey
+     - Claim used as the human-readable username
+
+   * - volumes and volumeMounts
+     - Mount certificate secret to pod file paths. Mount the
+       oidc-auth-apps-certificate used to enable communication between
+       oidc-auth-app services. Mount the oidc-upstream-idp-ca, created
+       previously to the pod filepath.
+
+   * - envVars
+     - Used to set SSL_CERT_FILE pod environment variable pointing to the
+       external |IdP| |CA| inside the pod. This environment
+       variable is required by the Golang http client.

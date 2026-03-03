@@ -46,7 +46,7 @@ In this example, |OIDC|/|LDAP| authentication is setup for local |LDAP|.
 
         $ system service-parameter-add kubernetes kube_apiserver oidc-issuer-url=https://${OAMIP}:30556/dex
 
-        $ system service-parameter-add kubernetes kube_apiserver oidc-username-claim=email
+        $ system service-parameter-add kubernetes kube_apiserver oidc-username-claim=name
 
         $ system service-parameter-apply kubernetes
 

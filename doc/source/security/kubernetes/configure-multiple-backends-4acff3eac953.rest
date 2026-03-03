@@ -1,0 +1,57 @@
+.. WARNING: Add no lines of text between the label immediately following
+.. and the title.
+
+.. _configure-multiple-backends-4acff3eac953:
+
+---------------------------
+Configure Multiple Backends
+---------------------------
+
+If both |WAD| and local |LDAP| servers are used at same time, use the
+connectors from |WAD| and local |LDAP| in the same ``connectors`` list using
+the ``volumes`` stated below:
+
+.. code-block:: none
+
+    volumeMounts:
+    - mountPath: /etc/ssl/certs/idpca
+      name: oidc-idp-ca
+    - mountPath: /etc/ssl/certs/adcert
+      name: certdir
+    - mountPath: /etc/dex/tls
+      name: https-tls
+    volumes:
+    - name: certdir
+      projected:
+        sources:
+        - secret:
+          name: wad-ca-cert
+        - secret:
+          name: local-ldap-ca-cert
+    - name: https-tls
+      secret:
+        defaultMode: 420
+        secretName: oidc-auth-apps-certificate
+    - name: oidc-idp-ca
+      secret:
+        secretName: oidc-upstream-idp-ca
+
+If more than one |WAD| service is required for authenticating different users
+of |prod|, multiple ``ldap`` type connectors can be configured, one for each
+|WAD| service.
+
+If more than one ``userSearch`` plus ``groupSearch`` clauses are required for
+the same |WAD| service, multiple ``ldap`` type connectors with the same host
+information but different ``userSearch`` plus ``groupSearch`` clauses should be
+used.
+
+Whenever you use multiple ``ldap`` type connectors, ensure that you use
+unique ``name:`` and ``id:`` parameters for each connector.
+
+.. note::
+
+    Helm replaces arrays in overrides. If you are using multiple connectors,
+    volumeMounts, or any array type of override, ensure that all the connectors
+    and objects are combined into a single override file before applying.
+
+

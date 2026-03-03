@@ -9,7 +9,7 @@
    duration as this can lead to a renewal loop, where the Certificate is always
    in the renewal period."
 
-   In the light of the statement above, you must not set ``renewBefore`` to a
-   value very close to the "duration" value, such as a renewBefore of 29 days
-   and a duration of 30 days. Instead, you could set values such as
-   renewBefore=15 days and duration=30 days to avoid renewal loops.
+   Considering the statement above, you must not set ``renewBefore`` to a value
+   very close to the ``duration`` value, such as a renewBefore of 29 days and a
+   duration of 30 days. Instead, you could set values such as renewBefore=15
+   days and duration=30 days to avoid renewal loops.

@@ -22,22 +22,22 @@ for details to assign Keystone roles to Keystones users and details on supported
    :depth: 2
 
 --------------------------------
-|prod| Horizon/GUI Configuration 
+|prod| Horizon/GUI Configuration
 --------------------------------
- 
+
 .. include:: configure-http-and-https-ports-for-horizon-using-the-cli.rest
 
 .. include:: configure-horizon-user-lockout-on-failed-logins.rest
 
 --------------------------------------------------------
-Access |prod| CLI locally from SSH/Local Console Session 
+Access |prod| CLI locally from SSH/Local Console Session
 --------------------------------------------------------
 
 You can access the system via a local CLI from the active controller
 node's local console or by SSH-ing to the OAM floating IP Address.
 
 It is highly recommended that only 'sysadmin' and a small number of admin
-level user accounts be allowed to SSH to the system. 
+level user accounts be allowed to SSH to the system.
 
 For sysadmin Account
 --------------------
@@ -221,17 +221,17 @@ To disable CLI Confirmation capability, run the following commands:
     ~(keystone_admin)$ source /etc/profile.d/cli_env.sh
 
 -----------------------------------
-Access |prod| CLIs and GUI Remotely  
+Access |prod| CLIs and GUI Remotely
 -----------------------------------
 
 For details on how to setup and use remote access to |prod| CLIs and GUI, see
-:ref:`remote-access-2209661be417`. 
+:ref:`remote-access-2209661be417`.
 
 
 .. _enablingoidcforapi:
 
 ------------------------------------------------------------
-Using OIDC Authentication and Authorization with |prod| CLIs 
+Using OIDC Authentication and Authorization with |prod| CLIs
 ------------------------------------------------------------
 
 |prod| CLIs use Keystone for authentication and authorization by default,
@@ -243,7 +243,7 @@ CLIs.
 
 Before using OIDC with the |prod| CLIs, ensure that a system administrator completes the following configuration steps:
 
--   Configure and apply the |prod| oidc-auth-apps system application. For more information, see :ref:`configure-oidc-auth-applications`.
+- Configure and apply the |prod| oidc-auth-apps system application. For more information, see :ref:`local-oidc-idp-proxy-dex-a60ef1273c4f`.
 
 -   Configure the kube-apiserver OIDC issuer variables (also used by |prod| API Servers). For more information, see :ref:`configure-kubernetes-for-oidc-token-validation-after-bootstrapping-the-system`.
 
@@ -320,7 +320,7 @@ To use |OIDC| authentication with the |prod| CLI, within an SSH session connecte
         - The --stx-auth-type=oidc flag can also be added to the command if the environment variable is not set.
 
 --------------------------
-Access |prod| REST APIs  
+Access |prod| REST APIs
 --------------------------
 
 .. _security-rest-api-access:
