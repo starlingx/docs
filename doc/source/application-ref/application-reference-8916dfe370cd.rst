@@ -542,6 +542,22 @@ which include links to detailed documentation for each application.
      - docker.io/starlingx/stx-ipsec-policy-manager-operator:stx.12.0-v1.0.0
 
        docker.io/starlingx/stx-ipsec-policy-agent-operator:stx.12.0-v1.0.0
+
+   * - kernel-module-management
+     - kernel-module-management-1.0.0
+     - Optional
+     - v2.3.0
+     - :ref:`kernel-module-management-application-b5e83f99936a`
+     - docker.io/starlingx/kmm-operator:stx.12.0-v2.3.0-g732308d
+
+       docker.io/starlingx/kmm-webhook:stx.12.0-v2.3.0-g732308d
+
+       docker.io/starlingx/kmm-signimage:stx.12.0-v2.3.0-g732308d
+
+       docker.io/starlingx/kmm-worker:stx.12.0-v2.3.0-g732308d
+
+       gcr.io/kaniko-project/executor:236ba5690eda9170d0157aa8137ebbeb09d38685
+
    * - .. only:: partner
 
           deployment-manager
