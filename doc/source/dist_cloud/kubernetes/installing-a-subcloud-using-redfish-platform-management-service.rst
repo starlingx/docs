@@ -43,7 +43,7 @@ subcloud, the subcloud installation has these phases:
     uploads and stores the ISO to be used to install subclouds in a single
     location, i.e. internally on the System Controller in ``/opt/dc-vault/software``.
     You can upload a separate ISO for each major release.
- 
+
 
     .. note::
 
@@ -249,16 +249,14 @@ subcloud, the subcloud installation has these phases:
 
     **Valid rvmc_debug_levels**
 
-    The available ``rvmc_debug_level`` values control the log content as follows.
-
-    Note that the log levels increase in verbosity as they increase:
+    The available ``rvmc_debug_level`` values control the log content as
+    follows (log levels increase in verbosity):
 
     0: Debug logging is disabled (normal log content)
 
     1: Logs operations of each remote install stage, such as RedFish session
-    open/close, eject/insert image, power on/off host, and more. If the
-    install_type matches a serial console, then the full serial console log output
-    is also captured automatically.
+    open/close, eject/insert image, power on/off host, and more. Also enables
+    automatic serial console log capture (see below).
 
     2: Logs HTTP request type and URL with corresponding response status.
 
@@ -268,16 +266,11 @@ subcloud, the subcloud installation has these phases:
     4: Outputs JSON of all command responses.
 
 
-    **Automatic Serial Console capture (for ``rvmc_debug_level`` > 1)**
+    **Automatic Serial Console log capture**
 
-    When the ``rvmc_debug_level`` is enabled (``rvmc_debug_level`` > 0), the full serial
-    console output can be automatically captured, provided the serial console is
-    configured in the ``install_type`` install value.
-
-    .. note:: Capturing graphical console output is not supported.
-
-    The ``install_type`` in the subcloud install_values YAML file must correspond
-    to one of the serial console types:
+    When ``rvmc_debug_level`` is greater than 0, the full serial console output
+    is automatically captured if ``install_type`` corresponds to a serial
+    console type (0, 2, or 4).
 
     0: Standard Controller, Serial Console
 
@@ -285,19 +278,24 @@ subcloud, the subcloud installation has these phases:
 
     4: AIO Low-latency, Serial Console
 
-    **Automatic Serial Console capture (for ``rvmc_debug_level`` > 1)**
+    .. note::
 
-    Automatic Serial Console capture is based on the global ``CONF.ipmi_capture``
-    value and the given ``rvmc_debug_level``. The global ``CONF.ipmi_capture``
-    value defaults to 1, which defers the configuration to the per-subcloud
-    ``rvmc_debug_level`` install value. The ``CONF.ipmi_capture`` can be set in
-    ``/etc/dcmanager/dcmanager.conf`` to override this setting for all subclouds.
+        Capturing graphical console output is not supported.
 
-    CONF.ipmi_capture options:
+    The automatic capture behavior can be overridden globally using the
+    ``CONF.ipmi_capture`` setting in ``/etc/dcmanager/dcmanager.conf``.
 
     0: globally disabled
-    1: enabled based on rvmc_debug_level
+
+    1: enabled based on rvmc_debug_level (default)
+
     2: globally enabled
+
+    .. note::
+
+        Some |BMCs| require specific cipher suites to allow serial console log
+        capture. Use the ``bmc_ciphersuite`` parameter in the install values
+        YAML file to configure the cipher suites.
 
 #.  At the system controller, create a
     ``/home/sysadmin/subcloud-bootstrap-values.yaml`` overrides file for the
