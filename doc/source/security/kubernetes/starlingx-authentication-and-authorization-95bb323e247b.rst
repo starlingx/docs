@@ -319,6 +319,16 @@ To use |OIDC| authentication with the |prod| CLI, within an SSH session connecte
         - If STX_AUTH_TYPE is not set, Keystone authentication is used by default.
         - The --stx-auth-type=oidc flag can also be added to the command if the environment variable is not set.
 
+.. note::
+
+    During a Kubernetes upgrade, clients may encounter temporary OIDC authentication
+    failures. To avoid issues, please do not use OIDC authentication with clients
+    (i.e., avoid the ``--stx-auth-type oidc`` CLI option or setting the ``STX_AUTH_TYPE``
+    environment variable to ``oidc``) while the upgrade is in progress.
+
+    If client access is required during the upgrade, use Keystone authentication instead.
+
+
 --------------------------
 Access |prod| REST APIs  
 --------------------------
