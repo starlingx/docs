@@ -254,7 +254,17 @@ Before using OIDC with the |prod| CLIs, ensure that a system administrator compl
     -   |OIDC| Identity Provider (dex) backend usernames and/or group names, and
 
     -   |prod| static roles (for example, admin, configurator, operator, reader)
+  
+        .. note::
 
+            When assigning higher-level roles, make sure to also explicitly
+            include the corresponding lower-level roles.
+
+            Example:
+
+            When creating role bindings for ``admin``, also add the ``reader``
+            role binding. This ensures complete coverage of permissions.
+    
         -   Use the following syntax to add the role bindings:
 
             .. code-block::
