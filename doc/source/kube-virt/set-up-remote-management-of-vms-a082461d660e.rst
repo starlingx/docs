@@ -16,8 +16,8 @@ X Windows (e.g. graphical ubuntu desktop), kubectl, ``virtctl`` and
 
 To configure kubectl and helm, you must have configured the **oidc-auth-apps**
 |OIDC| Identity Provider (dex) on the target |prod| environment to get
-Kubernetes authentication tokens. See :ref:`Set up OIDC Auth Applications
-<local-oidc-idp-proxy-dex-a60ef1273c4f>` for more information.
+Kubernetes authentication tokens. See
+:ref:`local-oidc-idp-proxy-dex-a60ef1273c4f` for more information.
 
 .. rubric:: |proc|
 

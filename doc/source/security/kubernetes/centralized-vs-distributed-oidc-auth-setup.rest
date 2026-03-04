@@ -45,8 +45,7 @@ For a centralized |OIDC| authentication setup, use the following procedure:
 .. rubric:: |proc|
 
 #.  Configure the **oidc-auth-apps** only on the System Controller. For more
-    information, see :ref:`Configure OIDC Auth Applications
-    <local-oidc-idp-proxy-dex-a60ef1273c4f>`.
+    information, see :ref:`local-oidc-idp-proxy-dex-a60ef1273c4f`.
 
 #.  Configure the **kube-apiserver** parameters on the System Controller and
     each subcloud either during bootstrapping or by using the **system
@@ -92,8 +91,7 @@ For a distributed |OIDC| authentication setup, use the following procedure:
     |LDAP|). However, each cloud manages |OIDC| tokens individually. A user must
     login, authenticate, and get an |OIDC| token for each cloud independently.
 
-    For more information, see :ref:`Configure OIDC Auth Applications
-    <local-oidc-idp-proxy-dex-a60ef1273c4f>`.
+    For more information, see :ref:`local-oidc-idp-proxy-dex-a60ef1273c4f`.
 
 #.  Configure the **kube-apiserver** parameters on the System Controller using
     the System Controller's floating OAM IP address as the oidc-issuer-url.
