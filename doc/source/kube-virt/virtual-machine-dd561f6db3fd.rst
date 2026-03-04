@@ -340,3 +340,9 @@ OR
 .. code-block:: none
 
     $ virtctl unpause vmi testvm
+
+
+Platform and Kubernetes Upgrades
+--------------------------------
+
+To ensure KubeVirt VMs remain up and running during a platform and Kubernetes upgrade on a multi-node system, perform the upgrades manually by live migrating the VMs away from each host node before locking it.
