@@ -86,6 +86,7 @@ Broadcom
 Broadwell
 bulleted
 Bullseye
+Trixie
 burstable
 Burstable
 busybox
