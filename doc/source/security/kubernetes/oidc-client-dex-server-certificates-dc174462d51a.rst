@@ -66,9 +66,8 @@ Install OIDC certificates
 They need to be installed as Kubernetes secrets as part of the |OIDC| app
 configuration.
 
-Refer to :ref:`Configure OIDC Auth Applications
-<local-oidc-idp-proxy-dex-a60ef1273c4f>`, on how to install |OIDC| certificates into
-Kubernetes secrets.
+Refer to :ref:`local-oidc-idp-proxy-dex-a60ef1273c4f`, on how to install |OIDC|
+certificates into Kubernetes secrets.
 
 ------------------------------
 Update/Renew OIDC certificates
@@ -76,8 +75,8 @@ Update/Renew OIDC certificates
 
 
 The |OIDC| client and identity provider certificate, if configured via
-cert-manager (as described in :ref:`Configure OIDC Auth Applications
-<local-oidc-idp-proxy-dex-a60ef1273c4f>`), is auto-renewed.
+cert-manager (as described in :ref:`local-oidc-idp-proxy-dex-a60ef1273c4f`), is
+auto-renewed.
 
 However, the |OIDC| client and identity provider trusted |CA| certificate and
 the Windows Active Directory |CA| certificate are not auto renewed.  They have
