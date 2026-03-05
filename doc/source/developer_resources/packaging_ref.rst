@@ -2,7 +2,21 @@
 Packaging Reference
 ===================
 
-This guide contains information about creating StarlingX packages.
+.. warning::
+   **This document is outdated and contains CentOS/RPM-specific information.**
+
+   StarlingX has migrated from CentOS to Debian. This document is retained for
+   historical reference only.
+
+   **For current Debian packaging documentation, see:** :doc:`debian_packaging`
+
+   Additional resources:
+
+   * :doc:`multi_os_support` - Multi-OS support and Debian packaging structure
+   * :doc:`build_guide` - StarlingX build system guide
+   * Debian packaging documentation: https://www.debian.org/doc/manuals/maint-guide/
+
+This guide contains historical information about creating StarlingX packages for CentOS.
 
 .. contents::
    :local:
@@ -11,6 +25,9 @@ This guide contains information about creating StarlingX packages.
 ---------------
 Tips and tricks
 ---------------
+
+.. note::
+   The following tips are specific to CentOS/RPM packaging and may not apply to Debian.
 
 Here are some things to consider when creating packages:
 
