@@ -150,19 +150,56 @@ Build Docker images for OpenStack
 
    ::
 
-       export OS=centos
+       # Verify build environment variables are set (typically provided by build environment)
+       # export OS=debian
+       # export OS_CODENAME=bullseye
+       # export OS_ARCH=amd64
+
        export BUILD_STREAM=stable
        export MY_REPO=/home/wrsroot/starlingx/workspace/localdisk/designer/wrsroot/starlingx/cgcs-root/
        export MY_WORKSPACE=/home/wrsroot/starlingx/workspace/localdisk/loadbuild/wrsroot/starlingx/
        export BRANCH=master
-       export CENTOS_BASE=starlingx/stx-centos:${BRANCH}-${BUILD_STREAM}-latest
-       export WHEELS=https://mirror.starlingx.windriver.com/mirror/starlingx/master/centos/latest_docker_image_build/outputs/wheels/stx-centos-stable-wheels.tar
+
+       # Option 1: Use official StarlingX base image
+       export DEBIAN_BASE=starlingx/stx-debian:${OS_CODENAME}-${OS_ARCH}-${BUILD_STREAM}-${BRANCH}-latest
+
+       # Option 2: Use locally built base image (must include registry prefix)
+       # export DEBIAN_BASE=${DOCKER_REGISTRY}/${USER}/stx-debian:${OS_CODENAME}-${OS_ARCH}-${BUILD_STREAM}-${BRANCH}-${USER}
+
+       # Option 1: Use official StarlingX wheels
+       export WHEELS=https://mirror.starlingx.windriver.com/mirror/starlingx/master/debian/bullseye/amd64/monolithic/latest_docker_image_build/outputs/wheels/stx-debian-stable-wheels.tar
+
+       # Option 2: Use locally built wheels
+       # export WHEELS=${MY_WORKSPACE}/std/build-wheels-${OS}-${OS_CODENAME}-${BUILD_STREAM}/stx-${OS}-${BUILD_STREAM}-wheels.tar
+
+       # Option 1: Use official StarlingX registry (Docker Hub)
+       export DOCKER_USER=starlingx
+       export DOCKER_REGISTRY=docker.io
+
+       # Option 2: Use local private registry
+       # export DOCKER_USER=${USER}
+       # export DOCKER_REGISTRY=192.168.0.1:9001
+
+       # Image versioning
+       export IMAGE_VERSION=${BRANCH}-${USER}  # For local builds, or ${BRANCH}-${TIMESTAMP} for official builds
+       export LATEST_PREFIX=${BRANCH}-latest   # Tag for most recent build
+
+       # Optional: Push to registry and clean up local images after build
+       export PUSH_ARGS="--push --clean"
+
+       # Optional: Keep images locally without pushing
+       # export PUSH_ARGS=""
+
        time $MY_REPO/build-tools/build-docker-images/build-stx-images.sh \
-       --os centos \
+       --os debian \
+       --os-codename ${OS_CODENAME} \
+       --os-arch ${OS_ARCH} \
        --stream ${BUILD_STREAM} \
-       --base ${CENTOS_BASE} \
+       --base ${DEBIAN_BASE} \
        --wheels ${WHEELS} \
-       --latest \
+       --version ${IMAGE_VERSION} \
+       --latest --latest-prefix ${LATEST_PREFIX} \
+       ${PUSH_ARGS} \
        --only  $1    //stx-nova,stx-horizon
 
 For additional information on building Docker images, refer to the
