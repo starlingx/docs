@@ -8,6 +8,13 @@ Verified Commercial Hardware
 
 Supported hardware components for use with |prod| are listed here.
 
+.. only:: partner
+
+   For more information on the verified and certified hardware components for
+   hardware platforms and server configurations validated for |prod-long|,
+   please refer to `Ready For Wind River Hardware <https://www.windriver.com/ready-for-wind-river/hardware>`_.
+
+
 .. _verified-commercial-hardware-verified-components:
 
 .. table:: Table 1. Verified Components
@@ -52,6 +59,8 @@ Supported hardware components for use with |prod| are listed here.
     |                                                                                |                                                                                                                                                                                    |
     |                                                                                | -   NVIDIA Mellanox MCX4121A-ACAT (ConnectX-4) Lx 10G/25G                                                                                                                          |
     |                                                                                |                                                                                                                                                                                    |
+    |                                                                                | -   NVIDIA Mellanox (OFED) ConnectX 24.10-3.2.5                                                                                                                                    |
+    |                                                                                |                                                                                                                                                                                    |
     |                                                                                | -   Silicom TimeSync STS2                                                                                                                                                          |
     |                                                                                |                                                                                                                                                                                    |
     +--------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -73,6 +82,8 @@ Supported hardware components for use with |prod| are listed here.
     |                                                                                |                                                                                                                                                                                    |
     |                                                                                | -   NVIDIA Mellanox MCX623106AC-CDAT, MCX623106AN-CDAT (ConnectX-6) 100G                                                                                                           |
     |                                                                                |                                                                                                                                                                                    |
+    |                                                                                | -   NVIDIA Mellanox (OFED) ConnectX 24.10-3.2.5                                                                                                                                    |
+    |                                                                                |                                                                                                                                                                                    |
     |                                                                                | -   Broadcom 57504                                                                                                                                                                 |
     |                                                                                |                                                                                                                                                                                    |
     |                                                                                | -   Silicom TimeSync STS2                                                                                                                                                          |
@@ -93,6 +104,8 @@ Supported hardware components for use with |prod| are listed here.
     |                                                                                | -   NVIDIA Mellanox MCX512A-ACAT (ConnectX-5) 100G                                                                                                                                 |
     |                                                                                |                                                                                                                                                                                    |
     |                                                                                | -   NVIDIA Mellanox MCX623106AC-CDAT, MCX623106AN-CDAT (ConnectX-6) 100G                                                                                                           |
+    |                                                                                |                                                                                                                                                                                    |
+    |                                                                                | -   NVIDIA Mellanox (OFED) ConnectX 24.10-3.2.5                                                                                                                                    |
     |                                                                                |                                                                                                                                                                                    |
     |                                                                                | -   Silicom TimeSync STS2                                                                                                                                                          |
     |                                                                                |                                                                                                                                                                                    |
