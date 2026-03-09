@@ -65,9 +65,11 @@ the following parameters/options:
     -   ``on_box_data: true``: To indicate that the backup data file is under
         /opt/platform-backup directory on the local machine.
     -   ``ipmi_sel_event_monitoring: true|false``: To enable or disable |IPMI|
-        |SEL| event monitoring for auto and factory-restore operations
-        (defaults to true). Set to false for |BMC| systems that do not support
-        custom |SEL| events (example: certain variants of OpenBMC).
+        :ref:`SEL <ipmi-system-event-logs-efbe0b4abc21>` (System Event Log)
+        event monitoring for auto and factory-restore operations (defaults to
+        true). Set to false for |BMC| systems that do not support custom
+        :ref:`SEL <ipmi-system-event-logs-efbe0b4abc21>` events (example:
+        certain variants of OpenBMC).
     -   ``bootstrap_address``: List of subclouds and their corresponding
         bootstrap addresses for connectivity.
     -   ``add_docker_prefix``: For more details, see
@@ -354,7 +356,7 @@ You can auto-restore a subcloud using one of the following methods:
 
    - Automatically triggers the restore process locally on the subcloud after the installation completes
 
-   - Monitors the restore progress via |IPMI| |SEL| events (if supported)
+   - Monitors the restore progress via |IPMI| :ref:`SEL <ipmi-system-event-logs-efbe0b4abc21>` events (if supported)
 
    .. note::
 
@@ -391,9 +393,9 @@ You can auto-restore a subcloud using one of the following methods:
 
    .. note::
 
-       For |BMC| systems that do not support custom |IPMI| |SEL| events
-       (example: OpenBMC), set ``ipmi_sel_event_monitoring`` to false in the
-       restore values yaml file.
+       For |BMC| systems that do not support custom |IPMI| :ref:`SEL
+       <ipmi-system-event-logs-efbe0b4abc21>` events (example: OpenBMC), set
+       ``ipmi_sel_event_monitoring`` to false in the restore values yaml file.
 
        .. code-block:: none
 
@@ -401,9 +403,9 @@ You can auto-restore a subcloud using one of the following methods:
 
            ~(keystone_admin)]$ dcmanager subcloud-backup restore --subcloud <subcloud-name> --auto --with-install --restore-values restore_overrides.yaml --sysadmin-password <sysadmin-password>
 
-   When |IPMI| |SEL| event monitoring is disabled, the System Controller waits
-   for the subcloud to become reachable via the |OAM| network to validate
-   restore completion.
+   When |IPMI| :ref:`SEL <ipmi-system-event-logs-efbe0b4abc21>` event
+   monitoring is disabled, the System Controller waits for the subcloud to
+   become reachable via the |OAM| network to validate restore completion.
 
 .. _factory-restore-subcloud:
 
@@ -471,7 +473,8 @@ This command performs the following operations:
 - Automatically triggers the factory-restore process using the factory backup
   data after installation completes.
 
-- Monitors the restore progress via |IPMI| |SEL| events (if supported).
+- Monitors the restore progress via |IPMI| :ref:`SEL
+  <ipmi-system-event-logs-efbe0b4abc21>` events (if supported).
 
 .. note::
 
@@ -509,10 +512,11 @@ For more information, see :ref:`Enroll a Factory Installed Non Distributed Stand
 BMC Systems Without IPMI SEL Event Support
 ******************************************
 
-For |BMC| systems that do not support custom |IPMI| |SEL| events (example:
-OpenBMC), factory-restore completion cannot be automatically detected when
-|vCSR| application is involved (as the subcloud network is not available until
-after restore).
+For |BMC| systems that do not support custom |IPMI| :ref:`SEL
+<ipmi-system-event-logs-efbe0b4abc21>` events (example: OpenBMC),
+factory-restore completion cannot be automatically detected when |vCSR|
+application is involved (as the subcloud network is not available until after
+restore).
 
 In this scenario:
 
@@ -530,7 +534,8 @@ In this scenario:
 For factory-restore of a non-vCSR system, always set
 ``ipmi_sel_event_monitoring`` to false. This enables remote factory-restore
 execution through Ansible, which provides more detailed progress information
-than monitoring via |BMC| |SEL| events.
+than monitoring via |BMC| :ref:`SEL
+<ipmi-system-event-logs-efbe0b4abc21>` events.
 
 .. code-block:: none
 
@@ -543,7 +548,7 @@ than monitoring via |BMC| |SEL| events.
 
     The ``ipmi_sel_event_monitoring`` restore value is ignored for the standard
     restore operations (without ``--auto`` or ``--factory``), which do not monitor
-    progress through |SEL| events.
+    progress through :ref:`SEL <ipmi-system-event-logs-efbe0b4abc21>` events.
 
 Restore a Group of Subclouds
 ----------------------------
@@ -669,12 +674,14 @@ Troubleshooting Auto-Restore and Factory-Restore
     ``Installation Failed: ERROR: ostree_repo must be prestaged for auto-restore
     operation`` in ``/root/install.log``.
 
-  - **Missing backup file**: Detected via |IPMI| |SEL| event (if supported) or
-    during restore execution. Check that the backup file exists at the expected
+  - **Missing backup file**: Detected via |IPMI| :ref:`SEL
+    <ipmi-system-event-logs-efbe0b4abc21>` event (if supported) or during
+    restore execution. Check that the backup file exists at the expected
     location.
 
-  - **Missing container images**: Detected via |IPMI| |SEL| event (if supported) or
-    during restore execution. Ensure that container images are prestaged or backed up.
+  - **Missing container images**: Detected via |IPMI| :ref:`SEL
+    <ipmi-system-event-logs-efbe0b4abc21>` event (if supported) or during
+    restore execution. Ensure that container images are prestaged or backed up.
 
 - Viewing restore logs
 

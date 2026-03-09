@@ -724,10 +724,11 @@ Perform subcloud enrollment using the following command:
     is completed.
 
 Optionally, ``--cloud-init-config`` provides additional configurations using
-``cloud-init`` during enrollment. |IPMI| |SEL| event monitoring is enabled by
-default if ``--cloud-init-config`` is specified. If |BMC| does not support |IPMI|
-|SEL| event monitoring, set ``ipmi_sel_event_monitoring`` to false in the
-install values to disable it.
+``cloud-init`` during enrollment. |IPMI| :ref:`SEL
+<ipmi-system-event-logs-efbe0b4abc21>` (System Event Log) event monitoring is enabled by default
+if ``--cloud-init-config`` is specified. If |BMC| does not support |IPMI|
+:ref:`SEL <ipmi-system-event-logs-efbe0b4abc21>` event monitoring, set
+``ipmi_sel_event_monitoring`` to false in the install values to disable it.
 
 If the subcloud enrollment fails, retry the enrollment process using the
 following command. If there are 250.001 config out-of-date alarms
