@@ -158,6 +158,7 @@
 .. |NMEA| replace:: :abbr:`NMEA (National Marine Electronics Association)`
 .. |NTP| replace:: :abbr:`NTP (Network Time Protocol)`
 .. |NUMA| replace:: :abbr:`NUMA (Non-Uniform Memory Access)`
+.. |NVM| replace:: :abbr:`NVM (Non-Volatile Memory)`
 .. |NVMe| replace:: :abbr:`NVMe (Non-Volatile Memory express)`
 .. |OAM| replace:: :abbr:`OAM (Operations, administration and management)`
 .. |OAuth| replace:: :abbr:`OAuth (Open standard for authorization)`
@@ -319,6 +320,7 @@
 .. |VXLAN| replace:: :abbr:`VXLAN (Virtual eXtensible Local Area Network)`
 .. |VXLANs| replace:: :abbr:`VXLANs (Virtual eXtensible Local Area Networks)`
 .. |WAD| replace:: :abbr:`WAD (Windows Active Directory)`
+.. |XCC| replace:: :abbr:`XCC (Extreme Core Count)`
 .. |XML| replace:: :abbr:`XML (eXtensible Markup Language)`
 .. |YAML| replace:: :abbr:`YAML (YAML Ain't Markup Language)`
 
