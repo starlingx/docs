@@ -11,6 +11,7 @@
 .. |AIO| replace:: :abbr:`AIO (All-In-One)`
 .. |AIO-DX| replace:: :abbr:`AIO-DX (All-In-One Duplex)`
 .. |AIO-SX| replace:: :abbr:`AIO-SX (All-In-One Simplex)`
+.. |AMD| replace:: :abbr:`AMD ( Advanced Micro Devices)`
 .. |ARP| replace:: :abbr:`ARP (Address Resolution Protocol)`
 .. |AVP| replace:: :abbr:`AVP (Accelerated Virtual Port)`
 .. |AVPs| replace:: :abbr:`AVPs (Accelerated Virtual Ports)`
