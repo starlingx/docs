@@ -100,6 +100,7 @@
 .. |GPU| replace:: :abbr:`GPU (Graphics Processing Unit)`
 .. |HA| replace:: :abbr:`HA (High Availability)`
 .. |HCC| replace:: :abbr:`HCC (High Core Count)`
+.. |HPA| replace:: :abbr:`HPA (Horizontal Pod Autoscaling)`
 .. |HT| replace:: :abbr:`HT (HyperThreading)`
 .. |IANA| replace:: :abbr:`IANA (Internet Assigned Numbers Authority)`
 .. |ICA| replace:: :abbr:`ICA (Intermediate Certificate Authority)`
@@ -210,6 +211,7 @@
 .. |PW| replace:: :abbr:`PW (Per Worker)`
 .. |QAT| replace:: :abbr:`QAT (QuickAssist Technology)`
 .. |QoS| replace:: :abbr:`QoS (Quality of Service)`
+.. |QPS| replace:: :abbr:`QPS (Queries per Second)`
 .. |RADOS| replace:: :abbr:`RADOS (Reliable Autonomous Distributed Object Store)`
 .. |RAID| replace:: :abbr:`RAID (Redundant Array of Inexpensive Disks)`
 .. |RAN| replace:: :abbr:`RAN (Radio Access Network)`
@@ -222,6 +224,7 @@
 .. |RG| replace:: :abbr:`RG (Replication Group)`
 .. |RPOs| replace:: :abbr:`RPOs (Recovery Point Objective)`
 .. |RPC| replace:: :abbr:`RPC (Remote Procedure Call)`
+.. |RPS| replace:: :abbr:`RPS (Requests Per Second)`
 .. |RST| replace:: :abbr:`rST (reStructuredText)`
 .. |RVMC| replace:: :abbr:`RVMC (Redfish Virtual Media Controller)`
 .. |RWX| replace:: :abbr:`RWX (Read Write Many)`

@@ -108,6 +108,10 @@ iSCSI (Internet Small Computer Systems Interface)
   Is a storage networking protocol that allows servers to access storage
   devices over a standard IP network (such as Ethernet).
 
+IstioD 
+  Is the control plane engine of Istio, orchestrating how services communicate
+  securely and reliably.
+
 Kubernetes Cluster
   A set of machines that has a common control plane for running orchestrated
   applications.
