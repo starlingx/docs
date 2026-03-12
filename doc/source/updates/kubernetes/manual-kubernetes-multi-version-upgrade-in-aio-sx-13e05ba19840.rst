@@ -218,6 +218,24 @@ system. This feature is not supported in the system which is not |AIO-SX|.
         | updated_at   | 2023-08-24T02:42:40.543522+00:00     |
         +--------------+--------------------------------------+
 
+#.  Upgrade the storage:
+
+    .. code-block:: none
+
+        ~(keystone_admin)]$ system kube-upgrade-storage
+        +--------------+--------------------------------------+
+        | Property     | Value                                |
+        +--------------+--------------------------------------+
+        | uuid         | bf3f9c80-0cec-49a0-91ef-dd86c9bb8fe8 |
+        | from_version | v1.24.4                              |
+        | to_version   | v1.25.3                              |
+        | state        | upgrading-storage                    |
+        | created_at   | 2025-03-13T18:44:46.854319+00:00     |
+        | updated_at   | 2025-03-13T18:51:29.486448+00:00     |
+        +--------------+--------------------------------------+
+
+    .. _cordonstep:
+
 #.  |optional| Cordon
 
     The :command:`kube-host-cordon` command will evict the regular pods from
@@ -333,7 +351,7 @@ system. This feature is not supported in the system which is not |AIO-SX|.
 
 #. |optional| Run the ``uncordon`` subcommand.
 
-   Skip this step if you did not perform step :ref:`Upgrade Kubernetes Networking <upgrade_kubernetes_networking>`.
+   Skip this step if you did not perform Cordon in :ref:`step <cordonstep>`.
 
    The :command:`kube-host-uncordon` command will allow the regular pods on the
    host again.
