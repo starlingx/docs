@@ -44,6 +44,12 @@ This ensures that:
 
 .. rubric:: |proc|
 
+.. note::
+
+   The backup and restore must be performed via DCManager and not directly on
+   the subclouds in a |DC| system. For more details, see
+   :ref:`restore-a-subcloud-group-of-subclouds-from-backup-data-using-dcmanager-cli-f10c1b63a95e`.
+
 #. Upload the patch releases.
 
    Upload the updates from the USB flash drive using the :command:`software
@@ -87,10 +93,9 @@ This ensures that:
       $ sudo software deploy start
       <highest-patch-release-id-being-deployed>
 
-      $ sudo software deploy localhost
+      $ sudo software deploy host localhost
 
-      Patch Release deployment complete.
-      Please reboot before continuing.
+      Host deployment was successful on <hostname>
 
 #. Reboot controller-0.
 
