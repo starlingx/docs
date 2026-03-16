@@ -9,6 +9,12 @@ Run Restore Playbook Locally on the Controller
 To run restore on the controller, you need to upload the backup to the
 active controller.
 
+.. note::
+
+   The backup and restore must be performed via DCManager and not directly on
+   the subclouds in a |DC| system. For more details, see
+   :ref:`restore-a-subcloud-group-of-subclouds-from-backup-data-using-dcmanager-cli-f10c1b63a95e`.
+
 You can use an external storage device, for example, a USB drive. Use the
 following commands to run the Ansible Restore playbook:
 

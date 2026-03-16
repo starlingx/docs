@@ -157,8 +157,8 @@ conditions are in place:
     .. only:: partner
 
        .. include:: /_includes/restore-platform-system-data-and-storage-b92b8bdaf16d.rest
-           :start-after: sw-patch-query-begin
-           :end-before: sw-patch-query-end
+           :start-after: software-list-begin
+           :end-before: software-list-end
 
     .. note::
 

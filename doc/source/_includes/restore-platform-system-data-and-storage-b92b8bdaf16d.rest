@@ -1,5 +1,5 @@
 
-.. sw-patch-query-begin
-.. sw-patch-query-end
+.. software-list-begin
+.. software-list-end
 
 
