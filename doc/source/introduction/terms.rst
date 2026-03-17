@@ -93,7 +93,7 @@ Infra Network
   If this optional network is used, all node types are required to be
   connected to the INFRA network.
 
-IoT (Internet of Things)
+Internet of Things (IoT)
   A system of computing devices that can operate with little/no human
   interaction.
 
@@ -104,13 +104,17 @@ IPMI Network
 
   You can optionally connect all node types to the |IPMI| network.
 
-iSCSI (Internet Small Computer Systems Interface)
+Internet Small Computer Systems Interface (iSCSI)
   Is a storage networking protocol that allows servers to access storage
   devices over a standard IP network (such as Ethernet).
 
-IstioD 
+IstioD
   Is the control plane engine of Istio, orchestrating how services communicate
   securely and reliably.
+
+Kernel Module Management (KMM)
+  KMM enables dynamic loading of out-of-tree kernel modules at runtime, with
+  modules distributed independently of the platform.
 
 Kubernetes Cluster
   A set of machines that has a common control plane for running orchestrated
@@ -206,8 +210,8 @@ PXEBoot Network
     Network and an IPv6 Management Network on the same L2 network.
 
   - If the Management Network needs to be dual-stack (IPv4 and IPv6) and
-    IPv6 is selected as the primary address pool family 
-    (see :ref:`IPv4/IPv6 Dual-Stack Network <dual-stack-support-318550fd91b5>`). 
+    IPv6 is selected as the primary address pool family
+    (see :ref:`IPv4/IPv6 Dual-Stack Network <dual-stack-support-318550fd91b5>`).
     Again this avoids potential complications with multiplexing an IPv4 PXE Boot
     Network and a dual-stack Management Network on the same L2 network.
 
@@ -215,6 +219,12 @@ Rollback
   The process of reverting changes made to a system or database to a
   previous state. For |prod|, *Rollback* is a capability that is supported
   during an upgrade or update.
+
+Remote Direct Memory Access (RDMA)
+  RDMA enables the network adapter to transfer data from the wire directly to
+  application memory or from application memory directly to the wire,
+  eliminating the need to copy data between application memory and the data
+  buffers in the operating system. This reduces latency in message transfer.
 
 Restore
   Bringing back a system or data from a backup or a previously saved state.
