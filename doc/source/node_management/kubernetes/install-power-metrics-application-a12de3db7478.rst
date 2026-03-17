@@ -348,7 +348,6 @@ Example of overriding the powerstat plugin:
                   - "cpu_c1_state_residency"
                   - "cpu_c3_state_residency"
                   - "cpu_c6_state_residency"
-                  - "cpu_busy_cycles"
                 package_metrics:
                   - "current_power_consumption"
                   - "current_dram_power_consumption"
@@ -386,7 +385,6 @@ Example of overriding the powerstat plugin:
         |                |         - cpu_c1_state_residency               |
         |                |         - cpu_c3_state_residency               |
         |                |         - cpu_c6_state_residency               |
-        |                |         - cpu_busy_cycles                      |
         |                |         package_metrics:                       |
         |                |         - current_power_consumption            |
         |                |         - current_dram_power_consumption       |
@@ -432,7 +430,6 @@ You can remove plugins by overriding the inputs parameter.
                   - "cpu_c1_state_residency"
                   - "cpu_c3_state_residency"
                   - "cpu_c6_state_residency"
-                  - "cpu_busy_cycles"
                 package_metrics:
                   - "current_power_consumption"
                   - "current_dram_power_consumption"
@@ -468,7 +465,6 @@ You can remove plugins by overriding the inputs parameter.
         |                |         - cpu_c1_state_residency               |
         |                |         - cpu_c3_state_residency               |
         |                |         - cpu_c6_state_residency               |
-        |                |         - cpu_busy_cycles                      |
         |                |         package_metrics:                       |
         |                |         - current_power_consumption            |
         |                |         - current_dram_power_consumption       |
