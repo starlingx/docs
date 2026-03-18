@@ -38,6 +38,7 @@
 .. |CNIs| replace:: :abbr:`CNIs (Container Networking Interfaces)`
 .. |CoW| replace:: :abbr:`CoW (Copy on Write)`
 .. |CO| replace:: :abbr:`CO (Container Orchestrator)`
+.. |CPPC| replace:: :abbr:`CPPC (Collaborative Processor Performance Control)`
 .. |CR| replace:: :abbr:`CR (Custom Resource)`
 .. |CRs| replace:: :abbr:`CRs (Custom Resources)`
 .. |CRD| replace:: :abbr:`CRD (Custom Resource Definition)`
@@ -56,6 +57,7 @@
 .. |CVSS| replace:: :abbr:`CVSS (Common Vulnerability Scoring System)`
 .. |CNCF| replace:: :abbr:`CNCF (Cloud Native Computing Foundation)`
 .. |DAD| replace:: :abbr:`DAD (Duplicate Address Detection)`
+.. |DBPM| replace:: :abbr:`DBPM (Direct Bus Power Management)`
 .. |DC| replace:: :abbr:`DC (Distributed Cloud)`
 .. |DCF| replace:: :abbr:`DCF (Device Control Function)`
 .. |DDP| replace:: :abbr:`DDP (Dynamic Device Personalization)`
@@ -267,6 +269,7 @@
 .. |STP| replace:: :abbr:`STP (Spanning Tree Protocol)`
 .. |SWACT| replace:: :abbr:`SWACT (SWitch ACTivity)`
 .. |SWQ| replace:: :abbr:`SWQ (Shared Work Queue)`
+.. |SVM| replace:: :abbr:`SVM (Secure Virtual Machine)`
 .. |TAI| replace:: :abbr:`TAI (International Atomic Time)`
 .. |TBCs| replace:: :abbr:`TBCs (Trident Block Controllers)`
 .. |T-BC| replace:: :abbr:`T-BC (Telecom Boundary Clock)`
