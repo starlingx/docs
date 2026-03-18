@@ -242,6 +242,7 @@
 .. |SCSI| replace:: :abbr:`SCSI (Small Computer System Interface)`
 .. |SCTP| replace:: :abbr:`SCTP (Stream Control Transmission Protocol)`
 .. |SDO| replace:: :abbr:`SDO (Secure Device Onboard)`
+.. |SDP| replace:: :abbr:`SDP (Software-Defined Pin)`
 .. |SEL| replace:: :abbr:`SEL (System Event Log)`
 .. |SGX| replace:: :abbr:`SGX (Software Guard Extensions)`
 .. |SLA| replace:: :abbr:`SLA (Service Level Agreement)`
