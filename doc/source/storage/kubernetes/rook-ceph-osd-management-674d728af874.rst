@@ -104,6 +104,10 @@ Add OSDs
 Remove OSDs
 -----------
 
+.. important::
+
+    We recommend deleting |OSDs| one at a time to avoid issues with data replication and data loss
+
 .. rubric:: |proc|
 
 #. Obtain the |UUIDs| of the |OSDs| to be removed.
@@ -159,7 +163,20 @@ Remove OSDs
 
 #. Wait until the |OSDs| are removed.
 
-   The |OSDs| will be removed asynchronously after rook-ceph reaches the
+    .. note::
+
+       If after several minutes the |OSD| entry is reverted to the `configured`
+       state, then the |OSD| removal is considered unsafe and is aborted to
+       avoid data loss.
+
+       You can proceed using :command:`system host-stor-delete --force <uuid>`.
+       This will skip data integrity checks and will forcefully remove the |OSD|.
+       However, this may cause loss of data. Thus, use this only when you are
+       sure that there is enough replicas of data. Otherwise, before using the
+       `--force` option, always attempt the standard deletion first.
+
+
+   The |OSDs| will be removed asynchronously after Rook Ceph reaches the
    applied state. Then, once the |OSDs| entry disappears from system
    host-stor-list, the |OSDs| are successfully removed.
 
