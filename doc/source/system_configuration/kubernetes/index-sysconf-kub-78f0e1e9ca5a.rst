@@ -60,6 +60,8 @@ PTP Server Configuration
    configuring-ptp-service-using-the-cli
    ptp-interfaces-df73e9b43677
    instance-specific-considerations-d9d9509c79dd
+   ptp-partial-timing-support-4159a540
+   ptp-instance-monitoring-parameters-484051f0
    remove-ptp-configurations-4885c027dfa5
    advanced-ptp-configuration-334a08dc50fb
    redundant-system-clock-synchronization-89ee23f54fbb

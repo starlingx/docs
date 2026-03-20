@@ -26,10 +26,27 @@ None
 
 ``domainNumber <number>``
 
+**Monitoring parameters**
+
+The following parameters are supported in the ``monitoring`` section for
+``ptp4l`` instances. See :ref:`ptp-instance-monitoring-parameters` for
+configuration details.
+
+*  ``holdover_seconds``
+*  ``offset_threshold_minor_nsec``
+*  ``offset_threshold_major_nsec``
+
 **Other requirements**
 
 An interface with a port must be assigned to the ``ptp4l`` instance in order
 for it to start.
+
+.. note::
+
+   When configuring Partial Timing Support (PTS), unicast master tables are
+   added using the ``--section unicast_master_table_N`` option, where ``N`` is
+   a unique integer index starting from 0. Each table is a separate section.
+   See :ref:`ptp-partial-timing-support` for configuration details.
 
 .. note::
 
@@ -61,6 +78,16 @@ None
 ``uds_address <path>``
    This value needs to be the same as the uds_address for the ``ptp4l``
    instance that ``phc2sys`` is tracking.
+
+**Monitoring parameters**
+
+The following parameters are supported in the ``monitoring`` section for
+``phc2sys`` instances. See :ref:`ptp-instance-monitoring-parameters` for
+configuration details.
+
+*  ``holdover_seconds``
+*  ``offset_threshold_minor_nsec``
+*  ``offset_threshold_major_nsec``
 
 **Other requirements**
 
@@ -101,6 +128,15 @@ named differently on each system.
 
 ``ts2phc.nmea_serialport=/dev/gnss0``
 
+**Monitoring parameters**
+
+The following parameters are supported in the ``monitoring`` section for
+``ts2phc`` instances. See :ref:`ptp-instance-monitoring-parameters` for
+configuration details.
+
+*  ``holdover_seconds``
+*  ``locked_to_holdover_threshold_seconds``
+
 **Other requirements**
 
 An interface with a port must be assigned to the ``ts2phc`` instance in order
@@ -120,6 +156,15 @@ None
 **Required user-supplied parameters**
 
 None
+
+**Monitoring parameters**
+
+The following parameters are supported in the ``monitoring`` section for
+``clock`` instances. See :ref:`ptp-instance-monitoring-parameters` for
+configuration details.
+
+*  ``holdover_seconds``
+*  ``locked_to_holdover_threshold_seconds``
 
 **Other requirements**
 

@@ -16,7 +16,7 @@ Configure ITU-T G.8275.1 Grandmaster Settings Fields
 
 Users can configure ``ptp4l`` instances to set the |PTP| Announce messages
 fields in conformance with the ITU-T G.8275.1/Y.1369.1 |PTP| profile. This
-configuration is recommended for nodes that are configured as a T-GM or T-BC
+configuration is recommended for nodes that are configured as a |T-GM| or |T-BC|
 and using the G.8275.1 |PTP| profile.
 
 .. rubric:: |prereq|
@@ -389,3 +389,73 @@ a 4 hours holdover period (14400 seconds) with stability criteria of 5 offset sa
 
     ~(keystone_admin)]$ system ptp-instance-parameter-add <ts2phc instance> ts2phc.holdover=14400 servo_num_offset_values=5 servo_offset_threshold=10
 
+
+
+|T-BC| Clock Class Compliance
+-----------------------------
+
+|prod| manages the ``clockClass`` field in |PTP| Announce messages to comply
+with the ITU-T G.8275 specification for Telecom Boundary Clock (T-BC) nodes.
+The ``collectd |PTP|`` plugin dynamically sets the ``clockClass`` value based
+on the timing chain's state.
+
+The following ``clockClass`` values are used:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 15 85
+
+   * - clockClass
+     - Condition
+   * - 6
+     - Locked to a |GNSS| source via ``ts2phc`` (T-GM).
+   * - 7
+     - In holdover, within the configured ``holdover_seconds`` threshold.
+   * - 135
+     - T-BC in holdover after losing its upstream grandmaster.
+   * - 140
+     - Holdover has expired (``holdover_seconds`` exceeded for the timing
+       source). Indicates degraded accuracy.
+   * - 165
+     - Freerun after holdover expiry. The node is no longer traceable.
+   * - 248
+     - Freerun with no prior lock (default unlocked state).
+
+When a T-BC is locked to an upstream grandmaster, ``collectd`` reads the
+``clockClass`` directly from the grandmaster and does not override it. When
+the grandmaster connection is lost, the T-BC transitions through holdover
+(135) and, once the holdover timer expires, to freerun (165).
+
+.. note::
+
+   The holdover duration is controlled by the ``holdover_seconds`` monitoring
+   parameter. See :ref:`ptp-instance-monitoring-parameters` for configuration
+   details.
+
+
+phc2sys Out-of-Tolerance Monitoring
+-----------------------------------
+
+|prod| raises out-of-tolerance alarms for ``phc2sys`` instances when the
+measured time offset exceeds the configured thresholds. This monitoring applies
+to both standard and HA ``phc2sys`` configurations.
+
+The alarm entity ID format is:
+
+.. code-block:: none
+
+   host=<hostname>.instance=<phc2sys-instance-name>.ptp=out-of-tolerance
+
+For HA ``phc2sys`` configurations, the offset of the currently active source
+is used for the threshold comparison.
+
+The offset thresholds are configured using the ``monitoring`` section
+parameters ``offset_threshold_minor_nsec`` and ``offset_threshold_major_nsec``.
+See :ref:`ptp-instance-monitoring-parameters` for configuration details.
+
+To verify that ``phc2sys`` monitoring is active, check the ``collectd`` log
+after applying the configuration.
+
+.. code-block:: none
+
+   ~(keystone_admin)]$ grep "phc2sys" /var/log/collectd.log

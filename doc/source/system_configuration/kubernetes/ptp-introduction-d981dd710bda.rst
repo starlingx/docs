@@ -52,6 +52,14 @@ part of the linuxptp project (https://sourceforge.net/projects/linuxptp/).
     :ref:`verified-commercial-hardware`.
 
 
+.. note::
+
+    The ``ptp-notification`` V1 API has been removed as of |prod| 12.0. Only
+    the V2 API is supported. Applications consuming the V1 notification API
+    must migrate to V2 before upgrading. See
+    :ref:`integrate-the-application-with-notification-client-sidecar` for V2
+    integration details.
+
 Overview of the |prod| configuration units
 ==========================================
 
