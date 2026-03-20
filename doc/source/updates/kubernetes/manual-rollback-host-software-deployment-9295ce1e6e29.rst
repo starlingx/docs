@@ -53,6 +53,14 @@ You can roll back the manual host software deployment after a successful
 
 .. _rollbackafterdeployactive:
 
+.. important::
+
+    If the KubeVirt application is installed, stop all running |VMs| before
+    initiating the platform rollback. Running |VMs| during a rollback will
+    cause live migration and |VM| management failures after the rollback
+    completes. For details, see :ref:`Stop VMs Before Platform Rollback
+    <kubevirt-stop-vms-before-platform-rollback>`.
+
 .. rubric:: |proc|
 
 #. Verify the current deploy state and Kubernetes current version.
