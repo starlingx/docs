@@ -286,7 +286,7 @@ standard configuration.
        - If :command:`software deploy start` fails, that is, if the state is
          `deploy-start-failed`, review ``/var/log/software.log`` on the active
          controller for failure details, address the issues, and run the
-         :command:`software deploy delete` command to delete the deploy and
+         ``software deploy delete`` command to delete the deploy and
          re-execute the :command:`software deploy start` command.
 
        - If |LVM| snapshot feature is enabled on deploy start (|AIO-SX| support
@@ -694,7 +694,7 @@ standard configuration.
        If :command:`software deploy activate` fails, that is, if the state is
        ``deploy-activate-failed``, review ``/var/log/software.log`` on the active
        controller for failure details, address the issues, and re-execute the
-       :command:`software deploy activate` command.
+       ``software deploy activate`` command.
 
 #. Complete the software deployment.
 
