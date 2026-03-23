@@ -125,10 +125,12 @@ to control and monitor their progress manually.
 
     This command may take 5-10 mins depending on hardware.
 
-    where `--local` can be used when running this command in an |SSH| session
+    where ``--local`` can be used when running this command in an |SSH| session
     on the active controller to optimize performance. With this option, the
     system will read files directly from the local disk rather than
-    transferring files over REST APIs backing the |CLI|.
+    transferring files over REST APIs backing the |CLI|. When using the
+    ``--local`` option, the '<new-release>.iso' and the <new-release>.sig
+    arguments MUST be a full path name.
 
   - For a patch release:
 
