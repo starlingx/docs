@@ -10,6 +10,18 @@ interface (|CLI|). The subcloud install data must be available for this
 operation to proceed. The subcloud must support Redfish Virtual Media Service
 (version 1.2 or higher) if remote installation is required.
 
+.. note::
+
+    Subcloud backups do not include prestaged software and container images
+    for new release deployments. If you restore a subcloud from backup, you
+    must prestage the subcloud again before deploying the new release. 
+    
+    **See**:
+
+    -  :ref:`prestage-a-subcloud-using-dcmanager-df756866163f`
+    -  :ref:`orchestrate-subcloud-prestage-using-the-cli-eb516473582f`
+    -  :ref:`orchestrate-subcloud-prestage-using-the-horizon-dashboard-bdc02df7a2b2` 
+
 .. rubric:: |context|
 
 The |CLI| command :command:`dcmanager subcloud-backup restore` can be used to

@@ -11,6 +11,18 @@ system controller. The subcloud's container image backup (from registry.local)
 can only be stored locally on the subcloud to avoid overloading central storage
 and the network with large amount of data transfer.
 
+.. note::
+
+    Subcloud backups do not include prestaged software and container images
+    for new release deployments. If you restore a subcloud from backup, you
+    must prestage the subcloud again before deploying the new release.
+
+    **See**:
+
+    -  :ref:`prestage-a-subcloud-using-dcmanager-df756866163f`
+    -  :ref:`orchestrate-subcloud-prestage-using-the-cli-eb516473582f`
+    -  :ref:`orchestrate-subcloud-prestage-using-the-horizon-dashboard-bdc02df7a2b2` 
+
 By default, the system controller is used as backup archive storage. Once the
 system data backup file has been generated on the subcloud, it will be
 transferred to the system controller and stored at a dedicated central location
