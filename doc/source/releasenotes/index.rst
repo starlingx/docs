@@ -186,7 +186,7 @@ Supported Kubernetes versions in |prod-long| 11.0:
    - snapshot-controller 8.0.0 for K8s 1.31.5 - 1.32.2
    - snapshot-controller 8.1.0 for K8s 1.33.0
 
--  ptp-notification 2.0.75
+-  ptp-notification 2.0.84
 
 -  app-netapp-storage (NetApp Trident CSI) 25.02.1
 
@@ -1232,11 +1232,6 @@ Pod Spec template example:
 PTP O-RAN Spec Compliant Timing API Notification
 ************************************************
 
--  The ``v1 API`` only supports monitoring a single ptp4l + phc2sys instance.
-
-   **Procedural Changes**: Ensure the system is not configured with multiple instances
-   when using the v1 API.
-
 -  The O-RAN Cloud Notification defines a /././sync API v2 endpoint intended to
    allow a client to subscribe to all notifications from a node. This endpoint
    is not supported |prod-long| Release 9.0.
@@ -1244,29 +1239,19 @@ PTP O-RAN Spec Compliant Timing API Notification
    **Procedural Changes**: A specific subscription for each resource type must be
    created instead.
 
--  ``v1 / v2``
+-  The v2 API conforms to O-RAN.WG6.O-Cloud Notification API-v02.01
+   with the following exceptions, that are not supported in |prod-long|
 
-   -  v1: Support for monitoring a single ptp4l instance per host - no other
-      services can be queried/subscribed to.
+   -  O-RAN SyncE Lock-Status-Extended notifications
 
-   -  v2: The API conforms to O-RAN.WG6.O-Cloud Notification API-v02.01
-      with the following exceptions, that are not supported in |prod-long|
-      Release 9.0.
+   -  O-RAN SyncE Clock Quality Change notifications
 
-      -  O-RAN SyncE Lock-Status-Extended notifications
+   -  O-RAN Custom cluster names
 
-      -  O-RAN SyncE Clock Quality Change notifications
-
-      -  O-RAN Custom cluster names
-
-      -  /././sync endpoint
-
-   **Procedural Changes**: See the respective PTP-notification v1 and v2 document
+   **Procedural Changes**: See the PTP-notification v2 document
    subsections for further details.
 
-   v1: https://docs.starlingx.io/api-ref/ptp-notification-armada-app/api_ptp_notifications_definition_v1.html
-
-   v2: https://docs.starlingx.io/api-ref/ptp-notification-armada-app/api_ptp_notifications_definition_v2.html
+   https://docs.starlingx.io/api-ref/ptp-notification-armada-app/api_ptp_notifications_definition_v2.html
 
 ``ptp4l`` error "timed out while polling for tx timestamp" reported for NICs using the Intel ice driver
 *******************************************************************************************************
