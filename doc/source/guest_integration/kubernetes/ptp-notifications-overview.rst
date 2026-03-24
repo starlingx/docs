@@ -135,10 +135,10 @@ notifications. ``ptp-notification`` deploys ``notificationservice-base-v2``
 container to support this API. To use v2 API, users deploy the compatible
 ``notificationclient-base`` image as a sidecar with their consumer application.
 
-The v2 API uses ``starlingx/notificationservice-base-v2:stx.11.0-v2.4.5``
+The v2 API uses ``starlingx/notificationservice-base-v2:stx.12.0-v2.4.9``
 
 -   Compatible with the image:
-    ``starlingx/notificationclient-base:stx.11.0-v2.3.3``
+    ``starlingx/notificationclient-base:stx.12.0-v2.3.4``
 
 Upgrades of |prod| |prod-ver| to the next patch will automatically upgrade the
 ``ptp-notification`` application and deploy v2 API containers. Consumer

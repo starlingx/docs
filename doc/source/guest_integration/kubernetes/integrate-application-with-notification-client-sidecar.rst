@@ -35,7 +35,7 @@ application and the Sidecar communicate via a REST API. See the figure below.
       :start-after: note-begin
       :end-before: note-end
 
-To use the v2 API, deploy ``starlingx/notificationclient-base:stx.11.0-v2.3.3``
+To use the v2 API, deploy ``starlingx/notificationclient-base:stx.12.0-v2.3.4``
 as the sidecar container.
 
 .. rubric:: |prereq|
@@ -102,7 +102,7 @@ configured to make API calls to the notificationclient-base container.
                     - "true"
            containers:
              - name: ptp-notification-demo-sidecar
-               image: "starlingx/notificationclient-base:stx.11.0-v2.3.3"
+               image: "starlingx/notificationclient-base:stx.12.0-v2.3.4"
                imagePullPolicy: IfNotPresent
                tty: true
                stdin: true
@@ -158,8 +158,6 @@ configured to make API calls to the notificationclient-base container.
               limits:
                 cpu: 300m
                 memory: 256Mi
-        imagePullSecrets:
-          - name: admin-registry-secret
 
 -----------------
 Example API Calls

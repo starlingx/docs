@@ -216,19 +216,17 @@ which include links to detailed documentation for each application.
 
        gcr.io/kubebuilder/kube-rbac-proxy:v0.15.0
    * - ptp-notification
-     - ptp-notification-2.0.75
+     - ptp-notification-2.0.84
      - Optional
      - N/A
      - :ref:`install-ptp-notifications`
      - docker.io/rabbitmq:4.1.2
 
-       docker.io/starlingx/locationservice-base:stx.11.0-v2.2.6
+       docker.io/starlingx/locationservice-base:stx.12.0-v2.2.7
 
-       docker.io/starlingx/notificationclient-base:stx.11.0-v2.3.3
+       docker.io/starlingx/notificationclient-base:stx.12.0-v2.3.4
 
-       docker.io/starlingx/notificationservice-base-v2:stx.11.0-v2.4.5
-
-       docker.io/starlingx/notificationservice-base:stx.11.0-v2.2.8
+       docker.io/starlingx/notificationservice-base-v2:stx.12.0-v2.4.9
    * - snmp
      - snmp-1.1-0
      - Optional
