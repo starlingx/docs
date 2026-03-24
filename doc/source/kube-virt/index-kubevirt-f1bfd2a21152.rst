@@ -12,6 +12,7 @@ KubeVirt
    introduction-bb3a04279bf5
    kubevirt-architecture-c92c8908e775
    installation-66477d7646db
+   kubevirt-stop-vms-before-platform-rollback
    kubevirt-removal-97cc897941bc
 
 Usage Examples

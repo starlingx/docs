@@ -31,6 +31,14 @@ abort and rollback of the deployment is not possible.
     rollback. If any of the snapshots are invalid, it will fallback to the
     standard rollback procedure.
 
+.. important::
+
+    If the KubeVirt application is installed, stop all running |VMs| before
+    initiating the platform rollback. Running |VMs| during a rollback will cause
+    live migration and |VM| management failures after the rollback completes. For
+    details, see :ref:`Stop VMs Before Platform Rollback
+    <kubevirt-stop-vms-before-platform-rollback>`.
+
 .. rubric:: |prereq|
 
 You have done either of the following:
