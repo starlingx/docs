@@ -99,103 +99,204 @@ application.
 Building and Loading Kernel Modules
 -----------------------------------
 
-Create Kernel Module file
-*************************
+Create Kernel Module Images
+***************************
 
-To build and load a kernel module, you need to have a ConfigMap and a |CRD|
-module.
+To create your own out-of-tree kernel module it is necessary to have an image with the kernel headers to build your own module files against it.
+For more details, see `kernel-module-management docs <https://kmm.sigs.k8s.io/documentation/kmod_image/#depmod>`_.
 
-#. Create the ConfigMap module.
+.. code-block:: none
 
-   .. code-block:: none
+    FROM ubuntu as builder
+    ARG KERNEL_FULL_VERSION
+    RUN apt-get update && apt-get install -y bc \
+    bison \
+    flex \
+    libelf-dev \
+    gnupg \
+    wget \
+    git \
+    make \
+    gcc \
+    linux-headers-${KERNEL_FULL_VERSION}
 
-       cat << 'EOF' > hello_world_cm.yaml
-       apiVersion: v1
-       kind: ConfigMap
-       metadata:
-         name: kmm-hello-world-cm
-         namespace: kernel-module-management
-       data:
-         dockerfile: |
-           FROM docker.io/starlingx/kmm-builder:stx.12.0-v1.0.0 as builder
-           ARG KERNEL_FULL_VERSION
-           RUN make KERNEL_DIR=/lib/modules/${KERNEL_FULL_VERSION}/build && \
-               mkdir -p /opt/lib/modules/${KERNEL_FULL_VERSION} && \
-               cp -v ./* /opt/lib/modules/${KERNEL_FULL_VERSION}
-           RUN depmod -b /opt ${KERNEL_FULL_VERSION}
-       EOF
+The |prod| project provides a `pre-built container image <https://hub.docker.com/layers/starlingx/kmm-builder/stx.12.0-v1.0.0/images/sha256-ede1bcb870c910744c83ddf4b4727399e3870f9bf0bd3d32a1050d24ad1cc7c1>`_
+with the tooling and source code to enable you to build your kernel modules inside the |prod| ecosystem. This pre-built image also includes a `hello_world module <https://opendev.org/starlingx/app-kernel-module-management/src/branch/master/tools/builder-image/debian/docker/hello-world-module>`_
+example that can be used to test the kernel-module-management app. The structure used in the example module can be followed as a basis for creating your own kernel modules.
+
+To create your own module image it is necessary to create a Dockerfile building the wanted modules, as well as the source code for the kernel module itself.
+The final image only requires the `.ko` files from the built module, therefore a multi-stage build strategy is advised to create a lighter image, without
+unnecessary packages and files.
+
+This Dockerfile example uses two stages. The first stage builds the module(s) and the second one builds an image containing the module files and required tools.
+
+.. code-block:: none
+
+    FROM docker.io/starlingx/kmm-builder:stx.12.0-v1.0.0 as builder
+    ARG KERNEL_FULL_VERSION
+    WORKDIR /usr/src
+    RUN ["git", "clone", "https://opendev.org/starlingx/app-kernel-module-management.git"]
+    WORKDIR /usr/src/app-kernel-module-management/tools/builder-image/debian/docker/hello-world-module
+    RUN make KERNEL_DIR=/lib/modules/${KERNEL_FULL_VERSION}/build && mkdir /out && cp *.ko /out/
+
+    FROM ubuntu
+    ARG KERNEL_FULL_VERSION
+    RUN apt-get update && apt-get install -y kmod && rm -rf /var/lib/apt/lists/*
+    COPY --from=builder /out/*.ko /opt/lib/modules/${KERNEL_FULL_VERSION}/
+    RUN depmod -b /opt ${KERNEL_FULL_VERSION}
+
+With this Dockerfile created, it is possible to build the image passing the current |prod| kernel version "6.12.0-1-amd64" as a build argument when running `docker build`.
+
+.. warning::
+   The KERNEL_FULL_VERSION variable should always match the current |prod| kernel version, otherwise the module will not be loaded by the application.
+
+.. warning::
+   With new versions of |prod|, the kernel version could change, creating the necessity to rebuild the module image
+   matching the new kernel and `kmm-builder` image versions, before reapplying it.
+   Otherwise, the module will experience an outage while the system builds the new version.
 
 
-#. Create the |CRD| module.
+Load Module images
+******************
 
-   .. code-block:: none
+One way to load the module in the application is pre-building the module image in a lab and then shipping it out to all the sites to avoid the overhead of building separately for each site.
+For these cases, just push the built image to the registry in use and create a |CRD| Module.
 
-       cat << 'EOF' > hello_world_mod.yaml
-       apiVersion: kmm.sigs.x-k8s.io/v1beta1
-       kind: Module
-       metadata:
-         name: kmm-hello-world
-         namespace: kernel-module-management
-       spec:
-         moduleLoader:
-           container:
-             modprobe:
-               moduleName: hello_world_dmesg
-             kernelMappings:
-               - literal: "6.12.0-1-amd64"
-                 containerImage: registry.local:9001/kmm/kmm-hello-world:amd64-hw
-                 build:
-                   buildArgs:
-                     - name: KERNEL_FULL_VERSION
-                       value: "6.12.0-1-amd64"
-                   baseImageRegistryTLS:
-                     insecure: false
-                     insecureSkipTLSVerify: true
-                   dockerfileConfigMap:
-                     name: kmm-hello-world-cm
-                 registryTLS:
-                   insecure: false
-                   insecureSkipTLSVerify: true
+.. note::
+   In addition to using a public container registry, in a Distributed Cloud environment the module image can also be pushed to the Central Cloud registry and pulled from it by the subclouds.
 
-               - literal: "6.12.0-1-rt-amd64"
-                 containerImage: registry.local:9001/kmm/kmm-hello-world:rt-amd64-hw
-                 build:
-                   buildArgs:
-                     - name: KERNEL_FULL_VERSION
-                       value: "6.12.0-1-rt-amd64"
-                   baseImageRegistryTLS:
-                     insecure: false
-                     insecureSkipTLSVerify: true
-                   dockerfileConfigMap:
-                     name: kmm-hello-world-cm
-                 registryTLS:
-                   insecure: false
-                   insecureSkipTLSVerify: true
+.. code-block:: none
 
-         imageRepoSecret:
-           name: "kmm-registry-secret"
+   cat << 'EOF' > hello_world_mod.yaml
+   apiVersion: kmm.sigs.x-k8s.io/v1beta1
+   kind: Module
+   metadata:
+     name: kmm-hello-world
+     namespace: kernel-module-management
+   spec:
+     moduleLoader:
+       container:
+         modprobe:
+           moduleName: hello_world_dmesg
+         kernelMappings:
+           - literal: "6.12.0-1-amd64"
+             containerImage: registry.local:9001/kmm/kmm-hello-world:stx.12.0-6.12.0-1-amd64
+             registryTLS:
+               insecure: false
+               insecureSkipTLSVerify: true
 
-         selector:
-           kubernetes.io/os: linux
-           kubernetes.io/hostname: controller-0
+     imageRepoSecret:
+       name: "kmm-registry-secret"
 
-         tolerations:
-           - key: "services"
-             operator: "Equal"
-             value: "disabled"
-             effect: "NoExecute"
+     selector:
+       kubernetes.io/os: linux
+       kubernetes.io/hostname: controller-0
 
-       EOF
+     tolerations:
+       - key: "services"
+         operator: "Equal"
+         value: "disabled"
+         effect: "NoExecute"
+   EOF
 
-Build and Load Modules
-**********************
 
-To run the kernel module in the same path where both the yaml files were
-created, run the following command:
+.. note::
+   As kernel versions change, the `kernelMappings` also need to be updated to match the version(s) in use.
+
+.. note::
+   The example above selects by hostname, another common pattern is selecting by node type using the selector
+   `node-role.kubernetes.io/worker: ""`. As seen on |KMM| `docs <https://kmm.sigs.k8s.io/documentation/deploy_kmod/#example-resource>`_.
+
+To load the module, apply the CRD created by running the following command:
+
+.. code-block:: none
+
+    ~(keystone_admin)]$ kubectl apply -f hello_world_mod.yaml
+
+.. warning::
+   See `kernel-module-management official documentation <https://kmm.sigs.k8s.io/documentation/deploy_kmod/>`_ for more details on how to construct a Module custom resource.
+   It is not possible to select documentation for a specific |KMM| version, so the docs do not take into consideration which version of the application is running. Some configurations may not behave as expected.
+
+
+Building and loading the modules
+********************************
+
+You can create a |CRD| Module file and a ConfigMap as an additional step when you want the kernel-module-management application to build the module image. 
+The ConfigMap will carry the Dockerfile content mentioned previously, and the |CRD| Module will reference the newly created ConfigMap.
+
+.. code-block:: none
+
+    cat << 'EOF' > hello_world_cm.yaml
+    apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      name: kmm-hello-world-cm
+      namespace: kernel-module-management
+    data:
+      dockerfile: |
+        FROM docker.io/starlingx/kmm-builder:stx.12.0-v1.0.0 as builder
+        ARG KERNEL_FULL_VERSION
+        WORKDIR /usr/src
+        RUN ["git", "clone", "https://opendev.org/starlingx/app-kernel-module-management.git"]
+        WORKDIR /usr/src/app-kernel-module-management/tools/builder-image/debian/docker/hello-world-module
+        RUN make KERNEL_DIR=/lib/modules/${KERNEL_FULL_VERSION}/build && mkdir /out && cp *.ko /out/
+
+        FROM ubuntu
+        ARG KERNEL_FULL_VERSION
+        RUN apt-get update && apt-get install -y kmod
+        COPY --from=builder /out/*.ko /opt/lib/modules/${KERNEL_FULL_VERSION}/
+        RUN depmod -b /opt ${KERNEL_FULL_VERSION}
+    EOF
+
+.. code-block:: none
+
+    cat << 'EOF' > hello_world_mod.yaml
+    apiVersion: kmm.sigs.x-k8s.io/v1beta1
+    kind: Module
+    metadata:
+      name: kmm-hello-world
+      namespace: kernel-module-management
+    spec:
+      moduleLoader:
+        container:
+          modprobe:
+            moduleName: hello_world_dmesg
+          kernelMappings:
+            - literal: "6.12.0-1-amd64"
+              containerImage: registry.local:9001/kmm/kmm-hello-world:stx.12.0-6.12.0-1-amd64
+              build:
+                buildArgs:
+                  - name: KERNEL_FULL_VERSION
+                    value: "6.12.0-1-amd64"
+                baseImageRegistryTLS:
+                  insecure: false
+                  insecureSkipTLSVerify: true
+                dockerfileConfigMap:
+                  name: kmm-hello-world-cm
+              registryTLS:
+                insecure: false
+                insecureSkipTLSVerify: true
+
+      imageRepoSecret:
+        name: "kmm-registry-secret"
+
+      selector:
+        kubernetes.io/os: linux
+        kubernetes.io/hostname: controller-0
+
+      tolerations:
+        - key: "services"
+          operator: "Equal"
+          value: "disabled"
+          effect: "NoExecute"
+    EOF
+
+To load the module, apply the CRD and ConfigMap created by running the following command:
 
 .. code-block:: none
 
     ~(keystone_admin)]$ kubectl apply -f hello_world_cm.yaml -f hello_world_mod.yaml
+
 
 The kernel module build progress can be tracked using the :command:`kubectl logs` command.
 
@@ -203,7 +304,11 @@ The kernel module build progress can be tracked using the :command:`kubectl logs
 
     ~(keystone_admin)]$ kubectl logs -n kernel-module-management kmm-hello-world-build-<POD_ID> -f
 
-After successfully building the kernel module, confirm that the module is
+.. note::
+   Successful build pods are garbage-collected immediately, while failed build pods are always preserved and must be deleted manually by the administrator for the build to be restarted.
+
+
+Regardless of whether the module was loaded with a pre-built image or built using the app, it is possible to confirm that the module is
 correctly loaded by running the following ``dmesg``:
 
 .. code-block:: none
@@ -229,6 +334,13 @@ the previous module files were created:
 .. code-block:: none
 
     ~(keystone_admin)]$ kubectl delete -f hello_world_cm.yaml -f hello_world_mod.yaml
+
+For the scenario with a pre-built image, run the following command:
+
+.. code-block:: none
+
+    ~(keystone_admin)]$ kubectl delete -f hello_world_mod.yaml
+
 
 Confirm that the kernel module was successfully unloaded by running ``dmesg``
 again and checking for the ``Goodbye`` message logged.
