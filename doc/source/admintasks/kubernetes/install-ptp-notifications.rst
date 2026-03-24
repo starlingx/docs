@@ -14,16 +14,6 @@ The application monitors time related services on a host and provides an API
 for subscribing to asynchronous status notifications as well as the ability to
 pull the state of each service on demand.
 
-.. note::
-
-    Changes to a node's |PTP| configuration, applied using the
-    :command:`system ptp-instance-apply`, requires the ``ptp-notification``
-    application to be removed and reapplied, using the
-    :command:`system application-remove ptp-notification`, and
-    :command:`system application-apply ptp-notification` commands.
-    This allows the containers to reload the updated configuration files and
-    monitor the services correctly.
-
 **v2 API**
 
 The API conforms to O-RAN.WG6.O-Cloud Notification API-v02.01. Using the v2
@@ -216,15 +206,7 @@ For example, follow the steps below:
 
         Application values can be added by the user and applied, using the following commands.
 
-        .. note::
-
-            Changes to the ``ptp-notification`` override values require the
-            application to be removed and re-applied in order to re-create the
-            application containers.
-
         .. code-block:: none
-
-            ~(keystone_admin)]$ system application-remove ptp-notification
 
             ~(keystone_admin)]$ system helm-override-update ptp-notification ptp-notification notification -–values <notification-override.yaml>
 
@@ -256,6 +238,28 @@ For example, follow the steps below:
         .. code-block::
 
             ~(keystone_admin)]$ kubectl get pods -n notification -o wide
+
+.. _ptp-notification-auto-reload:
+
+-----------------------------------------
+Automatic Configuration Reload
+-----------------------------------------
+
+The ``ptp-notification`` service automatically detects changes to |PTP|
+configuration files and reloads without requiring a container restart. When
+configuration files in the ``/ptp/`` directory are created, modified, or
+deleted, the tracking daemon detects the change and restarts with the updated
+configuration within approximately 4-6 seconds.
+
+This behavior is transparent to users and requires no manual intervention.
+Container restart counts are not affected by configuration reloads.
+
+To confirm that a reload has occurred, check the ``ptp-notification`` pod logs:
+
+.. code-block:: none
+
+   ~(keystone_admin)]$ kubectl logs -n notification <ptp-notification-pod> \
+       -c ptptracking | grep -i "reload\|restart\|config"
 
 .. _configure-liveness-probes:
 
