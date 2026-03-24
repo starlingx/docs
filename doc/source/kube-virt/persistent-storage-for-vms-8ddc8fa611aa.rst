@@ -80,10 +80,16 @@ can use the |PVC| to boot or create the |VM|.
           volumes:
           - name: mypvcdisk
             persistentVolumeClaim:
-              claimName: cirros-vm-disk-test-2 
+              claimName: cirros-vm-disk-test-2
 
     If you want to upload an image located outside the cluster, the cluster
     admin should expose the |CDI| upload proxy to the outside, for example with
-    NodePort. 
+    NodePort.
 
     For more details see :ref:`set-up-cdi-proxy-ad165d884417`.
+
+.. note::
+
+    When a backup and restore operation is executed with
+    ``wipe_ceph_osds=true``, KubeVirt |VMs| are not scheduled. The |VM| image
+    needs to be uploaded to the DataVolume to reinitialize the |VM|.
