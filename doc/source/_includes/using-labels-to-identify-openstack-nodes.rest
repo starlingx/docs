@@ -1,0 +1,5 @@
+.. table-1-of-contents-begin
+.. table-1-of-contents-end
+
+.. assign-kube-labels-begin
+.. assign-kube-labels-end

@@ -29,8 +29,8 @@ For data networks of the |VLAN| type, consider the following guidelines:
 .. only:: partner
 
    .. include:: /_includes/project-networks.rest
-   :start-after: vlan-begin
-   :end-before: vxlan-begin
+        :start-after: vlan-begin
+        :end-before: vlan-end
 
 -   Configuring a project network to have access to external networks (not
     just providing local networking) requires the following elements:
@@ -57,8 +57,16 @@ For data networks of the |VXLAN| type, consider the following guidelines:
 -   Layer 3 routers used to interconnect compute nodes must be
     multicast-enabled, as required by the |VXLAN| protocol.
 
-.. include:: /_includes/project-networks.rest
-   :start-after: vxlan-begin
+.. only:: partner
+
+    .. include:: /_includes/project-networks.rest
+        :start-after: minimize-flooding-begin
+        :end-before: minimize-flooding-end
+
+.. only:: starlingx
+
+    -   To minimize flooding of multicast packets, |IGMP| and |MLD| snooping is
+        recommended on all Layer 2 switches.
 
 -   To support |IGMP| and |MLD| snooping, Layer 3 routers must be configured
     for |IGMP| and |MLD| querying.

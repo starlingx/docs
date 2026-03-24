@@ -17,5 +17,7 @@ For virtio interfaces, |prod-os| supports vhost-user transparently by default.
 .. only:: partner
 
    .. include:: /_includes/standard-virtio-backed-with-vhost-support.rest
+      :start-after: virtio-begin
+      :end-before: virtio-end
 
 .. end-content

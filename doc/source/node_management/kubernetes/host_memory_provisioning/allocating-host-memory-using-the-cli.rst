@@ -228,7 +228,3 @@ worker or an |AIO| controller.
         | 2  | controller-1 | controller  | unlocked       | enabled     | available    |
         | 3  | worker-0     | worker      | unlocked       | enabled     | available    |
         +----+--------------+-------------+----------------+-------------+--------------+
-
-.. only:: partner
-
-    .. include:: /_includes/avs-note.rest

@@ -66,7 +66,3 @@ for different types of interface, see :ref:`Interface Settings
 .. rubric:: |result|
 
 The interface is created and attached to the network.
-
-.. only:: partner
-
-   .. include:: /_includes/configuring-aggregated-ethernet-interfaces-using-horizon.rest
