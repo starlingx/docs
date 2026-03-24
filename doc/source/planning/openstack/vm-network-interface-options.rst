@@ -19,7 +19,7 @@ interface drivers in addition to the standard OpenStack choices.
 
        .. include:: /_includes/vm-network-interface-options.rest
           :start-after: unmodified-guests-virtio-begin
-          :end-before: highest-performance-begin
+          :end-before: unmodified-guests-virtio-end
 
     .. note::
         The virtio devices on a |VM| cannot use vhost-user for enhanced
@@ -35,7 +35,8 @@ interface drivers in addition to the standard OpenStack choices.
 .. only:: partner
 
    .. include:: /_includes/vm-network-interface-options.rest
-   :start-after: highest-performance-begin
+      :start-after: highest-performance-begin
+      :end-before: highest-performance-end
 
 .. xbooklink For more information about |AVP| drivers, see OpenStack VNF Integration: :ref:`Accelerated Virtual Interfaces <accelerated-virtual-interfaces>`.
 

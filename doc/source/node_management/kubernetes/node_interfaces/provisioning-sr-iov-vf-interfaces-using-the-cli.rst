@@ -119,10 +119,6 @@ For more information, see :ref:`Provision SR-IOV Interfaces using the CLI
                 interface differ, a separate data network should be created
                 for each interface.
 
-            .. only:: partner
-
-                .. include:: /_includes/provisioning-sr-iov-vf-interfaces-using-the-cli.rest
-
     **networks**
         A list of data networks that are attached to the interface, delimited
         by quotes and separated by commas; for example,

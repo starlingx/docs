@@ -93,5 +93,5 @@ Nodes must be locked before labels can be assigned or removed.
 .. only:: partner
 
     .. include:: /_includes/using-labels-to-identify-openstack-nodes.rest
-
-    :start-after: table-1-of-contents-end
+        :start-after: assign-kube-labels-begin
+        :end-before: assign-kube-labels-end

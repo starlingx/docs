@@ -101,7 +101,3 @@ default |MTU| size:
     |DHCP| client request from a virtual machine. The request response from the
     server is the current interface's |MTU| size, which can then be used by the
     client to adjust its own interface |MTU| size.
-
-..  .. only:: partner
-
-.. include:: /_includes/the-ethernet-mtu.rest

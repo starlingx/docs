@@ -53,8 +53,3 @@ tab of the Host Inventory page (see :ref:`Memory Tab <memory-tab>`).
 
 For individual containers (or hosted applications if you are running
 OpenStack), you can specify which page size is required.
-
-.. only:: partner
-
-   .. include:: /_includes/about-host-memory-provisioning.rest
-      :start-after: memory-text-end

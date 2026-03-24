@@ -1,4 +1,5 @@
-.. vxlan-begin
+.. vlan-begin
+.. vlan-end
 
--   To minimize flooding of multicast packets, |IGMP| and |MLD| snooping is
-    recommended on all Layer 2 switches.
+.. minimize-flooding-begin
+.. minimize-flooding-end

@@ -25,3 +25,5 @@ By default, the port security extension driver is disabled.
 .. only:: partner
 
    .. include:: /_includes/port-security-extension.rest
+      :start-after: port-security-begin
+      :end-before: port-security-end
