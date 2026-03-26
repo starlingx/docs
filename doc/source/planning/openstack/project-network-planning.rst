@@ -11,3 +11,5 @@ network planning on an |prod-os| system can take advantage of extended
 capabilities offered by |prod-os|.
 
 .. include:: /_includes/project-network-planning.rest
+    :start-after: capabilities-begin
+    :end-before: capabilities-end

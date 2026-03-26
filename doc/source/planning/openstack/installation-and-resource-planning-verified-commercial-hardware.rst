@@ -97,5 +97,3 @@ refer to https://www.windriver.com/certified.
 .. seealso::
 
   :ref:`Kubernetes Verified Commercial Hardware <verified-commercial-hardware>`
-
-.. include:: /_includes/installation-and-resource-planning-verified-commercial-hardware.rest

@@ -25,9 +25,8 @@ taken into consideration. They include:
 .. only:: partner
 
     .. include:: /_includes/pci-passthrough-ethernet-interface-devices.rest
-
-    :start-after: avs-bullet-3-begin
-    :end-before: avs-bullet-3-end
+        :start-after: avs-bullet-3-begin
+        :end-before: avs-bullet-3-end
 
 .. only:: starlingx
 
@@ -40,9 +39,8 @@ taken into consideration. They include:
 .. only:: partner
 
     .. include:: /_includes/pci-passthrough-ethernet-interface-devices.rest
-
-    :start-after: avs-text-begin
-    :end-before: avs-text-end
+        :start-after: avs-text-begin
+        :end-before: avs-text-end
 
 
 The access switch routes incoming traffic based on a |VLAN| ID, which ultimately

@@ -1,2 +1,5 @@
 .. unmodified-guests-virtio-begin
+.. unmodified-guests-virtio-end
+
 .. highest-performance-begin
+.. highest-performance-end
