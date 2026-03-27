@@ -10,6 +10,12 @@ In this method the Ansible Backup playbook is run on the active controller.
 
 .. note::
 
+   The backup and restore must be performed via DCManager and not directly on
+   the subclouds in a |DC| system. For more details, see
+   :ref:`restore-a-subcloud-group-of-subclouds-from-backup-data-using-dcmanager-cli-f10c1b63a95e`.
+
+.. note::
+
     Ensure that all certificates are valid and not expiring soon prior to the
     backup. The certificates are not automatically renewed, you MUST renew the
     soon-to-expire certificates before the backup operation.
