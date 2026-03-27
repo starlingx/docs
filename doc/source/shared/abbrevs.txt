@@ -7,6 +7,7 @@
 .. |ACL| replace:: :abbr:`ACL (Access Control List)`
 .. |AE| replace:: :abbr:`AE (Aggregated Ethernet)`
 .. |ACME| replace:: :abbr:`ACME (Automatic Certificate Management Environment)`
+.. |ACPI| replace:: :abbr:`ACPI (Advanced Configuration and Power Interface)`
 .. |AI| replace:: :abbr:`AI (Artificial Intelligence)`
 .. |AIO| replace:: :abbr:`AIO (All-In-One)`
 .. |AIO-DX| replace:: :abbr:`AIO-DX (All-In-One Duplex)`
