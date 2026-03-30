@@ -8,6 +8,13 @@ Kubernetes Verified Commercial Hardware
 
 Supported hardware components for use with |prod| are listed here.
 
+.. only:: partner
+
+   For more information on the verified and certified hardware components for
+   hardware platforms and server configurations validated for |prod-long|,
+   please refer to `Ready For Wind River Hardware <https://www.windriver.com/ready-for-wind-river/hardware>`_.
+
+
 .. _verified-commercial-hardware-verified-components:
 
 .. table:: Table 1. Verified Components
