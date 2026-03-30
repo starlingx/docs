@@ -57,7 +57,7 @@ Run the following command:
 
     ~(keystone_admin)$ ansible-playbook /usr/share/ansible/stx-ansible/playbooks/ restore_openstack.yml -e "@localhost-restore.yaml"
 
-.. code-block:: none
+.. parsed-literal::
 
     cat << EOF > localhost-restore.yaml
     ---
@@ -65,6 +65,10 @@ Run the following command:
     admin_password: "<admin_password>"
     initial_backup_dir: "<location_of_backup_filename>"
     backup_filename: "<openstack_tgz_backup_filename>"
+
+.. only:: partner    
+    
+    openstack_app_name: "wr-openstack"
     ...
     EOF
 
