@@ -19,7 +19,9 @@ Keystone Accounts
    openstack-keystone-accounts
    security-system-account-password-rules
    openstack-login-protection
+   dex-as-idp-for-openstack-keystone-c072603fc51f
    rbac-for-dex-users-808e8fcddc11
+
 
 -----------------
 Access the system
