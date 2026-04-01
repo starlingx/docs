@@ -2,17 +2,17 @@
 .. not1578924824783
 .. _keystone-passwd-recovery-ef3b3ce867b7:
 
---------------------------
-Keystone Password Recovery
---------------------------
+------------------------------------
+Keystone Password Change or Recovery
+------------------------------------
 
 .. rubric:: |context|
 
-This section describes how to change or reset a Keystone user password.
+This section describes how to change or reset your Keystone user password.
 
 .. rubric:: |proc|
 
--   Do one of the following to change a Keystone admin user password at any
+-   Do one of the following to change your Keystone user password at any
     time.
 
 
@@ -22,15 +22,36 @@ This section describes how to change or reset a Keystone user password.
 
         .. code-block:: none
 
-            ~(keystone_admin)]$ openstack user password set
+            ~(keystone_user1)]$ openstack user password set
 
--   Use the following command to reset a Keystone non-admin user (tenant user) account.
+        .. note::
+
+            This command requires a valid token for the user whose password is
+            being updated. If the password has expired, Keystone will return an
+            HTTP 401 error and the command will fail with a message similar to:
+
+            .. code-block:: none
+
+                The password is expired and needs to be changed for user: <id>. (HTTP 401)
+
+            When this occurs, you can either ask a Keystone user with ``admin``
+            role to reset your password (see the command below that the user
+            with ``admin`` role will run) or reset the password through the
+            Horizon Web Interface. Horizon automatically handles expired
+            passwords by combining authentication and password change into a
+            single request.
+
+-   A Keystone user with ``admin`` role can reset another Keystone user's password with the following command:
 
     .. code-block:: none
 
         ~(keystone_admin)]$ openstack user set --password <temp_password> <user>
 
     where <user> is the username and <temp_password> is a temporary password.
+
+    This command authenticates using the credentials of the administrative user
+    who initiates it. It resets the target user’s password without requiring the
+    previous password. It works even if the target user’s password has expired.
 
     .. include:: /shared/_includes/quotation-marks-in-keystone-password.rest
 
