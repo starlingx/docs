@@ -115,9 +115,7 @@ Upload Prestage Image List
 
 The prestage image list specifies what container images are to be pulled from
 the configured sources and included in the image archive files during
-prestaging. This list is only used if the prestage is intended for deployment
-of a major release, that is, subclouds are running different loads at the time
-of prestaging.
+prestaging.
 
 The prestage image list must contain:
 
