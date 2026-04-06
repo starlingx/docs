@@ -13,17 +13,17 @@ The Kernel can be configured during runtime as [ standard <-> lowlatency ].
 
 .. rubric:: |proc|
 
-#.  Lock the |AIO| Controller or Worker Node.
-
-    .. code-block:: none
-
-        ~(keystone_admin)]$ system host-lock <controller | worker>
-
 #.  Verify if there are no alarms.
 
     .. code-block:: none
 
         ~(keystone_admin)]$ fm alarm-list
+
+#.  Lock the |AIO| Controller or Worker Node.
+
+    .. code-block:: none
+
+        ~(keystone_admin)]$ system host-lock <controller | worker>
 
 #.  Modify the Kernel.
 

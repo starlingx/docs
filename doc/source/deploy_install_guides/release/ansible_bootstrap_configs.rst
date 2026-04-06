@@ -252,14 +252,6 @@ defaults
    If values under specific registries are defined, they will override the
    values defined in the defaults registry.
 
-   .. note::
-
-      The `defaults` key was formerly called `unified`. It was renamed
-      in StarlingX R3.0 and updated semantics were applied.
-
-      This change affects anyone with a StarlingX installation prior to R3.0 that
-      specifies alternate Docker registries using the `unified` key.
-
 secure
    Specifies whether the registry(s) supports HTTPS (secure) or HTTP (not secure).
    Applies to all alternate registries. A boolean value. The default value is
