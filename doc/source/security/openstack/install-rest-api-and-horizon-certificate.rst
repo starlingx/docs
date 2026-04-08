@@ -89,9 +89,9 @@ Horizon endpoints by configuring a certificate for these endpoints.
     .. parsed-literal::
 
         cat << EOF > openstack-cert-overrides.yaml
-        openstackcertificateFile: /var/opt/openstack/certs/openstack-cert.crt
-        openstackcertificateKeyFile: /var/opt/openstack/certs/openstack-cert.key
-        openstackcertificateCAFile: /var/opt/openstack/certs/openstack-ca-cert.crt
+        openstackCertificateFile: /var/opt/openstack/certs/openstack-cert.crt
+        openstackCertificateKeyFile: /var/opt/openstack/certs/openstack-cert.key
+        openstackCertificateCAFile: /var/opt/openstack/certs/openstack-ca-cert.crt
         EOF
 
         ~(keystone_admin)$ system helm-override-update |prefix|-openstack clients openstack --reuse-values --values openstack-cert-overrides.yaml
