@@ -76,6 +76,9 @@ Deployment Tools
   Tools that make the process of distributing, installing, and managing
   updates.
 
+Dex
+  Identity service that uses OpenID Connect to drive authentication.
+
 Downgrade
   The process of moving from a higher version or a newer release of a
   software, firmware, or operating system to a lower version or an older
@@ -249,6 +252,12 @@ Restore
   Bringing back a system or data from a backup or a previously saved state.
   For |prod|, *Restore* can be used for current release (*N*) or (*N*-1).
 
+Secure Virtual Machine (SVM)
+  A hardware virtualization extension that enables the CPU to run virtual
+  machines by providing hardware-assisted virtualization features. When SVM is
+  enabled in BIOS, hypervisors (such as KVM, QEMU, or VMware) can leverage
+  CPU-level virtualization for improved performance and isolation.
+
 Shared NIC
   A single physical port that can be shared by two or more system networks (oam, mgmt.,
   cluster-host, pxeboot and data)
@@ -259,6 +268,13 @@ Simultaneous Multi-Threading (SMT)
   threads simultaneously. When SMT is enabled, the CPU exposes additional
   logical cores to the operating system, increasing parallelism and improving
   performance for multithreaded workloads.
+
+Skip-Level Upgrade Release Process (SLURP)
+  An OpenStack upgrade model that allows supported direct upgrades across
+  multiple releases (for example, from N to N+2) instead of requiring
+  sequential, release-by-release upgrades. SLURP releases are designed to
+  simplify upgrade planning, reduce operational effort, and improve long-term
+  upgrade stability.
 
 Secure Virtual Machine (SVM)
   A hardware virtualization extension that enables the CPU to run virtual
@@ -313,3 +329,8 @@ Worker
   - runs virtual switch for realizing virtual networks.
   - provides L3 routing and NET services.
 
+ZAPI
+  ZAPI (Zephyr API) NetApp's legacy, XML-based management API used
+  to interact with ONTAP storage systems. A ZAPI client is any software
+  component, service, or tool that uses the Zephyr API to communicate with
+  a NetApp storage system.
