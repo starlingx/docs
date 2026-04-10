@@ -12,10 +12,6 @@ Allocate Host Memory Using Horizon
     |NUMA| node from the Horizon Web interface using the **Memory** tab on the
     Host Inventory pane.
 
-.. only:: partner
-
-    .. include:: /_includes/avs-note.rest
-
 Due to limitations in Kubernetes, only a single huge page size can be used
 per host.
 
@@ -128,8 +124,3 @@ from the available memory, an informative message is displayed.
 #.  Click **Save**.
 
 #.  Unlock the host and wait for it to be reported as **Available**.
-
-.. only:: partner
-
-    .. include:: /_includes/avs-note.rest
-

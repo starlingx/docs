@@ -41,3 +41,5 @@ see the |datanet-doc| documentation:
 .. only:: partner
 
    .. include:: /_includes/os-data-networks-overview.rest
+      :start-after: os-data-network-begin
+      :end-before: os-data-network-end
