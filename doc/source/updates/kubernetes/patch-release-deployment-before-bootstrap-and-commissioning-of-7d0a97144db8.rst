@@ -50,27 +50,34 @@ This ensures that:
    the subclouds in a |DC| system. For more details, see
    :ref:`restore-a-subcloud-group-of-subclouds-from-backup-data-using-dcmanager-cli-f10c1b63a95e`.
 
+#. If the current hostname differs from ``localhost``, you must set it to ``localhost``.
+
+   .. note::
+
+      ``sudo`` is required for authentication due to |prod|
+      authentication not currently running.
+
+   .. code-block::
+
+      sudo hostnamectl set-hostname localhost
+
 #. Upload the patch releases.
 
    Upload the updates from the USB flash drive using the :command:`software
    upload <patch-release.patch file>` command.
 
-   .. note::
+   .. code-block::
 
-       ``sudo`` is required for authentication due to |prod|
-       authentication not currently running.
-
-       .. code-block::
-
-          $ sudo software upload --local <patch-release>.patch**
-          <release-id> is now uploaded
-          +-------------------------------+-------------------+
-          | Uploaded File                  | Release          |
-          +-------------------------------+-------------------+
-          | <new-release>.patch            | <new-release-id> |
-          +-------------------------------+-------------------+
+      $ sudo software upload <patch-release>.patch**
+      <release-id> is now uploaded
+      +-------------------------------+-------------------+
+      | Uploaded File                  | Release          |
+      +-------------------------------+-------------------+
+      | <new-release>.patch            | <new-release-id> |
+      +-------------------------------+-------------------+
 
    .. note:: Repeat the above command for all patch releases to be deployed.
+
 
 #. If you copied the patch release file(s) to /home/sysadmin/, then
    remove these files.
@@ -90,12 +97,20 @@ This ensures that:
 
    .. code-block::
 
-      $ sudo software deploy start
-      <highest-patch-release-id-being-deployed>
+      $ sudo software deploy start <highest-patch-release-id-being-deployed>
+
+   .. note::
+
+      The ``software deploy start`` command may require up to 10 minutes to
+      complete. To verify the status of this operation, run ``software deploy show``.
+      It will display ``deploy-start-done`` once the process is finished.
+
+   .. code-block::
 
       $ sudo software deploy host localhost
 
       Host deployment was successful on <hostname>
+
 
 #. Reboot controller-0.
 
@@ -107,6 +122,16 @@ This ensures that:
       $ sudo reboot
 
 .. rubric:: |postreq|
+
+Wait for reboot to complete.
+
+.. code-block::
+
+   $ sudo software deploy activate
+
+   $ sudo software deploy complete
+
+   $ sudo software deploy delete
 
 Continue with bootstrapping and configuring your system.
 
