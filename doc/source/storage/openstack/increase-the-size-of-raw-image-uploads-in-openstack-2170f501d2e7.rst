@@ -94,19 +94,6 @@ You can increase the size of raw image uploads for both **Kubelet** and/or
        # Increase kubelet filesystem to 125G (example)
        system host-fs-modify controller-0 kubelet=125
 
-   .. note::
-
-       If you experience issues with creating a large image in Glance, e.g. the
-       create command failing and the image being stuck in 'saving' status,
-       increasing the number of Glance workers may be required. The default
-       number of workers in Glance is 2. To increase the number of Glance
-       workers use the following helm override command.
-
-       .. code-block:: none
-
-           ~(keystone_admin)$ system helm-override-update stx-openstack glance openstack --reuse-values --set conf.glance.DEFAULT.workers=<number of workers>
-
-
 .. rubric:: |proc|
 
 #.  When uploading an image file to OpenStack, Glance's API sets a default
@@ -147,7 +134,9 @@ You can increase the size of raw image uploads for both **Kubelet** and/or
 
     .. code-block:: none
 
-        Error finding address for http://glance.openstack.svc.cluster.local/v2/images/7209bd4d-d085-4fa7-930b-3a061b49271b/file: timed out
+        http://glance.openstack.svc.cluster.local/v2 should be replaced with a public endpoint example.
+
+    To configure the public endpoint, see :ref:`update-the-domain-name`.
 
 For more information on Glance commands and ``--timeout`` errors, see
 `Image service (Glance) command-line client <https://docs.openstack.org/python-glanceclient/latest/cli/details.html#glance-usage>`__.
