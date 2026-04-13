@@ -4,6 +4,8 @@
 Introduction
 ============
 
+.. Do we need any updates to this section for R12?
+
 StarlingX is a fully integrated edge cloud software stack that provides
 everything needed to deploy an edge cloud on one, two, or up to 100 servers.
 
@@ -67,6 +69,8 @@ Supporting projects and repositories:
 
 For additional information about project teams, refer to the
 `StarlingX wiki <https://wiki.openstack.org/wiki/StarlingX>`_.
+
+.. Currently, new features section for stx 11.0 is tagged in a way that list the entire New Features content to appear in the index. Could we instead link to the release notes,  similar to the new feature section for r10, r9 and earlier releases?
 
 ------------------------------
 New features in StarlingX 11.0

@@ -4,6 +4,8 @@
  Performance and Fault Management
 =================================
 
+.. Do we need any updates to this section for R12?
+
 |prod| provides a number of tools to allow system administrators to manage
 performance and troubleshoot system issues.
 

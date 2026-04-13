@@ -6,6 +6,8 @@
 Deployment Configurations Overview
 ==================================
 
+.. Do we need any updates to this section for R12?
+
 |prod| supports a variety of physical deployment options.
 
 It can scale very small with its |AIO| server solutions combining controller,

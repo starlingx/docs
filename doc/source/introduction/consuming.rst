@@ -2,6 +2,8 @@
 Consuming StarlingX
 ===================
 
+.. Do we need any updates to this section for R12?
+
 While |prod| is a ready-to-use solution, it is important to understand some
 limitations to what you can do with the open source software and |prod| 
 Community ISO builds. Software features like secure boot, live software
