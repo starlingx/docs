@@ -1,3 +1,5 @@
 .. |this-prod| replace:: |prod-long|
 
 .. |this-ver| replace:: 7.0
+
+.. |this-full-ver| replace:: |this-ver|
