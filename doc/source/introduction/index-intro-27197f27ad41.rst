@@ -67,38 +67,3 @@ Supporting projects and repositories:
 
 For additional information about project teams, refer to the
 `StarlingX wiki <https://wiki.openstack.org/wiki/StarlingX>`_.
-
-------------------------------
-New features in StarlingX 11.0
-------------------------------
-
-.. include:: /releasenotes/index.rst
-   :start-after: start-new-features-r11
-   :end-before: end-new-features-r11
-
-.. To change this link
-
-------------------------------
-New features in StarlingX 10.0
-------------------------------
-
-**See**: https://docs.starlingx.io/r/stx.10.0/releasenotes/index.html#release-notes
-
------------------------------
-New features in StarlingX 9.0
------------------------------
-
-**See**: https://docs.starlingx.io/r/stx.9.0/releasenotes/index.html#release-notes
-
------------------------------
-New features in StarlingX 8.0
------------------------------
-
-**See**: https://docs.starlingx.io/r/stx.8.0/releasenotes/index.html#release-notes
-
------------------------------
-New features in StarlingX 7.0
------------------------------
-
-**See**: https://docs.starlingx.io/r/stx.7.0/releasenotes/index.html#new-features-and-enhancements
-
