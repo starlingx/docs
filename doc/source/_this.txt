@@ -1,3 +1,5 @@
 .. |this-prod| replace:: |prod-long|
 
 .. |this-ver| replace:: r8.0
+
+.. |this-full-ver| replace:: |this-ver|
