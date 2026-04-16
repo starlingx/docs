@@ -1297,9 +1297,9 @@ Results in:
 
 2. Red
 
-3. Blue
+1. Blue
 
-4. Green
+2. Green
 
 To avoid this, use substitute .. pre\ |html-comment|-include:: for ``.. include::``
 
