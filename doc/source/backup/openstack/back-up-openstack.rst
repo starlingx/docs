@@ -4,6 +4,9 @@
 .. include:: /_vendor/rl-strings.txt
 
 .. mdt1596804427371
+
+
+
 .. _back-up-openstack:
 
 =================
@@ -11,6 +14,10 @@ Back up OpenStack
 =================
 
 |prod-os| is backed up using the |prod| back-up facilities.
+
+.. note::
+
+    For Distributed Cloud systems, the complete subcloud platform and OpenStack backup and restore is managed by the DCManager on the Centralized Cloud.
 
 .. rubric:: |context|
 
@@ -58,4 +65,43 @@ The |prefix|-openstack backup can be performed using the following command:
 
 For details on performing a |prod| back-up, see
 |backing-up-starlingx-system-data|.
+
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Back Up a |DC| Subcloud Platform and OpenStack Application
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Back up subcloud system data and OpenStack application data by storing the
+backup files in the default local storage.
+
+#. Create a ``backup_values.yaml`` file and specify the OpenStack application name:
+
+   .. code-block:: none
+
+      cat << EOF > backup_values.yaml
+      openstack_app_name: |prefix|-openstack
+      EOF
+
+#. Run the following command, including the ``--local-only`` and
+   ``--backup-values`` parameters:
+
+   .. code-block:: none
+
+      dcmanager subcloud-backup create \
+        --subcloud <subcloud> \
+        --sysadmin-password <sysadmin-password> \
+        --backup-values backup_values.yaml \
+        --local-only
+
+The system generates the ``subcloud_platform_backup`` and
+``openstack_backup`` files on the subcloud in the following location:
+
+.. code-block:: none
+
+   /opt/platform-backup/backups/<release>/
+
+
+
+
+
 
