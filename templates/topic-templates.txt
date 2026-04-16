@@ -3,7 +3,14 @@ echo "Loading topic types ..."
 # Add convenience templates for rst content here.
 
 # Task-oriented procedures
-task=".. _$filename:
+task=".. raw:: html
+
+   <!-- source-file-name: ${filename}.${ext} -->
+
+.. WARNING: Add no lines of text between the label immediately following
+.. and the title.
+
+.. _$filename:
 
 $strike
 $title
@@ -31,7 +38,14 @@ $strike
 
 
 # Index file names should be unique across all repos
-index=".. _$filename:
+index=".. raw:: html
+
+   <!-- source-file-name: ${filename}.${ext} -->
+
+.. WARNING: Add no lines of text between the label immediately following
+.. and the title.
+
+.. _$filename:
 
 $strike
 $title
@@ -48,7 +62,14 @@ $strike
 "
 
 # Tabular data
-reference=".. _$filename:
+reference=".. raw:: html
+
+   <!-- source-file-name: ${filename}.${ext} -->
+
+.. WARNING: Add no lines of text between the label immediately following
+.. and the title.
+
+.. _$filename:
 
 $strike
 $title
@@ -67,7 +88,14 @@ $strike
 "
 
 # Generic topic
-topic=".. _$filename:
+topic=".. raw:: html
+
+   <!-- source-file-name: ${filename}.${ext} -->
+
+.. WARNING: Add no lines of text between the label immediately following
+.. and the title.
+
+.. _$filename:
 
 $strike
 $title
@@ -78,7 +106,10 @@ $strike
 "
 
 # include file
-include="
+include=".. raw:: html
+
+   <!-- source-file-name: ${filename}.${ext} -->
+
 .. If this file will contain only one text fragment, delete the \".. begin-\" and 
    \".. end-\" comments below and simply include your rST content.
    
