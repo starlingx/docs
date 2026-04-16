@@ -3,7 +3,14 @@ echo "Loading topic types ..."
 # Add convenience templates for rst content here.
 
 # Task-oriented procedures
-task=".. _$filename:
+task=".. raw:: html
+
+   <!-- source-file-name: ${filename}.${ext} -->
+
+.. WARNING: Add no lines of text between the label immediately following
+.. and the title.
+
+.. _$filename:
 
 $strike
 $title
@@ -31,7 +38,14 @@ $strike
 
 
 # Index file names should be unique across all repos
-index=".. _$filename:
+index=".. raw:: html
+
+   <!-- source-file-name: ${filename}.${ext} -->
+
+.. WARNING: Add no lines of text between the label immediately following
+.. and the title.
+
+.. _$filename:
 
 $strike
 $title
@@ -48,7 +62,14 @@ $strike
 "
 
 # Tabular data
-reference=".. _$filename:
+reference=".. raw:: html
+
+   <!-- source-file-name: ${filename}.${ext} -->
+
+.. WARNING: Add no lines of text between the label immediately following
+.. and the title.
+
+.. _$filename:
 
 $strike
 $title
@@ -67,12 +88,47 @@ $strike
 "
 
 # Generic topic
-topic=".. _$filename:
+topic=".. raw:: html
+
+   <!-- source-file-name: ${filename}.${ext} -->
+
+.. WARNING: Add no lines of text between the label immediately following
+.. and the title.
+
+.. _$filename:
 
 $strike
 $title
 $strike
 
 .. content here
+
+"
+
+# include file
+include=".. raw:: html
+
+   <!-- source-file-name: ${filename}.${ext} -->
+
+.. If this file will contain only one text fragment, delete the \".. begin-\" and 
+   \".. end-\" comments below and simply include your rST content.
+   
+.. If this file will include more than one text fragment, replace <comment-name>
+   with a string describing the fragment. This string must be unique and contain
+   no spaces. Comments must match for each fragment, for example:
+   .. begin-source-env-note
+   .. end-source-env-note
+   Repeat this pattern for each fragment in the file.
+   
+.. This file should be saved to the doc/source/_include directory of your project.
+
+.. For more information on including content fragments, see:
+   https://docutils.sourceforge.io/docs/ref/rst/directives.html#include
+
+.. begin-<comment-name>
+
+.. content here
+
+.. end-<comment-name>
 
 "
