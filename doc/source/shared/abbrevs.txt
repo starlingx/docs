@@ -12,11 +12,13 @@
 .. |AIO| replace:: :abbr:`AIO (All-In-One)`
 .. |AIO-DX| replace:: :abbr:`AIO-DX (All-In-One Duplex)`
 .. |AIO-SX| replace:: :abbr:`AIO-SX (All-In-One Simplex)`
+.. |ALUA| replace:: :abbr:`ALUA (Asymmetric Logical Unit Access)`
 .. |AMD| replace:: :abbr:`AMD ( Advanced Micro Devices)`
 .. |ARP| replace:: :abbr:`ARP (Address Resolution Protocol)`
 .. |AVP| replace:: :abbr:`AVP (Accelerated Virtual Port)`
 .. |AVPs| replace:: :abbr:`AVPs (Accelerated Virtual Ports)`
 .. |AWS| replace:: :abbr:`AWS (Amazon Web Services)`
+.. |BDM| replace:: :abbr:`BDM (Block Device Mapping)`
 .. |BGP| replace:: :abbr:`BGP (Border Gateway Protocol)`
 .. |BMC| replace:: :abbr:`BMC (Board Management Controller)`
 .. |BMCs| replace:: :abbr:`BMCs (Board Management Controllers)`
@@ -88,6 +90,7 @@
 .. |ePRTC| replace:: :abbr:`ePRTC (Enhanced Primary Reference Time Clock)`
 .. |FEC| replace:: :abbr:`FEC (Forward Error Correction)`
 .. |FC| replace:: :abbr:`FC (Fibre Channel)`
+.. |FCP| replace:: :abbr:`FCP (Fibre Channel Protocol)`
 .. |FM| replace:: :abbr:`FM (Fault Manager)`
 .. |FPGA| replace:: :abbr:`FPGA (Field Programmable Gate Array)`
 .. |FQDN| replace:: :abbr:`FQDN (Fully Qualified Domain Name)`
@@ -103,6 +106,7 @@
 .. |GCC| replace:: :abbr:`GCC (GNU Compiler Collection)`
 .. |GPU| replace:: :abbr:`GPU (Graphics Processing Unit)`
 .. |HA| replace:: :abbr:`HA (High Availability)`
+.. |HBA| replace:: :abbr:`HBA(Host Bus Adapter)`
 .. |HCC| replace:: :abbr:`HCC (High Core Count)`
 .. |HPA| replace:: :abbr:`HPA (Horizontal Pod Autoscaling)`
 .. |HT| replace:: :abbr:`HT (HyperThreading)`
@@ -133,9 +137,11 @@
 .. |LDAP| replace:: :abbr:`LDAP (Lightweight Directory Access Protocol)`
 .. |LDAPs| replace:: :abbr:`LDAPs (Lightweight Directory Access Protocols)`
 .. |LDPC| replace:: :abbr:`LDPC (Low-Density Parity Check)`
+.. |LIF| replace:: :abbr:`LIF (Logical Interface)`
 .. |LLDP| replace:: :abbr:`LLDP (Link Layer Discovery Protocol)`
 .. |LSM| replace:: :abbr:`LSM (Linux Security Modules)`
 .. |LUKS| replace:: :abbr:`LUKS (Linux Unified Key Setup)`
+.. |LUN| replace:: :abbr:`LUN (Logical Unit Number)`
 .. |LVG| replace:: :abbr:`LVG (Local Volume Groups)`
 .. |LVM| replace:: :abbr:`LVM (Logical Volume Manager)`
 .. |MAC| replace:: :abbr:`MAC (Media Access Control)`
@@ -146,6 +152,7 @@
 .. |MLD| replace:: :abbr:`MLD (Multicast Listener Discovery)`
 .. |ML| replace:: :abbr:`ML (Machine Learning)`
 .. |MNFA| replace:: :abbr:`MNFA (Multi-Node Failure Avoidance)`
+.. |MPIO| replace:: :abbr:`MPIO (Multi-Path I/O)`
 .. |MOTD| replace:: :abbr:`MOTD (Message of the Day)`
 .. |MSR| replace:: :abbr:`MSR (Model-specific Registers)`
 .. |mTLS| replace:: :abbr:`mTLS (Mutual Transport Layer Security)`
@@ -248,6 +255,7 @@
 .. |SGX| replace:: :abbr:`SGX (Software Guard Extensions)`
 .. |SLA| replace:: :abbr:`SLA (Service Level Agreement)`
 .. |SLAs| replace:: :abbr:`SLAs (Service Level Agreements)`
+.. |SLURP| replace:: :abbr:`SLURP (Skip-Level Upgrade Release Process)`
 .. |SM| replace:: :abbr:`SM (Service Manager)`
 .. |SMO| replace:: :abbr:`SMO (Service Management and Orchestration)`
 .. |SMT| replace:: :abbr:`SMT (Simultaneous Multithreading)`
@@ -332,5 +340,5 @@
 .. |XCC| replace:: :abbr:`XCC (Extreme Core Count)`
 .. |XML| replace:: :abbr:`XML (eXtensible Markup Language)`
 .. |YAML| replace:: :abbr:`YAML (YAML Ain't Markup Language)`
-
+.. |ZAPI| replace:: :abbr:`ZAPI (Zephyr API)`
 
