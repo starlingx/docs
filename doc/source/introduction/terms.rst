@@ -2,6 +2,8 @@
 Basic Terminology
 =================
 
+.. Do we need any updates to this section for R12?
+
 The following definitions describe key concepts and terminology that are
 commonly used in the |org| community and in this documentation.
 

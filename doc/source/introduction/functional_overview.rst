@@ -6,6 +6,8 @@
 Functional Overview
 ===================
 
+.. Do we need any updates to this section for R12? 
+
 |prod| includes a rich functionality set from open source projects.
 
 The high-level functional diagram of |prod| is shown in the diagram below:
