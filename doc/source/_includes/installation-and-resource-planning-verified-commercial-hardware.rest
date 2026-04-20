@@ -9,3 +9,6 @@
 
 .. vgpu-content-4-begin
 .. vgpu-content-4-end
+
+.. certified-hardware-begin
+.. certified-hardware-end
