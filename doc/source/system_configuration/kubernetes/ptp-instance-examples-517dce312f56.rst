@@ -245,6 +245,10 @@ phc2sys
 
       ~(keystone_admin)]$ cmdline_opts='-w -s <port_name>'
 
+   .. note::
+      The ``-w`` option ensures that |PTP| services are synchronized during the
+      startup and that the system clock is updated to the time provided by the |GNSS|.
+
 #. Add the required ``uds_address`` and ``domainNumber`` parameters to the
    instance.
 
