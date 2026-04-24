@@ -19,6 +19,7 @@ Keystone Accounts
    openstack-keystone-accounts
    security-system-account-password-rules
    openstack-login-protection
+   rbac-for-dex-users-808e8fcddc11
 
 -----------------
 Access the system
