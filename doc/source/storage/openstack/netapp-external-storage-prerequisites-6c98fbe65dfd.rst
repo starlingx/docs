@@ -186,10 +186,18 @@ Trident Prerequisites
 NetApp Prerequisites
 --------------------
 
-Install and configure NetApp Trident as the storage backend. For more information,
-see :ref:`Configure an External NetApp Deployment as the Storage Backend
-<configure-an-external-netapp-deployment-as-the-storage-backend>`.
+Install and configure NetApp Trident as the storage backend. 
 
+.. only:: starlingx
+
+   For more information, see :ref:`configure-an-external-netapp-deployment-as-the-storage-backend`.
+
+.. only:: partner
+
+   .. include:: /_includes/netapp-external-storage-prerequisites.rest
+      :start-after: netapp-note-begin
+      :end-before: netapp-note-end
+      
 ^^^^^^^^^^^^^
 ONTAP Version
 ^^^^^^^^^^^^^
