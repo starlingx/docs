@@ -13,15 +13,9 @@ The host labels are used to define each worker function on the Hybrid Cluster
 setup. For example, a standard configuration (2 controllers and 2 computes) can
 be split into (2 controllers, 1 openstack-compute and 1 kubernetes-worker).
 
-.. only:: partner
-
-   .. include:: /_includes/hybrid-cluster.rest
-       :start-after: begin-prepare-cloud-platform
-       :end-before: end-prepare-cloud-platform
-
------------
-Limitations
------------
+---------------
+Recommendations
+---------------
 
 -   Worker function on |AIO| controllers MUST both be either
     Kubernetes or OpenStack.
@@ -45,5 +39,3 @@ Limitations
     |AIO|-Controller nodes with the ``openstack-compute-node`` label) to
     prevent end users' hosted containerized workloads/pods from being scheduled on
     OpenStack compute hosts.
-
-
