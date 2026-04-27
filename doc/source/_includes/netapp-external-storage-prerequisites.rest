@@ -7,4 +7,12 @@
 
 .. enabled-storage-note-end
 
+.. netapp-note-begin
+.. netapp-note-end
+
+.. netapp-note-begin-up
+
+For more information, see :ref:`configure-an-external-netapp-deployment-as-the-storage-backend`.
+
+.. netapp-note-end-up
 
