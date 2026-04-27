@@ -62,6 +62,7 @@ PTP Server Configuration
    instance-specific-considerations-d9d9509c79dd
    ptp-partial-timing-support-4159a540
    ptp-instance-monitoring-parameters-484051f0
+   ptp-servo-tuning-parameters-5dadad63b948
    remove-ptp-configurations-4885c027dfa5
    advanced-ptp-configuration-334a08dc50fb
    redundant-system-clock-synchronization-89ee23f54fbb
