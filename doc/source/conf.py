@@ -109,6 +109,10 @@ html_theme_options = {
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ['_static']
 
+# Don't copy source tree to build.
+html_copy_source = False
+
+
 # Edit supported HW table on load
 html_js_files = [
 #    'js/hw.js',
