@@ -5,14 +5,18 @@ Welcome to the StarlingX Documentation
 StarlingX is a fully integrated edge cloud software stack that provides
 everything needed to deploy an edge cloud on one, two, or up to 100 servers.
 
-**The most recent supported release is StarlingX R11.0.**
+**The most recent supported release is StarlingX R12.0.**
 
 * See the :ref:`Release Notes <release-notes>`.
 
 * Download the pre-built ISO (CentOS and Debian) and Docker images for
   StarlingX latest release that are located at the ``StarlingX mirror`` repos:
 
-  -  https://mirror.starlingx.windriver.com/mirror/starlingx/release/11.0.0/debian/bullseye/amd64/monolithic/outputs/iso/
+  -  https://mirror.starlingx.windriver.com/mirror/starlingx/release/12.0.0/debian/bullseye/amd64/monolithic/outputs/iso/
+
+OpenStack Helm Charts:
+
+  -  https://mirror.starlingx.windriver.com/mirror/starlingx/release/12.0.0/debian/bullseye/amd64/openstack/outputs/helm-charts/
 
 For more information about the StarlingX project, refer to the
 `StarlingX wiki <https://wiki.openstack.org/wiki/StarlingX>`_.
@@ -39,6 +43,15 @@ Learn more about StarlingX:
    :maxdepth: 2
 
    introduction/index-intro-27197f27ad41
+
+-------------
+Release Notes
+-------------
+
+.. toctree::
+   :maxdepth: 2
+
+   releasenotes/index
 
 -------------------------
 Deployment configurations
@@ -257,7 +270,6 @@ General information
    :maxdepth: 1
 
    contributor/index
-   releasenotes/index
    developer_resources/index
    Project Specifications <https://docs.starlingx.io/specs/>
 

@@ -19,7 +19,11 @@ The pre-built ISO (Debian) for StarlingX 12.0 is located at the
 ``StarlingX mirror`` repo:
 
 https://mirror.starlingx.windriver.com/mirror/starlingx/release/12.0.0/debian/bullseye/amd64/monolithic/outputs/iso/
- 
+
+OpenStack Helm Charts:
+
+https://mirror.starlingx.windriver.com/mirror/starlingx/release/12.0.0/debian/bullseye/amd64/openstack/outputs/helm-charts/
+
 ------------------------------
 Source Code for StarlingX 12.0
 ------------------------------
