@@ -13,6 +13,10 @@ Archived Release Documentation
 Links to older and unmaintained documentation are available here.
 
 * `Release 5.0 <https://docs.starlingx.io/r/stx.5.0/>`__
+* `Release 6.0 <https://docs.starlingx.io/r/stx.6.0/>`__
+* `Release 7.0 <https://docs.starlingx.io/r/stx.6.0/>`__
+* `Release 8.0 <https://docs.starlingx.io/r/stx.6.0/>`__
+* `Release 9.0 <https://docs.starlingx.io/r/stx.6.0/>`__
 
 --------------------------
 Discontinued Documentation
