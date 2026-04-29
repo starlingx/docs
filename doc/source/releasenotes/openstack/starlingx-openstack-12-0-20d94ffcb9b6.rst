@@ -44,6 +44,12 @@ For detailed installation instructions, see `StarlingX 12.0 Installation Guides 
 New Features / Enhancements / Limitations 
 -----------------------------------------
 
+This release introduces several new features designed to improve usability and
+efficiency, along with targeted enhancements to existing functionality.
+Performance, stability, and overall user experience have been enhanced.
+Some features may have known limitations or constraints in this release; these
+are documented to help set expectations and guide usage.
+
 .. contents:: |minitoc|
    :local:
    :depth: 1
