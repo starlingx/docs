@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configure-nvidia-gpu-operator-for-pci-passthrough.rst -->
+
 
 .. fgy1616003207054
 .. _configure-nvidia-gpu-operator-for-pci-passthrough:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: inc-install-software-on-controller.rest -->
+
 .. incl-install-software-controller-0-aio-start
 
 #. Insert the bootable USB into a bootable USB port on the host you are

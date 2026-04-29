@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: installation_libvirt_qemu.rst -->
+
 ==============================
 Installation libvirt qemu R1.0
 ==============================

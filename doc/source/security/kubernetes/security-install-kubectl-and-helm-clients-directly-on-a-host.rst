@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: security-install-kubectl-and-helm-clients-directly-on-a-host.rst -->
+
 
 .. iqi1581955028595
 .. _security-install-kubectl-and-helm-clients-directly-on-a-host:

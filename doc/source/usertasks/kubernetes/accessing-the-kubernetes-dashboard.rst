@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: accessing-the-kubernetes-dashboard.rst -->
+
 
 .. jxy1562587174205
 .. _accessing-the-kubernetes-dashboard:

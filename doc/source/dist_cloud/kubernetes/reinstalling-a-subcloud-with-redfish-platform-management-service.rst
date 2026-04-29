@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: reinstalling-a-subcloud-with-redfish-platform-management-service.rst -->
+
 
 
 .. _reinstalling-a-subcloud-with-redfish-platform-management-service:

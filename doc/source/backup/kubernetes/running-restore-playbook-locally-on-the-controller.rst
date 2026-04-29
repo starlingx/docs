@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: running-restore-playbook-locally-on-the-controller.rst -->
+
 
 .. rmy1571265233932
 .. _running-restore-playbook-locally-on-the-controller:

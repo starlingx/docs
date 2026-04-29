@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configuring-a-pci-alias-in-nova.rst -->
+
 
 .. zrf1596656450198
 .. _configuring-a-pci-alias-in-nova:

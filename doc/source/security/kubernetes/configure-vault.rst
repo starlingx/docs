@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configure-vault.rst -->
+
 
 .. xgp1596216287484
 .. _configure-vault:

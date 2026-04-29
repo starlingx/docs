@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: changing-hardware-components-for-a-worker-host.rst -->
+
 
 .. hti1552676663098
 .. _changing-hardware-components-for-a-worker-host:

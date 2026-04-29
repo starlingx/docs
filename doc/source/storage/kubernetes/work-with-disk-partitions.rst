@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: work-with-disk-partitions.rst -->
+
 
 .. rjs1590523169603
 .. _work-with-disk-partitions:

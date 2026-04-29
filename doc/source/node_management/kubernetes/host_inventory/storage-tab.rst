@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: storage-tab.rst -->
+
 
 .. gpz1552674513169
 .. _storage-tab:

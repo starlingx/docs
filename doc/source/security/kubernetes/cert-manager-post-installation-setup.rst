@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: cert-manager-post-installation-setup.rst -->
+
 
 
 .. _cert-manager-post-installation-setup:

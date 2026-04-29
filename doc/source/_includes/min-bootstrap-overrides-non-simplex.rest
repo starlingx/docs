@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: min-bootstrap-overrides-non-simplex.rest -->
+
 ::
 
    cd ~

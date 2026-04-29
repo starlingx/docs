@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: resource-planning.rest -->
+
 .. avs-text-1-begin
 
 .. avs-text-2-end

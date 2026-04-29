@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: bootstrapping-from-a-private-docker-registry.rst -->
+
 
 .. vqr1569420650576
 .. _bootstrapping-from-a-private-docker-registry:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: nvme_config.rst -->
+
 .. _nvme_config:
 
 ====================================

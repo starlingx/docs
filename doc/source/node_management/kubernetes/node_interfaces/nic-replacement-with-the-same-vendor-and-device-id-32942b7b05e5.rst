@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: nic-replacement-with-the-same-vendor-and-device-id-32942b7b05e5.rst -->
+
 
 .. _nic-replacement-with-the-same-vendor-and-device-id-32942b7b05e5:
 

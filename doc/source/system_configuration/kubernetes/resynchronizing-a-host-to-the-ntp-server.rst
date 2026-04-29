@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: resynchronizing-a-host-to-the-ntp-server.rst -->
+
 
 .. sod1552673143944
 .. _resynchronizing-a-host-to-the-ntp-server:

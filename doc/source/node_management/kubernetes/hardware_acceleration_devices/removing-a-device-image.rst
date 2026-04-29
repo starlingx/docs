@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: removing-a-device-image.rst -->
+
 
 .. uks1591727490244
 .. _removing-a-device-image:

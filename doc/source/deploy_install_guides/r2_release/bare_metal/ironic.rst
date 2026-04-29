@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: ironic.rst -->
+
 ====================================
 Bare metal Standard with Ironic R2.0
 ====================================

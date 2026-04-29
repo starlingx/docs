@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: duplex.rst -->
+
 ======================
 All-in-one Duplex R1.0
 ======================

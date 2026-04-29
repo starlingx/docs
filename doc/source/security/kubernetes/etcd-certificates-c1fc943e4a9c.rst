@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: etcd-certificates-c1fc943e4a9c.rst -->
+
 .. _etcd-certificates-c1fc943e4a9c:
 
 =================

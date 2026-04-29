@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: pci-device-access-for-vms.rst -->
+
 
 .. sip1596720928269
 .. _pci-device-access-for-vms:

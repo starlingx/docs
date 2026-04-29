@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: worker-function-performance-profiles.rst -->
+
 
 .. dle1565204388710
 .. _worker-function-performance-profiles:

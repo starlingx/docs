@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: backup_restore_container.rst -->
+
 ==============================
 Backup/Restore with Containers
 ==============================

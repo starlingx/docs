@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: integrate-application-with-notification-client-sidecar.rest -->
+
 .. shortdesc-begin
 .. shortdesc-end
 

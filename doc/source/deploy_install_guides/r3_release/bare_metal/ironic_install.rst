@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: ironic_install.rst -->
+
 ================================
 Install Ironic on StarlingX R3.0
 ================================

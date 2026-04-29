@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: enabling-the-qos-extension-for-neutron.rst -->
+
 
 .. mup1591370716032
 .. _enabling-the-qos-extension-for-neutron:

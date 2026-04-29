@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: index-node-mgmt-kub-5ff5993b9c60.rst -->
+
 
 .. _index-node-mgmt-kub-5ff5993b9c60:
 

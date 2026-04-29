@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: system_config.rst -->
+
 =====================
 System Configuration
 =====================

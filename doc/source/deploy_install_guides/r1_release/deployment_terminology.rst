@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: deployment_terminology.rst -->
+
 .. _incl-simplex-deployment-terminology:
 
 **All-in-one controller node**

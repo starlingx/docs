@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: assigning-node-labels-from-the-cli.rst -->
+
 
 .. pux1533065180756
 .. _assigning-node-labels-from-the-cli:

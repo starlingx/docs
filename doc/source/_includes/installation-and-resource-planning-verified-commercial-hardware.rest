@@ -1,1 +1,5 @@
+.. raw:: html
+
+   <!-- source-file-name: installation-and-resource-planning-verified-commercial-hardware.rest -->
+
 .. [#]_ See :ref:`Data Network Planning <data-network-planning>` for more information.

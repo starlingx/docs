@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: aio_duplex_install_kubernetes.rst -->
+
 
 .. _aio_duplex_install_kubernetes_r5:
 

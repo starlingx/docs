@@ -1,0 +1,4 @@
+.. raw:: html
+
+   <!-- source-file-name: using-labels-to-identify-openstack-nodes.rest -->
+

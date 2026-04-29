@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: security-install-update-the-docker-registry-certificate.rst -->
+
 
 .. vri1561486014514
 .. _security-install-update-the-docker-registry-certificate:

@@ -1,0 +1,4 @@
+.. raw:: html
+
+   <!-- source-file-name: changing-hardware-components-for-a-worker-host.rest -->
+

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: storage_migration_from_ceph_to_rook.rst -->
+
 =================
 Storage Migration
 =================

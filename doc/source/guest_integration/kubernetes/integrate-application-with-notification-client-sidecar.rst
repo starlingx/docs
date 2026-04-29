@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: integrate-application-with-notification-client-sidecar.rst -->
+
 
 .. yxg1614092306444
 .. _integrate-the-application-with-notification-client-sidecar:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: security-planning-uefi-secure-boot-planning.rst -->
+
 
 .. qzw1552672165570
 .. _security-planning-uefi-secure-boot-planning:

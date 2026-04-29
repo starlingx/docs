@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: centralized-oidc-authentication-setup-for-distributed-cloud.rst -->
+
 
 .. afi1590692698424
 .. _centralized-oidc-authentication-setup-for-distributed-cloud:

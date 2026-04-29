@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: obtain-the-authentication-token-using-the-browser.rst -->
+
 
 .. fvd1581384193662
 .. _obtain-the-authentication-token-using-the-browser:

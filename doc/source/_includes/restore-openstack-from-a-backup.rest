@@ -1,2 +1,6 @@
+.. raw:: html
+
+   <!-- source-file-name: restore-openstack-from-a-backup.rest -->
+
 .. [#] :ref:`Back up OpenStack <back-up-openstack>`
 

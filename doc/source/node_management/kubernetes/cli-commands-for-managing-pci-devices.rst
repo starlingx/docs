@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: cli-commands-for-managing-pci-devices.rst -->
+
 
 .. pdy1579552315732
 .. _cli-commands-for-managing-pci-devices:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: aio_duplex_install_kubernetes.rst -->
+
 ==============================================
 Install StarlingX Kubernetes on Virtual AIO-DX
 ==============================================

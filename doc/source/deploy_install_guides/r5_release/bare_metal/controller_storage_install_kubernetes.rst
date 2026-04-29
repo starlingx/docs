@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: controller_storage_install_kubernetes.rst -->
+
 
 .. _controller_storage_install_kubernetes_r5:
 

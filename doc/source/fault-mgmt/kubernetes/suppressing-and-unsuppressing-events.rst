@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: suppressing-and-unsuppressing-events.rst -->
+
 
 .. sla1552680666298
 .. _suppressing-and-unsuppressing-events:

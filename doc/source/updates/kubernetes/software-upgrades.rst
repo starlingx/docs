@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: software-upgrades.rst -->
+
 
 .. upe1593016272562
 .. _software-upgrades:

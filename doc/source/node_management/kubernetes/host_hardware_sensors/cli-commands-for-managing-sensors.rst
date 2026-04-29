@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: cli-commands-for-managing-sensors.rst -->
+
 
 .. pky1552676578502
 .. _cli-commands-for-managing-sensors:

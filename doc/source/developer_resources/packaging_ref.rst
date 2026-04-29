@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: packaging_ref.rst -->
+
 ===================
 Packaging Reference
 ===================

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: authentication-of-software-delivery.rst -->
+
 
 .. okc1552681506455
 .. _authentication-of-software-delivery:

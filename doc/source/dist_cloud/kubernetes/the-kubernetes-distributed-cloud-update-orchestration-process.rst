@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: the-kubernetes-distributed-cloud-update-orchestration-process.rst -->
+
 
 .. fez1617811988954
 .. _the-kubernetes-distributed-cloud-update-orchestration-process:

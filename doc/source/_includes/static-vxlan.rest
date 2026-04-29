@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: static-vxlan.rest -->
+
 .. vswitch-text-1-begin
 
 .. vswitch-text-1-end

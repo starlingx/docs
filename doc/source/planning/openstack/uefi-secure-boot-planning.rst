@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: uefi-secure-boot-planning.rst -->
+
 
 .. xft1580509778612
 .. _uefi-secure-boot-planning:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: k8s_auth_winactivedir.rst -->
+
 ==================================================================
 Authenticate Kubernetes Users with Windows Active Directory Server
 ==================================================================

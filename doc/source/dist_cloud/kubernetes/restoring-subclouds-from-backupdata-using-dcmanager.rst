@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: restoring-subclouds-from-backupdata-using-dcmanager.rst -->
+
 
 .. _restoring-subclouds-from-backupdata-using-dcmanager:
 

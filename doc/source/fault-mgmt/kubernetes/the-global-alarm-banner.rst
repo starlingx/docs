@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: the-global-alarm-banner.rst -->
+
 
 .. wtg1552680748451
 .. _the-global-alarm-banner:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configuration-using-metadata.rst -->
+
 
 .. rst1450732770531
 .. _configuration-using-metadata:

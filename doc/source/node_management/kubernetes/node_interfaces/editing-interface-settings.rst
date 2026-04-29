@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: editing-interface-settings.rst -->
+
 
 .. rls1552338670403
 .. _editing-interface-settings:

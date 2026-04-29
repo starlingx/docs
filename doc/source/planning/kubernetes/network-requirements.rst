@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: network-requirements.rst -->
+
 
 .. jow1404333564380
 .. _network-requirements:

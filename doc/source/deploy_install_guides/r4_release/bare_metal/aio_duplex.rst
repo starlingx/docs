@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: aio_duplex.rst -->
+
 ﻿==============================================
 Bare metal All-in-one Duplex Installation R4.0
 ==============================================

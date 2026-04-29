@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: about-host-memory-provisioning.rst -->
+
 
 .. pxs1552677322419
 .. _about-host-memory-provisioning:

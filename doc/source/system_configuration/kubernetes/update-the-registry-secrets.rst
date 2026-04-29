@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: update-the-registry-secrets.rst -->
+
 ..
 .. _update-the-registry-secrets:
 

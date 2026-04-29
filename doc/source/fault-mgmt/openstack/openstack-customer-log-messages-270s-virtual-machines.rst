@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: openstack-customer-log-messages-270s-virtual-machines.rst -->
+
 
 .. ftb1579789103703
 .. _customer-log-messages-270s-virtual-machines:

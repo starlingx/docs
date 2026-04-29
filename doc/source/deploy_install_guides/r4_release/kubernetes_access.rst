@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: kubernetes_access.rst -->
+
 ================================
 Access StarlingX Kubernetes R4.0
 ================================

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: creating-network-attachment-definitions.rst -->
+
 
 .. uen1559067854074
 .. _creating-network-attachment-definitions:

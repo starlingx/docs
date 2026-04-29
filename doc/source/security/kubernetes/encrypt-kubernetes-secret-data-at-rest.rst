@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: encrypt-kubernetes-secret-data-at-rest.rst -->
+
 
 .. dxx1582118922443
 .. _encrypt-kubernetes-secret-data-at-rest:

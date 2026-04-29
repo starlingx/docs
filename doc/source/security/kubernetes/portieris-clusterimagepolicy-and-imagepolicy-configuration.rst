@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: portieris-clusterimagepolicy-and-imagepolicy-configuration.rst -->
+
 
 .. uby1596554290953
 .. _portieris-clusterimagepolicy-and-imagepolicy-configuration:

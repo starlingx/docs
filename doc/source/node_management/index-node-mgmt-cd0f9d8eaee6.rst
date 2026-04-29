@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: index-node-mgmt-cd0f9d8eaee6.rst -->
+
 .. _index-node-mgmt-cd0f9d8eaee6:
 
 ===============

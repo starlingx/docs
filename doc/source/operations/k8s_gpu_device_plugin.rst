@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: k8s_gpu_device_plugin.rst -->
+
 ================================================
 Kubernetes Intel GPU Device Plugin Configuration
 ================================================

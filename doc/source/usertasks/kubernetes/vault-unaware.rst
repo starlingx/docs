@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: vault-unaware.rst -->
+
 
 .. izv1596552030484
 .. _vault-unaware:

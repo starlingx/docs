@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configure-kubectl-with-a-context-for-the-user.rst -->
+
 
 .. jgr1582125251290
 .. _configure-kubectl-with-a-context-for-the-user:

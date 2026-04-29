@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: isolating-cpu-cores-to-enhance-application-performance.rest -->
+
 .. usage-limitation-begin
 .. usage-limitation-end
 

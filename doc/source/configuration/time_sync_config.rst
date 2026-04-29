@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: time_sync_config.rst -->
+
 ==================================
 Time Synchronization Configuration
 ==================================

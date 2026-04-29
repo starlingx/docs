@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: snmp-event-table.rst -->
+
 
 .. rdr1552680506097
 .. _snmp-event-table:

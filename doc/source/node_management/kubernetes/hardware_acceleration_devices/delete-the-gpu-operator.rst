@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: delete-the-gpu-operator.rst -->
+
 
 .. nsr1616019467549
 .. _delete-the-gpu-operator:

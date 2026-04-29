@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: use-uefi-secure-boot.rst -->
+
 
 .. fyl1552681364538
 .. _use-uefi-secure-boot:

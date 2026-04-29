@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: code-submission-guide.rst -->
+
 .. _code-submission-guide:
 
 ==========================

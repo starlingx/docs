@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: cpu_manager.rst -->
+
 ===========
 CPU Manager
 ===========

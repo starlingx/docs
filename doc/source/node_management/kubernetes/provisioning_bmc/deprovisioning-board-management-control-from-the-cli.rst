@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: deprovisioning-board-management-control-from-the-cli.rst -->
+
 
 .. otn1579610005869
 .. _deprovisioning-board-management-control-from-the-cli:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: r1_release.rst -->
+
 ==================
 R1.0 Release Notes
 ==================

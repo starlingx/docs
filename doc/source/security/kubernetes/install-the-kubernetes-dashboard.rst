@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: install-the-kubernetes-dashboard.rst -->
+
 
 .. uxg1581955143110
 .. _install-the-kubernetes-dashboard:

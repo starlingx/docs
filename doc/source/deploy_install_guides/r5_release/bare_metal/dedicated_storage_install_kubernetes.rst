@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: dedicated_storage_install_kubernetes.rst -->
+
 
 
 .. _dedicated_storage_install_kubernetes_r5:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: rook_storage_install_kubernetes.rst -->
+
 .. _rook_storage_install_kubernetes:
 
 =====================================================================

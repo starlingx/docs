@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: storage-configuration-storage-on-hosts.rst -->
+
 
 .. bfh1466190844731
 .. _storage-configuration-storage-by-host-type:

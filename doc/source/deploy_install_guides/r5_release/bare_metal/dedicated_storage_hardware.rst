@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: dedicated_storage_hardware.rst -->
+
 =====================
 Hardware Requirements
 =====================

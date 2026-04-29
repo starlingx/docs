@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: add-the-ca-certificate-for-new-registry.rst -->
+
 
 ..
 .. _add-the-ca-certificate-for-new-registry:

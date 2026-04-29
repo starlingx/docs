@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: cert_config.rst -->
+
 =========================
 Certificate Configuration
 =========================

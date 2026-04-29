@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: bootstrapping-and-deploying-starlingx.rest -->
+
 .. note::
     Controller-0 and controller-1 use IP multicast messaging for
     synchronization. If loss of synchronization occurs a few minutes after

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: enable-readwritemany-pvc-support-in-additional-namespaces.rst -->
+
 
 .. wyf1616954377690
 .. _enable-readwritemany-pvc-support-in-additional-namespaces:

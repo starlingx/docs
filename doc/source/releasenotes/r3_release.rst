@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: r3_release.rst -->
+
 ==================
 R3.0 Release Notes
 ==================

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: updating-an-intel-n3000-fpga-image.rst -->
+
 
 .. yui1591714746999
 .. _updating-an-intel-n3000-fpga-image:

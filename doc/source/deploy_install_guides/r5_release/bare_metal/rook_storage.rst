@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: rook_storage.rst -->
+
 ﻿=======================================================
 Bare metal Standard with Rook Storage Installation R5.0
 =======================================================

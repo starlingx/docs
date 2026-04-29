@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: sw-manager.rst -->
+
 ==========
 sw-manager
 ==========

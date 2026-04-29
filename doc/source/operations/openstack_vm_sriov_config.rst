@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: openstack_vm_sriov_config.rst -->
+
 ==========================================
 OpenStack VM SRIOV Interface Configuration
 ==========================================

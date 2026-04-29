@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: openstack_swift_config.rst -->
+
 =============================
 OpenStack Swift Configuration
 =============================

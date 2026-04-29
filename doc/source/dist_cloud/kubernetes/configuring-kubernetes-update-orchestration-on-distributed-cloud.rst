@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configuring-kubernetes-update-orchestration-on-distributed-cloud.rst -->
+
 
 .. ccf1617821548674
 .. _configuring-kubernetes-update-orchestration-on-distributed-cloud:

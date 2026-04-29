@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: deployment-config-options-all-in-one-duplex-configuration.rst -->
+
 
 .. nex1565202435470
 .. _deployment-config-options-all-in-one-duplex-configuration:

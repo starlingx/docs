@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: create-the-registry-secrets.rst -->
+
 ..
 .. _create-the-registry-secrets:
 

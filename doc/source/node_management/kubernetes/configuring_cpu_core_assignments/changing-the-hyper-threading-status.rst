@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: changing-the-hyper-threading-status.rst -->
+
 
 .. nvr1552677362983
 .. _changing-the-hyper-threading-status:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configure-dedicated-and-shared-cpu-pools-on-hosts.rst -->
+
 
 .. _configure-dedicated-and-shared-cpu-pools-on-hosts:
 

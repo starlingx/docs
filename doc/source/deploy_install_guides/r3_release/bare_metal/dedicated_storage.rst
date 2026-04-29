@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: dedicated_storage.rst -->
+
 ﻿
 ============================================================
 Bare metal Standard with Dedicated Storage Installation R3.0

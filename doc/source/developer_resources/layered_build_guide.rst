@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: layered_build_guide.rst -->
+
 ===================
 Layered Build Guide
 ===================

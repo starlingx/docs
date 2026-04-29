@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: creating-optional-telemetry-services.rst -->
+
 
 .. swo1591098193543
 .. _creating-optional-telemetry-services:

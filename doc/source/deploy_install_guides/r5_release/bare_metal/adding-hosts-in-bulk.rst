@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: adding-hosts-in-bulk.rst -->
+
 
 .. ulc1552927930507
 .. _adding-hosts-in-bulk:

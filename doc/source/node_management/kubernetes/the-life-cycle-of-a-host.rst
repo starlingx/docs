@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: the-life-cycle-of-a-host.rst -->
+
 
 .. aze1553797641568
 .. _the-life-cycle-of-a-host:

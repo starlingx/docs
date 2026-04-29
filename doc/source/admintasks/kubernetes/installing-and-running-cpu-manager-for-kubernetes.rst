@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: installing-and-running-cpu-manager-for-kubernetes.rst -->
+
 
 .. jme1561551450093
 .. _installing-and-running-cpu-manager-for-kubernetes:

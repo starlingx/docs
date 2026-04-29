@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: internal-dns-resolution.rst -->
+
 
 .. kss1491241946903
 .. _internal-dns-resolution:

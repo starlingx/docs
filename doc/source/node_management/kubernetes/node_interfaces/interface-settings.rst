@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: interface-settings.rst -->
+
 
 .. gal1551794954359
 .. _interface-settings:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: ceph-cluster-on-a-controller-host.rst -->
+
 
 .. gow1564588201550
 .. _ceph-cluster-on-a-controller-host:

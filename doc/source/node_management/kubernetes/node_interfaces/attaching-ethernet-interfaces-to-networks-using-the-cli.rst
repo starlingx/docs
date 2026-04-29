@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: attaching-ethernet-interfaces-to-networks-using-the-cli.rst -->
+
 
 .. khl1551798962540
 .. _attaching-ethernet-interfaces-to-networks-using-the-cli:

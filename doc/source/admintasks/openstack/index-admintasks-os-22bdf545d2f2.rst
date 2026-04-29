@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: index-admintasks-os-22bdf545d2f2.rst -->
+
 .. _admintasks-openstack-index:
 
 .. include:: /_includes/toc-title-admintasks-os.rest

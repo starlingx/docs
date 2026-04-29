@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: ironic_hardware.rst -->
+
 =====================
 Hardware Requirements
 =====================

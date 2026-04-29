@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: using-kubernetes-cpu-manager-static-policy.rst -->
+
 
 .. klf1569260954792
 .. _using-kubernetes-cpu-manager-static-policy:

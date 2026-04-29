@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: n3000-fpga-forward-error-correction.rst -->
+
 
 .. edm1592498866757
 .. _n3000-fpga-forward-error-correction:

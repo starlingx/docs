@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: provision-storage-on-a-storage-host-using-the-cli.rst -->
+
 
 .. ytc1552678540385
 .. _provision-storage-on-a-storage-host-using-the-cli:

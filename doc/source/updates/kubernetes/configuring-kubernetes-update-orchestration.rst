@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configuring-kubernetes-update-orchestration.rst -->
+
 
 .. noc1590162360081
 .. _configuring-kubernetes-update-orchestration:

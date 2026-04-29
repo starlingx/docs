@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: controller_storage.rst -->
+
 =======================
 Controller storage R1.0
 =======================

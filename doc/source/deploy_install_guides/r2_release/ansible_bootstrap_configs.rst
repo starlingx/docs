@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: ansible_bootstrap_configs.rst -->
+
 ================================
 Ansible Bootstrap Configurations
 ================================

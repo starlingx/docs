@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: consuming.rst -->
+
 ===================
 Consuming StarlingX
 ===================

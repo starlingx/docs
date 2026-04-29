@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: index.rst -->
+
 ===========================
 StarlingX R3.0 Installation
 ===========================

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: move_to_new_openstack_version_in_starlingx.rst -->
+
 ==========================================
 Move to new OpenStack version in StarlingX
 ==========================================

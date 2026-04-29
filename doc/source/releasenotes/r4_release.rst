@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: r4_release.rst -->
+
 ==================
 R4.0 Release Notes
 ==================

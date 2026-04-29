@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: powering-on-a-host-using-horizon.rst -->
+
 
 .. tpq1579786709763
 .. _powering-on-a-host-using-horizon:

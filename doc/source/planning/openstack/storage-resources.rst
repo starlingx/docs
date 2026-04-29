@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: storage-resources.rst -->
+
 
 .. uvy1462906813562
 .. _storage-resources:

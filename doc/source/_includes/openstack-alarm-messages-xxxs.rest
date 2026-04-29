@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: openstack-alarm-messages-xxxs.rest -->
+
 The system inventory and maintenance service reports system changes with
 different degrees of severity. Use the reported alarms to monitor the overall
 health of the system.

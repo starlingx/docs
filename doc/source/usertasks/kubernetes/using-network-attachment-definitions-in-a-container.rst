@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: using-network-attachment-definitions-in-a-container.rst -->
+
 
 .. ulm1559068249625
 .. _using-network-attachment-definitions-in-a-container:

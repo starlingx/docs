@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: dedicated_storage.rst -->
+
 ======================
 Dedicated storage R1.0
 ======================

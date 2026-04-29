@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: provisioning-bmc-when-adding-a-host.rst -->
+
 
 .. asw1579609255900
 .. _provisioning-bmc-when-adding-a-host:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: use-application-isolated-cores.rst -->
+
 
 .. klf1569260954795
 .. _use-application-isolated-cores:

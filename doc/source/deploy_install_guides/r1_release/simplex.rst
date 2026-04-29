@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: simplex.rst -->
+
 =======================
 All-in-one Simplex R1.0
 =======================

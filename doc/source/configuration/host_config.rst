@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: host_config.rst -->
+
 ==================
 Host Configuration
 ==================

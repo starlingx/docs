@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: generic-pci-passthrough.rst -->
+
 
 .. dze1596720804160
 .. _generic-pci-passthrough:

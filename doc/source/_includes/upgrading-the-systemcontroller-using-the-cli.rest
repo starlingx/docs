@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: upgrading-the-systemcontroller-using-the-cli.rest -->
+
 .. license-begin
 
 .. license-end

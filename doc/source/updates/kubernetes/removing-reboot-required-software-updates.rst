@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: removing-reboot-required-software-updates.rst -->
+
 
 .. scm1552920603294
 .. _removing-reboot-required-software-updates:

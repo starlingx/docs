@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: r5_release.rst -->
+
 ==================
 R5.0 Release Notes
 ==================

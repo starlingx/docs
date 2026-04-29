@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: ethernet-interface-configuration.rst -->
+
 
 .. jow1423169316542
 .. _ethernet-interface-configuration:

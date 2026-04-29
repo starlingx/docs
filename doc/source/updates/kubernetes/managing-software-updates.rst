@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: managing-software-updates.rst -->
+
 
 .. kol1552920779041
 .. _managing-software-updates:
