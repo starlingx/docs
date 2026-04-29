@@ -42,14 +42,15 @@ For detailed installation instructions, see `StarlingX 12.0 Installation Guides 
 New Features / Enhancements / Limitations 
 -----------------------------------------
 
-****************************************
-|prod| Upgrade Support to Release 12.0
-****************************************
+This release introduces several new features designed to improve usability and
+efficiency, along with targeted enhancements to existing functionality.
+Performance, stability, and overall user experience have been enhanced.
+Some features may have known limitations or constraints in this release; these
+are documented to help set expectations and guide usage.
 
-|prod| Release 12.0 supports upgrades from |prod| Release 11.0 as well as fresh
-installations. In Distributed Cloud environments, support continues for
-existing N and N-1 subcloud management operations (install, patch, upgrade,
-backup, etc.).
+.. contents:: |minitoc|
+   :local:
+   :depth: 1
 
 **************
 Kernel updates
