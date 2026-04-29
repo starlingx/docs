@@ -67,6 +67,12 @@ instance/
 docs/_build/
 .vscode
 .pickOptions.sh
+tmp/
+# templates/events.yaml
+*-series-log-messages.rst
+*-series-alarm-messages.rst
+doc/source/shared/FW_PORTS.csv
+!thumbprint.py
 
 # API Reference Guide
 api-ref/build/
