@@ -7,9 +7,9 @@
 .. The Stx 10.0 RN is WIP and not ready for review.
 .. Removed appearances of Armada as its not supported
 
-============================
-StarlingX 12.0 Release Notes
-============================
+=============
+Release Notes
+=============
 
 .. rubric:: |context|
 
@@ -38,9 +38,9 @@ OpenStack
    openstack/index-starlingx-openstack-release-notes-8aa1d0b63c35
 
 
---------------------------------------
-Release Information for other versions
---------------------------------------
+****************************************
+Release Information for earlier versions
+****************************************
 
 You can find details about a release on the specific release page at:
 https://wiki.openstack.org/wiki/StarlingX/Release_Plan#List_of_Releases.
@@ -63,7 +63,7 @@ https://wiki.openstack.org/wiki/StarlingX/Release_Plan#List_of_Releases.
    * - StarlingX R10.0
      - 2025-02
      - https://docs.starlingx.io/r/stx.10.0/releasenotes/index.html
-     - Maintained
+     - :abbr:`EOL (End of Life)`
    * - StarlingX R9.0
      - 2024-03
      - https://docs.starlingx.io/r/stx.9.0/releasenotes/index.html
