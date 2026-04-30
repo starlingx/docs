@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: exposing-a-generic-pci-device-for-use-by-vms.rst -->
+
 
 .. akw1596720643112
 .. _expose-a-generic-pci-device-for-use-by-vms:

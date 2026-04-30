@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: network-planning-ethernet-interface-configuration.rst -->
+
 
 .. elj1552671053086
 .. _network-planning-ethernet-interface-configuration:

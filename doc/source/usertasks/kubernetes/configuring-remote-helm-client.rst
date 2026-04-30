@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configuring-remote-helm-client.rst -->
+
 
 .. ifk1581957631610
 .. _configuring-remote-helm-client:

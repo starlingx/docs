@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: vault-aware.rst -->
+
 
 .. rpr1596551983445
 .. _vault-aware:

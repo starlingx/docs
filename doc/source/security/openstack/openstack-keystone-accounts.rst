@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: openstack-keystone-accounts.rst -->
+
 
 .. xdd1485354265196
 .. _openstack-keystone-accounts:

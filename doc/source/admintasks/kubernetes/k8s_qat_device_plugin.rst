@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: k8s_qat_device_plugin.rst -->
+
 .. _k8s_qat_device_plugin:
 
 .. only:: starlingx

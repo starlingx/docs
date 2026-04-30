@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: powering-on-a-host-using-the-cli.rst -->
+
 
 .. cxd1579787839459
 .. _powering-on-a-host-using-the-cli:

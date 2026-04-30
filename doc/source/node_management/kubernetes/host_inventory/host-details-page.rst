@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: host-details-page.rst -->
+
 
 .. jli1552674454415
 .. _host-details-page:

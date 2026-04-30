@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: openstack-customer-log-messages-700s-virtual-machines.rst -->
+
 
 .. qfy1579789227230
 .. _customer-log-messages-700s-virtual-machines:

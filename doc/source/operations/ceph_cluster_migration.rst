@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: ceph_cluster_migration.rst -->
+
 ======================
 Ceph Cluster Migration
 ======================

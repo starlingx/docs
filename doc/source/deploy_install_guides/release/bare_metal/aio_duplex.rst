@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: aio_duplex.rst -->
+
 .. _aio-duplex-index:
 
 ﻿==============================================

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: running-the-node-feature-discovery-helm-chart.rst -->
+
 
 .. dea1561393939185
 .. _running-the-node-feature-discovery-helm-chart:

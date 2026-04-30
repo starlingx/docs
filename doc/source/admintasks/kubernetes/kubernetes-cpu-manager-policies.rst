@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: kubernetes-cpu-manager-policies.rst -->
+
 
 .. mlb1573055521142
 .. _kubernetes-cpu-manager-policies:

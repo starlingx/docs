@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: openstack-login-protection.rst -->
+
 ..
 .. _openstack-login-protection:
 

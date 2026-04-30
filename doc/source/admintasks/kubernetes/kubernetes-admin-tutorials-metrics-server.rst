@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: kubernetes-admin-tutorials-metrics-server.rst -->
+
 
 ..
 .. _kubernetes-admin-tutorials-metrics-server:

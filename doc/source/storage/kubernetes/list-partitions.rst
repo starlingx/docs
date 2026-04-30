@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: list-partitions.rst -->
+
 
 .. hxb1590524383019
 .. _list-partitions:

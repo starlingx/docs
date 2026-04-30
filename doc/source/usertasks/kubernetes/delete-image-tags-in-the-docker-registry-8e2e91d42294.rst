@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: delete-image-tags-in-the-docker-registry-8e2e91d42294.rst -->
+
 .. _delete-image-tags-in-the-docker-registry-8e2e91d42294:
 
 ========================================

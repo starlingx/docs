@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: bulk-host-xml-file-format.rst -->
+
 
 .. hzf1552927866550
 .. _bulk-host-xml-file-format-r6:

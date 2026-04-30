@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: installing-updating-the-docker-registry-certificate.rst -->
+
 
 .. idr1582032622279
 .. _installing-updating-the-docker-registry-certificate:

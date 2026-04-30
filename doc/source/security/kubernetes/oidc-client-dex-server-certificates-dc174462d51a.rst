@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: oidc-client-dex-server-certificates-dc174462d51a.rst -->
+
 .. _oidc-client-dex-server-certificates-dc174462d51a:
 
 ===================================

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: deprovisioning-board-management-control-from-horizon.rst -->
+
 
 .. fya1579613399228
 .. _deprovisioning-board-management-control-from-horizon:

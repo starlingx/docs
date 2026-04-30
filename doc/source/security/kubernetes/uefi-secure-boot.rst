@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: uefi-secure-boot.rst -->
+
 
 .. avv1595963682527
 .. _uefi-secure-boot:

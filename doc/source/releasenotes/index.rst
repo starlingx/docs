@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: index.rst -->
+
 .. _release-notes:
 
 ==================

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: enhanced-rbac-policies.rst -->
+
 
 .. _enhanced-rbac-policies:
 

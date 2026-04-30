@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: isolating-cpu-cores-to-enhance-application-performance.rst -->
+
 
 .. bew1572888575258
 .. _isolating-cpu-cores-to-enhance-application-performance:

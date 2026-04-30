@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: restore-openstack-from-a-backup.rst -->
+
 
 .. gmx1612810318507
 .. _restore-openstack-from-a-backup:

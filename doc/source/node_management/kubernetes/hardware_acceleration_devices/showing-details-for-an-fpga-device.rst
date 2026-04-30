@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: showing-details-for-an-fpga-device.rst -->
+
 
 .. mmu1591729910787
 .. _showing-details-for-an-fpga-device:

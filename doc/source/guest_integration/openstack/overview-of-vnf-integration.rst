@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: overview-of-vnf-integration.rst -->
+
 
 .. rsk1463498549284
 .. _overview-of-vnf-integration:

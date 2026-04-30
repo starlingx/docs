@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: installing-and-provisioning-a-subcloud.rest -->
+
 
 .. begin-redfish-vms
 

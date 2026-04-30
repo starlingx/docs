@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configuring-a-pxe-boot-server.rst -->
+
 
 .. jow1440534908675
 .. _configuring-a-pxe-boot-server-r6:

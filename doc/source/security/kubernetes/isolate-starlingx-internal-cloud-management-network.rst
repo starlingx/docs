@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: isolate-starlingx-internal-cloud-management-network.rst -->
+
 
 .. djr1595963316444
 .. _isolate-starlingx-internal-cloud-management-network:

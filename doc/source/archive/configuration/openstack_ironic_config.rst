@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: openstack_ironic_config.rst -->
+
 ==============================
 OpenStack Ironic Configuration
 ==============================

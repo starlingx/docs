@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: kubernetes-cli-from-local-ldap-linux-account-login.rst -->
+
 
 .. zmz1607701719511
 .. _kubernetes-cli-from-local-ldap-linux-account-login:

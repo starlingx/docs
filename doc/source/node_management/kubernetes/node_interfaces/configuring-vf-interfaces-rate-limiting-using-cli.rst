@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configuring-vf-interfaces-rate-limiting-using-cli.rst -->
+
 
 .. nuo1612792731113
 .. _configuring-vf-interfaces-rate-limiting-using-cli:

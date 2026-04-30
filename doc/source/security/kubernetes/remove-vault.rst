@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: remove-vault.rst -->
+
 
 .. aif1596225477506
 .. _remove-vault:

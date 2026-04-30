@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: resource-planning.rst -->
+
 
 .. jow1454003783557
 .. _resource-planning:

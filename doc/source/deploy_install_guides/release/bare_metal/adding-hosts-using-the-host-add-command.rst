@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: adding-hosts-using-the-host-add-command.rst -->
+
 
 .. pyp1552927946441
 .. _adding-hosts-using-the-host-add-command-r6:

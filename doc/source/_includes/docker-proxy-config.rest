@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: docker-proxy-config.rest -->
+
 .. figures_begin
 
 .. figure:: /configuration/figures/stx_proxy_overview.png

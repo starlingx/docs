@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: kubernetes-root-ca-certificate.rst -->
+
 
 .. imj1570020645091
 .. _kubernetes-root-ca-certificate:

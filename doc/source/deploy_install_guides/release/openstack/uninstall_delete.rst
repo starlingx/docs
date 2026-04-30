@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: uninstall_delete.rst -->
+
 
 .. _uninstall_delete-r6:
 

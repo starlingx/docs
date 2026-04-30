@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: shared-configurations.rst -->
+
 
 .. chj1558616978053
 .. _shared-configurations:

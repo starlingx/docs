@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: hybrid-cluster.rest -->
+
 
 .. begin-prepare-cloud-platform
 .. end-prepare-cloud-platform

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: managing-data-interface-static-ip-addresses-using-the-cli.rst -->
+
 
 .. jow1425584170078
 .. _managing-data-interface-static-ip-addresses-using-the-cli:

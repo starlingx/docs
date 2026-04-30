@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: aio_simplex.rst -->
+
 ﻿============================================
 Virtual All-in-one Simplex Installation R6.0
 ============================================

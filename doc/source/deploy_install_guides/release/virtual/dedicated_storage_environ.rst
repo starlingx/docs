@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: dedicated_storage_environ.rst -->
+
 ============================
 Prepare Host and Environment
 ============================

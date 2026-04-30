@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: stx_tsn_in_kata.rst -->
+
 =============================
 Enable TSN in Kata Containers
 =============================

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: exposing-a-generic-pci-device-using-the-cli.rst -->
+
 
 .. dxo1596720611892
 .. _exposing-a-generic-pci-device-using-the-cli:

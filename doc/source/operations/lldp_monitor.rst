@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: lldp_monitor.rst -->
+
 ===========================
 LLDP Monitoring and Display
 ===========================

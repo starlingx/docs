@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: standard-virtio-backed-with-vhost-support.rst -->
+
 
 .. gzn1477524672918
 .. _standard-virtio-backed-with-vhost-support:

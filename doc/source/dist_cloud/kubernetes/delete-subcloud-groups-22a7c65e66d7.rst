@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: delete-subcloud-groups-22a7c65e66d7.rst -->
+
 .. _delete-subcloud-groups-22a7c65e66d7:
 
 ======================================================

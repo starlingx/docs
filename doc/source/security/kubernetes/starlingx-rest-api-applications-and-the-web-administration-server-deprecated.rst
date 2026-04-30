@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: starlingx-rest-api-applications-and-the-web-administration-server-deprecated.rst -->
+
 
 .. xlb1552573425956
 .. _starlingx-rest-api-applications-and-the-web-administration-server:

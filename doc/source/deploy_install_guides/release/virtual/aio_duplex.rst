@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: aio_duplex.rst -->
+
 ﻿===========================================
 Virtual All-in-one Duplex Installation R6.0
 ===========================================

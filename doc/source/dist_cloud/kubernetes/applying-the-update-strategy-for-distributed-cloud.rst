@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: applying-the-update-strategy-for-distributed-cloud.rst -->
+
 
 .. hgc1558615286351
 .. _applying-the-update-strategy-for-distributed-cloud:

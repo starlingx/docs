@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: obtain-the-authentication-token-using-the-oidc-auth-shell-script.rst -->
+
 
 .. lrf1583447064969
 .. _obtain-the-authentication-token-using-the-oidc-auth-shell-script:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: storage-planning-storage-resources.rst -->
+
 
 .. llf1552671530365
 .. _storage-planning-storage-resources:

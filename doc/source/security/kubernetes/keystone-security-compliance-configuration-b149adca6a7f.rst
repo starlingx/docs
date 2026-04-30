@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: keystone-security-compliance-configuration-b149adca6a7f.rst -->
+
 .. _keystone-security-compliance-configuration-b149adca6a7f:
 
 ==========================================

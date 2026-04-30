@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: viewing-active-alarms-using-the-cli.rst -->
+
 
 .. pdd1551804388161
 .. _viewing-active-alarms-using-the-cli:

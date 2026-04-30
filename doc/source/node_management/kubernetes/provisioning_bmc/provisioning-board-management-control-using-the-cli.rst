@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: provisioning-board-management-control-using-the-cli.rst -->
+
 
 .. hfk1575913849620
 .. _provisioning-board-management-control-using-the-cli:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: convert-worker-nodes-0007b1532308.rst -->
+
 .. _convert-worker-nodes-0007b1532308:
 
 ====================

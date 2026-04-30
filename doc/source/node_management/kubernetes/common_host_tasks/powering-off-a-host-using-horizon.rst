@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: powering-off-a-host-using-horizon.rst -->
+
 
 .. ikm1579784246412
 .. _powering-off-a-host-using-horizon:

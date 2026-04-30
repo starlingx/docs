@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: set-proxy-at-bootstrap.rest -->
+
 ----------------------
 Set proxy at bootstrap
 ----------------------

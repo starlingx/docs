@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: changing-hardware-components-for-a-controller-host.rst -->
+
 
 .. boz1552676693053
 .. _changing-hardware-components-for-a-controller-host:

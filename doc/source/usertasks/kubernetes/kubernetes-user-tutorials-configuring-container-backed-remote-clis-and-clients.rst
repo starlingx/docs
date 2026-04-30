@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: kubernetes-user-tutorials-configuring-container-backed-remote-clis-and-clients.rst -->
+
 
 .. dyp1581949325894
 .. _kubernetes-user-tutorials-configuring-container-backed-remote-clis-and-clients:

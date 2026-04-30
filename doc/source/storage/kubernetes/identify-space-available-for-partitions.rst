@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: identify-space-available-for-partitions.rst -->
+
 
 .. euf1590523814334
 .. _identify-space-available-for-partitions:

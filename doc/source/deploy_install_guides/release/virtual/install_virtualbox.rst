@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: install_virtualbox.rst -->
+
 ===============================
 Install StarlingX in VirtualBox
 ===============================

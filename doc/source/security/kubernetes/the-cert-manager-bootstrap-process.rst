@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: the-cert-manager-bootstrap-process.rst -->
+
 
 .. gks1588335341933
 .. _the-cert-manager-bootstrap-process:

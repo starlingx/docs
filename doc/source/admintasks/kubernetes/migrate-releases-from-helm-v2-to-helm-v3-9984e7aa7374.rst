@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: migrate-releases-from-helm-v2-to-helm-v3-9984e7aa7374.rst -->
+
 .. _migrate-releases-from-helm-v2-to-helm-v3-9984e7aa7374:
 
 ========================================

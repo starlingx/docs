@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: delete-a-partition.rst -->
+
 
 .. ols1590583073449
 .. _delete-a-partition:

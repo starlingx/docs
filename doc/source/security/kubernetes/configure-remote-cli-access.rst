@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configure-remote-cli-access.rst -->
+
 
 .. amd1581954964169
 .. _configure-remote-cli-access:

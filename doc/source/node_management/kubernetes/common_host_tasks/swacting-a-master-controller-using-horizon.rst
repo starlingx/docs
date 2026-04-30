@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: swacting-a-master-controller-using-horizon.rst -->
+
 
 .. fab1579714529266
 .. _swacting-a-master-controller-using-horizon:

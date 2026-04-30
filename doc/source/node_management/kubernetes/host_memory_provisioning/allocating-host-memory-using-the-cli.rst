@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: allocating-host-memory-using-the-cli.rst -->
+
 
 .. frx1552677291389
 .. _allocating-host-memory-using-the-cli:

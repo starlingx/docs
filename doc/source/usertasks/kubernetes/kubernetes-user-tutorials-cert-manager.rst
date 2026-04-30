@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: kubernetes-user-tutorials-cert-manager.rst -->
+
 
 .. iac1588347002880
 .. _kubernetes-user-tutorials-cert-manager:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: storage-on-compute-hosts.rst -->
+
 
 .. jow1443470081421
 .. _storage-on-compute-hosts:

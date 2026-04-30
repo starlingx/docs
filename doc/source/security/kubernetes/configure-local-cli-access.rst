@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configure-local-cli-access.rst -->
+
 .. gub1581954935898
 .. _configure-local-cli-access:
 

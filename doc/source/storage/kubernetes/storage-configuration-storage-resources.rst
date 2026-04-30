@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: storage-configuration-storage-resources.rst -->
+
 
 .. jeg1583353455217
 .. _storage-configuration-storage-resources:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: docker_proxy_config.rst -->
+
 
 .. _docker_proxy_config:
 

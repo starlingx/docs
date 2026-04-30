@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: about-changing-external-registries-for-starlingx-installation.rst -->
+
 ..
 .. _about-changing-external-registries-for-starlingx-installation:
 

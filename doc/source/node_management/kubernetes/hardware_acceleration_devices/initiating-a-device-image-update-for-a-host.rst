@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: initiating-a-device-image-update-for-a-host.rst -->
+
 
 .. xci1591728760242
 .. _initiating-a-device-image-update-for-a-host:

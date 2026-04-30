@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: powering-off-a-host-using-the-cli.rst -->
+
 
 .. fcy1579787246250
 .. _powering-off-a-host-using-the-cli:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: manual-kubernetes-components-upgrade.rst -->
+
 
 .. bfd1591638638205
 .. _manual-kubernetes-components-upgrade:

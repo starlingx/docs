@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: deploy-edgeworker-nodes.rst -->
+
 .. _deploy-edgeworker-nodes:
 
 =======================

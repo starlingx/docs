@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: about-kubernetes-orchestrated-upgrades.rst -->
+
 
 .. xkr1590157116928
 .. _about-kubernetes-orchestrated-upgrades:

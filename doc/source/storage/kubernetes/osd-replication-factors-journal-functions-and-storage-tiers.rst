@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: osd-replication-factors-journal-functions-and-storage-tiers.rst -->
+
 
 .. ldg1564594442097
 .. _osd-replication-factors-journal-functions-and-storage-tiers:

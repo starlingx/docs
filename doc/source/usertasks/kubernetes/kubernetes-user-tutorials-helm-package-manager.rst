@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: kubernetes-user-tutorials-helm-package-manager.rst -->
+
 
 .. tnr1582059022065
 .. _kubernetes-user-tutorials-helm-package-manager:

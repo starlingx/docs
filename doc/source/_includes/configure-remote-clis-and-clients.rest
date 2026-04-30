@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configure-remote-clis-and-clients.rest -->
+
 
 
 .. start-after: remote-cli-begin

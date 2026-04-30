@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: openstack_vm_pci_config.rst -->
+
 =============================================
 OpenStack VM Generic PCI Device Configuration
 =============================================

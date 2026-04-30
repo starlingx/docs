@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: applying-a-custom-branding-tarball-to-newly-installed-systems.rst -->
+
 
 .. hur1582149306886
 .. _applying-a-custom-branding-tarball-to-newly-installed-systems:

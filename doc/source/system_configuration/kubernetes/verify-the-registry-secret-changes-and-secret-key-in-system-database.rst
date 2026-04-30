@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: verify-the-registry-secret-changes-and-secret-key-in-system-database.rst -->
+
 ..
 .. _verify-the-registry-secret-changes-and-secret-key-in-system-database:
 

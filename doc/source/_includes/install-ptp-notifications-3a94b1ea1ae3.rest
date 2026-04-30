@@ -1,2 +1,6 @@
+.. raw:: html
+
+   <!-- source-file-name: install-ptp-notifications-3a94b1ea1ae3.rest -->
+
 .. steps-for-upgrading-ptp-notification-begin
 .. steps-for-upgrading-ptp-notification-end

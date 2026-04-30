@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: index-install-r6-os-adc44604968c.rst -->
+
 .. _index-install-r6-os-adc44604968c:
 
 ===================

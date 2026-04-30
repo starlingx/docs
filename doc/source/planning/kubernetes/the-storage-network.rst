@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: the-storage-network.rst -->
+
 
 .. hzz1585077472404
 .. _the-storage-network:
