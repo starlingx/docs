@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: dedicate_cpu_container.rst -->
+
 ===========================
 Dedicate CPUs to Containers
 ===========================

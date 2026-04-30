@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configuration-and-management-storage-on-controller-hosts.rst -->
+
 .. include:: /_stx-related-links/configuration-and-management-storage-on-controller-hosts.rln
 
 .. mkh1590590274215

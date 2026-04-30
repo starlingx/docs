@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: release_note_contribute_guide.rst -->
+
 ===============================
 Release Notes Contributor Guide
 ===============================

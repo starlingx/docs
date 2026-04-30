@@ -1,0 +1,4 @@
+.. raw:: html
+
+   <!-- source-file-name: kubernetes-user-tutorials-configuring-container-backed-remote-clis-and-clients.rest -->
+

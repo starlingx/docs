@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configuring-ptp-service-using-the-cli.rst -->
+
 
 .. cyw1552673027689
 .. _configuring-ptp-service-using-the-cli:

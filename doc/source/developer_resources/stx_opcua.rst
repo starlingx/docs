@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: stx_opcua.rst -->
+
 ==========================
 Enable OPC UA on StarlingX
 ==========================

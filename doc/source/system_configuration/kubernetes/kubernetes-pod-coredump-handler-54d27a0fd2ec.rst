@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: kubernetes-pod-coredump-handler-54d27a0fd2ec.rst -->
+
 .. _kubernetes-pod-coredump-handler-54d27a0fd2ec:
 
 ================================

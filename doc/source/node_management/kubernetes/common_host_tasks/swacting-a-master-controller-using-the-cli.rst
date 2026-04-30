@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: swacting-a-master-controller-using-the-cli.rst -->
+
 
 .. qmi1579723342974
 .. _swacting-a-master-controller-using-the-cli:

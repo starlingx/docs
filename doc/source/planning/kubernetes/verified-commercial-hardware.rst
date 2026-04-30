@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: verified-commercial-hardware.rst -->
+
 
 .. svs1552672428539
 .. _verified-commercial-hardware:

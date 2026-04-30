@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: removal-97cc897941bc.rst -->
+
 .. _removal-97cc897941bc:
 
 =======

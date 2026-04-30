@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: hello-world-kubevirt-vm-05503659173c.rst -->
+
 .. _hello-world-kubevirt-vm-05503659173c:
 
 =======================

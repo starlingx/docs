@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: set-up-cdi-proxy-ad165d884417.rst -->
+
 .. _set-up-cdi-proxy-ad165d884417:
 
 ================

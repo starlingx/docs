@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: establish-keystone-credentials-from-a-linux-account.rst -->
+
 
 .. fan1552681866651
 .. _establish-keystone-credentials-from-a-linux-account:

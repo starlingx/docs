@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: view-details-for-a-partition.rst -->
+
 
 .. ujn1590525049608
 .. _view-details-for-a-partition:

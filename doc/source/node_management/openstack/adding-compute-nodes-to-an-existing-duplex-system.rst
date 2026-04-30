@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: adding-compute-nodes-to-an-existing-duplex-system.rst -->
+
 .. include:: /_stx-related-links/adding-compute-nodes-to-an-existing-duplex-system.rln
 
 .. sjf1596039104044

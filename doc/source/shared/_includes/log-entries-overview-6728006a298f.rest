@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: log-entries-overview-6728006a298f.rest -->
+
 The Customer Logs include events that do not require immediate user action.
 
 The following types of events are included in the Customer Logs. The severity

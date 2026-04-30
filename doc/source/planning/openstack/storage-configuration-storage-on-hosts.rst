@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: storage-configuration-storage-on-hosts.rst -->
+
 .. include:: /_stx-related-links/storage-configuration-storage-on-hosts.rln
 
 .. bfh1466190844731

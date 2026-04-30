@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: operator-command-logging.rst -->
+
 
 .. blo1552681488499
 .. _operator-command-logging:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: replacing-the-nova-local-storage-disk-on-a-cloud-platform-simplex-system.rst -->
+
 
 .. syu1590591059068
 .. _replacing-the-nova-local-storage-disk-on-a-cloud-platform-simplex-system:

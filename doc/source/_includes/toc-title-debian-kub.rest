@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: toc-title-debian-kub.rest -->
+
 .. include:: /_includes/toc-contents.rest
 
 **Coming soon**

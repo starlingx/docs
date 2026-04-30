@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: index-planning-kub-913bd621ac0f.rst -->
+
 .. _index-planning-kub-913bd621ac0f:
 
 .. include:: /_includes/toc-title-planning-kub.rest

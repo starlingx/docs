@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: integrate-the-bond-cni-plugin-2c2f14733b46.rst -->
+
 .. _integrate-the-bond-cni-plugin-2c2f14733b46:
 
 ===========

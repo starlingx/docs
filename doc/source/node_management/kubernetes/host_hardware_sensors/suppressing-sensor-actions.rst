@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: suppressing-sensor-actions.rst -->
+
 
 .. zhk1552676591410
 .. _suppressing-sensor-actions:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: enable-readwriteonce-pvc-support-in-additional-namespaces.rst -->
+
 
 .. vqw1561030204071
 .. _enable-readwriteonce-pvc-support-in-additional-namespaces:

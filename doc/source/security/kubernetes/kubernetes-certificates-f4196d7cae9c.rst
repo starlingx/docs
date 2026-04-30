@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: kubernetes-certificates-f4196d7cae9c.rst -->
+
 .. _kubernetes-certificates-f4196d7cae9c:
 
 =======================

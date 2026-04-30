@@ -1,2 +1,6 @@
+.. raw:: html
+
+   <!-- source-file-name: robust-error-handling-during-an-orchestrated-upgrade-f52d90537973.rest -->
+
 .. upgradeerror-begin
 .. upgradeerror-end

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: listing-device-labels.rst -->
+
 
 .. txs1591808441234
 .. _listing-device-labels:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: removing-a-device-label.rst -->
+
 
 .. uvy1591726512485
 .. _removing-a-device-label:

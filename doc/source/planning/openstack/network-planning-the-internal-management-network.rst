@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: network-planning-the-internal-management-network.rst -->
+
 
 .. include:: /_stx-related-links/network-planning-the-internal-management-network.rln
 

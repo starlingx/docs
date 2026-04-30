@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: provisioning-board-management-control-from-horizon.rst -->
+
 
 .. ylw1575916355194
 .. _provisioning-board-management-control-from-horizon:

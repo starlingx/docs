@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: ntp-update-note.rest -->
+
 .. note::
     Before running the Ansible bootstrap playbook, it is important that you
     ensure that controller-0 server time is synchronized correctly. Run the following

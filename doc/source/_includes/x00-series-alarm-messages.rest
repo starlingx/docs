@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: x00-series-alarm-messages.rest -->
+
 
 .. rsg1586183719424
 .. _alarm-messages-overview:

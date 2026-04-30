@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: setting-up-a-public-repository.rst -->
+
 
 .. qay1588350945997
 .. _setting-up-a-public-repository:

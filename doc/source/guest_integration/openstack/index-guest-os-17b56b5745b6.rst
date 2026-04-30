@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: index-guest-os-17b56b5745b6.rst -->
+
 .. _index-guest-os-17b56b5745b6:
 
 .. include:: /_includes/toc-title-guest-os.rest

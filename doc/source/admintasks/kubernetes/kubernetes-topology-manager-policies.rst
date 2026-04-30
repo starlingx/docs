@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: kubernetes-topology-manager-policies.rst -->
+
 
 .. faf1573057127832
 .. _kubernetes-topology-manager-policies:

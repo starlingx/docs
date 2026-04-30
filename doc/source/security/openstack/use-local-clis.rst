@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: use-local-clis.rst -->
+
 .. include:: /_stx-related-links/use-local-clis.rln
 
 .. tok1566218039402

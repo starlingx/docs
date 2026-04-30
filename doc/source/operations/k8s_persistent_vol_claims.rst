@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: k8s_persistent_vol_claims.rst -->
+
 =================================================
 Kubernetes Persistent Volume Claims in Containers
 =================================================

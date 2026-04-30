@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: create-a-windows-vm-82957181df02.rst -->
+
 .. _create-a-windows-vm-82957181df02:
 
 ===================

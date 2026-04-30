@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: common-device-management-tasks.rst -->
+
 
 .. fna1613683064051
 .. _common-device-management-tasks:

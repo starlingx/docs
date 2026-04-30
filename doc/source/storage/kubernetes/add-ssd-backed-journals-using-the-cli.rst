@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: add-ssd-backed-journals-using-the-cli.rst -->
+
 
 .. oim1552678636383
 .. _add-ssd-backed-journals-using-the-cli:

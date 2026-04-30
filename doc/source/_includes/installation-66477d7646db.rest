@@ -1,2 +1,6 @@
+.. raw:: html
+
+   <!-- source-file-name: installation-66477d7646db.rest -->
+
 .. kubevirt-app-version-begin
 .. kubevirt-app-version-end

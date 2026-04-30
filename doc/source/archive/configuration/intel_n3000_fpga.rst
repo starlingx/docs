@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: intel_n3000_fpga.rst -->
+
 =====================================
 Host FPGA Configuration - Intel N3000
 =====================================

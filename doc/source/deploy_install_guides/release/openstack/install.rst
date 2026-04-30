@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: install.rst -->
+
 ===========================
 Install StarlingX OpenStack
 ===========================

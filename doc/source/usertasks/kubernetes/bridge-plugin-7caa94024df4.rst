@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: bridge-plugin-7caa94024df4.rst -->
+
 .. _bridge-plugin-7caa94024df4:
 
 =============

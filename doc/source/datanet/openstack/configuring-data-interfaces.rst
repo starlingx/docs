@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configuring-data-interfaces.rst -->
+
 
 .. include:: /_stx-related-links/configuring-data-interfaces.rln
 

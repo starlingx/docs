@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: common-openstack-labels.rest -->
+
 .. table:: Table 1. Common OpenStack Labels
     :widths: auto
 

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: system-configuration-starlingx-application-package-manager.rst -->
+
 
 .. gsl1568831180133
 .. _system-configuration-starlingx-application-package-manager:

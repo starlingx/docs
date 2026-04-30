@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: the-pxe-boot-network.rst -->
+
 
 .. include:: /_stx-related-links/the-pxe-boot-network.rln
 

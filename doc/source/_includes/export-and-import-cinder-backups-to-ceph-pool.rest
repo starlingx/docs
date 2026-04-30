@@ -1,2 +1,6 @@
+.. raw:: html
+
+   <!-- source-file-name: export-and-import-cinder-backups-to-ceph-pool.rest -->
+
 .. location-ceph-begin
 .. location-ceph-end

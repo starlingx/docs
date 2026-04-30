@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: upgrading-all-in-one-simplex.rest -->
+
 
 
 .. upgradeAIO-begin

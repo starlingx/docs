@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: sensors-tab.rst -->
+
 
 .. wne1552674705494
 .. _sensors-tab:

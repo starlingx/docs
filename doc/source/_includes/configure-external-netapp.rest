@@ -1,0 +1,4 @@
+.. raw:: html
+
+   <!-- source-file-name: configure-external-netapp.rest -->
+

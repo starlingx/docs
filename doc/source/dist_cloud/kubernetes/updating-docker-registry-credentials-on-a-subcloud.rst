@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: updating-docker-registry-credentials-on-a-subcloud.rst -->
+
 
 .. qdu1595389242059
 .. _updating-docker-registry-credentials-on-a-subcloud:

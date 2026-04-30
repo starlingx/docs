@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: add-a-storage-tier-using-the-cli.rst -->
+
 
 .. kzy1552678575570
 .. _add-a-storage-tier-using-the-cli:

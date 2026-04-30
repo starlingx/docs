@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: restore-platform-system-data-and-storage-b92b8bdaf16d.rest -->
+
 
 .. sw-patch-query-begin
 .. sw-patch-query-end

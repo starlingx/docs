@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configuring-vlan-type-interfaces-using-the-sriov-interface-from-the-cli.rst -->
+
 
 .. wsr1614111675912
 .. _configuring-vlan-type-interfaces-using-the-sriov-interface-from-the-cli:

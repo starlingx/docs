@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: hard-drive-options.rst -->
+
 
 .. lqo1552672461538
 .. _hard-drive-options:

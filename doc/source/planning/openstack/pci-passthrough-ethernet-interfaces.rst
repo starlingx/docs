@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: pci-passthrough-ethernet-interfaces.rst -->
+
 
 .. osb1466081265288
 .. _pci-passthrough-ethernet-interfaces:

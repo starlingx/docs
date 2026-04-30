@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: removing-node-labels-from-the-cli.rst -->
+
 
 .. mfu1579635483475
 .. _removing-node-labels-from-the-cli:

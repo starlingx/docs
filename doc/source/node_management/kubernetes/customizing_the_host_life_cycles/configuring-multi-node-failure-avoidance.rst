@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configuring-multi-node-failure-avoidance.rst -->
+
 
 .. aju1553797916220
 .. _configuring-multi-node-failure-avoidance:

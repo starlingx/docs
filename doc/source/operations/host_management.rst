@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: host_management.rst -->
+
 ===============
 Host Management
 ===============

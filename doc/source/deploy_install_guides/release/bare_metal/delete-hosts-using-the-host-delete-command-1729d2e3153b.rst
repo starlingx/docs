@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: delete-hosts-using-the-host-delete-command-1729d2e3153b.rst -->
+
 .. _delete-hosts-using-the-host-delete-command-1729d2e3153b-r7:
 
 ===================================

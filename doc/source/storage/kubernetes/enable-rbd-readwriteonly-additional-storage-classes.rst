@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: enable-rbd-readwriteonly-additional-storage-classes.rst -->
+
 
 .. csl1561030322454
 .. _enable-rbd-readwriteonly-additional-storage-classes:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: install-rest-api-and-horizon-certificate.rst -->
+
 .. include:: /_stx-related-links/install-rest-api-and-horizon-certificate.rln
 
 .. pmb1590001656644

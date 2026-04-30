@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: install-additional-rbd-provisioners.rst -->
+
 
 .. vgr1561030583228
 .. _install-additional-rbd-provisioners:

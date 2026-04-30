@@ -1,0 +1,4 @@
+.. raw:: html
+
+   <!-- source-file-name: adding-compute-nodes-to-an-existing-duplex-system.rest -->
+

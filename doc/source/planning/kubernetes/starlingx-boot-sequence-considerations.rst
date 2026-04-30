@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: starlingx-boot-sequence-considerations.rst -->
+
 
 .. lid1552672445221
 .. _starlingx-boot-sequence-considerations:

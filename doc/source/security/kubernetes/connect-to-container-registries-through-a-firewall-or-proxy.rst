@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: connect-to-container-registries-through-a-firewall-or-proxy.rst -->
+
 
 .. oej1591381096383
 .. _connecting-to-container-registries-through-a-firewall-or-proxy:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configure-an-optional-cinder-file-system.rst -->
+
 
 .. ble1606166239734
 .. _configure-an-optional-cinder-file-system:

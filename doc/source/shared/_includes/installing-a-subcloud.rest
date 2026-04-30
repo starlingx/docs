@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: installing-a-subcloud.rest -->
+
 .. begin-monitor-progress
 
 For example:

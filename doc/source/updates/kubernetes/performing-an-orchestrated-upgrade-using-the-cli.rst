@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: performing-an-orchestrated-upgrade-using-the-cli.rst -->
+
 
 .. kad1593196868935
 .. _performing-an-orchestrated-upgrade-using-the-cli:

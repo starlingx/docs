@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configuring-ethernet-interfaces-on-sriov-interface-using-cli.rst -->
+
 
 .. gtw1612788763384
 .. _configuring-ethernet-interfaces-on-sriov-interface-using-cli:

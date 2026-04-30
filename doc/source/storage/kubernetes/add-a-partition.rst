@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: add-a-partition.rst -->
+
 
 .. eiq1590580042262
 .. _add-a-partition:

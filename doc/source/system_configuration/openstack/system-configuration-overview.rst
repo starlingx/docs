@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: system-configuration-overview.rst -->
+
 .. include:: /_stx-related-links/system-configuration-overview.rln
 
 .. eqg1590091622329

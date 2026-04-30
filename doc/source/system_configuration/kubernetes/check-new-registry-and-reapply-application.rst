@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: check-new-registry-and-reapply-application.rst -->
+
 
 ..
 .. _check-new-registry-and-reapply-application:

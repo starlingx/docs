@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: installation-and-resource-planning-controller-disk-configurations-for-all-in-one-systems.rst -->
+
 
 .. include:: /_stx-related-links/installation-and-resource-planning-controller-disk-configurations-for-all-in-one-systems.rln
 

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: restore-a-subcloud-group-of-subclouds-from-backup-data-using-dcmanager-cli-f10c1b63a95e.rst -->
+
 .. _restore-a-subcloud-group-of-subclouds-from-backup-data-using-dcmanager-cli-f10c1b63a95e:
 
 ==========================================================================

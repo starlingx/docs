@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: specifying-the-storage-type-for-vm-ephemeral-disks.rst -->
+
 
 .. include:: /_stx-related-links/specifying-the-storage-type-for-vm-ephemeral-disks.rln
 

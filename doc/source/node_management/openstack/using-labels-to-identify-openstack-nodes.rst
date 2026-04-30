@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: using-labels-to-identify-openstack-nodes.rst -->
+
 
 .. include:: /_stx-related-links/using-labels-to-identify-openstack-nodes.rln
 

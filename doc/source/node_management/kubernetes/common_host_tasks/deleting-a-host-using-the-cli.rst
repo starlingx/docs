@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: deleting-a-host-using-the-cli.rst -->
+
 
 .. mwo1579724850160
 .. _deleting-a-host-using-the-cli:

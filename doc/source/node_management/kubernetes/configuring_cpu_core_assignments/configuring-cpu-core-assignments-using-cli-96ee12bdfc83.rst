@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configuring-cpu-core-assignments-using-cli-96ee12bdfc83.rst -->
+
 .. _configuring-cpu-core-assignments-using-cli-96ee12bdfc83:
 
 ==========================================

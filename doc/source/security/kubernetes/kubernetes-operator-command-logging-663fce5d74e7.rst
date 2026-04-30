@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: kubernetes-operator-command-logging-663fce5d74e7.rst -->
+
 .. _kubernetes-operator-command-logging-663fce5d74e7:
 
 ===================================

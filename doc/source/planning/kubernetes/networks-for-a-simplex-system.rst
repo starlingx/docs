@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: networks-for-a-simplex-system.rst -->
+
 
 .. wzx1492541958551
 .. _networks-for-a-simplex-system:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: storage-configuration-and-management-storage-on-storage-hosts.rst -->
+
 
 .. include:: /_stx-related-links/storage-configuration-and-management-storage-on-storage-hosts.rln
 

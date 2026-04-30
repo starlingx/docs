@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configure-sriov-fec-operator-to-enable-hw-accelerators-for-hosted-vran-containarized-workloads.rst -->
+
 .. _configure-sriov-fec-operator-to-enable-hw-accelerators-for-hosted-vran-containarized-workloads:
 
 ===================================================================

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: config_virtualbox_netwk.rst -->
+
 ===================================
 Configure VirtualBox Network Access
 ===================================

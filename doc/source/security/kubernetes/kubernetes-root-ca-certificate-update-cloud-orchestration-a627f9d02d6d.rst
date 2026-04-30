@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: kubernetes-root-ca-certificate-update-cloud-orchestration-a627f9d02d6d.rst -->
+
 .. _kubernetes-root-ca-certificate-update-cloud-orchestration-a627f9d02d6d:
 
 =========================================================

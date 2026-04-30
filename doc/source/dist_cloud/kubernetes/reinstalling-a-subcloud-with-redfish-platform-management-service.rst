@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: reinstalling-a-subcloud-with-redfish-platform-management-service.rst -->
+
 
 
 .. Greg updates required for -High Security Vulnerability Document Updates

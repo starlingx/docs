@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: delete-subcloud-backup-data-using-dcmanager-cli-9cabe48bc4fd.rst -->
+
 .. _delete-subcloud-backup-data-using-dcmanager-cli-9cabe48bc4fd:
 
 ===============================================

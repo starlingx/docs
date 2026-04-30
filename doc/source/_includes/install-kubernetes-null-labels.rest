@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: install-kubernetes-null-labels.rest -->
+
 .. Satisfy sphinx idiosyncrasies where link targets are conditionalized.
 .. Used from deploy_install_guides/r5_release/bare_metal/*_install_kubernetes.rst
 

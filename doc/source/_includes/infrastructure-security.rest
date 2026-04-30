@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: infrastructure-security.rest -->
+
 .. begin-wra-note
 
 .. end-wra-note

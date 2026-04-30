@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: access.rst -->
+
 .. include:: /_stx-related-links/access.rln
 
 ==========================

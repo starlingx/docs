@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: system-config-helm-package-manager.rst -->
+
 
 .. emk1568230814240
 .. _system-config-helm-package-manager:

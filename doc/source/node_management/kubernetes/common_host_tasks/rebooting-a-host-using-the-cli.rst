@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: rebooting-a-host-using-the-cli.rst -->
+
 
 .. swl1579724218236
 .. _rebooting-a-host-using-the-cli:

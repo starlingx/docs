@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: branding-the-login-banner-during-commissioning.rst -->
+
 
 .. xjc1559744910969
 .. _branding-the-login-banner-during-commissioning:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: project-networks.rest -->
+
 .. vxlan-begin
 
 -   To minimize flooding of multicast packets, |IGMP| and |MLD| snooping is

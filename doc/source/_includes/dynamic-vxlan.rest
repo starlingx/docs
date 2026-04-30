@@ -1,2 +1,6 @@
+.. raw:: html
+
+   <!-- source-file-name: dynamic-vxlan.rest -->
+
 vswitch-text-1-begin
 vswitch-text-1-end

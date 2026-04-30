@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: deployment-config-optionsall-in-one-simplex-configuration.rst -->
+
 
 .. egy1565201808746
 .. _deployment-config-optionsall-in-one-simplex-configuration:

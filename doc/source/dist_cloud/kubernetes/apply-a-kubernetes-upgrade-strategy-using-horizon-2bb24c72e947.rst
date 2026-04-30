@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: apply-a-kubernetes-upgrade-strategy-using-horizon-2bb24c72e947.rst -->
+
 .. _apply-a-kubernetes-upgrade-strategy-using-horizon-2bb24c72e947:
 
 =================================================

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: the-ethernet-mtu-fc5e12061f7f.rst -->
+
 .. include:: /_stx-related-links/the-ethernet-mtu.rln
 
 .. jow1404333732592

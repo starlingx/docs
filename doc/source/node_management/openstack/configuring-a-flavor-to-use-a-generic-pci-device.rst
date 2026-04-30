@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configuring-a-flavor-to-use-a-generic-pci-device.rst -->
+
 
 .. vib1596720522530
 .. _configuring-a-flavor-to-use-a-generic-pci-device:

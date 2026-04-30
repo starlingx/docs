@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: standard-configuration-with-dedicated-storage.rst -->
+
 
 .. gzi1565204095452
 .. _standard-configuration-with-dedicated-storage:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: kubernetes-custom-configuration-31c1fd41857d.rst -->
+
 .. _kubernetes-custom-configuration-31c1fd41857d:
 
 ===============================

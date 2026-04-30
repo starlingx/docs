@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: reinstalling-a-system-or-a-host.rst -->
+
 
 .. deo1552927844327
 .. _reinstalling-a-system-or-a-host-r7:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: change-the-default-coredump-configuration-51ff4ce0c9ae.rst -->
+
 .. _change-the-default-coredump-configuration-51ff4ce0c9ae:
 
 =========================================

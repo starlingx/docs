@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: hardware-requirements.rst -->
+
 .. include:: /_stx-related-links/hardware-requirements.rln
 
 .. fnr1551900935447

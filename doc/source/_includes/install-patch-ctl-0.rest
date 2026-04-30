@@ -1,0 +1,4 @@
+.. raw:: html
+
+   <!-- source-file-name: install-patch-ctl-0.rest -->
+

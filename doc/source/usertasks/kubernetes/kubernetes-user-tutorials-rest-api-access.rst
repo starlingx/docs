@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: kubernetes-user-tutorials-rest-api-access.rst -->
+
 
 .. dzk1565869275194
 .. _kubernetes-user-tutorials-rest-api-access:

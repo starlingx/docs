@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: kubernetes_access.rst -->
+
 .. _kubernetes_access_r7:
 
 ===========================

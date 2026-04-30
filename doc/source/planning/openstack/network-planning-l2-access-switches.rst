@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: network-planning-l2-access-switches.rst -->
+
 
 .. include:: /_stx-related-links/network-planning-l2-access-switches.rln 
 

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: index-kubevirt-f1bfd2a21152.rst -->
+
 .. include:: /_includes/toc-title-kubevirt.rest
 
 .. _index-kubevirt-f1bfd2a21152:

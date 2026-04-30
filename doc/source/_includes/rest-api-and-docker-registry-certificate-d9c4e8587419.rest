@@ -1,0 +1,4 @@
+.. raw:: html
+
+   <!-- source-file-name: rest-api-and-docker-registry-certificate-d9c4e8587419.rest -->
+

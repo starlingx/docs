@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: bootable_usb.rst -->
+
 
 .. _bootable_usb:
 

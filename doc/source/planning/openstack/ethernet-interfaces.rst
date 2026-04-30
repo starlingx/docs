@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: ethernet-interfaces.rst -->
+
 
 .. include:: /_stx-related-links/ethernet-interfaces.rln
 

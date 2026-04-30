@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: set-up-pods-to-use-sriov.rst -->
+
 
 .. ggs1611608368857
 .. _set-up-pods-to-use-sriov:

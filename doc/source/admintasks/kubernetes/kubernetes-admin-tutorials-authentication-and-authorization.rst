@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: kubernetes-admin-tutorials-authentication-and-authorization.rst -->
+
 
 .. khe1563458421728
 .. _kubernetes-admin-tutorials-authentication-and-authorization:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: enable-public-use-of-the-cert-manager-acmesolver-image.rst -->
+
 
 .. svy1588343679366
 .. _enable-public-use-of-the-cert-manager-acmesolver-image:

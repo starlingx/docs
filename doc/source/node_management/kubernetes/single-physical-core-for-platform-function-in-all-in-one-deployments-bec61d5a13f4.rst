@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: single-physical-core-for-platform-function-in-all-in-one-deployments-bec61d5a13f4.rst -->
+
 
 .. _single-physical-core-for-platform-function-in-all-in-one-deployments-bec61d5a13f4:
 

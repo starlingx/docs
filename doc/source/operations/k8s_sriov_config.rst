@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: k8s_sriov_config.rst -->
+
 ========================================
 Kubernetes SRIOV Container Configuration
 ========================================

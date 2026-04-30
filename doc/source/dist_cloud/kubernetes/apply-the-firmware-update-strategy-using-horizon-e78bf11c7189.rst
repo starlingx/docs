@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: apply-the-firmware-update-strategy-using-horizon-e78bf11c7189.rst -->
+
 .. _apply-the-firmware-update-strategy-using-horizon-e78bf11c7189:
 
 ================================================

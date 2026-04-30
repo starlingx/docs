@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: local-docker-registry.rst -->
+
 
 .. xeu1564401508004
 .. _local-docker-registry:

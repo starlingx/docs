@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: k8s_docker_reg_management.rst -->
+
 =============================================
 Kubernetes Docker Registry Management (Local)
 =============================================

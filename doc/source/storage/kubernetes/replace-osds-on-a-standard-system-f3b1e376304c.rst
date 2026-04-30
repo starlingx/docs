@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: replace-osds-on-a-standard-system-f3b1e376304c.rst -->
+
 .. _replace-osds-on-a-standard-system-f3b1e376304c:
 
 =================================

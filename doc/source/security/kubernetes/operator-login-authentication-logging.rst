@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: operator-login-authentication-logging.rst -->
+
 
 .. efv1552681472194
 .. _operator-login-authentication-logging:

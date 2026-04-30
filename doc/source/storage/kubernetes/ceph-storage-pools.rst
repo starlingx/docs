@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: ceph-storage-pools.rst -->
+
 
 .. cmn1552678621471
 .. _ceph-storage-pools:

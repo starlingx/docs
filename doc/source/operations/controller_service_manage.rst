@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: controller_service_manage.rst -->
+
 ==============================
 Controller Services Management
 ==============================

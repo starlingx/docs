@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: rook_storage.rest -->
+
 --------
 Overview
 --------

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: host-cpu-mhz-parameters-configuration-d9ccf907ede0.rst -->
+
 .. _host-cpu-mhz-parameters-configuration-d9ccf907ede0:
 
 =====================================

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: aio_duplex_extend.rest -->
+
 =================================
 Extend Capacity with Worker Nodes
 =================================

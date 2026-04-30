@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: create-an-ubuntu-vm-fafb82ec424b.rst -->
+
 .. _create-an-ubuntu-vm-fafb82ec424b:
 
 ===================

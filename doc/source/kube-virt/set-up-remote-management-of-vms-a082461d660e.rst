@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: set-up-remote-management-of-vms-a082461d660e.rst -->
+
 .. _set-up-remote-management-of-vms-a082461d660e:
 
 ===============================

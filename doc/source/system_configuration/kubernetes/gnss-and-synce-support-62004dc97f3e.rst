@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: gnss-and-synce-support-62004dc97f3e.rst -->
+
 .. _gnss-and-synce-support-62004dc97f3e:
 
 ==================

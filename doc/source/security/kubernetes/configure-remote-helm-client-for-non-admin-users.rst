@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configure-remote-helm-client-for-non-admin-users.rst -->
+
 
 .. oiz1581955060428
 .. _configure-remote-helm-client-for-non-admin-users:

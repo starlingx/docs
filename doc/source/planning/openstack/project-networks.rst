@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: project-networks.rst -->
+
 .. include:: /_stx-related-links/project-networks.rln
 
 .. jow1404333739174

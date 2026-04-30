@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: console-keyboard-mapping.rst -->
+
 
 .. rws1552674043508
 .. _console-keyboard-mapping:

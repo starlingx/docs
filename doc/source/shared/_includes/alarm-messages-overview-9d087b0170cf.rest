@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: alarm-messages-overview-9d087b0170cf.rest -->
+
 The system inventory and maintenance service reports system changes with
 different degrees of severity. Use the reported alarms to monitor the overall
 health of the system.

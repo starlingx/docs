@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: devices-tab.rst -->
+
 
 .. eqh1552674728862
 .. _devices-tab:

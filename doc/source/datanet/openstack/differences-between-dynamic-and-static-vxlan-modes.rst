@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: differences-between-dynamic-and-static-vxlan-modes.rst -->
+
 
 .. xoq1512159092473
 .. _differences-between-dynamic-and-static-vxlan-modes:

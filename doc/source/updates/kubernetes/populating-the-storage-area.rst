@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: populating-the-storage-area.rst -->
+
 
 .. fek1552920702618
 .. _populating-the-storage-area:

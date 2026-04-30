@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: index-sample-apps-15fce86ad4bf.rst -->
+
 .. _index-sample-apps-15fce86ad4bf:
 
 ==============================

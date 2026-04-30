@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: openstack-backup-considerations.rst -->
+
 
 .. include:: /_stx-related-links/openstack-backup-considerations.rln
 

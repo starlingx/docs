@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: the-oam-network.rst -->
+
 .. include:: /_stx-related-links/the-oam-network.rln
 
 .. znn1463582982634

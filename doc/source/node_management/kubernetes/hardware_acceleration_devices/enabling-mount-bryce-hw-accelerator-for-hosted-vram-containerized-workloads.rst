@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: enabling-mount-bryce-hw-accelerator-for-hosted-vram-containerized-workloads.rst -->
+
 
 .. zad1611611564761
 .. _enabling-mount-bryce-hw-accelerator-for-hosted-vram-containerized-workloads:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: storage-configuration-storage-on-worker-hosts.rst -->
+
 
 .. fap1552671560683
 .. _storage-configuration-storage-on-worker-hosts:

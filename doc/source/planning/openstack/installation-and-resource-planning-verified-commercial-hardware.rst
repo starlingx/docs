@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: installation-and-resource-planning-verified-commercial-hardware.rst -->
+
 .. include:: /_stx-related-links/installation-and-resource-planning-verified-commercial-hardware.rln
 
 .. ikn1516739312384

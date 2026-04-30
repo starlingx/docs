@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: installing-a-subcloud-using-redfish-platform-management-service.rst -->
+
 
 
 .. vbb1579292724479

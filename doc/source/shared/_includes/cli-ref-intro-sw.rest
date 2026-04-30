@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: cli-ref-intro-sw.rest -->
+
 .. include:: /shared/_includes/uline.rest
 
 :command:`sw-manager` is the command-line interface for the |VIM| Orchestration

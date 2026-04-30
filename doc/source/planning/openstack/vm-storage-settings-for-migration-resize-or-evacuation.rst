@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: vm-storage-settings-for-migration-resize-or-evacuation.rst -->
+
 
 .. ksh1464711502906
 .. _vm-storage-settings-for-migration-resize-or-evacuation:

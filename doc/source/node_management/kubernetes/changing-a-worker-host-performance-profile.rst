@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: changing-a-worker-host-performance-profile.rst -->
+
 
 .. yhg1552677278157
 .. _changing-a-worker-host-performance-profile:

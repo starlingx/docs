@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configure-users-groups-and-authorization.rst -->
+
 
 .. rzl1582124533847
 .. _configure-users-groups-and-authorization:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: bandwidth-plugin-3b8966c3fe47.rst -->
+
 .. _bandwidth-plugin-3b8966c3fe47:
 
 ================

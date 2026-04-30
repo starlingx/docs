@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: static-vxlan.rst -->
+
 
 .. include:: /_stx-related-links/static-vxlan.rln
 

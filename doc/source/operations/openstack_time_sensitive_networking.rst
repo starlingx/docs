@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: openstack_time_sensitive_networking.rst -->
+
 ===================================
 OpenStack Time Sensitive Networking
 ===================================

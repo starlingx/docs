@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: brand_config.rst -->
+
 ======================
 Branding Configuration
 ======================

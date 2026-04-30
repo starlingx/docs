@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: certificate-management-for-admin-rest-api-endpoints.rst -->
+
 
 .. ygm1607361314876
 .. _certificate-management-for-admin-rest-api-endpoints:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: installing-a-subcloud-without-redfish-platform-management-service.rest -->
+
 .. prereq-begin
 .. prereq-end
 

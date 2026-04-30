@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: enable-use-of-cert-manager-acmesolver-image-in-a-particular-namespace.rst -->
+
 
 .. mid1588344357117
 .. _enable-use-of-cert-manager-acmesolver-image-in-a-particular-namespace:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: index-datanet-e316bf6c2f6a.rst -->
+
 .. _index-datanet-e316bf6c2f6a:
 
 =============

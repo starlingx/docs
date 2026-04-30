@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: manual-kubernetes-root-ca-certificate-update-8e9df2cd7fb9.rst -->
+
 .. _manual-kubernetes-root-ca-certificate-update-8e9df2cd7fb9:
 
 ============================================

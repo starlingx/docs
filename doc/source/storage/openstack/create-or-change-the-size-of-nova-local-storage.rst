@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: create-or-change-the-size-of-nova-local-storage.rst -->
+
 
 .. pcs1565033493776
 .. _create-or-change-the-size-of-nova-local-storage:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configure-the-internal-ceph-storage-backend.rst -->
+
 
 .. oim1582827207220
 .. _configure-the-internal-ceph-storage-backend:

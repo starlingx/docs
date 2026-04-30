@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: creating-a-custom-branding-tarball.rst -->
+
 
 .. ngt1557520137257
 .. _creating-a-custom-branding-tarball:

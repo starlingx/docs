@@ -1,0 +1,4 @@
+.. raw:: html
+
+   <!-- source-file-name: install-playbook-values-aws.rest -->
+

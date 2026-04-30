@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: customize-openstack-horizon-and-login-banner-branding.rst -->
+
 .. include:: /_stx-related-links/customize-openstack-horizon-and-login-banner-branding.rln
 
 .. ugk1563906611679

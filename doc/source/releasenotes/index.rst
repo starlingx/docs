@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: index.rst -->
+
 .. This release note was created to address review https://review.opendev.org/c/starlingx/docs/+/862596
 .. The Release Notes will be updated and a separate gerrit review will be sent out
 .. Ignore the contents in this RN except for the updates stated in the comment above

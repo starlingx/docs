@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: private-namespace-and-restricted-rbac.rst -->
+
 
 .. vbz1578928340182
 .. _private-namespace-and-restricted-rbac:

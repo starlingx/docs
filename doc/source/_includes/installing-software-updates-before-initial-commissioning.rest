@@ -1,1 +1,5 @@
+.. raw:: html
+
+   <!-- source-file-name: installing-software-updates-before-initial-commissioning.rest -->
+
 #.  Install, configure and unlock nodes.

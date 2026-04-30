@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: aio_simplex.rst -->
+
 .. _virtual-aio-simplex:
 
 =======================================

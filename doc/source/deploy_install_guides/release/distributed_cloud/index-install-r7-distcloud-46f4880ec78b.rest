@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: index-install-r7-distcloud-46f4880ec78b.rest -->
+
 .. _index-install-r7-distcloud-46f4880ec78b:
 
 .. 11/21/2022 - deprecated in favor of DC guide instructions.

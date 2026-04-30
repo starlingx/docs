@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: pxe-boot-controller-0-d5da025c2524.rst -->
+
 .. _pxe-boot-controller-0-d5da025c2524:
 
 =====================

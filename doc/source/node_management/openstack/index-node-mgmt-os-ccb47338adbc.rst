@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: index-node-mgmt-os-ccb47338adbc.rst -->
+
 .. _index-node-mgmt-os-ccb47338adbc:
 
 .. include:: /_includes/toc-title-node-os.rest
