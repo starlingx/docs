@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: dc-admin-endpoint-certificates-8fe7adf3f932.rst -->
+
 .. _dc-admin-endpoint-certificates-8fe7adf3f932:
 
 =============================================

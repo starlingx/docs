@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: controller_storage_install_kubernetes.rst -->
+
 ========================================================================
 Install StarlingX Kubernetes on Virtual Standard with Controller Storage
 ========================================================================

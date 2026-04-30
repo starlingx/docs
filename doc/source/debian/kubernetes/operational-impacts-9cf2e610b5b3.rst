@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: operational-impacts-9cf2e610b5b3.rst -->
+
 .. _operational-impacts-9cf2e610b5b3:
 
 ===================

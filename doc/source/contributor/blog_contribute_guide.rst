@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: blog_contribute_guide.rst -->
+
 .. _blog_contribute_guide:
 
 ===========================

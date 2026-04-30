@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configure-firmware-update-orchestration.rst -->
+
 
 .. noc1590162360081
 .. _configure-firmware-update-orchestration:

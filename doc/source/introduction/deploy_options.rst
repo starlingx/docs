@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: deploy_options.rst -->
+
 ==================
 Deployment Options
 ==================

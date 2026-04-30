@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: kubernetes-admin-tutorials-helm-package-manager.rst -->
+
 
 .. yvw1582058782861
 .. _kubernetes-admin-tutorials-helm-package-manager:

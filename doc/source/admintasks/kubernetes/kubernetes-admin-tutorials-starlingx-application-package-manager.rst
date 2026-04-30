@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: kubernetes-admin-tutorials-starlingx-application-package-manager.rst -->
+
 
 .. skm1582115510876
 .. _kubernetes-admin-tutorials-starlingx-application-package-manager:

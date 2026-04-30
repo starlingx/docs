@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: change-the-registry-url.rst -->
+
 
 ..
 .. _change-the-registry-url:

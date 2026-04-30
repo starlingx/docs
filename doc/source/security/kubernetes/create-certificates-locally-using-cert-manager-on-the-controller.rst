@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: create-certificates-locally-using-cert-manager-on-the-controller.rst -->
+
 
 .. qtr1594910639395
 .. _create-certificates-locally-using-cert-manager-on-the-controller:

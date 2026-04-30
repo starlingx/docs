@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: synchronization-monitoring-and-control.rst -->
+
 
 .. vhp1558616349331
 .. _synchronization-monitoring-and-control:

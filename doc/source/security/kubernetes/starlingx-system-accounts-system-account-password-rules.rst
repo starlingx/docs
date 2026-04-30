@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: starlingx-system-accounts-system-account-password-rules.rst -->
+
 
 .. huk1552935670048
 .. _starlingx-system-accounts-system-account-password-rules:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: k8s_pod_sec_policies.rst -->
+
 =====================
 Pod Security Policies
 =====================

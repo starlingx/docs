@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configure-kubernetes-for-oidc-token-validation-while-bootstrapping-the-system.rst -->
+
 
 .. thj1582049068370
 .. _configure-kubernetes-for-oidc-token-validation-while-bootstrapping-the-system:

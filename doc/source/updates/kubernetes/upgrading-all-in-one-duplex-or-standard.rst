@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: upgrading-all-in-one-duplex-or-standard.rst -->
+
 
 .. btn1592861794542
 .. _upgrading-all-in-one-duplex-or-standard:

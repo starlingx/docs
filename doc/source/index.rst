@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: index.rst -->
+
 ======================================
 Welcome to the StarlingX Documentation
 ======================================
@@ -28,7 +32,7 @@ For more information about the StarlingX project, refer to the
 Introduction
 ------------
 
-To get started fast with StarlingX, try the :ref:`Virtual All-in-one Simplex <install-aio-simplex>`
+To get started fast with StarlingX, try the :doc:`Virtual All-in-one Simplex </deploy_install_guides/release/virtual/aio_simplex>`
 installation, which requires a minimum of hardware and configuration.
 
 Learn more about StarlingX:

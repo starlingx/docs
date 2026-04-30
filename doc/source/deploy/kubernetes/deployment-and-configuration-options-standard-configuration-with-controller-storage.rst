@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: deployment-and-configuration-options-standard-configuration-with-controller-storage.rst -->
+
 
 .. rde1565203741901
 .. _deployment-and-configuration-options-standard-configuration-with-controller-storage:

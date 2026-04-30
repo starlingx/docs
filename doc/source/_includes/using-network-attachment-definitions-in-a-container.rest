@@ -1,1 +1,5 @@
+.. raw:: html
+
+   <!-- source-file-name: using-network-attachment-definitions-in-a-container.rest -->
+
 

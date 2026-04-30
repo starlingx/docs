@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: block-storage-for-virtual-machines.rst -->
+
 
 .. ixo1464634136835
 .. _block-storage-for-virtual-machines:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: index-install-r7-distcloud-46f4880ec78b.rst -->
+
 .. _index-install-r7-distcloud-46f4880ec78b:
 
 ===================================

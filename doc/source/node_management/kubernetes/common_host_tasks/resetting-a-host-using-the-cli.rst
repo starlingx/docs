@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: resetting-a-host-using-the-cli.rst -->
+
 
 .. eki1579789060117
 .. _resetting-a-host-using-the-cli:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: r5_inc-openstack-specific-host-config.rest -->
+
 .. incl-config-controller-0-openstack-specific-aio-simplex-start:
 
 .. important::

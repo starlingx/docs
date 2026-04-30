@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: rook_storage.rst -->
+
 ====================================================
 Virtual Standard with Rook Storage Installation R7.0
 ====================================================

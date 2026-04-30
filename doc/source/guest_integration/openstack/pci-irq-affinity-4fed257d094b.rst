@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: pci-irq-affinity-4fed257d094b.rst -->
+
 .. _pci-irq-affinity-4fed257d094b:
 
 ================

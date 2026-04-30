@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: fault-and-performance-management-940c6f6b3f6e.rst -->
+
 .. _fault-and-performance-management-940c6f6b3f6e:
 
 =================================

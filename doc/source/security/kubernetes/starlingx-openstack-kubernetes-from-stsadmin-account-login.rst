@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: starlingx-openstack-kubernetes-from-stsadmin-account-login.rst -->
+
 
 .. fqa1607640080245
 .. _starlingx-openstack-kubernetes-from-stsadmin-account-login:

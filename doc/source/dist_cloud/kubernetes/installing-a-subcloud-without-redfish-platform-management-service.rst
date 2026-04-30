@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: installing-a-subcloud-without-redfish-platform-management-service.rst -->
+
 
 .. pja1558616715987
 .. _installing-a-subcloud-without-redfish-platform-management-service:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: starlingx_patching.rst -->
+
 .. _starlingx_patching:
 
 ==================

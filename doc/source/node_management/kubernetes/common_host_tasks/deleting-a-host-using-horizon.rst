@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: deleting-a-host-using-horizon.rst -->
+
 
 .. gud1579718431665
 .. _deleting-a-host-using-horizon:

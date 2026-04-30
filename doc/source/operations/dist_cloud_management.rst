@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: dist_cloud_management.rst -->
+
 ============================
 Distributed Cloud Management
 ============================

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: specifying-the-storage-type-for-vm-ephemeral-disks.rst -->
+
 
 .. zjx1464641246986
 .. _specifying-the-storage-type-for-vm-ephemeral-disks:

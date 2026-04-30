@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configure-a-live-migration-parameters-in-nova-6154238dfc6d.rst -->
+
 .. _configure-a-live-migration-parameters-in-nova-6154238dfc6d:
 
 ===========================================

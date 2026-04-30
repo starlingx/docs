@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: branding-the-login-banner-on-a-commissioned-system.rst -->
+
 
 .. oth1559748376782
 .. _branding-the-login-banner-on-a-commissioned-system:

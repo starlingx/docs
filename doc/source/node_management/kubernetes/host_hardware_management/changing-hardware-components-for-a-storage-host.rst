@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: changing-hardware-components-for-a-storage-host.rst -->
+
 
 .. teh1552676677847
 .. _changing-hardware-components-for-a-storage-host:

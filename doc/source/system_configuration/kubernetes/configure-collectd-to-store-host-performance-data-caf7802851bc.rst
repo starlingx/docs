@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configure-collectd-to-store-host-performance-data-caf7802851bc.rst -->
+
 .. _configure-collectd-to-store-host-performance-data-caf7802851bc:
 
 =================================================

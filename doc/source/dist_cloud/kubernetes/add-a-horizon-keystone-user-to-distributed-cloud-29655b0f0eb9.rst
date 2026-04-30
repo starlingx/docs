@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: add-a-horizon-keystone-user-to-distributed-cloud-29655b0f0eb9.rst -->
+
 .. _add-a-horizon-keystone-user-to-distributed-cloud-29655b0f0eb9:
 
 ================================================

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: validate-existing-registry-and-new-url.rst -->
+
 
 ..
 .. _validate-existing-registry-and-new-url:

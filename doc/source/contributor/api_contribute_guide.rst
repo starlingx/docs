@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: api_contribute_guide.rst -->
+
 ===================================
 API Documentation Contributor Guide
 ===================================

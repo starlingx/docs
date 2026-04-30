@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: resource-management.rst -->
+
 
 .. cmy1590090067787
 .. _resource-management:

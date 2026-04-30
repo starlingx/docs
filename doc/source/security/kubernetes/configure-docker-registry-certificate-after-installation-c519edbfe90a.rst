@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configure-docker-registry-certificate-after-installation-c519edbfe90a.rst -->
+
 .. _configure-docker-registry-certificate-after-installation-c519edbfe90a:
 
 =====================================

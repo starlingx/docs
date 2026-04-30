@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: freeing-space-in-the-local-docker-registry.rst -->
+
 
 .. hsq1558095273229
 .. _freeing-space-in-the-local-docker-registry:

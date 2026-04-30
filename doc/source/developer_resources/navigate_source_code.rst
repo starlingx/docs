@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: navigate_source_code.rst -->
+
 ==============================
 Navigate StarlingX source code
 ==============================

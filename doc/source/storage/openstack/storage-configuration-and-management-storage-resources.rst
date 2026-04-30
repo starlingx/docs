@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: storage-configuration-and-management-storage-resources.rst -->
+
 
 .. fhe1590514169842
 .. _storage-configuration-and-management-storage-resources:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: build_guide.rst -->
+
 =====================
 StarlingX Build Guide
 =====================

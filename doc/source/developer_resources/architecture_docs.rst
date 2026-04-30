@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: architecture_docs.rst -->
+
 ================================
 StarlingX architecture documents
 ================================

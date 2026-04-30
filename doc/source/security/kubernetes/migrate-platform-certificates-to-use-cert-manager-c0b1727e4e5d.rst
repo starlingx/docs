@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: migrate-platform-certificates-to-use-cert-manager-c0b1727e4e5d.rst -->
+
 .. _migrate-platform-certificates-to-use-cert-manager-c0b1727e4e5d:
 
 ========================================================

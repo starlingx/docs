@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: deleting-or-disabling-interfaces-using-the-cli.rst -->
+
 
 .. fjq1579522386668
 .. _deleting-or-disabling-interfaces-using-the-cli:

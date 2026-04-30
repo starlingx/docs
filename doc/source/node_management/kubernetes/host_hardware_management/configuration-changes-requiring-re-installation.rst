@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configuration-changes-requiring-re-installation.rst -->
+
 
 .. rzn1552676649577
 .. _configuration-changes-requiring-re-installation:

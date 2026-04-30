@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: n3000-and-acc100-replacement-with-the-same-vendor-and-device-id-cccabcdc5d43.rst -->
+
 .. _n3000-and-acc100-replacement-with-the-same-vendor-and-device-id-cccabcdc5d43:
 
 ===========================================================

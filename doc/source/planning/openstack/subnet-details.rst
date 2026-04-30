@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: subnet-details.rst -->
+
 
 .. psa1412702861873
 .. _subnet-details:

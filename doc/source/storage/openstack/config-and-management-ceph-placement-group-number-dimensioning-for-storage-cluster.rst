@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: config-and-management-ceph-placement-group-number-dimensioning-for-storage-cluster.rst -->
+
 
 .. cic1603143369680
 .. _config-and-management-ceph-placement-group-number-dimensioning-for-storage-cluster:

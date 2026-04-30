@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: viewing-the-event-log-using-the-cli.rst -->
+
 
 .. fcv1552680708686
 .. _viewing-the-event-log-using-the-cli:

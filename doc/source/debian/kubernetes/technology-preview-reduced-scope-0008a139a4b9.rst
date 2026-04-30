@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: technology-preview-reduced-scope-0008a139a4b9.rst -->
+
 .. _technology-preview-reduced-scope-0008a139a4b9:
 
 ================================

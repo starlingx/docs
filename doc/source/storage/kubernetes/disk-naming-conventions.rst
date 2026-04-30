@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: disk-naming-conventions.rst -->
+
 
 .. sgc1552679032825
 .. _disk-naming-conventions:

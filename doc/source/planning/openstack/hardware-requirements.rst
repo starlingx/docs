@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: hardware-requirements.rst -->
+
 
 .. fnr1551900935447
 .. _hardware-requirements:

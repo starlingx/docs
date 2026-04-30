@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: cli-ref-intro-dcmanager.rest -->
+
 .. include:: /shared/_includes/uline.rest
 
 :command:`dcmanager` is the command-line interface for the |prod-dc|

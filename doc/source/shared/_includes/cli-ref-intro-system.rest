@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: cli-ref-intro-system.rest -->
+
 .. include:: /shared/_includes/uline.rest
 
 :command:`system` is the command-line interface for System Inventory and

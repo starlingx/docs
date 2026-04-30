@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: mirror_repo.rst -->
+
 =============================
 Mirror OpenDev Repo to GitHub
 =============================

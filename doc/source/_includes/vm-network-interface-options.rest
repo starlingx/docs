@@ -1,2 +1,6 @@
+.. raw:: html
+
+   <!-- source-file-name: vm-network-interface-options.rest -->
+
 .. unmodified-guests-virtio-begin
 .. highest-performance-begin

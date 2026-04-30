@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: host-device-plugin-714d4862a825.rst -->
+
 .. _host-device-plugin-714d4862a825:
 
 ==================

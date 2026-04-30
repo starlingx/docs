@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: manual-upgrade-overview.rst -->
+
 
 .. mzg1592854560344
 .. _manual-upgrade-overview:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: enabling-the-trunk-extension-for-neutron.rst -->
+
 
 .. jvu1591371696823
 .. _enabling-the-trunk-extension-for-neutron:

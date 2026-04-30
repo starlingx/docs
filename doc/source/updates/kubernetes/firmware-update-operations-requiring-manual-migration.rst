@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: firmware-update-operations-requiring-manual-migration.rst -->
+
 
 .. rbp1590431075472
 .. _firmware-update-operations-requiring-manual-migration:

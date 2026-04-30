@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: macvlan-plugin-e631cca21ffb.rst -->
+
 .. _macvlan-plugin-e631cca21ffb:
 
 ==============

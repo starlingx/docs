@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: specifying-kata-container-runtime-in-pod-spec.rst -->
+
 
 .. rpw1591793808686
 .. _specifying-kata-container-runtime-in-pod-spec:

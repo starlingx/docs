@@ -1,2 +1,6 @@
+.. raw:: html
+
+   <!-- source-file-name: software-upgrades.rest -->
+
 .. software-upgrade-begin
 .. software-upgrade-end

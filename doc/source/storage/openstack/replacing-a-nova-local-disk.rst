@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: replacing-a-nova-local-disk.rst -->
+
 
 .. tjr1539798511628
 .. _replacing-a-nova-local-disk:

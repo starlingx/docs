@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: operator-command-logging.rest -->
+
 .. begin-remote-log-server-options
 
 .. end-remote-log-server-options

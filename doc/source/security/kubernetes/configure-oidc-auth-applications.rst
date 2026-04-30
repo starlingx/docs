@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configure-oidc-auth-applications.rst -->
+
 
 .. cwn1581381515361
 .. _configure-oidc-auth-applications:

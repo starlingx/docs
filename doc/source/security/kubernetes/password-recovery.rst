@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: password-recovery.rst -->
+
 
 .. not1578924824783
 .. _password-recovery:

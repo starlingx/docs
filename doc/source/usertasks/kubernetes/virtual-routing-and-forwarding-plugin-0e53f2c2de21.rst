@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: virtual-routing-and-forwarding-plugin-0e53f2c2de21.rst -->
+
 .. _virtual-routing-and-forwarding-plugin-0e53f2c2de21:
 
 =====================================

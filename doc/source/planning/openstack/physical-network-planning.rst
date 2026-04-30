@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: physical-network-planning.rst -->
+
 
 .. qrb1466026876949
 .. _physical-network-planning:

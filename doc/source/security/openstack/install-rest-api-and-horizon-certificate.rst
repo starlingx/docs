@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: install-rest-api-and-horizon-certificate.rst -->
+
 
 .. pmb1590001656644
 .. _install-rest-api-and-horizon-certificate:

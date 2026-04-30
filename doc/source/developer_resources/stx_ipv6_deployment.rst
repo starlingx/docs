@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: stx_ipv6_deployment.rst -->
+
 .. _stx_ipv6_deployment:
 
 =========================

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: application-commands-and-helm-overrides.rest -->
+
 .. app-version-begin
 .. app-version-end
 

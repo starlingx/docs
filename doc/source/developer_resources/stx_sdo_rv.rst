@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: stx_sdo_rv.rst -->
+
 ==========================================
 Enable SDO Rendezvous Service on StarlingX
 ==========================================

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: aio_duplex_hardware.rst -->
+
 =====================
 Hardware Requirements
 =====================

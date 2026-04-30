@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: use-local-clis.rst -->
+
 
 .. tok1566218039402
 .. _use-local-clis:

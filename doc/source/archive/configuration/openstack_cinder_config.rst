@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: openstack_cinder_config.rst -->
+
 ==========================================
 OpenStack Cinder File System Configuration
 ==========================================

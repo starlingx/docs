@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: starlingx-hardware-requirements.rst -->
+
 
 .. kdl1464894372485
 .. _starlingx-hardware-requirements:

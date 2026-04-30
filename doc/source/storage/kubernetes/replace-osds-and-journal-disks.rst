@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: replace-osds-and-journal-disks.rst -->
+
 
 .. xps1552678558589
 .. _replace-osds-and-journal-disks:

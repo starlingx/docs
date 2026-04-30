@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: doc_contribute_guide.rst -->
+
 .. _doc_contribute_guide:
 
 ===============================

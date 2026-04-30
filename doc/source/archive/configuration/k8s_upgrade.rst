@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: k8s_upgrade.rst -->
+
 ==========================
 Upgrade Kubernetes version
 ==========================

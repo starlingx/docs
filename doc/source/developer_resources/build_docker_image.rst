@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: build_docker_image.rst -->
+
 =============================
 Build StarlingX Docker Images
 =============================

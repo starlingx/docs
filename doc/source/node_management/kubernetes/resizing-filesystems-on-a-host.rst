@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: resizing-filesystems-on-a-host.rst -->
+
 
 .. rso1566311417793
 .. _resizing-filesystems-on-a-host:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: replace-osds-on-an-aio-sx-single-disk-system-with-backup-770c9324f372.rst -->
+
 .. _replace-osds-on-an-aio-sx-single-disk-system-with-backup-770c9324f372:
 
 ========================================================

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: index-admintasks-kub-ebc55fefc368.rst -->
+
 .. _index-admintasks-kub-ebc55fefc368:
 
 .. include:: /_includes/toc-title-admintasks-kub.rest

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: setup-simple-dns-server-in-lab.rst -->
+
 .. _setup-simple-dns-server-in-lab-r7:
 
 =====================================

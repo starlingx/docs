@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: about-host-memory-provisioning.rest -->
+
 .. introduction-text-begin
 .. introduction-text-end
 

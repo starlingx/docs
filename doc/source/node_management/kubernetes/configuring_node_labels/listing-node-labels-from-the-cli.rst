@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: listing-node-labels-from-the-cli.rst -->
+
 
 .. rqs1579635366039
 .. _listing-node-labels-from-the-cli:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: vm-network-interface-options.rst -->
+
 
 .. jow1411482049845
 .. _vm-network-interface-options:

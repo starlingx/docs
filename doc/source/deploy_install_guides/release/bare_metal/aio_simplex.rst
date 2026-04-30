@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: aio_simplex.rst -->
+
 ﻿===============================================
 Bare metal All-in-one Simplex Installation R7.0
 ===============================================

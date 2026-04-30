@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: cli-commands-for-dc-alarms-management.rst -->
+
 
 .. hmg1558616220923
 .. _cli-commands-for-dc-alarms-management:

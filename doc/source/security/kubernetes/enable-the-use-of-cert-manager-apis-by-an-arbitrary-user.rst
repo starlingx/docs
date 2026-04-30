@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: enable-the-use-of-cert-manager-apis-by-an-arbitrary-user.rst -->
+
 
 .. feb1588344952218
 .. _enable-the-use-of-cert-manager-apis-by-an-arbitrary-user:

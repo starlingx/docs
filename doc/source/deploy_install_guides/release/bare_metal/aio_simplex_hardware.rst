@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: aio_simplex_hardware.rst -->
+
 .. _aio_simplex_hardware_r7:
 
 =====================

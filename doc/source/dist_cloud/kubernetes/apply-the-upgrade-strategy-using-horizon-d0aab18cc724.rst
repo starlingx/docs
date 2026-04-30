@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: apply-the-upgrade-strategy-using-horizon-d0aab18cc724.rst -->
+
 .. _apply-the-upgrade-strategy-using-horizon-d0aab18cc724:
 
 ========================================

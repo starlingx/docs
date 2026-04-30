@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: kubernetes-user-tutorials-installing-kubectl-and-helm-clients-directly-on-a-host.rst -->
+
 
 .. orh1571690363235
 .. _kubernetes-user-tutorials-installing-kubectl-and-helm-clients-directly-on-a-host:

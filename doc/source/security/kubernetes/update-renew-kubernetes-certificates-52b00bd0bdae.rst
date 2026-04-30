@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: update-renew-kubernetes-certificates-52b00bd0bdae.rst -->
+
 .. _update-renew-kubernetes-certificates-52b00bd0bdae:
 
 ====================================

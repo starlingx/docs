@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: security-vault-overview.rst -->
+
 
 .. mab1596215747624
 .. _security-vault-overview:

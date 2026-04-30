@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: displaying-the-status-of-device-images.rst -->
+
 
 .. fdr1591809924245
 .. _displaying-the-status-of-device-images:

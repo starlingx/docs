@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: aio_duplex_install_kubernetes.rest -->
+
 .. ref1-begin
 .. ref1-end
 

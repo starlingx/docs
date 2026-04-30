@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: changing-the-admin-password-on-distributed-cloud.rst -->
+
 
 .. xvn1592596490325
 .. _changing-the-admin-password-on-distributed-cloud:

@@ -1,1 +1,5 @@
+.. raw:: html
+
+   <!-- source-file-name: version-menu-7dda26c5b75f.rest -->
+
 To access other supported releases, use the **VERSION** menu above.

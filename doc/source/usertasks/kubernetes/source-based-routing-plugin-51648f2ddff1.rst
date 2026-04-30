@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: source-based-routing-plugin-51648f2ddff1.rst -->
+
 .. _source-based-routing-plugin-51648f2ddff1:
 
 ===========================

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: converting-a-duplex-system-to-switch-based-connection.rst -->
+
 
 .. egs1552672694354
 .. _converting-a-duplex-system-to-switch-based-connection:

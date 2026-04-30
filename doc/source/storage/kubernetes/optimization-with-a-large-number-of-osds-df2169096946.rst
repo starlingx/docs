@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: optimization-with-a-large-number-of-osds-df2169096946.rst -->
+
 .. _optimization-with-a-large-number-of-osds-df2169096946:
 
 ========================================

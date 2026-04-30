@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: replace-osds-on-an-aio-sx-multi-disk-system-b4ddd1c1257c.rst -->
+
 .. _replace-osds-on-an-aio-sx-multi-disk-system-b4ddd1c1257c:
 
 ===========================================

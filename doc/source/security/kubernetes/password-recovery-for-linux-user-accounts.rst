@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: password-recovery-for-linux-user-accounts.rst -->
+
 
 .. thp1552681882191
 .. _password-recovery-for-linux-user-accounts:

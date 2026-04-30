@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: app_management.rst -->
+
 ======================
 Application Management
 ======================

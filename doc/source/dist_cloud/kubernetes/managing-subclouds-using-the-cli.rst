@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: managing-subclouds-using-the-cli.rst -->
+
 
 .. rrh1558616429378
 .. _managing-subclouds-using-the-cli:

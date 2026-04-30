@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: installation-and-resource-planning-controller-disk-configurations-for-all-in-one-systems.rst -->
+
 
 .. gkz1516633358554
 .. _installation-and-resource-planning-controller-disk-configurations-for-all-in-one-systems:

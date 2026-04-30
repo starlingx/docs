@@ -1,0 +1,4 @@
+.. raw:: html
+
+   <!-- source-file-name: configuring-kubernetes-update-orchestration-on-distributed-cloud.rest -->
+

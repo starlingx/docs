@@ -1,0 +1,4 @@
+.. raw:: html
+
+   <!-- source-file-name: overview-of-vnf-integration.rest -->
+

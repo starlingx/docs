@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: deb-tech-preview.rest -->
+
 .. begin-prod-an-1
 .. end-prod-an-1
 

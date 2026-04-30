@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: pod-security-admission-controller-8e9e6994100f.rst -->
+
 .. _pod-security-admission-controller-8e9e6994100f:
 
 ======================================================

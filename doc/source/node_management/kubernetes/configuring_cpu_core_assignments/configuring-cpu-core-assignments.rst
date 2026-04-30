@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configuring-cpu-core-assignments.rst -->
+
 
 .. epz1565872908287
 .. _configuring-cpu-core-assignments:

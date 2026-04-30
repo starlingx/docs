@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: auditd-support-339a51d8ce16.rst -->
+
 
 .. _auditd-support-339a51d8ce16:
 

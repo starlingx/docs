@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: provisioning-bmc-after-adding-a-host.rst -->
+
 
 .. wgl1579609702688
 .. _provisioning-bmc-after-adding-a-host:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: index-intro-27197f27ad41.rst -->
+
 .. _index-intro-27197f27ad41:
 
 ============

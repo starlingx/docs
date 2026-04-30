@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: controller_storage.rst -->
+
 ﻿=============================================================
 Bare metal Standard with Controller Storage Installation R7.0
 =============================================================

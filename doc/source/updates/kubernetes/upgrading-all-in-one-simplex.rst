@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: upgrading-all-in-one-simplex.rst -->
+
 
 .. nfq1592854955302
 .. _upgrading-all-in-one-simplex:

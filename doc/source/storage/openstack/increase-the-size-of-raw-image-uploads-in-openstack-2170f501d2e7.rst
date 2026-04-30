@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: increase-the-size-of-raw-image-uploads-in-openstack-2170f501d2e7.rst -->
+
 
 .. _increase-the-size-of-raw-image-uploads-in-openstack-2170f501d2e7:
 

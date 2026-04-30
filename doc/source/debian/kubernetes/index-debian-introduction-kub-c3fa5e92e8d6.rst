@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: index-debian-introduction-kub-c3fa5e92e8d6.rst -->
+
 
 .. _index-debian-introduction-kub-c3fa5e92e8d6:
 

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: reboot-limits-for-host-unlock.rst -->
+
 
 .. hbd1546889192480
 .. _reboot-limits-for-host-unlock:

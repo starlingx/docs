@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: uploading-a-device-image.rst -->
+
 
 .. gxj1590080636728
 .. _uploading-a-device-image:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: migrate-an-aiosx-subcloud-to-an-aiodx-subcloud.rst -->
+
 
 .. _migrate-an-aiosx-subcloud-to-an-aiodx-subcloud:
 

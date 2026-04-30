@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: configure-vault-using-the-cli.rst -->
+
 
 .. cms1597171128588
 .. _configure-vault-using-the-cli:

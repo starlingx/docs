@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: using-labels-to-identify-openstack-nodes.rst -->
+
 
 .. rho1557409702625
 .. _using-labels-to-identify-openstack-nodes:

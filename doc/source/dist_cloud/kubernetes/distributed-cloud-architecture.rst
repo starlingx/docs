@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: distributed-cloud-architecture.rst -->
+
 .. bwx1558617101415
 .. _distributed-cloud-architecture:
 

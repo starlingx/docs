@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: using-an-image-from-the-local-docker-registry-in-a-container-spec.rst -->
+
 
 .. uxm1568850135371
 .. _using-an-image-from-the-local-docker-registry-in-a-container-spec:

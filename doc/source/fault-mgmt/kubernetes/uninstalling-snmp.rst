@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: uninstalling-snmp.rst -->
+
 ==============
 Uninstall SNMP
 ==============

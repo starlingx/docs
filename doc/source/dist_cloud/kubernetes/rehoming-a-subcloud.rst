@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: rehoming-a-subcloud.rst -->
+
 
 .. _rehoming-a-subcloud:
 

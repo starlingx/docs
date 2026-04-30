@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: installation-and-resource-planning-verified-commercial-hardware.rst -->
+
 
 .. ikn1516739312384
 .. _installation-and-resource-planning-verified-commercial-hardware:

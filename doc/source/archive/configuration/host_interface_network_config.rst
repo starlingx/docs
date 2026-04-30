@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: host_interface_network_config.rst -->
+
 ========================================
 Host Interface and Network Configuration
 ========================================

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: networks-for-a-system-with-controller-storage.rst -->
+
 
 .. gbo1463606348114
 .. _networks-for-a-starlingx-system-with-controller-storage:

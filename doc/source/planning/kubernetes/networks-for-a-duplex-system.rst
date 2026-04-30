@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: networks-for-a-duplex-system.rst -->
+
 
 .. gju1463606289993
 .. _networks-for-a-starlingx-duplex-system:

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: ptp-plugin-bc6ed0498f4c.rst -->
+
 .. _ptp-plugin-bc6ed0498f4c:
 
 =====================

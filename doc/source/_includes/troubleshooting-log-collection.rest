@@ -1,1 +1,5 @@
+.. raw:: html
+
+   <!-- source-file-name: troubleshooting-log-collection.rest -->
+
 .. This file must exist to satisfy build requirements.

@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <!-- source-file-name: common-components.rst -->
+
 
 .. hck1565197982784
 .. _common-components:
