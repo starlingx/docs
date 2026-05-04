@@ -194,12 +194,14 @@
 .. |PCI| replace:: :abbr:`PCI (Peripheral Component Interconnect)`
 .. |PCIe| replace:: :abbr:`PCIe (Peripheral Component Interconnect Express)`
 .. |PCI-X| replace:: :abbr:`PCI-X (Peripheral Component Interconnect eXtended)`
+.. |PDV| replace:: :abbr:`PDV (Packet Delay Variation)`
 .. |PDU| replace:: :abbr:`PDU (Packet Data Unit)`
 .. |PEM| replace:: :abbr:`PEM (Privacy Enhanced Mail)`
 .. |PF| replace:: :abbr:`PF (Physical Function)`
 .. |PHB| replace:: :abbr:`PHB (Per-Hop Behavior)`
 .. |PHC| replace:: :abbr:`PHC (PTP Hardware Clock)`
 .. |PHCs| replace:: :abbr:`PHCs (PTP Hardware Clocks)`
+.. |PI| replace:: :abbr:`PI (Proportional–Integral)`
 .. |PKI| replace:: :abbr:`PKI (Public Key Infrastructure)`
 .. |PMC| replace:: :abbr:`PMC (PTP Management Client)`
 .. |PMD| replace:: :abbr:`PMD (Pole Mode Driver)`
@@ -232,6 +234,7 @@
 .. |RCA| replace:: :abbr:`RCA (Root Certificate Authority)`
 .. |RCAs| replace:: :abbr:`RCAs (Root Certificate Authorities)`
 .. |RDMA| replace:: :abbr:`RDMA (Remote Direct Memory Access)`
+.. |RMS| replace:: :abbr:`RMS (Root Mean Square)`
 .. |RG| replace:: :abbr:`RG (Replication Group)`
 .. |RPOs| replace:: :abbr:`RPOs (Recovery Point Objective)`
 .. |RPC| replace:: :abbr:`RPC (Remote Procedure Call)`
